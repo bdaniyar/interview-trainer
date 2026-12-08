@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R4",
   "release_status": "in_progress",
-  "release_lesson_count": 50,
+  "release_lesson_count": 52,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -729,6 +729,35 @@
           ],
           "practice": "graded",
           "minutes": 180
+        },
+        {
+          "id": "ai-engineering.07.05.langchain-middleware-debugging",
+          "slug": "ai07-langchain-middleware-debugging",
+          "number": "AI7.5",
+          "title": "LangChain middleware: пределы и отладка",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.03.langchain-tools-context",
+            "ai-engineering.07.04.langchain-retrieval-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.06.framework-comparison-review",
+          "slug": "ai07-framework-comparison-review",
+          "number": "AI7.6",
+          "title": "Direct SDK или LangChain: проверяем контракт",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.01.langchain-version-map",
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.07.03.langchain-tools-context",
+            "ai-engineering.07.04.langchain-retrieval-adapter",
+            "ai-engineering.07.05.langchain-middleware-debugging"
+          ],
+          "practice": "graded",
+          "minutes": 150
         }
       ]
     },

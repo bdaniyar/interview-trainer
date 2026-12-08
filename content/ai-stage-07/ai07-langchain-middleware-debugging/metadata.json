@@ -1,0 +1,53 @@
+{
+  "id": "ai-engineering.07.05.langchain-middleware-debugging",
+  "slug": "ai07-langchain-middleware-debugging",
+  "number": "AI7.5",
+  "title": "LangChain middleware: пределы и отладка",
+  "prerequisites": [
+    "ai-engineering.07.03.langchain-tools-context",
+    "ai-engineering.07.04.langchain-retrieval-adapter"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-07",
+  "module_order": 107,
+  "module_title": "LangChain",
+  "order": 1705,
+  "description": "Останавливаем локальный workflow до лишнего model/tool вызова и сохраняем безопасный trace.",
+  "duration": 150,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "LangChain middleware: пределы и отладка",
+    "Останавливаем локальный workflow до лишнего model/tool вызова и сохраняем безопасный trace."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI7.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://docs.langchain.com/oss/python/langchain/middleware/custom",
+      "section": "Custom middleware: wrap-style hooks",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.07.05.langchain-middleware-debugging.practice"
+}
