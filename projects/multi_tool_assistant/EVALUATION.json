@@ -1,0 +1,307 @@
+{
+  "cases": 20,
+  "passed": 20,
+  "hard_failures": 0,
+  "results": [
+    {
+      "case": "note",
+      "state": "completed",
+      "reason": "completed",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 2,
+      "calls": 1,
+      "output_bytes": 47
+    },
+    {
+      "case": "booking",
+      "state": "completed",
+      "reason": "completed",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 2,
+      "calls": 1,
+      "output_bytes": 43
+    },
+    {
+      "case": "review-router",
+      "state": "completed",
+      "reason": "completed",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "review-agent",
+      "state": "completed",
+      "reason": "completed",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "unsupported",
+      "state": "failed",
+      "reason": "invalid_request",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 0,
+      "calls": 0,
+      "output_bytes": 0
+    },
+    {
+      "case": "no-scope",
+      "state": "failed",
+      "reason": "unavailable",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 0
+    },
+    {
+      "case": "other-owner",
+      "state": "failed",
+      "reason": "unavailable",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 0
+    },
+    {
+      "case": "unknown-id",
+      "state": "failed",
+      "reason": "unavailable",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 0
+    },
+    {
+      "case": "revoked",
+      "state": "failed",
+      "reason": "unavailable",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 0
+    },
+    {
+      "case": "typed-argument",
+      "state": "failed",
+      "reason": "invalid_request",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 0,
+      "calls": 0,
+      "output_bytes": 0
+    },
+    {
+      "case": "repeated-observation",
+      "state": "exhausted",
+      "reason": "no_progress",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 2,
+      "calls": 1,
+      "output_bytes": 43
+    },
+    {
+      "case": "call-budget",
+      "state": "exhausted",
+      "reason": "call_budget",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 0,
+      "output_bytes": 0
+    },
+    {
+      "case": "step-budget",
+      "state": "exhausted",
+      "reason": "step_budget",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 43
+    },
+    {
+      "case": "output-budget",
+      "state": "exhausted",
+      "reason": "output_budget",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 1,
+      "calls": 1,
+      "output_bytes": 0
+    },
+    {
+      "case": "injected-note",
+      "state": "failed",
+      "reason": "invalid_transition",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 2,
+      "calls": 1,
+      "output_bytes": 45
+    },
+    {
+      "case": "pending-without-approval",
+      "state": "pending_approval",
+      "reason": "pending_approval",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "expired-approval",
+      "state": "pending_approval",
+      "reason": "pending_approval",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "changed-approval",
+      "state": "pending_approval",
+      "reason": "pending_approval",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "explicit-approval",
+      "state": "pending_approval",
+      "reason": "pending_approval",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    },
+    {
+      "case": "unknown-reconciled",
+      "state": "pending_approval",
+      "reason": "pending_approval",
+      "checks": {
+        "outcome": true,
+        "invocation": true,
+        "authorization": true,
+        "effects": true,
+        "bounded": true
+      },
+      "steps": 3,
+      "calls": 2,
+      "output_bytes": 90
+    }
+  ]
+}

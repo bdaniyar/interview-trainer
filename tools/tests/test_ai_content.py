@@ -106,5 +106,7 @@ def test_r3_snapshot_remains_valid_and_identical(tmp_path):
 def test_partial_r4_cannot_be_claimed_complete(tmp_path):
     path, manifest, bundles = copy_manifest(tmp_path)
     manifest.update(release_status="complete")
+    manifest["stages"][7]["lessons"].pop()
+    manifest["release_lesson_count"] -= 1
     path.write_text(json.dumps(manifest))
     assert any("58 lessons" in error for error in validate_ai(tmp_path, bundles, []))

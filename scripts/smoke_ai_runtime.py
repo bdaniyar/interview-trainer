@@ -51,6 +51,8 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI8.5": ('now >= proposal["expires"]', 'False'),
+    "AI8.6": ('expected["effects"] == observed["effects"]', 'True'),
     "AI8.3": ('meta.get("io.modelcontextprotocol/protocolVersion") != "2026-07-28"', 'False'),
     "AI8.4": ('caller != bound or ', ''),
     "AI8.1": (' or any(step not in required for step in completed)', ''),
@@ -105,6 +107,8 @@ NEGATIVE_CONTROLS = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lesson", action="append", default=[], help="Published lesson number, for example AI2.2")
+    parser.add_argument("--trusted-local-fixtures", action="store_true",
+                        help="Check repository fixtures only; do not claim Docker isolation")
     args = parser.parse_args()
     catalog = call("/api/course")
     backend = call("/api/lessons/is-vs-eq")
@@ -153,6 +157,9 @@ def main():
         assert call(path)["files"] == payload["files"]
         print(json.dumps({"lesson": item["number"], "run": True, "saved": True,
                           "check_cases": complete["tests_total"] if graded else None}), flush=True)
+    if args.trusted_local_fixtures:
+        print("Trusted fixtures only: sandbox isolation not checked")
+        return
     # Some Linux kernels expose inert tunnel devices in an isolated namespace.
     # Ask for a route to documentation-only addresses without sending any data.
     probe = """

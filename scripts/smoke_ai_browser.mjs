@@ -135,10 +135,11 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.equal((await api('/api/lessons/' + graded.slug)).progress.task_completed, true);
     console.log(JSON.stringify({aiGraded:true, failedCheck:true, passedCheck:11, xp:20, savedFiles:true, completionAfterReload:true}));
   }
-  if ([29, 36, 46].includes(allAi.length)) {
-    const r3 = allAi.length === 46;
+  if ([29, 36, 46, 58].includes(allAi.length)) {
+    const r4 = allAi.length === 58;
+    const r3 = allAi.length >= 46;
     const r2 = allAi.length >= 36;
-    const stageCounts = r3 ? [4, 10, 8, 7, 7, 10] : r2 ? [4, 10, 8, 7, 7] : [4, 10, 8, 7];
+    const stageCounts = r4 ? [4, 10, 8, 7, 7, 10, 6, 6] : r3 ? [4, 10, 8, 7, 7, 10] : r2 ? [4, 10, 8, 7, 7] : [4, 10, 8, 7];
     assert.deepEqual(before.ai.modules.map(module => module.lessons.length), stageCounts);
     assert.equal(before.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 72 - allAi.length);
     for (const item of allAi) {
@@ -177,7 +178,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await waitLesson(last.slug);
     assert.equal(await currentTrack(), 'ai-engineering');
     const apiLab = r2 ? last : allAi.find(item => item.slug === 'ai04-extraction-api');
-    const totalChecks = r3 ? 13 : r2 ? 22 : 14;
+    const totalChecks = r4 ? 9 : r3 ? 13 : r2 ? 22 : 14;
     if (r2) {
       await navigate(backend);
       await waitLesson(backend);
@@ -193,7 +194,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await submit('check');
     await until(`document.querySelector('.terminal-result-summary .failed')?.textContent.endsWith(' / ${totalChecks} tests')`);
     assert.equal((await api('/api/lessons/' + apiLab.slug)).progress.task_completed, false);
-    const stage = r3 ? 'ai-stage-06' : r2 ? 'ai-stage-05' : 'ai-stage-04';
+    const stage = r4 ? 'ai-stage-08' : r3 ? 'ai-stage-06' : r2 ? 'ai-stage-05' : 'ai-stage-04';
     const apiSolution = await readFile(new URL(`../content/${stage}/${apiLab.slug}/solution/main.py`, import.meta.url), 'utf8');
     await typePython(apiSolution);
     await submit('run');

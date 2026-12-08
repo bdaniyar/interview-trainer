@@ -182,14 +182,16 @@ def frozen_ai_repository(destination, current, release):
     return ContentRepository(destination)
 
 
-@pytest.mark.parametrize(("release", "old_total", "before_percent"), [("r0", 15, 7), ("r1", 29, 3), ("r2", 36, 3)])
+@pytest.mark.parametrize(("release", "old_total", "before_percent"), [("r0", 15, 7), ("r1", 29, 3), ("r2", 36, 3), ("r3", 46, 2)])
 def test_expansion_preserves_synthetic_progress_and_files(client, monkeypatch, tmp_path, release, old_total, before_percent):
     current = main_module.content_repo
     previous = frozen_ai_repository(tmp_path / "previous", current, release)
-    successor = {"r0": "r1", "r1": "r2"}.get(release)
+    successor = {"r0": "r1", "r1": "r2", "r2": "r3"}.get(release)
     next_catalog = frozen_ai_repository(tmp_path / "next", current, successor) if successor else current
     new_total = json.loads((next_catalog.root / "ai_curriculum.json").read_text())["release_lesson_count"]
     assert new_total > old_total
+    if release == "r3":
+        assert new_total == 58
     monkeypatch.setattr(main_module, "content_repo", previous)
     ai_slug = "ai01-ai-roles-and-boundaries"
     backend_slug = "generators"
@@ -216,7 +218,7 @@ def test_expansion_preserves_synthetic_progress_and_files(client, monkeypatch, t
     for slug, lesson in stored.items():
         observed = client.get(f"/api/lessons/{slug}").json()
         assert (observed["progress"], observed["files"]) == (lesson["progress"], lesson["files"])
-    if release in {"r1", "r2"}:
+    if release in {"r1", "r2", "r3"}:
         for lesson in after["ai"]["modules"][-1]["lessons"]:
             progress = client.get(f"/api/lessons/{lesson['slug']}").json()["progress"]
             assert not progress["task_completed"] and not progress["theory_completed"]

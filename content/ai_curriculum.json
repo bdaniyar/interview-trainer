@@ -3,8 +3,8 @@
   "title": "AI Engineering",
   "lesson_count": 72,
   "release": "R4",
-  "release_status": "in_progress",
-  "release_lesson_count": 56,
+  "release_status": "complete",
+  "release_lesson_count": 58,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -816,6 +816,35 @@
           ],
           "practice": "graded",
           "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.05.agent-approval-and-recovery",
+          "slug": "ai08-agent-approval-and-recovery",
+          "number": "AI8.5",
+          "title": "Подтверждение действия и сверка результата",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.02.agent-state-and-stop",
+            "ai-engineering.08.04.mcp-server-client"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.06.multi-tool-agent-project",
+          "slug": "ai08-multi-tool-agent-project",
+          "number": "AI8.6",
+          "title": "Оценка multi-tool workflow и проект P7",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.01.workflow-versus-agent",
+            "ai-engineering.08.02.agent-state-and-stop",
+            "ai-engineering.08.03.mcp-protocol-foundations",
+            "ai-engineering.08.04.mcp-server-client",
+            "ai-engineering.08.05.agent-approval-and-recovery"
+          ],
+          "practice": "graded",
+          "minutes": 210
         }
       ]
     },
