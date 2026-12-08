@@ -1,0 +1,52 @@
+{
+  "id": "ai-engineering.07.01.langchain-version-map",
+  "slug": "ai07-langchain-version-map",
+  "number": "AI7.1",
+  "title": "Версии и карта абстракций LangChain",
+  "prerequisites": [
+    "ai-engineering.06.10.document-rag-project"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-07",
+  "module_order": 107,
+  "module_title": "LangChain",
+  "order": 1701,
+  "description": "Отделяем общую обвязку модели от правил, которые остаются у нашего приложения.",
+  "duration": 120,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Версии и карта абстракций LangChain",
+    "Отделяем общую обвязку модели от правил, которые остаются у нашего приложения."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI7.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://docs.langchain.com/oss/python/migrate/langchain-v1",
+      "section": "Migration to LangChain v1: streamlined namespace and langchain-classic",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.07.01.langchain-version-map.practice"
+}
