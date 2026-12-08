@@ -83,3 +83,20 @@ projects. P6 reuses the existing P1/P3/P5 contracts and isolated G/V lock.
 - See [P6](../projects/langchain_comparison/README.md) for local commands, ADR,
   rollback, measured p50/p95 and dependency counts. No independent editorial,
   Docker isolation or browser verification in this phase.
+
+## 14D: bounded read-only workflow core
+
+14D starts AI8 and keeps P7 in progress: 54/72 AI lessons, 45 graded AI labs.
+
+| Lesson ID (task adds `.practice`) | Workspace | Hidden cases | Negative control |
+| --- | --- | ---: | --- |
+| `ai-engineering.08.01.workflow-versus-agent` | offline Python Run/Check | 10 | A foreign step is accepted by a bad router |
+| `ai-engineering.08.02.agent-state-and-stop` | offline Python Run/Check | 13 | A proposal without both reads is accepted by a bad transition |
+
+- Both API Run/Check labs passed with disposable SQLite and the local runner;
+  starters and mutants failed, repeat Check awarded no extra XP.
+- Thirteen workflow tests passed. Two permitted operation orders led to the
+  same observations; unknown tasks, wrong parameters, missing scope, repeated
+  action, all four budget categories, cancellation and inert proposal were checked.
+- This phase does not implement MCP, durable approvals or any write capability.
+  Browser, Docker isolation and independent editorial review remain unverified.
