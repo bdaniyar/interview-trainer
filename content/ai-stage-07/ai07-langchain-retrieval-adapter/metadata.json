@@ -1,0 +1,53 @@
+{
+  "id": "ai-engineering.07.04.langchain-retrieval-adapter",
+  "slug": "ai07-langchain-retrieval-adapter",
+  "number": "AI7.4",
+  "title": "RAG через LangChain без ослабления прав",
+  "prerequisites": [
+    "ai-engineering.07.02.langchain-models-messages",
+    "ai-engineering.07.03.langchain-tools-context"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-07",
+  "module_order": 107,
+  "module_title": "LangChain",
+  "order": 1704,
+  "description": "Меняем генератор P5, сохраняя поиск, границы доступа и проверку источников.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "RAG через LangChain без ослабления прав",
+    "Меняем генератор P5, сохраняя поиск, границы доступа и проверку источников."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI7.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://docs.langchain.com/oss/python/langchain/messages",
+      "section": "Messages: system and human roles, typed content blocks",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.07.04.langchain-retrieval-adapter.practice"
+}

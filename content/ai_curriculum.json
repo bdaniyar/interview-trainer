@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R4",
   "release_status": "in_progress",
-  "release_lesson_count": 48,
+  "release_lesson_count": 50,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -703,6 +703,32 @@
           ],
           "practice": "graded",
           "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.03.langchain-tools-context",
+          "slug": "ai07-langchain-tools-context",
+          "number": "AI7.3",
+          "title": "Инструменты LangChain и доверенный контекст",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.05.07.booking-assistant-project"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.04.langchain-retrieval-adapter",
+          "slug": "ai07-langchain-retrieval-adapter",
+          "number": "AI7.4",
+          "title": "RAG через LangChain без ослабления прав",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.07.03.langchain-tools-context"
+          ],
+          "practice": "graded",
+          "minutes": 180
         }
       ]
     },

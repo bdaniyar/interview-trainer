@@ -24,3 +24,36 @@ and 39 graded AI labs, with existing 370 Backend lessons preserved.
 - Lessons were self-reviewed against the repository gate and cited primary
   docs. Independent editorial review, browser/Monaco, local Docker sandbox
   smoke, macOS ARM64, and live provider quality were not verified in 14A.
+
+## 14B: request-scoped tools and P5 generation adapter
+
+14B is stacked on 14A. The catalog now has 50/72 AI lessons and 41 graded
+labs. P1–P5 remain available; the new code reuses P3's service and P5's
+existing PostgreSQL retrieval and evidence checks without changing their public APIs.
+
+| Lesson ID (task adds `.practice`) | Workspace | Hidden cases | Negative control |
+| --- | --- | ---: | --- |
+| `ai-engineering.07.03.langchain-tools-context` | Python Run/Check + local G | 13 | Removed ownership check is rejected |
+| `ai-engineering.07.04.langchain-retrieval-adapter` | Python Run/Check + local G/V | 17 | Trusting a stale reference is rejected |
+
+- Executable content validator passed (420 lessons, 109 executable tasks).
+  Both new Run/Check exercises passed through the API in a disposable
+  SQLite preview with the local runner. Both starters and negative controls
+  failed Check as expected; repeated successful Check awarded zero extra XP.
+- Isolated LangChain suite: 42 passed (including the original 9).
+  Request-scoped read tools call the real P3 service. Malformed model inputs
+  produce no protected reads; denied/guessed IDs produce no protected reads
+  or writes. Concurrent calls keep each caller's scope.
+- P5 adapter: PostgreSQL 17.12 with pgvector 0.8.2 and original schema.
+  Same frozen corpus, qrels, scoped retrieval, and synthetic behavior:
+  18/18 dev and 12/12 holdout matched expected answer, source allowlist,
+  and the direct path's result fields (excluding request ID). Tested replacement,
+  deletion and revocation after generation, denied scope, unauthorized content,
+  invalid handle and unsupported claim. FTS route also verified on PostgreSQL.
+- Original regression suites: 33 P3 tests passed; 23 P4/P5 tests passed in a
+  separate PostgreSQL instance. In the hosted shell, explicitly use
+  `OTEL_TRACES_SAMPLER=always_on` for the local trace tests so sampling
+  doesn't randomly remove expected spans. No live provider or production DB used.
+- The two lessons were self-reviewed; independent editorial review, browser
+  and platform-level Docker isolation were not verified. These are synthetic
+  checks, not evidence of live model quality or universal claim verification.

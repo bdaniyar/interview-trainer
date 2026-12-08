@@ -1,0 +1,53 @@
+{
+  "id": "ai-engineering.07.03.langchain-tools-context",
+  "slug": "ai07-langchain-tools-context",
+  "number": "AI7.3",
+  "title": "Инструменты LangChain и доверенный контекст",
+  "prerequisites": [
+    "ai-engineering.07.02.langchain-models-messages",
+    "ai-engineering.05.07.booking-assistant-project"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-07",
+  "module_order": 107,
+  "module_title": "LangChain",
+  "order": 1703,
+  "description": "Оборачиваем два инструмента чтения и оставляем модель по другую сторону проверки доступа.",
+  "duration": 150,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Инструменты LangChain и доверенный контекст",
+    "Оборачиваем два инструмента чтения и оставляем модель по другую сторону проверки доступа."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI7.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://docs.langchain.com/oss/python/langchain/tools",
+      "section": "Tools: schemas and runtime context",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.07.03.langchain-tools-context.practice"
+}
