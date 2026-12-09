@@ -14,7 +14,7 @@
     "dependency/version/env/timezone/order differences",
     "reading logs."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Найди первое реальное падение CI, воспроизведи условия локально и отличи ошибку программы от расхождения окружения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CI debugging и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Диагностика CI начинается с наблюдения: какой коммит, задание, шаг и команда впервые завершились ошибкой. Затем воспроизводим тот же вход с такими же настройками.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.24.4.quality-gates"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

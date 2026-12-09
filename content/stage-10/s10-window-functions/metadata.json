@@ -14,7 +14,7 @@
     "difference from GROUP BY",
     "window definition."
   ],
-  "description": "Оконная функция добавляет вычисление к каждой исходной строке.",
+  "description": "Добавь расчёт к каждой исходной строке через OVER и раздели историю по пользователям.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Window functions и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Пропуск PARTITION BY смешивает события разных пользователей.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.20.set-operations"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

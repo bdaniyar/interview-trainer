@@ -1,43 +1,44 @@
 [
   {
-    "question": "Что такое OAuth2 Authorization Code + PKCE и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как verifier и challenge связывают Authorization Code с конкретной попыткой?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "verifier/challenge",
-      "перехваченный код нельзя обменять без проверочного значения",
-      "проверка параметра state и адреса перенаправления всё ещё обязательна"
+      "Случайный verifier с областью попытки",
+      "Challenge на старте, verifier при обмене",
+      "Сверка токен-сервером"
     ],
-    "short_answer": "OAuth2 Authorization Code + PKCE: это отдельный технический контракт",
-    "junior_answer": "OAuth2 Authorization Code + PKCE — тема, в которой я сначала фиксирую `verifier/challenge`, затем объясняю `intercepted code cannot be exchanged without verifier` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме OAuth2 Authorization Code + PKCE?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Клиент посылает S256 challenge при старте и свой verifier при обмене кода.",
+    "junior_answer": "Создаю verifier на каждую попытку. Сервер сохраняет challenge вместе с кодом. При обмене сервер вычисляет S256 от verifier, сверяет результат и проверяет свойства кода и клиента. Доказательство challenge одной строкой не отменяет остальных проверок.",
+    "follow_up_question": "Что делает клиент при несовпавшем state в callback?",
+    "follow_up_answer": "State связывает callback с исходной ожидающей попыткой. Проверяю его перед обменом, затем проверяются зарегистрированное перенаправление, token response и остальные условия выбранного профиля. S256 не означает, что можно игнорировать этот контракт.",
     "expected_answer": {
       "must_mention": [
-        "verifier/challenge",
-        "перехваченный код нельзя обменять без проверочного значения",
-        "проверка параметра state и адреса перенаправления всё ещё обязательна"
+        "Случайный verifier с областью попытки",
+        "Challenge на старте, verifier при обмене",
+        "Сверка токен-сервером"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Base64URL без padding, TLS и короткий срок кода"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Challenge можно отправить вместо verifier в token endpoint"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме OAuth2 Authorization Code + PKCE?"
+        "Что делает клиент при несовпавшем state в callback?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Один фиксированный verifier на все попытки"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Точное число символов verifier — не главное условие хорошего ответа."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме OAuth2 Authorization Code + PKCE?"
+      "Что делает клиент при несовпавшем state в callback?"
     ],
     "tags": [
       "stage-32",
@@ -51,38 +52,43 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме OAuth2 Authorization Code + PKCE?",
+    "question": "Что делает клиент при несовпавшем state в callback?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать OAuth2 Authorization Code + PKCE с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Проверка ожидающей клиентской попытки",
+      "Отказ до обмена"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое OAuth2 Authorization Code + PKCE и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "OAuth2 Authorization Code + PKCE — тема, в которой я сначала фиксирую `verifier/challenge`, затем объясняю `intercepted code cannot be exchanged without verifier` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Прекращает попытку и не обменивает код.",
+    "junior_answer": "State связывает callback с исходной ожидающей попыткой. Проверяю его перед обменом, затем проверяются зарегистрированное перенаправление, token response и остальные условия выбранного профиля. S256 не означает, что можно игнорировать этот контракт.",
+    "follow_up_question": "Как verifier и challenge связывают Authorization Code с конкретной попыткой?",
+    "follow_up_answer": "Создаю verifier на каждую попытку. Сервер сохраняет challenge вместе с кодом. При обмене сервер вычисляет S256 от verifier, сверяет результат и проверяет свойства кода и клиента. Доказательство challenge одной строкой не отменяет остальных проверок.",
     "expected_answer": {
       "must_mention": [
-        "связать OAuth2 Authorization Code + PKCE с коротким рабочим примером"
+        "Проверка ожидающей клиентской попытки",
+        "Отказ до обмена"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Различить PKCE, state и OpenID Connect nonce"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "При включённом PKCE можно использовать произвольный redirect_uri"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое OAuth2 Authorization Code + PKCE и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как verifier и challenge связывают Authorization Code с конкретной попыткой?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Отправить код до проверки state, хотя клиент привязан к нему"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Используется конкретная схема из урока, без глобальных утверждений об альтернативных профилях."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое OAuth2 Authorization Code + PKCE и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как verifier и challenge связывают Authorization Code с конкретной попыткой?"
     ],
     "tags": [
       "stage-32",

@@ -1,43 +1,30 @@
 [
   {
-    "question": "Что такое Function annotations и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как Python использует аннотации аргументов и результата?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "annotations are metadata",
-      "not runtime validation by default",
-      "связь с FastAPI и Pydantic",
-      "return annotations"
+      "Python хранит аннотации как метаданные. Статический анализатор может проверить по ним исходный код. Обычный вызов функции не получает автоматическую проверку."
     ],
-    "short_answer": "Function annotations: Это часть контракта Python function: важно различать definition time, call time, signature и разрешение имён.",
-    "junior_answer": "Function annotations — тема, в которой я сначала фиксирую `annotations are metadata`, затем объясняю `not runtime validation by default` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Function annotations?",
-    "follow_up_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Python хранит аннотации как метаданные. Статический анализатор может проверить по ним исходный код. Обычный вызов функции не получает автоматическую проверку.",
+    "junior_answer": "Python хранит аннотации как метаданные. Статический анализатор может проверить по ним исходный код. Обычный вызов функции не получает автоматическую проверку.",
+    "follow_up_question": "Где строка вместо int может быть отклонена до вызова обработчика?",
+    "follow_up_answer": "На входе API, если схема настроена на строгую проверку. Pydantic читает аннотацию и применяет это правило к данным.",
     "expected_answer": {
       "must_mention": [
-        "annotations are metadata",
-        "not runtime validation by default",
-        "связь с FastAPI и Pydantic",
-        "return annotations"
-      ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "аннотации как метаданные",
+        "отдельная статическая или runtime-проверка"
       ],
       "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "Подсказка типа сама отклоняет неправильные аргументы."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Function annotations?"
+        "Где строка вместо int может быть отклонена до вызова обработчика?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Function annotations?"
+      "Где строка вместо int может быть отклонена до вызова обработчика?"
     ],
     "tags": [
       "stage-03",
@@ -50,37 +37,28 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Function annotations?",
+    "question": "Где строка вместо int может быть отклонена до вызова обработчика?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Function annotations с коротким рабочим примером",
-      "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+      "На входе API, если схема настроена на строгую проверку. Pydantic читает аннотацию и применяет это правило к данным."
     ],
-    "short_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "junior_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Что такое Function annotations и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Function annotations — тема, в которой я сначала фиксирую `annotations are metadata`, затем объясняю `not runtime validation by default` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "На входе API, если схема настроена на строгую проверку. Pydantic читает аннотацию и применяет это правило к данным.",
+    "junior_answer": "На входе API, если схема настроена на строгую проверку. Pydantic читает аннотацию и применяет это правило к данным.",
+    "follow_up_question": "Как Python использует аннотации аргументов и результата?",
+    "follow_up_answer": "Python хранит аннотации как метаданные. Статический анализатор может проверить по ним исходный код. Обычный вызов функции не получает автоматическую проверку.",
     "expected_answer": {
       "must_mention": [
-        "связать Function annotations с коротким рабочим примером"
+        "На входе API, если схема настроена на строгую проверку. Pydantic читает аннотацию и применяет это правило к данным."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
+      "common_wrong_answers": [],
       "follow_up_questions": [
-        "Что такое Function annotations и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как Python использует аннотации аргументов и результата?"
       ]
     },
     "follow_ups": [
-      "Что такое Function annotations и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как Python использует аннотации аргументов и результата?"
     ],
     "tags": [
       "stage-03",

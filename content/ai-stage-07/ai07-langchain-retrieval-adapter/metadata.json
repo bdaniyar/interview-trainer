@@ -12,7 +12,7 @@
   "module_order": 107,
   "module_title": "LangChain",
   "order": 1704,
-  "description": "Меняем генератор P5, сохраняя поиск, границы доступа и проверку источников.",
+  "description": "Подключи генератор LangChain к P5 и проверь доступ и версию источников перед ответом.",
   "duration": 180,
   "xp": 25,
   "tracks": [

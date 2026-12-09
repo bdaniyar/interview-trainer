@@ -13,7 +13,7 @@
     "server-selected vs client-known resource identifier",
     "creation/action semantics."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбрать POST или PUT для создания ресурса и предсказать поведение при повторе.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить POST vs PUT и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "При повторе POST на создание защиту от дублирования определяет API. Для документов с внешним ID часто удобен PUT на стабильный URI с условием записи, если нужно защитить уже существующий ресурс.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.5.put-vs-patch"
@@ -41,6 +41,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

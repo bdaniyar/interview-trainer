@@ -1,45 +1,44 @@
 [
   {
-    "question": "Что такое Multiple outbox workers и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как два worker безопасно делят outbox через PostgreSQL?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "`FOR UPDATE SKIP LOCKED`",
-      "short transaction",
-      "state/attempt count",
-      "idempotency key"
+      "Атомарный выбор и состояние claim",
+      "Сеть после коммита",
+      "Проверка поколения при завершении"
     ],
-    "short_answer": "Multiple outbox workers: это отдельный технический контракт",
-    "junior_answer": "Multiple outbox workers — тема, в которой я сначала фиксирую ``FOR UPDATE SKIP LOCKED``, затем объясняю `short transaction` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Multiple outbox workers?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Захватывают строки с SKIP LOCKED и фиксируют lease/generation в короткой транзакции.",
+    "junior_answer": "Выбираю готовую строку с FOR UPDATE SKIP LOCKED, записываю owner или generation и срок. После коммита отправляю по сети. Finish обновляет только текущую аренду. Истёкшее событие можно выдать ещё раз в рамках лимита.",
+    "follow_up_question": "Почему generation не гарантирует ровно один внешний эффект?",
+    "follow_up_answer": "Старый worker может потерять lease после того, как внешний получатель применил эффект. Новый worker отправит то же событие. Сохраняю один event ID и использую дедупликацию или сверку внешнего результата.",
     "expected_answer": {
       "must_mention": [
-        "`FOR UPDATE SKIP LOCKED`",
-        "short transaction",
-        "state/attempt count",
-        "idempotency key"
+        "Атомарный выбор и состояние claim",
+        "Сеть после коммита",
+        "Проверка поколения при завершении"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Backoff и наблюдаемое failed состояние"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Одного SELECT SKIP LOCKED достаточно после коммита"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Multiple outbox workers?"
+        "Почему generation не гарантирует ровно один внешний эффект?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Держать row lock во время HTTP"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Объясняет, что случится при падении до отправки."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Multiple outbox workers?"
+      "Почему generation не гарантирует ровно один внешний эффект?"
     ],
     "tags": [
       "stage-32",
@@ -53,38 +52,43 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Multiple outbox workers?",
+    "question": "Почему generation не гарантирует ровно один внешний эффект?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "duplicate-safe external effect",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Разные границы состояния отправителя и получателя",
+      "Стабильный ID"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое Multiple outbox workers и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Multiple outbox workers — тема, в которой я сначала фиксирую ``FOR UPDATE SKIP LOCKED``, затем объясняю `short transaction` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Он защищает запись отправителя, а не результат уже посланного HTTP-вызова.",
+    "junior_answer": "Старый worker может потерять lease после того, как внешний получатель применил эффект. Новый worker отправит то же событие. Сохраняю один event ID и использую дедупликацию или сверку внешнего результата.",
+    "follow_up_question": "Как два worker безопасно делят outbox через PostgreSQL?",
+    "follow_up_answer": "Выбираю готовую строку с FOR UPDATE SKIP LOCKED, записываю owner или generation и срок. После коммита отправляю по сети. Finish обновляет только текущую аренду. Истёкшее событие можно выдать ещё раз в рамках лимита.",
     "expected_answer": {
       "must_mention": [
-        "duplicate-safe external effect"
+        "Разные границы состояния отправителя и получателя",
+        "Стабильный ID"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Дедупликация в транзакции эффекта"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Смена generation отменяет завершившийся внешний запрос"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Multiple outbox workers и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как два worker безопасно делят outbox через PostgreSQL?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Генерировать новый event ID на каждую retry"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Объясняет причину неопределённого исхода."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Multiple outbox workers и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как два worker безопасно делят outbox через PostgreSQL?"
     ],
     "tags": [
       "stage-32",

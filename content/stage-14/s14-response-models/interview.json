@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Response models и как это работает?",
+    "question": "Как `response_model` влияет на сериализацию и OpenAPI?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "contract",
-      "serialization",
-      "filtering fields",
-      "avoiding secret leakage"
+      "отдельная публичная схема",
+      "фильтрация и валидация",
+      "контракт OpenAPI"
     ],
-    "short_answer": "Response model задаёт публичную output schema и фильтрует или сериализует результат endpoint.",
-    "junior_answer": "Response model задаёт публичную output schema и фильтрует или сериализует результат endpoint. FastAPI проверяет возвращённое значение по model и публикует представление в OpenAPI. Важное ограничение: Отдельная public schema не позволяет password hash и внутренним flags случайно попасть из ORM object в response.",
-    "follow_up_question": "Какая типичная ошибка связана с Response models?",
-    "follow_up_answer": "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields.",
+    "short_answer": "FastAPI применяет публичную модель к Python-результату обработчика.",
+    "junior_answer": "Модель определяет поля и типы выходного JSON. Я использую отдельную публичную схему и тестирую реальное тело, чтобы служебные поля не ушли клиенту.",
+    "follow_up_question": "Что произойдёт при прямом возврате `JSONResponse`?",
+    "follow_up_answer": "Готовый `Response` отдаётся напрямую, поэтому код должен сам сформировать правильное и безопасное тело.",
     "expected_answer": {
       "must_mention": [
-        "contract",
-        "serialization",
-        "filtering fields",
-        "avoiding secret leakage"
+        "отдельная публичная схема",
+        "фильтрация и валидация",
+        "контракт OpenAPI"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Сравни поля внутреннего результата, поля модели и итоговый JSON. В проверке контракта проверяй фактическое тело ответа, а не только наличие аннотации."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«`response_model` фильтрует любой готовый `Response`».",
+        "«Результат обработчика и фактический JSON всегда имеют одинаковые поля»."
+      ],
+      "red_flags": [
+        "«`response_model` фильтрует любой готовый `Response`»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Response models?"
+        "Что произойдёт при прямом возврате `JSONResponse`?"
       ],
-      "coding_mistakes": [
-        "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Response models?"
+      "Что произойдёт при прямом возврате `JSONResponse`?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Response models?",
+    "question": "Что произойдёт при прямом возврате `JSONResponse`?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields."
+      "готовый Response возвращается напрямую",
+      "фильтрация модели не выполняется"
     ],
-    "short_answer": "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields.",
-    "junior_answer": "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields.",
-    "follow_up_question": "Что такое Response models и как это работает?",
-    "follow_up_answer": "Response model задаёт публичную output schema и фильтрует или сериализует результат endpoint. FastAPI проверяет возвращённое значение по model и публикует представление в OpenAPI. Важное ограничение: Отдельная public schema не позволяет password hash и внутренним flags случайно попасть из ORM object в response.",
+    "short_answer": "Готовый `Response` отдаётся напрямую, поэтому код должен сам сформировать правильное и безопасное тело.",
+    "junior_answer": "Готовый `Response` отдаётся напрямую, поэтому код должен сам сформировать правильное и безопасное тело.",
+    "follow_up_question": "Как `response_model` влияет на сериализацию и OpenAPI?",
+    "follow_up_answer": "Модель определяет поля и типы выходного JSON. Я использую отдельную публичную схему и тестирую реальное тело, чтобы служебные поля не ушли клиенту.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "готовый Response возвращается напрямую",
+        "фильтрация модели не выполняется"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Сравни поля внутреннего результата, поля модели и итоговый JSON. В проверке контракта проверяй фактическое тело ответа, а не только наличие аннотации."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Результат обработчика и фактический JSON всегда имеют одинаковые поля».",
+        "«`response_model` фильтрует любой готовый `Response`»."
+      ],
+      "red_flags": [
+        "«Результат обработчика и фактический JSON всегда имеют одинаковые поля»."
+      ],
       "follow_up_questions": [
-        "Что такое Response models и как это работает?"
+        "Как `response_model` влияет на сериализацию и OpenAPI?"
       ],
-      "coding_mistakes": [
-        "Возврат ORM `__dict__` или неограниченной model способен раскрыть secret и internal fields."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Response models и как это работает?"
+      "Как `response_model` влияет на сериализацию и OpenAPI?"
     ],
     "tags": [
       "stage-14",

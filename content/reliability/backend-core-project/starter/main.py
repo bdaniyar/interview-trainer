@@ -1,5 +1,3 @@
-"""Заготовка для урока: Мини-проект: ядро backend-сервиса."""
+"""Практика этого урока запускается на отдельном стенде Architecture Lab."""
 
-
-def main():
-    raise NotImplementedError("Задача будет добавлена позже")
+print("Запустите scripts/test_architecture_lab.sh -k actual_http в локальном Compose-окружении.")

@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Testing FastAPI и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как проверить FastAPI-маршрут без рабочей базы?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "TestClient или AsyncClient выбирают в соответствии со стеком",
-      "dependency overrides",
-      "app lifespan",
-      "database isolation"
+      "клиент посылает запрос приложению",
+      "override ключ по функции",
+      "проверка ответа и очистка"
     ],
-    "short_answer": "Testing FastAPI: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.",
-    "junior_answer": "Testing FastAPI — тема, в которой я сначала фиксирую `TestClient/AsyncClient according to stack`, затем объясняю `dependency overrides` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Testing FastAPI?",
-    "follow_up_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "Подмени поставщика и выполни настоящий запрос к приложению в памяти.",
+    "junior_answer": "Подмена изолирует внешнюю зависимость. Я проверяю статус, тело и нужные заголовки, потом удаляю override. Для SQL, сети и транзакций добавляю отдельные проверки их реальных реализаций.",
+    "follow_up_question": "Что даёт контекст `with TestClient(app)`?",
+    "follow_up_answer": "Контекст тестового клиента входит в lifespan приложения и завершает его при выходе.",
     "expected_answer": {
       "must_mention": [
-        "TestClient или AsyncClient выбирают в соответствии со стеком",
-        "dependency overrides",
-        "app lifespan",
-        "database isolation"
+        "клиент посылает запрос приложению",
+        "override ключ по функции",
+        "проверка ответа и очистка"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Сравни три состояния: до подмены, во время теста и после восстановления. Отмечай слой, который проверяет каждый запрос."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Подмена зависимости доказывает правильность реальной SQL-транзакции».",
+        "«Override действует только в запросе и очищается сам»."
+      ],
+      "red_flags": [
+        "«Подмена зависимости доказывает правильность реальной SQL-транзакции»."
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Testing FastAPI?"
+        "Что даёт контекст `with TestClient(app)`?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Testing FastAPI?"
+      "Что даёт контекст `with TestClient(app)`?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Testing FastAPI?",
+    "question": "Что даёт контекст `with TestClient(app)`?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "response assertions",
-      "Открыть глобальный request resource или спрятать domain logic в framework hook."
+      "запускает lifespan",
+      "завершает при выходе"
     ],
-    "short_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "junior_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Что такое Testing FastAPI и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Testing FastAPI — тема, в которой я сначала фиксирую `TestClient/AsyncClient according to stack`, затем объясняю `dependency overrides` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "Контекст тестового клиента входит в lifespan приложения и завершает его при выходе.",
+    "junior_answer": "Контекст тестового клиента входит в lifespan приложения и завершает его при выходе.",
+    "follow_up_question": "Как проверить FastAPI-маршрут без рабочей базы?",
+    "follow_up_answer": "Подмена изолирует внешнюю зависимость. Я проверяю статус, тело и нужные заголовки, потом удаляю override. Для SQL, сети и транзакций добавляю отдельные проверки их реальных реализаций.",
     "expected_answer": {
       "must_mention": [
-        "response assertions"
+        "запускает lifespan",
+        "завершает при выходе"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Сравни три состояния: до подмены, во время теста и после восстановления. Отмечай слой, который проверяет каждый запрос."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Override действует только в запросе и очищается сам».",
+        "«Подмена зависимости доказывает правильность реальной SQL-транзакции»."
+      ],
+      "red_flags": [
+        "«Override действует только в запросе и очищается сам»."
+      ],
       "follow_up_questions": [
-        "Что такое Testing FastAPI и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как проверить FastAPI-маршрут без рабочей базы?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Testing FastAPI и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как проверить FastAPI-маршрут без рабочей базы?"
     ],
     "tags": [
       "stage-14",

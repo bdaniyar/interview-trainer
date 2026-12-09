@@ -1,10 +1,12 @@
 # P7: Multi-tool Assistant + MCP
 
-The offline core is read-only. A fixed router or a finite scripted
+After [AI8](../../docs/AI_TRACK.md), run the real local MCP transport and trace a fictitious booking through a read, a proposal and a separate operator decision. The offline core is read-only. A fixed router or a finite scripted
 planner supplies actions. A single executor checks the trusted request, scope
 and exact arguments, calls synthetic read services, and produces a terminal
 result. The planner can neither call a write function nor grant permissions.
 A proposal is inert until the separate local operator explicitly approves.
+
+Run the commands from the repository root with Python 3.12 and uv.
 
 ```sh
 uv venv --python 3.12 .venv-mcp
@@ -103,7 +105,7 @@ reads, synthetic effects and independent budgets. No-op tool, unapproved
 effect, extra step and authorization bypass are detected by negative controls.
 The SDK integration tests separately cover protocol/version/transport errors
 and read cancellation; the database suite adds concurrent and replay checks.
-Observed latency is kept outside the stable outcome report.
+The evaluator prints `deterministic` and `observed_ms`. Compare only the `deterministic` object with the [saved outcome report](EVALUATION.json): 20 cases passed with zero hard failures. Timing describes the current run and is recorded separately.
 
 **ADR.** Keep the explicit Python loop for a small, inspectable local workflow.
 Google ADK documents [template loop/workflows](https://adk.dev/agents/workflow-agents/)

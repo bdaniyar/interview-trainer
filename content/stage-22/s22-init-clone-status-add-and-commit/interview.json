@@ -1,39 +1,36 @@
 [
   {
-    "question": "Что такое init, clone, status, add and commit и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Когда выбирают git init, а когда git clone?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "init, clone, status, add and commit"
+      "init создаёт репозиторий вокруг локальной папки, clone копирует существующую историю."
     ],
-    "short_answer": "init, clone, status, add and commit: это отдельный технический контракт",
-    "junior_answer": "init, clone, status, add and commit — тема, в которой я сначала фиксирую `init, clone, status, add and commit`, затем объясняю `init, clone, status, add and commit` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме init, clone, status, add and commit?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "init создаёт репозиторий вокруг локальной папки, clone копирует существующую историю.",
+    "junior_answer": "init создаёт репозиторий вокруг локальной папки, clone копирует существующую историю. У клона обычно уже настроен origin.",
+    "follow_up_question": "Как увидеть точный будущий коммит?",
+    "follow_up_answer": "Проверить status и затем git diff --cached после add.",
     "expected_answer": {
       "must_mention": [
-        "init, clone, status, add and commit"
+        "init создаёт репозиторий вокруг локальной папки, clone копирует существующую историю."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "У клона обычно уже настроен origin."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "init автоматически забирает историю из GitHub."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме init, clone, status, add and commit?"
+        "Как увидеть точный будущий коммит?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Создавать два независимых пустых репозитория там, где нужна общая история."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме init, clone, status, add and commit?"
+      "Как увидеть точный будущий коммит?"
     ],
     "tags": [
       "stage-22",
@@ -46,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме init, clone, status, add and commit?",
+    "question": "Как увидеть точный будущий коммит?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "связать init, clone, status, add and commit с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Проверить status и затем git diff --cached после add."
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое init, clone, status, add and commit и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "init, clone, status, add and commit — тема, в которой я сначала фиксирую `init, clone, status, add and commit`, затем объясняю `init, clone, status, add and commit` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Проверить status и затем git diff --cached после add.",
+    "junior_answer": "Проверить status и затем git diff --cached после add. Снимок может включить одни изменения файла и оставить другие в рабочей папке.",
+    "follow_up_question": "Когда выбирают git init, а когда git clone?",
+    "follow_up_answer": "init создаёт репозиторий вокруг локальной папки, clone копирует существующую историю.",
     "expected_answer": {
       "must_mention": [
-        "связать init, clone, status, add and commit с коротким рабочим примером"
+        "Проверить status и затем git diff --cached после add."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Снимок может включить одни изменения файла и оставить другие в рабочей папке."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Чтобы узнать снимок, достаточно открыть последний рабочий файл."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое init, clone, status, add and commit и какой механизм здесь важно понимать Junior-разработчику?"
+        "Когда выбирают git init, а когда git clone?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Готовить всё подряд без просмотра подготовленного diff."
+      ]
     },
     "follow_ups": [
-      "Что такое init, clone, status, add and commit и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда выбирают git init, а когда git clone?"
     ],
     "tags": [
       "stage-22",

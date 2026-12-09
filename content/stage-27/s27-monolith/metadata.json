@@ -15,7 +15,7 @@
     "internal modules",
     "valid default for Junior projects."
   ],
-  "description": "Монолит — приложение, которое выпускается и разворачивается как одна единица. Внутри могут быть хорошо разделённые модули; наличие одной БД или одного процесса само по себе не описывает качество архитектуры.",
+  "description": "Определи единицу выпуска и локальную транзакцию. Проверь, что произойдёт с бронью и уведомлением при сбое до COMMIT.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Monolith и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Монолит выпускается и разворачивается как одна единица (deployable). Внутри могут работать отдельные модули бронирования и уведомлений, связанные явными вызовами.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.5.6.inheritance-vs-composition"
@@ -45,5 +45,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -16,7 +16,7 @@
     "dependency overrides",
     "lifespan."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проверь маршрут через TestClient, замени одну зависимость и восстанови её после проверки.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить FastAPI tests и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "FastAPI TestClient отправляет запрос прямо в ASGI-приложение. Он проверяет маршрутизацию, сериализацию, валидацию и зависимости без открытия сетевого порта.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.7.monkeypatch-mock-and-asyncmock"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое Async engine and AsyncSession и как это работает?",
+    "question": "Как связаны AsyncEngine и AsyncSession?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "async driver",
-      "awaitable operations",
-      "one session per task/request",
-      "не использовать одну AsyncSession конкурентно"
+      "Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции."
     ],
-    "short_answer": "AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop.",
-    "junior_answer": "AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop. ORM state и transaction semantics сохраняются: одна AsyncSession на request или task, явный await для I/O и понятный владелец commit/rollback. Важное ограничение: Не разделяй одну AsyncSession между tasks в `gather`: каждой concurrent единице нужна своя session и transaction.",
-    "follow_up_question": "Какая типичная ошибка связана с Async engine and AsyncSession?",
-    "follow_up_answer": "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.",
+    "short_answer": "Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции.",
+    "junior_answer": "Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции. Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими.",
+    "follow_up_question": "Можно ли передать одну AsyncSession нескольким задачам?",
+    "follow_up_answer": "Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими.",
     "expected_answer": {
       "must_mention": [
-        "async driver",
-        "awaitable operations",
-        "one session per task/request",
-        "не использовать одну AsyncSession конкурентно"
+        "Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Async engine and AsyncSession?"
-      ],
-      "coding_mistakes": [
-        "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Можно ли передать одну AsyncSession нескольким задачам?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Async engine and AsyncSession?"
+      "Можно ли передать одну AsyncSession нескольким задачам?"
     ],
     "tags": [
       "stage-16",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Async engine and AsyncSession?",
+    "question": "Можно ли передать одну AsyncSession нескольким задачам?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной."
+      "Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими."
     ],
-    "short_answer": "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.",
-    "junior_answer": "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.",
-    "follow_up_question": "Что такое Async engine and AsyncSession и как это работает?",
-    "follow_up_answer": "AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop. ORM state и transaction semantics сохраняются: одна AsyncSession на request или task, явный await для I/O и понятный владелец commit/rollback. Важное ограничение: Не разделяй одну AsyncSession между tasks в `gather`: каждой concurrent единице нужна своя session и transaction.",
+    "short_answer": "Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими.",
+    "junior_answer": "Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими. Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции.",
+    "follow_up_question": "Как связаны AsyncEngine и AsyncSession?",
+    "follow_up_answer": "Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Async engine and AsyncSession и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Как связаны AsyncEngine и AsyncSession?"
+      ]
     },
     "follow_ups": [
-      "Что такое Async engine and AsyncSession и как это работает?"
+      "Как связаны AsyncEngine и AsyncSession?"
     ],
     "tags": [
       "stage-16",

@@ -1,35 +1,44 @@
 [
   {
-    "question": "Что должно пережить падение worker?",
+    "question": "Какой набор состояния должен пережить падение фонового worker?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Intent, attempt budget, идентичность операции и состояние ownership. Новый процесс должен восстановить работу, а старый не иметь права COMMIT stale effect."
+      "Долговечное намерение и попытки",
+      "Lease и generation",
+      "Граница подтверждения"
     ],
-    "short_answer": "Intent, attempt budget, идентичность операции и состояние ownership. Новый процесс должен восстановить работу, а старый не иметь права COMMIT stale effect.",
-    "junior_answer": "Intent, attempt budget, идентичность операции и состояние ownership. Новый процесс должен восстановить работу, а старый не иметь права COMMIT stale effect.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Остановите relay, создайте booking с ключом `background-one`, убедитесь, что notification ещё нет. Запустите relay и проверьте доставку. Выполните producer-crash и timeout tests, затем объясните значение failed outbox после пяти ошибок.",
+    "short_answer": "Намерение, идентификатор, число попыток, владение и результат.",
+    "junior_answer": "Сохраняю outbox с ID и status. Worker захватывает попытку с lease и generation, отправляет вне транзакции. После падения новый worker может продолжить, а старый не подтвердит устаревшее состояние отправителя.",
+    "follow_up_question": "Что означает failed после пяти попыток в учебном relay?",
+    "follow_up_answer": "Успех не подтверждён после исчерпания бюджета, поэтому relay перестаёт автоматически брать запись. Оператор видит причину и ID. Для неизвестного внешнего эффекта сначала сверяю состояние, затем принимаю решение о повторе с тем же ID.",
     "expected_answer": {
       "must_mention": [
-        "Intent, attempt budget, идентичность операции и состояние ownership. Новый процесс должен восстановить работу, а старый не иметь права COMMIT stale effect."
+        "Долговечное намерение и попытки",
+        "Lease и generation",
+        "Граница подтверждения"
       ],
       "good_additions": [
-        "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта."
+        "Возраст очереди как показатель задержки"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Одна функция после HTTP ответа переживёт падение процесса"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Что означает failed после пяти попыток в учебном relay?"
+      ],
+      "coding_mistakes": [
+        "Хранить счётчик retry только в памяти"
+      ],
+      "assessment_notes": [
+        "Внешний эффект отделён от состояния outbox."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Что означает failed после пяти попыток в учебном relay?"
     ],
     "tags": [
       "stage-29",
@@ -42,36 +51,45 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Что означает failed после пяти попыток в учебном relay?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта."
+      "Видимое terminal state",
+      "Стабильность ID",
+      "Неизвестный эффект требует проверки"
     ],
-    "short_answer": "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта.",
-    "junior_answer": "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Остановите relay, создайте booking с ключом `background-one`, убедитесь, что notification ещё нет. Запустите relay и проверьте доставку. Выполните producer-crash и timeout tests, затем объясните значение failed outbox после пяти ошибок.",
+    "short_answer": "Автоматическое повторение завершилось, событие осталось для диагностики.",
+    "junior_answer": "Успех не подтверждён после исчерпания бюджета, поэтому relay перестаёт автоматически брать запись. Оператор видит причину и ID. Для неизвестного внешнего эффекта сначала сверяю состояние, затем принимаю решение о повторе с тем же ID.",
+    "follow_up_question": "Какой набор состояния должен пережить падение фонового worker?",
+    "follow_up_answer": "Сохраняю outbox с ID и status. Worker захватывает попытку с lease и generation, отправляет вне транзакции. После падения новый worker может продолжить, а старый не подтвердит устаревшее состояние отправителя.",
     "expected_answer": {
       "must_mention": [
-        "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта."
+        "Видимое terminal state",
+        "Стабильность ID",
+        "Неизвестный эффект требует проверки"
       ],
       "good_additions": [
-        "Работа после response в памяти процесса не даёт durable recovery. Наличие worker требует ещё ownership, устойчивого state и ясной границы эффекта."
+        "Не удалять намерение автоматически"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Failed всегда доказывает, что внешний эффект не произошёл"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Какой набор состояния должен пережить падение фонового worker?"
+      ],
+      "coding_mistakes": [
+        "Создать независимое событие с новым ID"
+      ],
+      "assessment_notes": [
+        "Не путать failed и подтверждённый внешний отказ."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Какой набор состояния должен пережить падение фонового worker?"
     ],
     "tags": [
       "stage-29",

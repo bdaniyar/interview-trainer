@@ -15,7 +15,7 @@
     "race-free command/script",
     "distributed instances."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Собери счётчик общего лимита для нескольких экземпляров API. Назови границу окна и правило при недоступном Redis.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Atomic counters and rate limiting и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Ограничитель частоты сравнивает число запросов с бюджетом за период. Общий ключ Redis позволяет нескольким процессам считать запросы одного клиента вместе.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.19.6.sessions-and-temporary-state"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

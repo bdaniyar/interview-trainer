@@ -14,7 +14,7 @@
     "leaky abstraction",
     "avoid needless one-method wrappers."
   ],
-  "description": "Repository даёт application code понятные операции хранения вместо разбросанных SQL-запросов. В нашем небольшом проекте BookingRepository содержит конкретные запросы бронирования, а не универсальный CRUD для всей системы.",
+  "description": "Помести доступ к данным за понятные операции и проверь, что назначение транзакции осталось у бизнес-сценария.",
   "has_task": false,
   "has_solution": false,
   "priority": "P2",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Repository pattern и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Репозиторий выражает доступ к данным в терминах приложения. Например, reserve_one проверяет возможность уменьшить доступность одного места. Внутри он выбирает SQL.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.27.7.dependency-injection"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

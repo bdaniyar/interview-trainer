@@ -12,7 +12,7 @@
   "module_order": 107,
   "module_title": "LangChain",
   "order": 1705,
-  "description": "Останавливаем локальный workflow до лишнего model/tool вызова и сохраняем безопасный trace.",
+  "description": "Проверь лимиты до вызова модели или инструмента, ограничь вывод и сохрани безопасный журнал.",
   "duration": 150,
   "xp": 25,
   "tracks": [

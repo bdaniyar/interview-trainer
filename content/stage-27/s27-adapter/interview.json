@@ -9,32 +9,33 @@
       "stage-27",
       "full-junior-backend"
     ],
-    "question": "Что adapter не должен скрывать от application contract?",
+    "question": "Для чего нужен узкий контракт адаптера?",
     "answer": [
-      "Transaction boundary, возможный timeout/unknown outcome и смысл успеха. Нельзя выдавать запись outbox за завершённый внешний business effect."
+      "Внутренний код выражает бизнес-намерение, а адаптер переводит его во внешний формат или запись."
     ],
-    "short_answer": "Transaction boundary, возможный timeout/unknown outcome и смысл успеха. Нельзя выдавать запись outbox за завершённый внешний business effect.",
-    "junior_answer": "Transaction boundary, возможный timeout/unknown outcome и смысл успеха. Нельзя выдавать запись outbox за завершённый внешний business effect.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Добавьте adapter в своей копии и сохраните rollback contract `record` при исключении. Для HTTP варианта запустите `scripts/test_architecture_lab.sh -k timeout`; покажите, какой компонент хранит stable event_id и где находится receiver dedup.",
+    "short_answer": "Внутренний код выражает бизнес-намерение, а адаптер переводит его во внешний формат или запись.",
+    "junior_answer": "Внутренний код выражает бизнес-намерение, а адаптер переводит его во внешний формат или запись. Его проще заменить и проверить, когда входы, ошибки и время эффекта известны.",
+    "follow_up_question": "Почему event_id нужно сохранять при переводе?",
+    "follow_up_answer": "Получатель использует его как стабильный ключ для обнаружения повторной доставки.",
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Почему event_id нужно сохранять при переводе?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Transaction boundary, возможный timeout/unknown outcome и смысл успеха. Нельзя выдавать запись outbox за завершённый внешний business effect."
+        "Внутренний код выражает бизнес-намерение, а адаптер переводит его во внешний формат или запись."
       ],
       "good_additions": [
-        "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary."
+        "Его проще заменить и проверить, когда входы, ошибки и время эффекта известны."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Адаптер делает внешнюю систему частью локальной транзакции."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Почему event_id нужно сохранять при переводе?"
+      ],
+      "coding_mistakes": [
+        "Спрятать внешние ошибки так, что вызывающий код всегда получает успех."
       ]
     }
   },
@@ -48,32 +49,33 @@
       "stage-27",
       "full-junior-backend"
     ],
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Почему event_id нужно сохранять при переводе?",
     "answer": [
-      "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary."
+      "Получатель использует его как стабильный ключ для обнаружения повторной доставки."
     ],
-    "short_answer": "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary.",
-    "junior_answer": "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Добавьте adapter в своей копии и сохраните rollback contract `record` при исключении. Для HTTP варианта запустите `scripts/test_architecture_lab.sh -k timeout`; покажите, какой компонент хранит stable event_id и где находится receiver dedup.",
+    "short_answer": "Получатель использует его как стабильный ключ для обнаружения повторной доставки.",
+    "junior_answer": "Получатель использует его как стабильный ключ для обнаружения повторной доставки. Внутреннее название поля может отличаться, а его смысл — сохраниться.",
+    "follow_up_question": "Для чего нужен узкий контракт адаптера?",
+    "follow_up_answer": "Внутренний код выражает бизнес-намерение, а адаптер переводит его во внешний формат или запись.",
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Для чего нужен узкий контракт адаптера?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary."
+        "Получатель использует его как стабильный ключ для обнаружения повторной доставки."
       ],
       "good_additions": [
-        "Одинаковый interface не делает local COMMIT и remote side effect эквивалентными. Название метода и документация должны описывать intent, а tests — фактическую boundary."
+        "Внутреннее название поля может отличаться, а его смысл — сохраниться."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Можно создать новый ID после каждого тайм-аута."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Для чего нужен узкий контракт адаптера?"
+      ],
+      "coding_mistakes": [
+        "Генерировать новый идентификатор при каждом преобразовании повторного запроса."
       ]
     }
   }

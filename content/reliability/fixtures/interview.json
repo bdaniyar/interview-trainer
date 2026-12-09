@@ -1,45 +1,36 @@
 [
   {
-    "question": "Что такое Fixtures и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как тест получает подготовленный файл?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "setup/teardown",
-      "dependency injection",
-      "yield fixture",
-      "avoiding giant fixture graphs"
+      "pytest передаёт значение фикстуры через одноимённый параметр теста."
     ],
-    "short_answer": "Fixtures: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.",
-    "junior_answer": "Fixtures — тема, в которой я сначала фиксирую `setup/teardown`, затем объясняю `dependency injection` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Fixtures?",
-    "follow_up_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "pytest передаёт значение фикстуры через одноимённый параметр теста.",
+    "junior_answer": "pytest передаёт значение фикстуры через одноимённый параметр теста. Встроенную `tmp_path` сама фикстура запрашивает таким же способом.",
+    "follow_up_question": "Когда закрывается файл, если assert упал?",
+    "follow_up_answer": "pytest возобновляет успешно подготовленную yield-фикстуру, и менеджер контекста закрывает файл.",
     "expected_answer": {
       "must_mention": [
-        "setup/teardown",
-        "dependency injection",
-        "yield fixture",
-        "avoiding giant fixture graphs"
+        "pytest передаёт значение фикстуры через одноимённый параметр теста."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Встроенную `tmp_path` сама фикстура запрашивает таким же способом."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Тест должен сам вызвать функцию с декоратором fixture."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Fixtures?"
+        "Когда закрывается файл, если assert упал?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Вызывать объект фикстуры напрямую и обходить управление ресурсом."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Fixtures?"
+      "Когда закрывается файл, если assert упал?"
     ],
     "tags": [
       "stage-18",
@@ -52,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Fixtures?",
+    "question": "Когда закрывается файл, если assert упал?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "связать Fixtures с коротким рабочим примером",
-      "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
+      "pytest возобновляет успешно подготовленную yield-фикстуру, и менеджер контекста закрывает файл."
     ],
-    "short_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "junior_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Что такое Fixtures и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Fixtures — тема, в которой я сначала фиксирую `setup/teardown`, затем объясняю `dependency injection` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "pytest возобновляет успешно подготовленную yield-фикстуру, и менеджер контекста закрывает файл.",
+    "junior_answer": "pytest возобновляет успешно подготовленную yield-фикстуру, и менеджер контекста закрывает файл. Если получение ресурса упало до yield, защиту нужно организовать в самой подготовке.",
+    "follow_up_question": "Как тест получает подготовленный файл?",
+    "follow_up_answer": "pytest передаёт значение фикстуры через одноимённый параметр теста.",
     "expected_answer": {
       "must_mention": [
-        "связать Fixtures с коротким рабочим примером"
+        "pytest возобновляет успешно подготовленную yield-фикстуру, и менеджер контекста закрывает файл."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Если получение ресурса упало до yield, защиту нужно организовать в самой подготовке."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Падение assert всегда отменяет очистку фикстуры."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Fixtures и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как тест получает подготовленный файл?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Открыть ресурс до защищённого блока и не закрыть его при ошибке setup."
+      ]
     },
     "follow_ups": [
-      "Что такое Fixtures и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как тест получает подготовленный файл?"
     ],
     "tags": [
       "stage-18",

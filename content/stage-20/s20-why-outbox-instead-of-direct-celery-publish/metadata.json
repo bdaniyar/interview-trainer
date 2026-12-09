@@ -15,7 +15,7 @@
     "outbox closes atomicity gap",
     "Celery may still be delivery/execution layer."
   ],
-  "description": "Celery умеет доставить и исполнить задачу, но не объединяет publish в Redis с COMMIT вашей PostgreSQL-транзакции. Outbox и Celery решают разные части пути и могут использоваться вместе.",
+  "description": "Сравни publish до COMMIT, publish после него и сохранение outbox. Определи, где уместен Celery worker.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Why outbox instead of direct Celery publish и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Обработчик может создать заказ и потерять публикацию между двумя командами. Подтверждение брокера полезно после попытки публикации, но не восстанавливает попытку, которая так и не началась.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.20.7.outbox-pattern"
@@ -45,5 +45,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

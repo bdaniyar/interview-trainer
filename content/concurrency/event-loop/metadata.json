@@ -15,7 +15,7 @@
     "callbacks/tasks",
     "one blocking call stalls the loop."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Предскажи порядок вывода и объясни, почему синхронное ожидание задерживает соседние запросы.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Event loop и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Один блокирующий вызов может задержать готовые обработчики в потоке цикла событий.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.8.3.await-and-cooperative-scheduling"
@@ -43,7 +43,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-08",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.8.4.event-loop.practice",
   "task_title": "Cooperative checkpoint",
@@ -54,6 +54,6 @@
   ],
   "task_estimated_minutes": 20,
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-11-08"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,43 +1,26 @@
 [
   {
-    "question": "Что такое Rollback и как это работает?",
+    "question": "Почему после неуспешного flush нужен rollback Session?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "failed transaction state",
-      "rollback before reuse",
-      "exception boundary"
+      "Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию."
     ],
-    "short_answer": "Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error.",
-    "junior_answer": "Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error. SQLAlchemy помечает transaction как failed; перехват `IntegrityError` без rollback оставляет дальнейшие операции нерабочими. Важное ограничение: После rollback известный constraint conflict переводят в domain error, а неожиданный сбой поднимают с исходной причиной.",
-    "follow_up_question": "Какая типичная ошибка связана с Rollback?",
-    "follow_up_answer": "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.",
+    "short_answer": "Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию.",
+    "junior_answer": "Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию. Исход решает владелец транзакции. Репозиторий сообщает ему ошибку.",
+    "follow_up_question": "Должен ли репозиторий сам откатывать чужой блок?",
+    "follow_up_answer": "Исход решает владелец транзакции. Репозиторий сообщает ему ошибку.",
     "expected_answer": {
       "must_mention": [
-        "failed transaction state",
-        "rollback before reuse",
-        "exception boundary"
+        "Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Rollback?"
-      ],
-      "coding_mistakes": [
-        "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Должен ли репозиторий сам откатывать чужой блок?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Rollback?"
+      "Должен ли репозиторий сам откатывать чужой блок?"
     ],
     "tags": [
       "stage-16",
@@ -50,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Rollback?",
+    "question": "Должен ли репозиторий сам откатывать чужой блок?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict."
+      "Исход решает владелец транзакции. Репозиторий сообщает ему ошибку."
     ],
-    "short_answer": "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.",
-    "junior_answer": "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.",
-    "follow_up_question": "Что такое Rollback и как это работает?",
-    "follow_up_answer": "Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error. SQLAlchemy помечает transaction как failed; перехват `IntegrityError` без rollback оставляет дальнейшие операции нерабочими. Важное ограничение: После rollback известный constraint conflict переводят в domain error, а неожиданный сбой поднимают с исходной причиной.",
+    "short_answer": "Исход решает владелец транзакции. Репозиторий сообщает ему ошибку.",
+    "junior_answer": "Исход решает владелец транзакции. Репозиторий сообщает ему ошибку. Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию.",
+    "follow_up_question": "Почему после неуспешного flush нужен rollback Session?",
+    "follow_up_answer": "Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "Исход решает владелец транзакции. Репозиторий сообщает ему ошибку."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Rollback и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Почему после неуспешного flush нужен rollback Session?"
+      ]
     },
     "follow_ups": [
-      "Что такое Rollback и как это работает?"
+      "Почему после неуспешного flush нужен rollback Session?"
     ],
     "tags": [
       "stage-16",

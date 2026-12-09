@@ -14,7 +14,7 @@
     "HAVING after grouping",
     "realistic order/customer examples."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Найди группы с подходящим количеством заказов, разделив условия WHERE и HAVING.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить HAVING и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Фильтр исходных строк и порог итогового показателя отвечают за разные части отчёта.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.8.group-by"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-14",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

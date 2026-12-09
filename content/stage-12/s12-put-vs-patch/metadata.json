@@ -14,7 +14,7 @@
     "API contract",
     "idempotency."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Предсказать изменение ресурса при замене представления и при применении документа обновления.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить PUT vs PATCH и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Если форма редактирует несколько полей независимо, пригодится частичный формат и условное обновление. Полная форма PUT может случайно заменить свежие соседние данные без проверки версии.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.4.safe-and-idempotent-methods"
@@ -42,6 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

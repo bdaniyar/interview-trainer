@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое Add, flush, commit and refresh и как это работает?",
+    "question": "Зачем flush без commit?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "`add`",
-      "`flush` sends SQL inside transaction",
-      "`commit` finalizes",
-      "`refresh` reloads"
+      "Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто."
     ],
-    "short_answer": "`add` присоединяет новую entity, `flush` отправляет pending SQL внутри transaction, `commit` фиксирует её, `refresh` перечитывает значения из БД.",
-    "junior_answer": "`add` присоединяет новую entity, `flush` отправляет pending SQL внутри transaction, `commit` фиксирует её, `refresh` перечитывает значения из БД. Autoflush может сработать перед query; generated первичный ключ часто доступен после flush без commit. Важное ограничение: После commit objects могут стать expired в зависимости от конфигурацию; refresh не заменяет правильного transaction ownership.",
-    "follow_up_question": "Какая типичная ошибка связана с Add, flush, commit and refresh?",
-    "follow_up_answer": "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush.",
+    "short_answer": "Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто.",
+    "junior_answer": "Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто. Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции.",
+    "follow_up_question": "Когда нужен refresh?",
+    "follow_up_answer": "Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции.",
     "expected_answer": {
       "must_mention": [
-        "`add`",
-        "`flush` sends SQL inside transaction",
-        "`commit` finalizes",
-        "`refresh` reloads"
+        "Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Add, flush, commit and refresh?"
-      ],
-      "coding_mistakes": [
-        "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Когда нужен refresh?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Add, flush, commit and refresh?"
+      "Когда нужен refresh?"
     ],
     "tags": [
       "stage-16",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Add, flush, commit and refresh?",
+    "question": "Когда нужен refresh?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "созданный идентификатор может появиться после синхронизации с БД",
-      "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush."
+      "Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции."
     ],
-    "short_answer": "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush.",
-    "junior_answer": "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush.",
-    "follow_up_question": "Что такое Add, flush, commit and refresh и как это работает?",
-    "follow_up_answer": "`add` присоединяет новую entity, `flush` отправляет pending SQL внутри transaction, `commit` фиксирует её, `refresh` перечитывает значения из БД. Autoflush может сработать перед query; generated первичный ключ часто доступен после flush без commit. Важное ограничение: После commit objects могут стать expired в зависимости от конфигурацию; refresh не заменяет правильного transaction ownership.",
+    "short_answer": "Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции.",
+    "junior_answer": "Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции. Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто.",
+    "follow_up_question": "Зачем flush без commit?",
+    "follow_up_answer": "Он отправляет ожидающие изменения и позволяет получить сгенерированные значения, пока решение о фиксации ещё открыто.",
     "expected_answer": {
       "must_mention": [
-        "созданный идентификатор может появиться после синхронизации с БД"
+        "Когда требуется явно перечитать актуальные атрибуты объекта из базы в текущей транзакции."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Add, flush, commit and refresh и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Commit только ради получения id ломает атомарный use case; внутри открытой transaction достаточно flush."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Зачем flush без commit?"
+      ]
     },
     "follow_ups": [
-      "Что такое Add, flush, commit and refresh и как это работает?"
+      "Зачем flush без commit?"
     ],
     "tags": [
       "stage-16",

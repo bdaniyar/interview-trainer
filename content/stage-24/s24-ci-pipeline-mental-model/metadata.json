@@ -17,7 +17,7 @@
     "coverage",
     "build."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи один запуск CI от версии кода до проверки и сборки. Найди первый обязательный шаг, завершившийся ошибкой.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CI pipeline mental model и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Непрерывная интеграция (CI) запускает общие проверки при изменениях кода. Это способ узнать, собирается ли конкретная версия проекта в заданном окружении.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.2.init-clone-status-add-and-commit"
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

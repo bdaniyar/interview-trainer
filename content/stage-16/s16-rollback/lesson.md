@@ -1,169 +1,132 @@
 # Rollback
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: very_high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Создание повторного email нарушило ограничение уникальности. Обработчик перехватил ошибку, а следующий запрос через ту же сессию тоже завершился ошибкой. Восстановим правильный порядок.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Rollback**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `failed transaction state`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Почему после неуспешного flush нужен rollback Session?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error.
+Rollback откатывает текущую транзакцию. После неуспешного flush Session остаётся в состоянии, когда ей требуется явный rollback перед дальнейшей работой.
 
 ### Как работает
 
-SQLAlchemy помечает transaction как failed; перехват `IntegrityError` без rollback оставляет дальнейшие операции нерабочими.
-
+Ошибка INSERT может возникнуть внутри flush или commit. ORM откатывает нижележащую транзакцию при ошибке flush, но Session ещё должна завершить свой логический цикл. Если блок `session.begin()` владеет транзакцией и исключение выходит наружу, контекст выполняет откат. Если границей владеет сам обработчик, он вызывает `rollback()` и решает, какой безопасный статус вернуть клиенту.
 
 ### Важный нюанс / ограничение
 
-После rollback известный constraint conflict переводят в domain error, а неожиданный сбой поднимают с исходной причиной.
+Rollback не отменяет уже зафиксированную предшествующую транзакцию. Если сервис подавил ошибку внутри менеджера транзакции, дальнейшие действия могут пойти не по задуманному пути. Сохраняй исходное исключение для внешнего владельца.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Разделяй ошибку отдельного SQL и состояние сессии после неё.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- failed transaction state
-- rollback before reuse
-- exception boundary
+Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию.
 
 ### Полезно
 
-- один короткий пример кода с результатом
-
-### Можно не учить глубоко
-
-- внутренние детали реализации за пределами обычных Junior дополнительный вопрос
+Исход решает владелец транзакции. Репозиторий сообщает ему ошибку.
 
 ## Примеры кода
 
-### Rollback: отдельный пример
+```python
+from sqlalchemy import String, create_engine, select
+from sqlalchemy.exc import IntegrityError, PendingRollbackError
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-```text
-Сценарий: После IntegrityError новые queries падают.
+class Base(DeclarativeBase):
+    pass
 
-Проверка:
-Rollback failed transaction before reuse.
+class Contact(Base):
+    __tablename__ = "contacts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(80), unique=True)
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session, session.begin():
+    session.add(Contact(email="a@example.com"))
+
+with Session(engine) as session:
+    session.add(Contact(email="a@example.com"))
+    try:
+        session.flush()
+    except IntegrityError:
+        try:
+            session.scalars(select(Contact)).all()
+        except PendingRollbackError:
+            print("нужен rollback")
+        session.rollback()
+    print(session.scalars(select(Contact.email)).all())
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Сначала выводится `нужен rollback`. После отката новый SELECT работает и показывает единственную ранее зафиксированную запись.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.
+Перехватить IntegrityError и сразу отправить ещё один запрос через не восстановленную сессию.
 
 ## Практика
 
-**A · Предсказание результата.** Измени один input в примере `failed transaction state` и предскажи результат до запуска.
+Репозиторий A добавил счёт, репозиторий B нарушил ограничение после того, как оба получили одну Session. Кто должен откатывать изменения, если они внутри `with session.begin()`?
 
-**B · Найди ошибку.** Найди код, нарушающий `rollback before reuse`, и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**D · Небольшая задача.** Реализуй минимальную функцию или query, демонстрирующие `failed transaction state`, и добавь один граничный случай test.
+Найди функцию, которая определила срок жизни транзакции, и проследи, куда вышло исключение.
 
-**E · Ответ на собеседовании.** Объясни Rollback за 45–60 секунд и назови одно ограничение.
+</details>
 
-## Практика: Отладка
+<details>
+<summary>Сверить результат</summary>
 
-### Failed session
-
-**Сценарий:** После IntegrityError новые queries падают.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Rollback failed transaction before reuse.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Исключение должно дойти до выхода из контекста владельца. Он откатит общий блок; A не должен был делать собственный commit.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Rollback и как это работает?
-
-### Дополнительный вопрос
-
-Какая типичная ошибка связана с Rollback?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Почему после неуспешного flush нужен rollback Session?
+2. Должен ли репозиторий сам откатывать чужой блок?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error.
+**Почему после неуспешного flush нужен rollback Session?**
 
-### Нормальный ответ уровня Junior
+Он завершает неудачный логический цикл транзакции сессии, даже если нижний уровень уже откатил операцию.
 
-> Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error. SQLAlchemy помечает transaction как failed; перехват `IntegrityError` без rollback оставляет дальнейшие операции нерабочими. Важное ограничение: После rollback известный constraint conflict переводят в domain error, а неожиданный сбой поднимают с исходной причиной.
+**Должен ли репозиторий сам откатывать чужой блок?**
 
-### Углубление / дополнительный вопрос
+Исход решает владелец транзакции. Репозиторий сообщает ему ошибку.
 
-**Какая типичная ошибка связана с Rollback?**
-
-Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- failed transaction state
-- rollback before reuse
-- exception boundary
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какая типичная ошибка связана с Rollback?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-### Rollback failed unit of work
+В этой учебной функции `persist(session, entity)` владеет фиксацией. Добавь объект и вызови commit. При `Exception` выполни rollback и подними исходную ошибку, при успехе верни тот же объект. Например, если `commit()` поднимает `ValueError`, наблюдатель должен увидеть один rollback и получить тот же тип ошибки.
 
-persist делает add+commit; на любой Exception rollback и re-raise.
-
-Работай в main.py. Не меняй публичные имена и сигнатуры: скрытые тесты импортируют их напрямую. Проверь основной сценарий, граничные значения, повторные вызовы и распространение ошибок.
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Rollback отменяет текущую database transaction и обязателен перед повторным использованием Session после flush или commit error.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Query сразу после IntegrityError без rollback вызывает pending-rollback error и скрывает исходный conflict.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Разделяй ошибку отдельного SQL и состояние сессии после неё.
+- Проверяй исход исходной операции и возможность начала следующей.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Rolling Back](https://docs.sqlalchemy.org/en/20/orm/session_basics.html#rolling-back)

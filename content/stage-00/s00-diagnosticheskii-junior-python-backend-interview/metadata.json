@@ -10,16 +10,15 @@
   "estimated_minutes": 12,
   "xp": 5,
   "topics": [
-    "Python Core diagnostic",
-    "SQL diagnostic",
-    "HTTP/REST diagnostic",
-    "FastAPI/ORM diagnostic",
-    "Git/Docker diagnostic",
-    "project-defense diagnostic",
-    "результат по категориям",
-    "рекомендации по слабым темам."
+    "Python",
+    "SQL",
+    "HTTP",
+    "FastAPI и ORM",
+    "Git и Docker",
+    "Защита проекта",
+    "Самооценка"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Ответь на шесть коротких вопросов и выбери темы для повторения перед собеседованием.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -32,7 +31,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Диагностический Junior Python Backend interview и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Помогает составить план по конкретным пробелам в знаниях и объяснениях.",
   "difficulty": "junior",
   "prerequisites": [],
   "modes": [
@@ -45,6 +44,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

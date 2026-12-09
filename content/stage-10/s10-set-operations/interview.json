@@ -21,15 +21,17 @@
       "common_wrong_answers": [
         "UNION ALL удаляет одинаковые строки."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему NULL остаётся в INTERSECT?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Сравнить наличие заказов одного пользователя вместо набора стран покупателей."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Set operations?"
+      "Почему NULL остаётся в INTERSECT?"
     ],
     "tags": [
       "stage-10",
@@ -63,15 +65,17 @@
       "common_wrong_answers": [
         "UNION ALL удаляет одинаковые строки."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Когда UNION ALL отличается от UNION?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Сравнить наличие заказов одного пользователя вместо набора стран покупателей."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Set operations и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда UNION ALL отличается от UNION?"
     ],
     "tags": [
       "stage-10",

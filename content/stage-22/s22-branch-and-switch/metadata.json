@@ -12,7 +12,7 @@
   "topics": [
     "branch and switch"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Создай отдельную ветку и предскажи, как её коммит повлияет на основную ветку.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить branch and switch и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Ветка Git — перемещаемая ссылка на коммит. Создание ветки добавляет ссылку, а переключение выбирает, с какой веткой связаны HEAD и рабочие файлы.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.2.init-clone-status-add-and-commit"
@@ -41,5 +41,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

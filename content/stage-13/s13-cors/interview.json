@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое CORS и как это работает?",
+    "question": "Что проверяет CORS?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "browser policy",
-      "origin",
-      "preflight",
-      "credentials"
+      "Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого."
     ],
-    "short_answer": "CORS — browser policy, управляющая чтением responses JavaScript-кодом из другого origin.",
-    "junior_answer": "CORS — browser policy, управляющая чтением responses JavaScript-кодом из другого origin. Для несimple request browser сначала отправляет preflight OPTIONS; server отвечает разрешёнными origins, methods, headers и credentials policy. Важное ограничение: CORS не является аутентификацию и не блокирует curl или server-to-server clients.",
-    "follow_up_question": "Какая типичная ошибка связана с CORS?",
-    "follow_up_answer": "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно.",
+    "short_answer": "Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого.",
+    "junior_answer": "Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого. Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS.",
+    "follow_up_question": "Гарантирует ли CORS авторизацию API?",
+    "follow_up_answer": "Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS.",
     "expected_answer": {
       "must_mention": [
-        "browser policy",
-        "origin",
-        "preflight",
-        "credentials"
+        "Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с CORS?"
-      ],
-      "coding_mistakes": [
-        "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Гарантирует ли CORS авторизацию API?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с CORS?"
+      "Гарантирует ли CORS авторизацию API?"
     ],
     "tags": [
       "stage-13",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с CORS?",
+    "question": "Гарантирует ли CORS авторизацию API?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "CORS is not аутентификацию",
-      "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно."
+      "Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS."
     ],
-    "short_answer": "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно.",
-    "junior_answer": "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно.",
-    "follow_up_question": "Что такое CORS и как это работает?",
-    "follow_up_answer": "CORS — browser policy, управляющая чтением responses JavaScript-кодом из другого origin. Для несimple request browser сначала отправляет preflight OPTIONS; server отвечает разрешёнными origins, methods, headers и credentials policy. Важное ограничение: CORS не является аутентификацию и не блокирует curl или server-to-server clients.",
+    "short_answer": "Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS.",
+    "junior_answer": "Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS. Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого.",
+    "follow_up_question": "Что проверяет CORS?",
+    "follow_up_answer": "Условия, при которых браузер разрешает JavaScript одного origin читать ответ другого.",
     "expected_answer": {
       "must_mention": [
-        "CORS is not аутентификацию"
+        "Проверки доступа выполняет само API по его контракту, независимо от заголовков CORS."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое CORS и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Wildcard origin вместе с credentials недопустим или опасен; разрешённые origins задают явно."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Что проверяет CORS?"
+      ]
     },
     "follow_ups": [
-      "Что такое CORS и как это работает?"
+      "Что проверяет CORS?"
     ],
     "tags": [
       "stage-13",

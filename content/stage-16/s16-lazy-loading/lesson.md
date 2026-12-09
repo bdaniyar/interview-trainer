@@ -1,186 +1,139 @@
 # Lazy loading
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Доска уже прочитана, но карточки нужны только на части экранов. Узнаем, когда ORM загрузит коллекцию и почему важно понимать срок жизни сессии.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Lazy loading**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `implicit query`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Когда ленивая коллекция вызывает SQL?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+Ленивая загрузка переносит чтение связи до первого обращения к незагруженному атрибуту. В синхронной Session обращение к `board.cards` может сразу отправить SQL.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**implicit query.** `implicit query` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**session dependency.** Dependency объявляет вход handler/service явно; FastAPI разрешает graph зависимостей на request, cache-ит результат в его рамках и выполняет cleanup yield-dependency.
-
-**async pitfalls.** `async pitfalls` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
+После SELECT родителя карта состояния ORM знает, какие поля ещё не загружены. При первом обращении оно читает коллекцию по внешнему ключу и сохраняет значения на объекте. При повторном чтении загруженного атрибута новый SQL обычно не нужен, пока состояние не истекло.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `implicit query` и `session dependency` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `implicit query`; проверяй именно наблюдаемый contract, а не название инструмента.
+После отделения объекта от сессии незагруженной связи неоткуда получить данные, возможен `DetachedInstanceError`. Чтобы этот эффект был виден до выдачи ответа, используй явную загрузку или `raiseload` и проверяй запросы в тесте.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Поле объекта может быть либо данными, либо точкой отложенного чтения.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- implicit query
-- session dependency
-- async pitfalls
+При обращении к незагруженному отношению связанного с сессией объекта.
 
 ### Полезно
 
-- связать Lazy loading с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Были ли прочитаны все нужные атрибуты или заранее сформирован DTO.
 
 ## Примеры кода
 
-### Lazy loading: отдельный пример
+```python
+from sqlalchemy import ForeignKey, String, create_engine, event, inspect, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, joinedload, mapped_column, relationship, selectinload
 
-```text
-Сценарий: Доступ к relationship запускает SQL в serializer.
+class Base(DeclarativeBase):
+    pass
 
-Проверка:
-Загрузить данные явно, запретить accidental lazy load и не прятать I/O за attribute access.
+class Board(Base):
+    __tablename__ = "boards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    cards: Mapped[list["Card"]] = relationship(back_populates="board")
+
+class Card(Base):
+    __tablename__ = "cards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    board_id: Mapped[int] = mapped_column(ForeignKey("boards.id"))
+    board: Mapped[Board] = relationship(back_populates="cards")
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session, session.begin():
+    session.add_all([Board(name="ready", cards=[Card(), Card()]), Board(name="empty")])
+
+statements = []
+@event.listens_for(engine, "before_cursor_execute")
+def count_selects(conn, cursor, statement, parameters, context, executemany):
+    if statement.startswith("SELECT"):
+        statements.append(statement)
+with Session(engine) as session:
+    board = session.scalars(select(Board).where(Board.name == "ready")).one()
+    print("cards" in inspect(board).unloaded, len(statements))
+    assert len(board.cards) == 2
+    print("cards" in inspect(board).unloaded, len(statements))
+    assert len(board.cards) == 2
+    print(len(statements))
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Получаем `True 1`, `False 2`, затем `2`. Коллекция прочитана при первом доступе, отделяя его от повторного доступа к загруженным данным.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Измерять запросы только до сериализации ответа и упустить SQL атрибутов.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `implicit query` до запуска.
+Обработчик загрузил только доску и закрыл Session. Сериализатор впервые читает `board.cards`. Что произойдёт? Как подготовить нужное поле раньше?
 
-**B · Найди ошибку.** Найди нарушение `session dependency` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про Lazy loading за 60 секунд: определение, механизм, пример, ограничение.
-
-## Практика: Отладка
-
-### Unexpected lazy load
-
-**Сценарий:** Доступ к relationship запускает SQL в serializer.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Загрузить данные явно, запретить accidental lazy load и не прятать I/O за attribute access.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Проверь, были ли карточки загружены до закрытия сессии.
 
 </details>
 
-### Detached instance
+<details>
+<summary>Сверить результат</summary>
 
-**Сценарий:** После закрытия Session serializer читает unloaded relationship и падает.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Сформировать DTO внутри session boundary или eager-load нужное; не возвращать live ORM entity наружу.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Незагруженная коллекция может вызвать DetachedInstanceError. Явно загрузи её до закрытия и собери DTO из известных значений.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Lazy loading и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме Lazy loading?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Когда ленивая коллекция вызывает SQL?
+2. Что проверить при сериализации после закрытия Session?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Lazy loading: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Когда ленивая коллекция вызывает SQL?**
 
-### Нормальный ответ уровня Junior
+При обращении к незагруженному отношению связанного с сессией объекта.
 
-> Lazy loading — тема, в которой я сначала фиксирую `implicit query`, затем объясняю `session dependency` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Что проверить при сериализации после закрытия Session?**
 
-### Углубление / дополнительный вопрос
+Были ли прочитаны все нужные атрибуты или заранее сформирован DTO.
 
-**Какое ограничение или типичная ошибка относится именно к теме Lazy loading?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- implicit query
-- session dependency
-- async pitfalls
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Lazy loading?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Lazy loading**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Lazy loading: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Поле объекта может быть либо данными, либо точкой отложенного чтения.
+- Проверь ненагруженный путь и повторный доступ по отдельности.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Lazy Loading](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#lazy-loading)

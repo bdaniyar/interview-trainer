@@ -1,43 +1,26 @@
 [
   {
-    "question": "Что такое Joins и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Когда ORM выводит условие JOIN?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "ORM joins",
-      "explicit conditions",
-      "selecting entities/columns"
+      "Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON."
     ],
-    "short_answer": "Joins: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "Joins — тема, в которой я сначала фиксирую `ORM joins`, затем объясняю `explicit conditions` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Joins?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON.",
+    "junior_answer": "Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON. JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно.",
+    "follow_up_question": "Чем JOIN отличается от загрузки отношения?",
+    "follow_up_answer": "JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно.",
     "expected_answer": {
       "must_mention": [
-        "ORM joins",
-        "explicit conditions",
-        "selecting entities/columns"
+        "Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Joins?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Чем JOIN отличается от загрузки отношения?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Joins?"
+      "Чем JOIN отличается от загрузки отношения?"
     ],
     "tags": [
       "stage-16",
@@ -50,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Joins?",
+    "question": "Чем JOIN отличается от загрузки отношения?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Joins с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое Joins и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Joins — тема, в которой я сначала фиксирую `ORM joins`, затем объясняю `explicit conditions` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно.",
+    "junior_answer": "JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно. Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON.",
+    "follow_up_question": "Когда ORM выводит условие JOIN?",
+    "follow_up_answer": "Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON.",
     "expected_answer": {
       "must_mention": [
-        "связать Joins с коротким рабочим примером"
+        "JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Joins и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Когда ORM выводит условие JOIN?"
+      ]
     },
     "follow_ups": [
-      "Что такое Joins и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда ORM выводит условие JOIN?"
     ],
     "tags": [
       "stage-16",

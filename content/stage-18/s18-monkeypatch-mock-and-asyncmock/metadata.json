@@ -15,7 +15,7 @@
     "async dependencies",
     "correct patch location."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Подмени значение окружения или зависимость в точке обращения и проверь, была ли асинхронная операция действительно ожидаема через await.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `monkeypatch`, Mock and AsyncMock и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Фикстура pytest `monkeypatch` временно меняет окружение и атрибуты. `Mock` задаёт реакцию и записывает обычные вызовы. `AsyncMock` моделирует зависимость, которую вызывающий код должен ожидать через `await`.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.6.mocking"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

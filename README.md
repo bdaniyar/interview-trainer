@@ -237,13 +237,15 @@ Sources
 
 ## Adding lessons
 
+При создании или редактуре урока используй [педагогический стандарт Pythoria](docs/LEARNING_STANDARD.md) и [шаблон с чек-листом автора](docs/content-quality/LESSON_TEMPLATE.md).
+
 1. Сначала найди тему по `id`, `slug` и title в `content/curriculum.json`; duplicate запрещён.
 2. Для planned record сохрани существующий ID/slug и переведи `content_status` в `complete` только после готовности материала.
 3. Создай/обнови lesson directory, `lesson.md`, `metadata.json`, `interview.json` и `starter/main.py`.
 4. Сохрани обязательные секции из Learn-flow выше. Theory должна сама объяснять concept; rubric не заменяет материал. `Code examples` обязан иллюстрировать именно этот subtopic: stage-wide дубликаты validator отклоняет.
 5. Не переименовывай опубликованный slug: иначе потеряется связь с сохранённым progress/code.
-6. Для high-frequency темы добавь reviewed dossier в `tools/learning_materials.py`: definition, mechanism, nuance, specific mistakes, Junior depth, practice и answer levels. Не добавляй stage-wide prompts вида «объясни X» вместо теории.
-7. После массовой генерации запусти `python3 tools/personalize_examples.py`: tool использует curated core examples, публичный task starter и prediction/practice banks, чтобы соседние уроки не получали одинаковый пример и hidden solution не попадал в Markdown.
+6. Редактируй комплект урока в его опубликованной папке. Сверь вывод примеров, вопросы интервью и критерии проверки с задачей и теорией. [Правила curation](docs/content-quality/IMPLEMENTATION.md)
+7. Выполни обязательные примеры в указанном в уроке окружении. После содержательной проверки обнови результаты в [аудите материалов](docs/content-quality/LEARNING_AUDIT.md).
 8. Запусти `python3 tools/validate_content.py` и `python3 tools/export_course_snapshot.py`.
 
 Для будущего импорта материала формата `TOPIC:` / `MATERIAL:` сначала ищи урок по slug/title, затем разделяй текст на theory, examples, interview notes и task. Не создавай второй урок с той же темой.
@@ -433,3 +435,7 @@ python scripts/smoke_test.py
 Smoke-test проверяет frontend response, backend/runner health, 370 published lessons, 20 interview sets, сохранение файлов, stdout, SyntaxError, failed/passed hidden tests, terminal и persistent progress.
 
 Трек [AI Engineering](docs/AI_TRACK.md) открывается из верхней панели Pythoria. R4 включает 58 из 72 запланированных уроков (AI1–AI8) и семь локальных проектов. [P6 сравнение LangChain и прямого SDK](projects/langchain_comparison/README.md). [P7 локальный помощник и MCP](projects/multi_tool_assistant/README.md). [Проверки R4](docs/AI_R4_VERIFICATION.md). [P1 LLM Chat API](projects/chat_api/README.md) разбирает контракт чат-сервиса и streaming. [P2 Structured Trip Extraction](projects/trip_extraction/README.md) показывает, как проверить структурированный ответ и оценить регрессии на фиксированном наборе запросов. [P3 Controlled Booking Assistant](projects/booking_assistant/README.md) объединяет авторизованные tools, ограниченный async loop и изоляцию истории. [P4 PostgreSQL Vector Search](projects/vector_search/README.md) проверяет exact и HNSW на PG17. [P5 Document Knowledge Assistant](projects/document_rag/README.md) связывает гибридный поиск, актуальные цитаты и офлайн-оценку на русском, казахском и английском. [Проверки R3](docs/AI_R3_VERIFICATION.md).
+
+## Лицензия
+
+Код Pythoria и оригинальные учебные материалы распространяются по лицензии MIT. [Текст лицензии](LICENSE)

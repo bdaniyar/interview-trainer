@@ -10,32 +10,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Что произойдёт с unacked delivery после потери connection?",
+    "question": "Что будет с неподтверждённой доставкой после разрыва соединения?",
     "answer": [
-      "Broker делает её доступной для повторной доставки; consumer должен быть готов к дублю бизнес-операции."
+      "Обычно RabbitMQ возвращает доставку для повторного получения."
     ],
-    "short_answer": "Broker делает её доступной для повторной доставки; consumer должен быть готов к дублю бизнес-операции.",
-    "junior_answer": "Broker делает её доступной для повторной доставки; consumer должен быть готов к дублю бизнес-операции.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Publisher confirm не равен consumer success. Consumer ack до business COMMIT даёт окно потери; ack после него даёт окно дубля. Сохранность очереди не отменяет idempotent consumer.",
+    "short_answer": "Обычно RabbitMQ возвращает доставку для повторного получения.",
+    "junior_answer": "Обычно RabbitMQ возвращает доставку для повторного получения.",
+    "follow_up_question": "Почему возможны два исполнения?",
+    "follow_up_answer": "Первый эффект мог успеть произойти до того, как соединение потеряло подтверждение.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Почему возможны два исполнения?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Broker делает её доступной для повторной доставки; consumer должен быть готов к дублю бизнес-операции."
+        "Обычно RabbitMQ возвращает доставку для повторного получения."
       ],
       "good_additions": [
-        "Publisher confirm не равен consumer success. Consumer ack до business COMMIT даёт окно потери; ack после него даёт окно дубля. Сохранность очереди не отменяет idempotent consumer."
+        "Первый эффект мог успеть произойти до того, как соединение потеряло подтверждение."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Закрытие соединения подтверждает работу за consumer."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Не учитывать повтор после потери канала."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Почему возможны два исполнения?"
       ]
     }
   },
@@ -50,32 +51,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Куда ведёт nack(requeue=False)?",
+    "question": "Куда попадает nack(requeue=False)?",
     "answer": [
-      "В настроенный dead-letter exchange/queue, либо к удалению, если DLX отсутствует. Это не автоматическое исправление poison message."
+      "При настройке dead lettering оно попадает на соответствующий DLX; без маршрута сообщение может быть удалено."
     ],
-    "short_answer": "В настроенный dead-letter exchange/queue, либо к удалению, если DLX отсутствует. Это не автоматическое исправление poison message.",
-    "junior_answer": "В настроенный dead-letter exchange/queue, либо к удалению, если DLX отсутствует. Это не автоматическое исправление poison message.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Publisher confirm не равен consumer success. Consumer ack до business COMMIT даёт окно потери; ack после него даёт окно дубля. Сохранность очереди не отменяет idempotent consumer.",
+    "short_answer": "При настройке dead lettering оно попадает на соответствующий DLX; без маршрута сообщение может быть удалено.",
+    "junior_answer": "При настройке dead lettering оно попадает на соответствующий DLX; без маршрута сообщение может быть удалено.",
+    "follow_up_question": "Что подсказывает x-death?",
+    "follow_up_answer": "Потребителю очереди отклонений видны причина и предыдущий путь сообщения.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Что подсказывает x-death?"
     ],
     "expected_answer": {
       "must_mention": [
-        "В настроенный dead-letter exchange/queue, либо к удалению, если DLX отсутствует. Это не автоматическое исправление poison message."
+        "При настройке dead lettering оно попадает на соответствующий DLX; без маршрута сообщение может быть удалено."
       ],
       "good_additions": [
-        "Publisher confirm не равен consumer success. Consumer ack до business COMMIT даёт окно потери; ack после него даёт окно дубля. Сохранность очереди не отменяет idempotent consumer."
+        "Потребителю очереди отклонений видны причина и предыдущий путь сообщения."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Nack с requeue=False автоматически лечит некорректное сообщение."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Откладывать диагностику ошибочных сообщений без понятного пути."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Что подсказывает x-death?"
       ]
     }
   }

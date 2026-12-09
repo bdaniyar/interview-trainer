@@ -15,7 +15,7 @@
     "deterministic timeouts",
     "no sleep-heavy tests."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Запусти асинхронную проверку, синхронизируй задачи событием и освободи их даже при падении теста.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Async tests и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Асинхронный тест должен выполнить корутину в цикле событий. Цикл планирует задачи, а `await` позволяет основному тесту дождаться наблюдаемого события или результата.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.10.redis-tests"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

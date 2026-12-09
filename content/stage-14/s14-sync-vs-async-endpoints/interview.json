@@ -1,43 +1,41 @@
 [
   {
-    "question": "Что такое Sync vs async endpoints и как это работает?",
+    "question": "Где FastAPI выполняет `def`- и `async def`-маршруты?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "поведение пула потоков для синхронного эндпоинта",
-      "blocking inside async",
-      "асинхронность нужна, только когда от неё выигрывает весь стек зависимостей"
+      "async работает на event loop",
+      "def маршрут и зависимость выполняются в пуле",
+      "прямой вызов не перехватывается"
     ],
-    "short_answer": "FastAPI поддерживает sync и async endpoints; async полезен, когда весь dependency stack выполняет awaitable I/O.",
-    "junior_answer": "FastAPI поддерживает sync и async endpoints; async полезен, когда весь dependency stack выполняет awaitable I/O. Async endpoint работает на event loop, а sync endpoint обычно отправляется в thread pool, чтобы blocking work не останавливал loop напрямую. Важное ограничение: `async def` не превращает sync driver в неблокирующий: нужен async driver/client или явный offload.",
-    "follow_up_question": "Какая типичная ошибка связана с Sync vs async endpoints?",
-    "follow_up_answer": "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function.",
+    "short_answer": "FastAPI выполняет асинхронный обработчик в цикле событий, а синхронный передаёт в рабочий пул.",
+    "junior_answer": "Внутри `async def` вызов обычной функции выполняется синхронно в текущем потоке. Асинхронная сигнатура не меняет поведение этой функции.",
+    "follow_up_question": "Получает ли обычная функция внутри `async def` собственный поток?",
+    "follow_up_answer": "Для явного переноса I/O в поток передай функцию в `asyncio.to_thread`.",
     "expected_answer": {
       "must_mention": [
-        "поведение пула потоков для синхронного эндпоинта",
-        "blocking inside async",
-        "асинхронность нужна, только когда от неё выигрывает весь стек зависимостей"
+        "async работает на event loop",
+        "def маршрут и зависимость выполняются в пуле",
+        "прямой вызов не перехватывается"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Сравни идентификаторы потока, где работает обработчик, и потока, где запущена обычная функция. Способ вызова определяет, совпадут ли они."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Слово async делает неблокирующей любую библиотеку».",
+        "«У обычной функции внутри async автоматически есть рабочий поток»."
+      ],
+      "red_flags": [
+        "«Слово async делает неблокирующей любую библиотеку»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Sync vs async endpoints?"
+        "Получает ли обычная функция внутри `async def` собственный поток?"
       ],
-      "coding_mistakes": [
-        "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Sync vs async endpoints?"
+      "Получает ли обычная функция внутри `async def` собственный поток?"
     ],
     "tags": [
       "stage-14",
@@ -50,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Sync vs async endpoints?",
+    "question": "Получает ли обычная функция внутри `async def` собственный поток?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function."
+      "вызов остаётся в текущем потоке",
+      "нужен явный offload или async API"
     ],
-    "short_answer": "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function.",
-    "junior_answer": "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function.",
-    "follow_up_question": "Что такое Sync vs async endpoints и как это работает?",
-    "follow_up_answer": "FastAPI поддерживает sync и async endpoints; async полезен, когда весь dependency stack выполняет awaitable I/O. Async endpoint работает на event loop, а sync endpoint обычно отправляется в thread pool, чтобы blocking work не останавливал loop напрямую. Важное ограничение: `async def` не превращает sync driver в неблокирующий: нужен async driver/client или явный offload.",
+    "short_answer": "Для явного переноса I/O в поток передай функцию в `asyncio.to_thread`.",
+    "junior_answer": "Для явного переноса I/O в поток передай функцию в `asyncio.to_thread`.",
+    "follow_up_question": "Где FastAPI выполняет `def`- и `async def`-маршруты?",
+    "follow_up_answer": "Внутри `async def` вызов обычной функции выполняется синхронно в текущем потоке. Асинхронная сигнатура не меняет поведение этой функции.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "вызов остаётся в текущем потоке",
+        "нужен явный offload или async API"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Сравни идентификаторы потока, где работает обработчик, и потока, где запущена обычная функция. Способ вызова определяет, совпадут ли они."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«У обычной функции внутри async автоматически есть рабочий поток».",
+        "«Слово async делает неблокирующей любую библиотеку»."
+      ],
+      "red_flags": [
+        "«У обычной функции внутри async автоматически есть рабочий поток»."
+      ],
       "follow_up_questions": [
-        "Что такое Sync vs async endpoints и как это работает?"
+        "Где FastAPI выполняет `def`- и `async def`-маршруты?"
       ],
-      "coding_mistakes": [
-        "`requests` или sync DB driver внутри async endpoint блокирует loop несмотря на объявление async function."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Sync vs async endpoints и как это работает?"
+      "Где FastAPI выполняет `def`- и `async def`-маршруты?"
     ],
     "tags": [
       "stage-14",

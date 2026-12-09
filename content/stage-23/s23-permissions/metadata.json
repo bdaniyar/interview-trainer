@@ -14,7 +14,7 @@
     "chmod basics",
     "ownership awareness."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Прочитай режим файла и объясни, почему процесс в контейнере может видеть путь, но не читать его.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Permissions и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Права Linux определяют доступ к файлу или каталогу для владельца, группы и остальных. Для диагностики нужны режим, идентификаторы пользователя и группы процесса, а также путь целиком.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.23.5.processes"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

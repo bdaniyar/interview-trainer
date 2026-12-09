@@ -17,7 +17,7 @@
     "recover stashed work",
     "sync with main."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери безопасный следующий шаг в Git по статусу, ветке, состоянию правок и факту публикации.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Practical Git scenarios и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Практическая диагностика Git начинается со спокойной фиксации состояния. Команды чтения покажут, где находится работа, до того как операции записи изменят ссылки или файлы.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.11.pull-request-and-code-review"
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

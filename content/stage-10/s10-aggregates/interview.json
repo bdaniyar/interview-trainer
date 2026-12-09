@@ -52,24 +52,24 @@
     ]
   },
   {
-    "question": "Что вернут COUNT, SUM, AVG, MIN и MAX, если вход пустой или все значения NULL?",
+    "question": "Что вернут COUNT(*), COUNT(column), SUM, AVG, MIN и MAX на пустом входе и при одной строке с NULL в column?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "COUNT возвращает 0",
-      "остальные агрегаты возвращают NULL",
-      "пустой вход отличается от строки с NULL"
+      "на пустом входе COUNT(*) и COUNT(column) равны 0",
+      "при одной строке с NULL значение COUNT(*) равно 1, COUNT(column) равно 0",
+      "SUM, AVG, MIN и MAX от пустого входа или одних NULL возвращают NULL"
     ],
-    "short_answer": "Без GROUP BY агрегатный запрос вернёт одну строку: COUNT — 0, остальные агрегаты — NULL. При непустом входе COUNT(*) продолжит считать строки с NULL.",
+    "short_answer": "На пустом входе оба COUNT возвращают 0. При одной строке с NULL COUNT(*) равен 1, COUNT(column) — 0. Остальные перечисленные агрегаты по этому столбцу в обоих случаях вернут NULL.",
     "junior_answer": "Для orders WHERE false COUNT(*) равен 0, а SUM(total), AVG(total), MIN(total), MAX(total) равны NULL. У единственного пользователя с неизвестной страной COUNT(*) равен 1, COUNT(country) — 0; агрегаты над одним NULL остаются NULL. AVG считает среднее только по известным значениям. COALESCE может заменить NULL нулём, если это соответствует смыслу показателя; неизвестное среднее не обязательно означает нулевое.",
     "follow_up_question": "Почему не следует переводить сумму numeric или COUNT в JavaScript Number без проверки?",
     "follow_up_answer": "Number не хранит произвольные целые bigint и десятичные numeric точно. SQL Lab передаёт числа строками с метаданными типа; для точного сравнения numeric используется Decimal без общей погрешности.",
     "expected_answer": {
       "must_mention": [
-        "COUNT возвращает 0",
-        "остальные агрегаты возвращают NULL",
-        "пустой вход отличается от строки с NULL"
+        "на пустом входе COUNT(*) и COUNT(column) равны 0",
+        "при одной строке с NULL значение COUNT(*) равно 1, COUNT(column) равно 0",
+        "SUM, AVG, MIN и MAX от пустого входа или одних NULL возвращают NULL"
       ],
       "good_additions": [
         "Пример на shop-v1 с объяснением числа строк и значений."

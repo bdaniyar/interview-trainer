@@ -13,7 +13,7 @@
     "boundaries inside one deployable",
     "lower operational complexity."
   ],
-  "description": "Модульный монолит сохраняет один deployable, но разделяет бизнес-возможности явными API. Модуль бронирования не должен произвольно переписывать внутренние таблицы notification модуля.",
+  "description": "Отдели владельца бронирования от владельца уведомлений в одном deployable. Проследи, какой вызов остаётся частью общей транзакции.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Modular monolith и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Модульный монолит сохраняет одну единицу выпуска. Модули представляют разные бизнес-возможности, общаются через договорённые операции и контролируют своё внутреннее хранение.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.1.monolith"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

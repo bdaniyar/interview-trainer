@@ -5,31 +5,32 @@
     "priority": "P1",
     "interview_probability": "medium",
     "answer": [
-      "Broker доставляет сообщения worker, result backend хранит состояние/результаты task; один не подменяет другой."
+      "Broker передаёт сообщения исполнителям, а result backend сохраняет сведения о результате."
     ],
-    "short_answer": "Broker доставляет сообщения worker, result backend хранит состояние/результаты task; один не подменяет другой.",
-    "junior_answer": "Broker доставляет сообщения worker, result backend хранит состояние/результаты task; один не подменяет другой.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Учебная Celery task — чистая сумма квадратов без внешнего эффекта. Основной durable проект реализован на PostgreSQL явно, чтобы видеть claim/lease/fencing. Celery comparison не доказывает надёжность произвольных side effects.",
+    "short_answer": "Broker передаёт сообщения исполнителям, а result backend сохраняет сведения о результате.",
+    "junior_answer": "Broker передаёт сообщения исполнителям, а result backend сохраняет сведения о результате.",
+    "follow_up_question": "Как это изолировано в учебном примере?",
+    "follow_up_answer": "Сообщения используют Redis DB0, результат отдельного worker читается из DB1.",
     "expected_answer": {
       "must_mention": [
-        "Broker доставляет сообщения worker, result backend хранит состояние/результаты task; один не подменяет другой."
+        "Broker передаёт сообщения исполнителям, а result backend сохраняет сведения о результате."
       ],
       "good_additions": [
-        "Учебная Celery task — чистая сумма квадратов без внешнего эффекта. Основной durable проект реализован на PostgreSQL явно, чтобы видеть claim/lease/fencing. Celery comparison не доказывает надёжность произвольных side effects."
+        "Сообщения используют Redis DB0, результат отдельного worker читается из DB1."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Наличие результата равно наличию сообщения в очереди."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Проверять доставку одной регистрацией задачи."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Как это изолировано в учебном примере?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Как это изолировано в учебном примере?"
     ],
     "tags": [
       "stage-20",
@@ -42,36 +43,37 @@
     ]
   },
   {
-    "question": "Достаточно ли acks_late для exactly-once business effect?",
+    "question": "Достаточно ли acks_late для однократного бизнес-эффекта?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "medium",
     "answer": [
-      "Нет. Повторная доставка возможна, некоторые worker-loss пути требуют отдельной настройки, а эффект должен быть идемпотентным по собственной границе."
+      "Эффект нуждается в собственной защите от повторов. Поздний ack меняет только момент подтверждения сообщения."
     ],
-    "short_answer": "Нет. Повторная доставка возможна, некоторые worker-loss пути требуют отдельной настройки, а эффект должен быть идемпотентным по собственной границе.",
-    "junior_answer": "Нет. Повторная доставка возможна, некоторые worker-loss пути требуют отдельной настройки, а эффект должен быть идемпотентным по собственной границе.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Учебная Celery task — чистая сумма квадратов без внешнего эффекта. Основной durable проект реализован на PostgreSQL явно, чтобы видеть claim/lease/fencing. Celery comparison не доказывает надёжность произвольных side effects.",
+    "short_answer": "Эффект нуждается в собственной защите от повторов. Поздний ack меняет только момент подтверждения сообщения.",
+    "junior_answer": "Эффект нуждается в собственной защите от повторов. Поздний ack меняет только момент подтверждения сообщения.",
+    "follow_up_question": "Что проверить при падении процесса?",
+    "follow_up_answer": "Сверить правила worker-loss и безопасность повторного эффекта при выбранных настройках.",
     "expected_answer": {
       "must_mention": [
-        "Нет. Повторная доставка возможна, некоторые worker-loss пути требуют отдельной настройки, а эффект должен быть идемпотентным по собственной границе."
+        "Эффект нуждается в собственной защите от повторов. Поздний ack меняет только момент подтверждения сообщения."
       ],
       "good_additions": [
-        "Учебная Celery task — чистая сумма квадратов без внешнего эффекта. Основной durable проект реализован на PostgreSQL явно, чтобы видеть claim/lease/fencing. Celery comparison не доказывает надёжность произвольных side effects."
+        "Сверить правила worker-loss и безопасность повторного эффекта при выбранных настройках."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "После acks_late эффект всегда выполняется ровно один раз."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Запускать необратимую операцию по каждому доставленному сообщению без устойчивого ключа."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Что проверить при падении процесса?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Что проверить при падении процесса?"
     ],
     "tags": [
       "stage-20",

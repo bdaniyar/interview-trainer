@@ -15,7 +15,7 @@
     "apply/pop",
     "conflict possibility."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Временно отложи правку, посмотри список сохранений и верни выбранную запись с возможностью повторного восстановления.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить stash и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Stash — локальная полка для незавершённых изменений в Git. Она помогает освободить рабочее дерево, если сейчас нужно переключить задачу.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.7.conflict-resolution"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

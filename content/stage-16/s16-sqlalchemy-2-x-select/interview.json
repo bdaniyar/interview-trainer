@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое SQLAlchemy 2.x `select` и как это работает?",
+    "question": "Что делает scalars с результатом select?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "`select`",
-      "`where`",
-      "result/scalars",
-      "`.one_or_none`"
+      "Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки."
     ],
-    "short_answer": "SQLAlchemy 2.x `select()` строит явное SQL expression, выполняемое через Session.",
-    "junior_answer": "SQLAlchemy 2.x `select()` строит явное SQL expression, выполняемое через Session. `where` добавляет predicates; `session.scalars(statement)` возвращает первую выбранную entity или value column; `one_or_none` требует не больше одной row, а `first` просто берёт одну. Важное ограничение: Result method выбирают по ожидаемой cardinality, а не скрывают duplicate rows.",
-    "follow_up_question": "Какая типичная ошибка связана с SQLAlchemy 2.x `select`?",
-    "follow_up_answer": "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`.",
+    "short_answer": "Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки.",
+    "junior_answer": "Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки. Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом.",
+    "follow_up_question": "Чем one_or_none отличается от first?",
+    "follow_up_answer": "Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом.",
     "expected_answer": {
       "must_mention": [
-        "`select`",
-        "`where`",
-        "result/scalars",
-        "`.one_or_none`"
+        "Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с SQLAlchemy 2.x `select`?"
-      ],
-      "coding_mistakes": [
-        "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Чем one_or_none отличается от first?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с SQLAlchemy 2.x `select`?"
+      "Чем one_or_none отличается от first?"
     ],
     "tags": [
       "stage-16",
@@ -52,40 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с SQLAlchemy 2.x `select`?",
+    "question": "Чем one_or_none отличается от first?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "`.first`",
-      "multiple rows",
-      "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`."
+      "Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом."
     ],
-    "short_answer": "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`.",
-    "junior_answer": "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`.",
-    "follow_up_question": "Что такое SQLAlchemy 2.x `select` и как это работает?",
-    "follow_up_answer": "SQLAlchemy 2.x `select()` строит явное SQL expression, выполняемое через Session. `where` добавляет predicates; `session.scalars(statement)` возвращает первую выбранную entity или value column; `one_or_none` требует не больше одной row, а `first` просто берёт одну. Важное ограничение: Result method выбирают по ожидаемой cardinality, а не скрывают duplicate rows.",
+    "short_answer": "Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом.",
+    "junior_answer": "Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом. Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки.",
+    "follow_up_question": "Что делает scalars с результатом select?",
+    "follow_up_answer": "Он даёт первый элемент каждой строки, например ORM-объект или значение первой колонки.",
     "expected_answer": {
       "must_mention": [
-        "`.first`",
-        "multiple rows"
+        "Первый способ проверяет ожидаемую уникальность и сообщает о множестве строк, второй ограничивается первым доступным результатом."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое SQLAlchemy 2.x `select` и как это работает?"
-      ],
-      "coding_mistakes": [
-        "`.first()` там, где требуется уникальность, скрывает duplicate-data bug, который показал бы `.one_or_none()`."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Что делает scalars с результатом select?"
+      ]
     },
     "follow_ups": [
-      "Что такое SQLAlchemy 2.x `select` и как это работает?"
+      "Что делает scalars с результатом select?"
     ],
     "tags": [
       "stage-16",

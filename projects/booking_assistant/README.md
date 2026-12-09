@@ -1,6 +1,6 @@
 # P3 · Controlled Booking Assistant
 
-Учебный FastAPI-сервис с управляемым доступом к вымышленным бронированиям. Модель предлагает вызовы. Приложение проверяет аргументы, права и бюджет до чтения. Два read-only инструмента вызывают внедрённый репозиторий. `propose_cancel` возвращает серверное предложение со статусом `pending` и не меняет запись.
+В P3 после [AI5](../../docs/AI_TRACK.md#r2) проверь три исхода: чтение своей брони, отказ для чужого диалога и предложение отмены. Модель предлагает вызовы. Приложение проверяет аргументы, права и бюджет до чтения. Два read-only инструмента вызывают внедрённый репозиторий. `propose_cancel` возвращает серверное предложение со статусом `pending` и не меняет запись.
 
 ## Запуск
 
@@ -13,7 +13,7 @@ python -m pip install --require-hashes -r requirements.txt
 python -m uvicorn main:app --host 127.0.0.1 --port 8765
 ```
 
-Во втором терминале из того же каталога запустите `.venv/bin/python smoke_http.py`. Он создаёт диалог, читает бронь, проверяет отказ другому tenant, создаёт предложение и повторяет чтение. Для ручного запроса передайте `X-Demo-Actor: north-alice` в `POST /assistant/conversations`, затем отправьте полученный `conversation_id` и строку `text` в `POST /assistant/chat`. Учебные команды: `список`, `бронь 42`, `предложи отмену 42`. Выбор простых команд делает локальное воспроизведение предсказуемым. Список учебных actors находится в `main.py`.
+Во втором терминале из того же каталога запусти `.venv/bin/python smoke_http.py`. Проверка создаёт диалог, получает `confirmed` для брони 42, ожидает 404 в соседнем tenant и сверяет, что после `pending` статус брони прежний. Успешный запуск печатает очищенную трассу чтения. Для ручного запроса передайте `X-Demo-Actor: north-alice` в `POST /assistant/conversations`, затем отправьте полученный `conversation_id` и строку `text` в `POST /assistant/chat`. Учебные команды: `список`, `бронь 42`, `предложи отмену 42`. Выбор простых команд делает локальное воспроизведение предсказуемым. Список учебных actors находится в `main.py`.
 
 ## Поток данных
 
@@ -68,9 +68,11 @@ sequenceDiagram
 
 ## Проверка
 
+Из каталога проекта. Тесты и оценка выполняются внутри процесса, поэтому Uvicorn для них не нужен.
+
 ```sh
-python -m pytest -o addopts='' -q tests
-python evaluate.py --output /tmp/booking-assistant-evaluation.json
+.venv/bin/python -m pytest -o addopts='' -q tests
+.venv/bin/python evaluate.py --output /tmp/booking-assistant-evaluation.json
 cmp data/evaluation.json /tmp/booking-assistant-evaluation.json
 ```
 

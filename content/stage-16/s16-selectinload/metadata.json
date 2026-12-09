@@ -14,7 +14,7 @@
     "collections",
     "common safe default."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Странице нужны все карточки показанных досок. Вместо запроса на каждую доску можно выбрать связанные строки по списку ключей.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -51,5 +51,8 @@
     "sqlalchemy-2",
     "selectinload"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

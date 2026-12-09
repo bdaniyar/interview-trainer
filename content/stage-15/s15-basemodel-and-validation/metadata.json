@@ -12,7 +12,7 @@
   "topics": [
     "BaseModel and validation"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проверь входные данные Pydantic-моделью и разбери, почему разные входы дают разные ошибки.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить BaseModel and validation и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Модель задаёт контракт полей API до обращения к базе данных и другой бизнес-логике.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.6.1.static-hints-vs-runtime-behavior"
@@ -49,5 +49,8 @@
     "pydantic-v2",
     "validation"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

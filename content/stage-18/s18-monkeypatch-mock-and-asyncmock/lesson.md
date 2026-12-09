@@ -1,178 +1,122 @@
 # `monkeypatch`, Mock and AsyncMock
 
-> [!IMPORTANT]
-> **P1 · вероятность на интервью: high · 10 минут.** Testing явно встречался в 6/18 и часто подразумевается; pytest — P0/P1 рабочий навык.
-
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **`monkeypatch`, Mock and AsyncMock**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `environment`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+Подмени значение окружения или зависимость в точке обращения и проверь, была ли асинхронная операция действительно ожидаема через await.
 
 ## Теория
 
 ### Что это
 
-Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.
+Фикстура pytest `monkeypatch` временно меняет окружение и атрибуты. `Mock` задаёт реакцию и записывает обычные вызовы. `AsyncMock` моделирует зависимость, которую вызывающий код должен ожидать через `await`.
 
 ### Как работает
 
-Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression.
+После `from payments import charge` у модуля `checkout` появляется своё имя `charge`. Вызов `charge()` внутри `checkout` читает это локальное имя. Подмена `payments.charge` после импорта уже не изменит `checkout.charge`. Если код вместо этого выполняет `payments.charge()`, подменяй атрибут объекта `payments`, к которому обращается код.
 
-**окружением.** `environment` помогает проверить observable contract; test задаёт isolation boundary, конкретный input и ожидаемый success/failure result.
-
-**functions.** `functions` помогает проверить observable contract; test задаёт isolation boundary, конкретный input и ожидаемый success/failure result.
-
-**async dependencies.** `async dependencies` помогает проверить observable contract; test задаёт isolation boundary, конкретный input и ожидаемый success/failure result.
-
-**correct patch location.** `correct patch location` помогает проверить observable contract; test задаёт isolation boundary, конкретный input и ожидаемый success/failure result.
-
+Для переменной окружения используй `monkeypatch.setenv`. Читай переменную после подмены: строка, уже присвоенная глобальной константе при импорте, сама не обновится.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `environment` и `functions` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `environment`; проверяй именно наблюдаемый contract, а не название инструмента.
+У `AsyncMock` вызов и ожидание — разные события. `assert_called_once_with` может пройти, если забыли `await`. Для асинхронной границы проверь `assert_awaited_once_with`.
 
 ## Модель понимания
 
-Arrange создаёт условия, Act выполняет одно поведение, Assert проверяет значимый результат.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Разбери выражение, которое ищет зависимость. Подставь тестовый объект именно в это место. Затем проверь результат и тот вид взаимодействия, который обещает контракт.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- окружением
-- functions
-- async dependencies
-- correct patch location
-
-### Полезно
-
-- связать `monkeypatch`, Mock and AsyncMock с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- Временно изменённое окружение monkeypatch восстанавливает после теста.
+- Подменяй имя в пространстве, откуда его читает проверяемый код.
+- Выбирай проверку await для coroutine-интерфейса.
 
 ## Примеры кода
 
-### `monkeypatch`, Mock and AsyncMock: отдельный пример
+Управляемый шлюз должен получить один заказ и вернуть его новый статус.
 
-```text
-Сценарий: patch library.client не влияет на imported symbol.
+```python
+import asyncio
+from unittest.mock import AsyncMock
 
-Проверка:
-Patch имя в module under test.
+
+async def status(fetch_order, order_id: int) -> str:
+    order = await fetch_order(order_id)
+    return order["status"]
+
+
+fetch = AsyncMock(return_value={"status": "paid"})
+assert asyncio.run(status(fetch, 42)) == "paid"
+fetch.assert_awaited_once_with(42)
 ```
-
-Это отдельный testing example для данного subtopic, а не общий пример stage.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.
+- Менять функцию в модуле происхождения после того, как другой модуль привязал собственное имя.
+- Заменять асинхронную функцию обычным Mock и пытаться ожидать его строковый результат.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `environment` до запуска.
+Тест подменяет `payments.charge`, но `checkout` уже сделал `from payments import charge`. Куда перенести подмену? Что изменить, если вызов внутри `checkout` асинхронный?
 
-**B · Найди ошибку.** Найди нарушение `functions` и объясни конкретное последствие.
+<details>
+<summary>Подсказка 1</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про `monkeypatch`, Mock and AsyncMock за 60 секунд: определение, механизм, пример, ограничение.
+Прочитай выражение вызова в checkout после from-импорта.
 
-## Практика: Тестирование
+</details>
 
-### Patch namespace
+<details>
+<summary>Подсказка 2</summary>
 
-**Сценарий:** patch library.client не влияет на imported symbol.
+У обычного вызова и у await разные события. Проверяй событие, от которого зависит контракт.
 
-<details><summary>Показать ответ</summary>
+</details>
 
-**Критерии ответа:** Patch имя в module under test.
+<details>
+<summary>Сверить ход решения</summary>
 
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Поменяй `checkout.charge`. Для асинхронного вызова используй `AsyncMock` и проверь ожидание через `assert_awaited_once_with`.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое `monkeypatch`, Mock and AsyncMock и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Где заменить charge после from-импорта в checkout?
+2. Как убедиться, что асинхронная зависимость не только вызвана?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить ответы</summary>
 
-`monkeypatch`, Mock and AsyncMock: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.
+1. Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout. При обращении через объект модуля нужно менять атрибут этого объекта.
+2. Проверить `assert_awaited_once_with` у AsyncMock. Обычная проверка вызова может пройти даже при забытом await.
 
-### Нормальный ответ уровня Junior
-
-> `monkeypatch`, Mock and AsyncMock — тема, в которой я сначала фиксирую `environment`, затем объясняю `functions` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.
-
-### Углубление / дополнительный вопрос
-
-**Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?**
-
-Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
+<details>
+<summary>Открыть критерии</summary>
 
-- окружением
-- functions
-- async dependencies
-- correct patch location
+- Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout. Не допускай ошибку: Подменить `payments.charge` после копирования ссылки в checkout.
+- Проверить `assert_awaited_once_with` у AsyncMock. Не допускай ошибку: Проверить только `assert_called_once_with` для операции, которая должна быть ожидаема.
 
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?
+</details>
 
 ## Задача
 
-Сделай короткую письменную практику по теме **`monkeypatch`, Mock and AsyncMock**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Для функции, читающей `APP_REGION` при вызове, напиши тест с `monkeypatch.setenv("APP_REGION", "east")` и одним явным ожидаемым значением.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+Импорт может создать отдельную привязку имени. monkeypatch восстанавливает временные изменения. У AsyncMock проверяй await.
 
-- **Что это:** `monkeypatch`, Mock and AsyncMock: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.
-- **Механизм:** Arrange создаёт условия, Act выполняет одно поведение, Assert проверяет значимый результат.
-- **Ограничение:** Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+Дальше — «FastAPI tests». Тот же принцип применяется к подмене зависимости FastAPI.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [pytest documentation](https://docs.pytest.org/en/stable/)
-- [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [pytest, monkeypatch](https://docs.pytest.org/en/stable/how-to/monkeypatch.html)
+- [Python, где выполнять подмену и AsyncMock](https://docs.python.org/3/library/unittest.mock.html#where-to-patch)

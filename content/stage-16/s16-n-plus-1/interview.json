@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое N+1 и как это работает?",
+    "question": "Как доказать N+1?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один запрос родительских строк и отдельный дочерний запрос для каждой строки",
-      "detection",
-      "logs/query count",
-      "eager loading"
+      "Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии."
     ],
-    "short_answer": "N+1 — один query для parent rows и затем отдельный relationship query для каждого parent.",
-    "junior_answer": "N+1 — один query для parent rows и затем отдельный relationship query для каждого parent. Lazy loading запускает повторные queries; проблему находят по SQL logs или query-count test и выбирают `selectinload`, `joinedload` либо explicit projection по cardinality. Важное ограничение: Eager load должен загружать только нужные use case данные; огромный joined graph размножает rows и расходует память.",
-    "follow_up_question": "Какая типичная ошибка связана с N+1?",
-    "follow_up_answer": "Cache не исправляет ORM query shape, который делает сотни лишних round trips.",
+    "short_answer": "Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии.",
+    "junior_answer": "Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии. Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции.",
+    "follow_up_question": "Что выбрать, если нужны только количества?",
+    "follow_up_answer": "Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции.",
     "expected_answer": {
       "must_mention": [
-        "один запрос родительских строк и отдельный дочерний запрос для каждой строки",
-        "detection",
-        "logs/query count",
-        "eager loading"
+        "Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с N+1?"
-      ],
-      "coding_mistakes": [
-        "Cache не исправляет ORM query shape, который делает сотни лишних round trips."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Что выбрать, если нужны только количества?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с N+1?"
+      "Что выбрать, если нужны только количества?"
     ],
     "tags": [
       "stage-16",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с N+1?",
+    "question": "Что выбрать, если нужны только количества?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Cache не исправляет ORM query shape, который делает сотни лишних round trips."
+      "Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции."
     ],
-    "short_answer": "Cache не исправляет ORM query shape, который делает сотни лишних round trips.",
-    "junior_answer": "Cache не исправляет ORM query shape, который делает сотни лишних round trips.",
-    "follow_up_question": "Что такое N+1 и как это работает?",
-    "follow_up_answer": "N+1 — один query для parent rows и затем отдельный relationship query для каждого parent. Lazy loading запускает повторные queries; проблему находят по SQL logs или query-count test и выбирают `selectinload`, `joinedload` либо explicit projection по cardinality. Важное ограничение: Eager load должен загружать только нужные use case данные; огромный joined graph размножает rows и расходует память.",
+    "short_answer": "Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции.",
+    "junior_answer": "Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции. Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии.",
+    "follow_up_question": "Как доказать N+1?",
+    "follow_up_answer": "Посчитать SELECT от чтения списка до обращения к каждой связанной коллекции в новой сессии.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "Агрегат в SQL может дать количества за один запрос без создания ORM-объектов коллекции."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое N+1 и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Cache не исправляет ORM query shape, который делает сотни лишних round trips."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Как доказать N+1?"
+      ]
     },
     "follow_ups": [
-      "Что такое N+1 и как это работает?"
+      "Как доказать N+1?"
     ],
     "tags": [
       "stage-16",

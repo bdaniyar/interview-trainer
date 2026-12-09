@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить RIGHT and FULL OUTER JOIN и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "При сверке источников тип соединения определяет, какие отсутствующие пары попадут в отчёт.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.11.left-join"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-15",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,41 +1,46 @@
 [
   {
-    "question": "Что такое Why migrations exist и как это работает?",
+    "question": "Почему добавление поля locale в модель SQLAlchemy не меняет существующую таблицу profiles?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "код модели не обновляет существующую базу данных",
-      "versioned schema history"
+      "описание модели и фактическая схема различаются",
+      "create_all не обновляет существующую таблицу",
+      "миграция содержит шаг перехода"
     ],
-    "short_answer": "Migration — versioned и reviewable переход существующей database schema или данных; изменение ORM model само не обновляет deployed database.",
-    "junior_answer": "Migration — versioned и reviewable переход существующей database schema или данных; изменение ORM model само не обновляет deployed database. Alembic revisions определяют upgrade и downgrade steps и образуют ordered history, одинаково применяемую в окружениях. Важное ограничение: Schema changes должны оставаться совместимыми со старой и новой версиями application во время rolling deploy.",
-    "follow_up_question": "Какая типичная ошибка связана с Why migrations exist?",
-    "follow_up_answer": "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint.",
+    "short_answer": "Модель описывает ожидаемую схему. Для изменения существующей таблицы нужна миграция.",
+    "junior_answer": "При обычном импорте модели в базе ничего не меняется. metadata.create_all() создаёт отсутствующие таблицы и не добавляет поле в существующую. Ревизия Alembic содержит шаг перехода, например добавление nullable-столбца, после которого код может читать поле.",
+    "follow_up_question": "Как проверить, что прежние профили сохранились?",
+    "follow_up_answer": "Применить миграцию в тестовой базе со старой схемой, затем прочитать те же ID и убедиться, что старые данные доступны, а новое поле имеет ожидаемое значение.",
     "expected_answer": {
       "must_mention": [
-        "код модели не обновляет существующую базу данных",
-        "versioned schema history"
+        "описание модели и фактическая схема различаются",
+        "create_all не обновляет существующую таблицу",
+        "миграция содержит шаг перехода"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "проверка на старых данных",
+        "история ревизий в Git"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "SQLAlchemy меняет схему при импорте моделей.",
+        "create_all обновляет все столбцы существующих таблиц."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Why migrations exist?"
+        "Как проверить, что прежние профили сохранились?"
       ],
       "coding_mistakes": [
-        "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint."
+        "Проверить только создание пустой базы, пропустив обновление базы с записями."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Попросить назвать один конкретный шаг SQL или Alembic."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Why migrations exist?"
+      "Как проверить, что прежние профили сохранились?"
     ],
     "tags": [
       "stage-17",
@@ -48,38 +53,47 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Why migrations exist?",
+    "question": "Как добавить обязательное поле locale, если таблица уже содержит профили?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint."
+      "совместимое первое изменение",
+      "заполнение данных",
+      "проверка перед NOT NULL"
     ],
-    "short_answer": "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint.",
-    "junior_answer": "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint.",
-    "follow_up_question": "Что такое Why migrations exist и как это работает?",
-    "follow_up_answer": "Migration — versioned и reviewable переход существующей database schema или данных; изменение ORM model само не обновляет deployed database. Alembic revisions определяют upgrade и downgrade steps и образуют ordered history, одинаково применяемую в окружениях. Важное ограничение: Schema changes должны оставаться совместимыми со старой и новой версиями application во время rolling deploy.",
+    "short_answer": "Добавить поле с допустимым NULL, определить значения для старых и новых записей, затем после проверки включить NOT NULL.",
+    "junior_answer": "Сначала добавляю столбец, который совместим с существующими строками и старым кодом. Дальше обеспечиваю запись значения для новых строк и заполняю старые. Когда введение ограничения больше не сломает активных клиентов и не осталось NULL, добавляю NOT NULL.",
+    "follow_up_question": "Вернёт ли downgrade значения locale, удалённые вместе со столбцом?",
+    "follow_up_answer": "Нет. Обратное изменение схемы само по себе не восстанавливает удалённые значения. Нужен отдельно предусмотренный способ восстановления.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "совместимое первое изменение",
+        "заполнение данных",
+        "проверка перед NOT NULL"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "учёт старых версий приложения",
+        "тест на старой схеме с данными"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Достаточно сразу добавить NOT NULL без заполнения старых строк.",
+        "Downgrade восстанавливает любые удалённые данные."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Why migrations exist и как это работает?"
+        "Вернёт ли downgrade значения locale, удалённые вместе со столбцом?"
       ],
       "coding_mistakes": [
-        "`create_all` при startup не умеет безопасно выразить rename, заполнение существующих данных или поэтапное добавление constraint."
+        "Добавить ограничение до заполнения данных и переключения всех пишущих клиентов."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Попросить учесть появление новых строк во время миграции."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Why migrations exist и как это работает?"
+      "Вернёт ли downgrade значения locale, удалённые вместе со столбцом?"
     ],
     "tags": [
       "stage-17",

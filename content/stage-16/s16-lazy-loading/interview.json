@@ -1,43 +1,26 @@
 [
   {
-    "question": "Что такое Lazy loading и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Когда ленивая коллекция вызывает SQL?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "implicit query",
-      "session dependency",
-      "async pitfalls"
+      "При обращении к незагруженному отношению связанного с сессией объекта."
     ],
-    "short_answer": "Lazy loading: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "Lazy loading — тема, в которой я сначала фиксирую `implicit query`, затем объясняю `session dependency` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Lazy loading?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "При обращении к незагруженному отношению связанного с сессией объекта.",
+    "junior_answer": "При обращении к незагруженному отношению связанного с сессией объекта. Были ли прочитаны все нужные атрибуты или заранее сформирован DTO.",
+    "follow_up_question": "Что проверить при сериализации после закрытия Session?",
+    "follow_up_answer": "Были ли прочитаны все нужные атрибуты или заранее сформирован DTO.",
     "expected_answer": {
       "must_mention": [
-        "implicit query",
-        "session dependency",
-        "async pitfalls"
+        "При обращении к незагруженному отношению связанного с сессией объекта."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Lazy loading?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Что проверить при сериализации после закрытия Session?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Lazy loading?"
+      "Что проверить при сериализации после закрытия Session?"
     ],
     "tags": [
       "stage-16",
@@ -50,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Lazy loading?",
+    "question": "Что проверить при сериализации после закрытия Session?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Lazy loading с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "Были ли прочитаны все нужные атрибуты или заранее сформирован DTO."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое Lazy loading и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Lazy loading — тема, в которой я сначала фиксирую `implicit query`, затем объясняю `session dependency` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Были ли прочитаны все нужные атрибуты или заранее сформирован DTO.",
+    "junior_answer": "Были ли прочитаны все нужные атрибуты или заранее сформирован DTO. При обращении к незагруженному отношению связанного с сессией объекта.",
+    "follow_up_question": "Когда ленивая коллекция вызывает SQL?",
+    "follow_up_answer": "При обращении к незагруженному отношению связанного с сессией объекта.",
     "expected_answer": {
       "must_mention": [
-        "связать Lazy loading с коротким рабочим примером"
+        "Были ли прочитаны все нужные атрибуты или заранее сформирован DTO."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Lazy loading и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Когда ленивая коллекция вызывает SQL?"
+      ]
     },
     "follow_ups": [
-      "Что такое Lazy loading и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда ленивая коллекция вызывает SQL?"
     ],
     "tags": [
       "stage-16",

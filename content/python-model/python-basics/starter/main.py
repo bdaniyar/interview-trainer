@@ -1,8 +1,10 @@
 class MagicBox:
     """Объект сообщения с поддержкой стандартных протоколов Python."""
 
-    # Реализуй класс здесь
-    pass
+    def __init__(self, text):
+        self.text = text
+
+    # Добавь методы, которые определяют str, repr, len и bool.
 
 
 filled = MagicBox("Coding is magic")

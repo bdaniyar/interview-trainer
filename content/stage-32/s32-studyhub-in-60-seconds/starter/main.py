@@ -1,3 +1,12 @@
-"""Практическая заметка к уроку: StudyHub in 60 seconds."""
+def can_read(*, visibility: str, is_member: bool) -> bool:
+    if visibility == "public":
+        return True
+    if visibility == "members":
+        return is_member
+    return False
 
-# Автоматическая coding-задача для этого урока не требуется.
+assert can_read(visibility="public", is_member=False)
+assert can_read(visibility="members", is_member=True)
+assert not can_read(visibility="members", is_member=False)
+assert not can_read(visibility="unknown", is_member=True)
+print("Публичное чтение, членство и отказ проверены отдельно")

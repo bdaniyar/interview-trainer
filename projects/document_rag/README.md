@@ -1,6 +1,6 @@
 # P5 · Document Knowledge Assistant
 
-Локальный FastAPI-сервис ищет в синтетических Markdown-документах и возвращает проверяемые ссылки на доступные текущие версии. Источник поиска — PostgreSQL 17 с pgvector и FTS. P5 переиспользует миграцию, контракты и хранилище [P4](../vector_search/README.md). Embeddings и генерация предсказуемы и работают без сервиса моделей.
+После [AI6](../../docs/AI_TRACK.md#r3) запусти локальный FastAPI-сервис и проверь полный путь от запроса по Markdown до ответа с актуальной цитатой. Источник поиска — PostgreSQL 17 с pgvector и FTS. P5 переиспользует миграцию, контракты и хранилище [P4](../vector_search/README.md). Embeddings и генерация предсказуемы и работают без сервиса моделей.
 
 ## Запуск из корня репозитория
 
@@ -13,17 +13,20 @@ python -m projects.document_rag.evaluate seed
 python -m uvicorn projects.document_rag.main:app --host 127.0.0.1 --port 18766
 ```
 
-Во втором терминале запусти `python -m projects.document_rag.smoke_http` из корня. Для запуска API в том же Compose вместо локального Uvicorn добавь `--profile api` и `--build` к команде `up`. Порт API на хосте задаёт `RAG_PORT` (18766). `VECTOR_PORT` должен оставаться 15438 для стандартных команд P5; при смене порта задай `VECTOR_DSN` для CLI и при необходимости `RAG_DSN`/ `RAG_TEST_DSN` для host API и тестов. PG слушает loopback, использует собственную роль и tmpfs. После остановки Postgres создавай корпус заново.
+Во втором терминале из корня запусти `.venv-rag/bin/python -m projects.document_rag.smoke_http`. Ожидается строка о прохождении проверки локалей, tenant, загрузки, повтора и удаления. При смене порта API передай `--port` в скрипт. Для запуска API в том же Compose вместо локального Uvicorn добавь `--profile api` и `--build` к команде `up`. Порт API на хосте задаёт `RAG_PORT` (18766). `VECTOR_PORT` должен оставаться 15438 для стандартных команд P5; при смене порта задай `VECTOR_DSN` для CLI и тестов retrieval, `RAG_TEST_DSN` для сервисных тестов и `RAG_DSN` для Uvicorn на хосте. PG слушает loopback, использует собственную роль и tmpfs. После остановки Postgres создавай корпус заново.
 
 На свежей тестовой базе:
 ```sh
 VECTOR_PORT=15440 docker compose -p pythoria-p5-tests -f projects/document_rag/compose.yaml up -d --wait
 RAG_TEST_DSN=postgresql://vector_app:local_vector_app@127.0.0.1:15440/vector_lab \
 VECTOR_DSN=postgresql://vector_app:local_vector_app@127.0.0.1:15440/vector_lab \
-python -m pytest -o addopts='' -q projects/document_rag/tests
+OTEL_TRACES_SAMPLER=always_on python -m pytest -o addopts='' -q projects/document_rag/tests
+VECTOR_PORT=15440 docker compose -p pythoria-p5-tests -f projects/document_rag/compose.yaml down
 ```
 
-`python -m projects.document_rag.trace_demo` записывает безопасные локальные SDK spans. [Оценка](EVALUATION.md) содержит команды dev/holdout, а [данные](data) — результаты и измеренное время отдельно от детерминированных файлов.
+Когда закончишь с отдельным стендом для ручной проверки, останови локальный Uvicorn и выполни `docker compose -f projects/document_rag/compose.yaml down`.
+
+`python -m projects.document_rag.trace_demo` выводит JSON локальных OpenTelemetry spans. При изменённом порте базы передай `RAG_DSN` и этой команде. [Оценка](EVALUATION.md) содержит команды dev/holdout, а [данные](data) — результаты и измеренное время отдельно от детерминированных файлов.
 
 ## API
 

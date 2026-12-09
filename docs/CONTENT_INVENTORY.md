@@ -1,29 +1,43 @@
-# Content and runtime inventory
+# Инвентарь обучения и среды
 
-Audit date: 2026-08-27.
+Состав курса R4 проверен по манифестам и фактическим комплектам 9 декабря 2026 года. В [поурочном инвентаре TSV](content-quality/LESSON_INVENTORY.tsv) есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Редакторский аудит](content-quality/LEARNING_AUDIT.md)
 
-## Current architecture
+| Трек | Опубликовано | Запланировано | Архивные комплекты |
+| --- | ---: | ---: | ---: |
+| Backend | 370 | 36 | 11 |
+| AI Engineering | 58 | 14 | 0 |
+| Всего | 428 | 50 | 11 |
 
-- Frontend: React 19, TypeScript 5.9, Vinext/Vite 8, Monaco Editor and xterm.js.
-- Backend: FastAPI 0.116, Pydantic 2.11, SQLAlchemy 2.0 and SQLite.
-- Runner: isolated Python 3.12 Docker container with network disabled, resource limits, four-second timeout and clipped output.
-- Content source: `content/<module>/<lesson>/metadata.json` plus Markdown, starter files, hidden tests, solutions and interview JSON.
-- Stable progress key: lesson `slug`; existing slugs must never be renamed or reused for another topic.
-- Navigation is discovered from lesson metadata and sorted by the global `order` field.
+Реквизит практики в TSV берётся из манифеста AI и метаданных Python-задач. Привязки SQL и отдельные локальные лабораторные описаны в их реестрах и руководствах.
 
-## Content capabilities
+## Среда и материалы
 
-| Capability | Existing implementation | Authoring location |
-| --- | --- | --- |
-| Theory | GFM Markdown | `lesson.md` |
-| Python task | Monaco workspace | `starter/` |
-| Hidden check | pytest in sandbox | `tests/` |
-| Reference solution | Backend-only endpoint | `solution/` |
-| Interview question | Structured local JSON | `interview.json` |
-| Progress/XP | SQLite | backend models and API |
-| SQL execution | Not implemented | static PostgreSQL-compatible tasks only |
+| Часть | Где хранится и как выполняется |
+| --- | --- |
+| Урок | `content/<module>/<lesson>/lesson.md` в React-reader с Learn и Review. |
+| Данные урока и интервью | `metadata.json` и `interview.json`. Lesson slug связывает сохранённый код с уроком, позиция вопроса участвует в его идентификаторе. |
+| Python | Monaco, xterm.js, starter и эталон. FastAPI передаёт запуск Python 3.12 Runner, который создаёт отдельный контейнер. Check выполняет pytest с учебными данными. |
+| SQL | 23 урока с PostgreSQL 17, Monaco SQL, Explorer, Run, Reset и Check на независимых наборах. [Руководство SQL Workspace](SQL_WORKSPACE.md) |
+| Транзакции и индексы | Отдельные наборы PostgreSQL-сценариев, результаты планов и транзакций. [Transaction Lab](../transaction_lab/README.md) · [Index Lab](../index_lab/README.md) |
+| Учебное состояние | FastAPI и SQLite для прогресса, XP, файлов и ответов. Часть настроек отображения и черновики SQL хранятся в браузере. |
+| Дополнительная практика | 40 предсказаний Python, 50 SQL-записей, 12 сценариев тестирования, 15 операций, 59 отладочных и 20 архитектурных сценариев. Есть 20 наборов интервью. [Банки практики](../content/practice_banks.json) · [Наборы интервью](../content/interview_sets.json) |
 
-Unknown metadata fields are already passed through without a destructive database migration. The curriculum therefore extends lesson metadata in a backward-compatible way and keeps `slug` as the persistence key.
+## Проекты и лабораторные
+
+| Проект | Где открыть |
+| --- | --- |
+| P1 LLM Chat API | [Контракт чата и потока](../projects/chat_api/README.md) |
+| P2 Structured Trip Extraction | [Структурированные ответы и проверка качества](../projects/trip_extraction/README.md) |
+| P3 Controlled Booking Assistant | [Инструменты и авторизация чтения](../projects/booking_assistant/README.md) |
+| P4 PostgreSQL Vector Search | [Exact и HNSW](../projects/vector_search/README.md) |
+| P5 Document Knowledge Assistant | [Retrieval, RAG и оценка](../projects/document_rag/README.md) |
+| P6 LangChain Refactoring Comparison | [Прямой SDK и вариант с LangChain](../projects/langchain_comparison/README.md) |
+| P7 Multi-tool Assistant with MCP | [Инструменты, transport и подтверждение](../projects/multi_tool_assistant/README.md) |
+| P8 Durable LangGraph Workflow и P9 Study Materials AI Backend | [Запланированные проекты R5](AI_CURRICULUM_PLAN.md) |
+| Architecture Lab | [Модульный монолит и отдельные сервисы](../projects/architecture_lab/README.md) |
+| Durable Queue Lab | [Фоновые задачи и восстановление](../projects/durable_queue/README.md) |
+| Pool Lab | [Пул соединений PostgreSQL](../projects/pool_lab/README.md) |
+| StudyHub, Hotel Booking и Share Recipe | [Разборы для защиты проектов](../content/stage-32) |
 
 ## Baseline before curriculum population
 
@@ -49,5 +63,5 @@ python3 scripts/smoke_test.py
 1. Existing lesson slugs and saved progress remain valid.
 2. New taxonomy metadata is additive; database tables do not require a migration.
 3. P2/P3 taxonomy records use `content_status: planned` until authored and are not published as empty pages.
-4. PostgreSQL practice is fully specified but not executed until a disposable PostgreSQL runner can be added without weakening the Python sandbox.
+4. SQL Lab выполняет PostgreSQL-задания в отдельном runner. [Границы SQL Runner](../sql_runner/README.md)
 5. Hidden tests and solutions remain backend-only and never enter the frontend bundle.

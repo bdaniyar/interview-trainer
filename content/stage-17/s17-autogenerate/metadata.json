@@ -14,7 +14,7 @@
     "manual review",
     "rename may look like drop/add."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "В модели переименовали поле с историческими данными. Черновик Alembic предложил удалить старое поле и добавить новое. Перед применением проверим смысл каждой операции.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -51,5 +51,8 @@
     "alembic",
     "migration-review"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

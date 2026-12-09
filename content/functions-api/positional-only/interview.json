@@ -1,43 +1,30 @@
 [
   {
-    "question": "Что такое Positional-only and keyword-only parameters и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что означают / и * в сигнатуре функции?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "`/`",
-      "`*`",
-      "API design",
-      "readable signatures"
+      "До / параметры передаются только по позиции. После отдельной * они передаются только по имени. Параметры между границами обычно допускают оба способа."
     ],
-    "short_answer": "Positional-only and keyword-only parameters: Это часть контракта Python function: важно различать definition time, call time, signature и разрешение имён.",
-    "junior_answer": "Positional-only and keyword-only parameters — тема, в которой я сначала фиксирую ``/``, затем объясняю ``*`` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Positional-only and keyword-only parameters?",
-    "follow_up_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "До / параметры передаются только по позиции. После отдельной * они передаются только по имени. Параметры между границами обычно допускают оба способа.",
+    "junior_answer": "До / параметры передаются только по позиции. После отдельной * они передаются только по имени. Параметры между границами обычно допускают оба способа.",
+    "follow_up_question": "Что может сломаться, если сделать существующий параметр только именованным?",
+    "follow_up_answer": "Клиенты, которые передают его по позиции, получат TypeError до входа в тело. Проверь текущие вызовы или сохрани совместимую переходную сигнатуру.",
     "expected_answer": {
       "must_mention": [
-        "`/`",
-        "`*`",
-        "API design",
-        "readable signatures"
-      ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "только по позиции до /",
+        "только по имени после *"
       ],
       "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "Звёздочка влияет только на порядок параметров, а вызовы остаются теми же."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Positional-only and keyword-only parameters?"
+        "Что может сломаться, если сделать существующий параметр только именованным?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Positional-only and keyword-only parameters?"
+      "Что может сломаться, если сделать существующий параметр только именованным?"
     ],
     "tags": [
       "stage-03",
@@ -50,37 +37,28 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Positional-only and keyword-only parameters?",
+    "question": "Что может сломаться, если сделать существующий параметр только именованным?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "обратная совместимость",
-      "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+      "Клиенты, которые передают его по позиции, получат TypeError до входа в тело. Проверь текущие вызовы или сохрани совместимую переходную сигнатуру."
     ],
-    "short_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "junior_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Что такое Positional-only and keyword-only parameters и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Positional-only and keyword-only parameters — тема, в которой я сначала фиксирую ``/``, затем объясняю ``*`` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Клиенты, которые передают его по позиции, получат TypeError до входа в тело. Проверь текущие вызовы или сохрани совместимую переходную сигнатуру.",
+    "junior_answer": "Клиенты, которые передают его по позиции, получат TypeError до входа в тело. Проверь текущие вызовы или сохрани совместимую переходную сигнатуру.",
+    "follow_up_question": "Что означают / и * в сигнатуре функции?",
+    "follow_up_answer": "До / параметры передаются только по позиции. После отдельной * они передаются только по имени. Параметры между границами обычно допускают оба способа.",
     "expected_answer": {
       "must_mention": [
-        "обратная совместимость"
+        "Клиенты, которые передают его по позиции, получат TypeError до входа в тело. Проверь текущие вызовы или сохрани совместимую переходную сигнатуру."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
+      "common_wrong_answers": [],
       "follow_up_questions": [
-        "Что такое Positional-only and keyword-only parameters и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что означают / и * в сигнатуре функции?"
       ]
     },
     "follow_ups": [
-      "Что такое Positional-only and keyword-only parameters и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что означают / и * в сигнатуре функции?"
     ],
     "tags": [
       "stage-03",

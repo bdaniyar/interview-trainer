@@ -16,7 +16,7 @@
     "idempotency",
     "locking."
   ],
-  "description": "В system design outbox закрывает разрыв между локальным COMMIT business data и намерением сообщить об этом другому сервису. Он не объединяет две service DB в одну transaction.",
+  "description": "Двойная запись, окна доставки, дедупликация по ID и контенту, восстановление после timeout.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Outbox design и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Корректность уведомления определяется тем, что осталось в двух хранилищах, а не одним HTTP-ответом.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.9.file-upload-design"
@@ -44,7 +44,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

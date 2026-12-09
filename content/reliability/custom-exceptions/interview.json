@@ -1,43 +1,37 @@
 [
   {
-    "question": "Что такое Custom exceptions и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Зачем вводить BookingConflict, если есть обычный Exception?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "hierarchy",
-      "useful context",
-      "mapping to HTTP errors",
-      "не использовать исключения для обычного управления потоком"
+      "Понятно доменное нарушение.",
+      "Ветка вызвана по типу ошибки."
     ],
-    "short_answer": "Custom exceptions: Это протокол управления потоком: consumer и объект договариваются о шагах, завершении и обработке ошибок.",
-    "junior_answer": "Custom exceptions — тема, в которой я сначала фиксирую `hierarchy`, затем объясняю `useful context` на коротком примере. Ключевой механизм: Определи инициатора шага, сохраняемое state, сигнал нормального завершения и cleanup при exception. Главная практическая ошибка — Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Custom exceptions?",
-    "follow_up_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
+    "short_answer": "Тип выражает нарушение конкретного правила и помогает выбрать обработчик.",
+    "junior_answer": "При занятом слоте сервис поднимает BookingConflict. Обработчик API ловит этот тип и возвращает 409. room_id остаётся отдельным полем для нужного контекста.",
+    "follow_up_question": "Где решить, что BookingConflict станет 409?",
+    "follow_up_answer": "Доменный сервис знает о занятом слоте. Контроллер знает HTTP-контракт и преобразует доменный тип в 409. Тест проверяет статус и наблюдаемое состояние.",
     "expected_answer": {
       "must_mention": [
-        "hierarchy",
-        "useful context",
-        "mapping to HTTP errors",
-        "не использовать исключения для обычного управления потоком"
+        "Понятно доменное нарушение.",
+        "Ветка вызвана по типу ошибки."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Сравнить с ошибкой хранения и пустым результатом."
       ],
       "common_wrong_answers": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-        "Ответ без механизма, примера и ограничения"
+        "Искать слово conflict в любых строках исключений."
       ],
       "red_flags": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "Искать слово conflict в любых строках исключений."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Custom exceptions?"
+        "Где решить, что BookingConflict станет 409?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Custom exceptions?"
+      "Где решить, что BookingConflict станет 409?"
     ],
     "tags": [
       "stage-04",
@@ -50,37 +44,38 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Custom exceptions?",
+    "question": "Где решить, что BookingConflict станет 409?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Custom exceptions с коротким рабочим примером",
-      "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+      "Доменный тип не зависит от HTTP.",
+      "Транспорт задаёт статус и сообщение."
     ],
-    "short_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "junior_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "follow_up_question": "Что такое Custom exceptions и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Custom exceptions — тема, в которой я сначала фиксирую `hierarchy`, затем объясняю `useful context` на коротком примере. Ключевой механизм: Определи инициатора шага, сохраняемое state, сигнал нормального завершения и cleanup при exception. Главная практическая ошибка — Забыть состояние protocol, сигнал завершения или cleanup при exception.",
+    "short_answer": "На границе, которая формирует HTTP-ответ.",
+    "junior_answer": "Доменный сервис знает о занятом слоте. Контроллер знает HTTP-контракт и преобразует доменный тип в 409. Тест проверяет статус и наблюдаемое состояние.",
+    "follow_up_question": "Зачем вводить BookingConflict, если есть обычный Exception?",
+    "follow_up_answer": "При занятом слоте сервис поднимает BookingConflict. Обработчик API ловит этот тип и возвращает 409. room_id остаётся отдельным полем для нужного контекста.",
     "expected_answer": {
       "must_mention": [
-        "связать Custom exceptions с коротким рабочим примером"
+        "Доменный тип не зависит от HTTP.",
+        "Транспорт задаёт статус и сообщение."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Не включать в ответ внутренние детали инфраструктуры."
       ],
       "common_wrong_answers": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "Доменная функция всегда обязана возвращать HTTP response."
       ],
       "red_flags": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "Доменная функция всегда обязана возвращать HTTP response."
       ],
       "follow_up_questions": [
-        "Что такое Custom exceptions и какой механизм здесь важно понимать Junior-разработчику?"
+        "Зачем вводить BookingConflict, если есть обычный Exception?"
       ]
     },
     "follow_ups": [
-      "Что такое Custom exceptions и какой механизм здесь важно понимать Junior-разработчику?"
+      "Зачем вводить BookingConflict, если есть обычный Exception?"
     ],
     "tags": [
       "stage-04",

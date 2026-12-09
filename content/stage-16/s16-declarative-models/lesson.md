@@ -1,159 +1,122 @@
 # Declarative models
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: very_high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+В сервисе заявки хранятся в таблице. Нужно читать id и тему как поля Python-объекта, сохранив первичный ключ и ограничения в схеме базы.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Declarative models**, а не только запомнить термин;
-- прочитать и изменить короткий пример для ``Mapped``;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Как класс SQLAlchemy сопоставляется с таблицей?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Декларативные ORM-модели сопоставляют Python classes и attributes с таблицами и columns через `Mapped` и `mapped_column` в SQLAlchemy 2.x.
+Декларативное сопоставление связывает класс с таблицей, а атрибуты экземпляра — со значениями конкретной строки. Общий класс на основе `DeclarativeBase` собирает описания таблиц в `Base.metadata`.
 
 ### Как работает
 
-Class metadata формирует описание schema для ORM statements и migration tooling; instances представляют rows в состоянии Session.
-
+`Mapped[T]` сообщает тип атрибута ORM. `mapped_column(...)` задаёт параметры SQL-столбца: длину, первичный ключ, уникальность и другие свойства. `__tablename__` задаёт имя таблицы. При `unique=True, index=True` SQLAlchemy объявляет уникальный индекс.
 
 ### Важный нюанс / ограничение
 
-Изменение model code не мигрирует существующую production database: schema transition выполняет Alembic revision.
+`default=True` применяется SQLAlchemy при INSERT без значения. Он отличается от `server_default`, который действует в самой БД, и не обязательно виден у нового объекта до отправки INSERT. Изменение класса само не обновляет существующую рабочую схему. Для этого применяют проверенную миграцию.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Класс описывает таблицу, экземпляр представляет одну строку, metadata описывает всю схему моделей.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- `Mapped`
-- `mapped_column`
-- types
-- primary keys
+DeclarativeBase собирает metadata, а Mapped и mapped_column описывают типы и свойства столбцов.
 
 ### Полезно
 
-- constraints
-
-### Можно не учить глубоко
-
-- внутренние детали реализации за пределами обычных Junior дополнительный вопрос
+Версионируемая миграция. Объявление модели задаёт нужное состояние для новой версии кода.
 
 ## Примеры кода
 
-### Declarative models: отдельный пример
-
 ```python
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy import String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 class Base(DeclarativeBase):
     pass
 
-# Создай User.
+class Ticket(Base):
+    __tablename__ = "tickets"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    subject: Mapped[str] = mapped_column(String(80))
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session:
+    ticket = Ticket(subject="Сброс пароля")
+    session.add(ticket)
+    session.flush()
+    print(ticket.id, ticket.subject)
 ```
 
-Это публичный starter contract практики «Declarative User model». Реализация и hidden assertions в lesson Markdown не раскрываются.
+Получаем `1 Сброс пароля`. Присваивание создаёт объект, `add` передаёт его сессии, а `flush` выполняет INSERT и даёт id. Локальное `create_all` здесь только создаёт пустую учебную БД.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-`create_all` как стратегия миграций рабочего окружения не даёт versioned и reviewable истории schema.
+Считать объявление `unique=True` изменением уже развёрнутой таблицы. Схему в базе следует проверять отдельно.
 
 ## Практика
 
-**A · Предсказание результата.** Измени один input в примере ``Mapped`` и предскажи результат до запуска.
+Для `Ticket.subject` приложение должно хранить обязательную строку, а для `closed_at` — дату или неизвестность. Какие типы и ограничения ожидаешь увидеть у каждого атрибута?
 
-**B · Найди ошибку.** Найди код, нарушающий ``mapped_column``, и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**D · Небольшая задача.** Реализуй минимальную функцию или query, демонстрирующие ``Mapped``, и добавь один граничный случай test.
+Укажи тип поля в Python и сопоставь допустимый `None` со свойством `nullable` в таблице.
 
-**E · Ответ на собеседовании.** Объясни Declarative models за 45–60 секунд и назови одно ограничение.
+</details>
+
+<details>
+<summary>Сверить результат</summary>
+
+Тема остаётся `Mapped[str]` с обязательным значением. Для допускающего отсутствие даты поля подойдёт `Mapped[datetime | None]`. Явное ограничение БД можно прописать в `mapped_column`; действующую таблицу меняют миграцией.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Declarative models и как это работает?
-
-### Дополнительный вопрос
-
-Какая типичная ошибка связана с Declarative models?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Как класс SQLAlchemy сопоставляется с таблицей?
+2. Что обновляет существующую схему БД?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Декларативные ORM-модели сопоставляют Python classes и attributes с таблицами и columns через `Mapped` и `mapped_column` в SQLAlchemy 2.x.
+**Как класс SQLAlchemy сопоставляется с таблицей?**
 
-### Нормальный ответ уровня Junior
+DeclarativeBase собирает metadata, а Mapped и mapped_column описывают типы и свойства столбцов.
 
-> Декларативные ORM-модели сопоставляют Python classes и attributes с таблицами и columns через `Mapped` и `mapped_column` в SQLAlchemy 2.x. Class metadata формирует описание schema для ORM statements и migration tooling; instances представляют rows в состоянии Session. Важное ограничение: Изменение model code не мигрирует существующую production database: schema transition выполняет Alembic revision.
+**Что обновляет существующую схему БД?**
 
-### Углубление / дополнительный вопрос
+Версионируемая миграция. Объявление модели задаёт нужное состояние для новой версии кода.
 
-**Какая типичная ошибка связана с Declarative models?**
-
-`create_all` как стратегия миграций рабочего окружения не даёт versioned и reviewable истории schema.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- `Mapped`
-- `mapped_column`
-- types
-- primary keys
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- `create_all` как стратегия миграций рабочего окружения не даёт versioned и reviewable истории schema.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какая типичная ошибка связана с Declarative models?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-### Declarative User model
+В `main.py` определи `User` через существующие `DeclarativeBase`, `Mapped` и `mapped_column`. Имя таблицы `users`, поля `id` — целый первичный ключ, `email` — строка длиной до 320 с `unique=True` и `index=True`, `active` — булево поле с Python-default `True`. Например, добавь `User(email="a@example.com")` в пустую SQLite и выполни flush. После INSERT объект имеет id и `active=True`.
 
-SQLAlchemy 2.x User(id,email,active): email unique+index, active default True; Mapped/mapped_column.
-
-Работай в main.py. Не меняй публичные имена и сигнатуры: скрытые тесты импортируют их напрямую. Проверь основной сценарий, граничные значения, повторные вызовы и распространение ошибок.
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Декларативные ORM-модели сопоставляют Python classes и attributes с таблицами и columns через `Mapped` и `mapped_column` в SQLAlchemy 2.x.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** `create_all` как стратегия миграций рабочего окружения не даёт versioned и reviewable истории schema.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Класс описывает таблицу, экземпляр представляет одну строку, metadata описывает всю схему моделей.
+- Сравни `default` приложения и `server_default` БД.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Declarative Table Configuration](https://docs.sqlalchemy.org/en/20/orm/declarative_tables.html)

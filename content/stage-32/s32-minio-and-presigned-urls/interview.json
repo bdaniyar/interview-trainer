@@ -1,45 +1,44 @@
 [
   {
-    "question": "Что такое MinIO and presigned URLs и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как MinIO и presigned URL распределяют работу с загрузкой файла?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "S3-compatible object storage",
-      "short-lived direct upload",
-      "metadata/key in PostgreSQL",
-      "authorization"
+      "Ограниченный пресайн",
+      "Сервер хранит владельца и ключ",
+      "Finalize перед видимостью результата"
     ],
-    "short_answer": "MinIO and presigned URLs: это отдельный технический контракт",
-    "junior_answer": "MinIO and presigned URLs — тема, в которой я сначала фиксирую `S3-compatible object storage`, затем объясняю `short-lived direct upload` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме MinIO and presigned URLs?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Backend выдаёт ограниченное разрешение, клиент загружает байты напрямую, backend подтверждает объект.",
+    "junior_answer": "Сервер связывает владельца с уникальным staging key и сроком. Подписывает PUT с выбранными параметрами. Клиент отправляет файл прямо в MinIO. Backend после проверки размера, версии и политики содержимого публикует метаданные готовности.",
+    "follow_up_question": "Что проверено, если SDK успешно вернул presigned URL?",
+    "follow_up_answer": "Могу проверить заданные путь, срок и подписанные заголовки. Для результата PUT, страничной политики, CORS и finalize нужен тестовый MinIO. Из формирования подписи не следует наличие bucket или права записи.",
     "expected_answer": {
       "must_mention": [
-        "S3-compatible object storage",
-        "short-lived direct upload",
-        "metadata/key in PostgreSQL",
-        "authorization"
+        "Ограниченный пресайн",
+        "Сервер хранит владельца и ключ",
+        "Finalize перед видимостью результата"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Идемпотентный повтор и очистка"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Presigned URL автоматически делает файл готовым"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме MinIO and presigned URLs?"
+        "Что проверено, если SDK успешно вернул presigned URL?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Принять клиентский arbitrary storage key при finalize"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Допустимо разобрать S3-совместимый другой провайдер с теми же границами."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме MinIO and presigned URLs?"
+      "Что проверено, если SDK успешно вернул presigned URL?"
     ],
     "tags": [
       "stage-32",
@@ -53,40 +52,43 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме MinIO and presigned URLs?",
+    "question": "Что проверено, если SDK успешно вернул presigned URL?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "finalize validation",
-      "no raw binary in relational row",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Локальное формирование подписи",
+      "Отдельный тест с MinIO"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое MinIO and presigned URLs и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "MinIO and presigned URLs — тема, в которой я сначала фиксирую `S3-compatible object storage`, затем объясняю `short-lived direct upload` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Подтверждено локальное формирование URL, но не работа загрузки.",
+    "junior_answer": "Могу проверить заданные путь, срок и подписанные заголовки. Для результата PUT, страничной политики, CORS и finalize нужен тестовый MinIO. Из формирования подписи не следует наличие bucket или права записи.",
+    "follow_up_question": "Как MinIO и presigned URL распределяют работу с загрузкой файла?",
+    "follow_up_answer": "Сервер связывает владельца с уникальным staging key и сроком. Подписывает PUT с выбранными параметрами. Клиент отправляет файл прямо в MinIO. Backend после проверки размера, версии и политики содержимого публикует метаданные готовности.",
     "expected_answer": {
       "must_mention": [
-        "finalize validation",
-        "no raw binary in relational row"
+        "Локальное формирование подписи",
+        "Отдельный тест с MinIO"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Не выводить выданный URL или credentials"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Сформированная ссылка доказывает успешный PUT с любым входом"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое MinIO and presigned URLs и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как MinIO и presigned URL распределяют работу с загрузкой файла?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Записать целиком временную ссылку в журнал"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Чётко отделяет два набора наблюдений."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое MinIO and presigned URLs и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как MinIO и presigned URL распределяют работу с загрузкой файла?"
     ],
     "tags": [
       "stage-32",

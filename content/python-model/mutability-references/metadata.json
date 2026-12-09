@@ -17,7 +17,7 @@
     "tuple с mutable element",
     "effect on function arguments."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Предскажи, что изменится в общем списке, и реализуй добавление с сохранением его идентичности.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",

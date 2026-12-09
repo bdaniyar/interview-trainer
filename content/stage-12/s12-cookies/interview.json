@@ -1,45 +1,42 @@
 [
   {
-    "question": "Что такое Cookies и как это работает?",
+    "question": "Как сеансовая cookie возвращается в последующий запрос?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "request/response headers",
-      "domain/path",
-      "expiration",
-      "HttpOnly"
+      "`Set-Cookie` и `Cookie`",
+      "область и правила отправки",
+      "разные роли `HttpOnly`, `Secure`, `SameSite`"
     ],
-    "short_answer": "Cookie — пара name/value, которую response устанавливает header-ом, а browser автоматически возвращает с учётом domain, path, срока и security attributes.",
-    "junior_answer": "Cookie — пара name/value, которую response устанавливает header-ом, а browser автоматически возвращает с учётом domain, path, срока и security attributes. HttpOnly запрещает чтение из JavaScript, Secure ограничивает передачу HTTPS, SameSite ограничивает cross-site отправку; ни один атрибут не заменяет на стороне сервера authorization. Важное ограничение: Cookie аутентификацию требует защиты от CSRF, потому что browser прикрепляет cookies автоматически.",
-    "follow_up_question": "Какая типичная ошибка связана с Cookies?",
-    "follow_up_answer": "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки.",
+    "short_answer": "Браузер получает её из Set-Cookie, проверяет область и контекст, затем может отправить пару имя–значение в Cookie.",
+    "junior_answer": "Браузер получает её из Set-Cookie, проверяет область и контекст, затем может отправить пару имя–значение в Cookie.",
+    "follow_up_question": "Мешает ли `HttpOnly` браузеру отправлять cookie?",
+    "follow_up_answer": "Нет. Оно ограничивает доступ из JavaScript. Браузер продолжает применять правила HTTP-отправки.",
     "expected_answer": {
       "must_mention": [
-        "request/response headers",
-        "domain/path",
-        "expiration",
-        "HttpOnly"
+        "`Set-Cookie` и `Cookie`",
+        "область и правила отправки",
+        "разные роли `HttpOnly`, `Secure`, `SameSite`"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "В разрешённом запросе ищи имя и значение в `Cookie`."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "«`HttpOnly` запрещает браузеру добавлять cookie в запрос»."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Cookies?"
+        "Мешает ли `HttpOnly` браузеру отправлять cookie?"
       ],
       "coding_mistakes": [
-        "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки."
+        "Код ожидает прочитать `HttpOnly` cookie через `document.cookie`. Для такой сессии браузер сам отправляет подходящую cookie в запрос."
       ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Cookies?"
+      "Мешает ли `HttpOnly` браузеру отправлять cookie?"
     ],
     "tags": [
       "stage-12",
@@ -52,40 +49,37 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Cookies?",
+    "question": "Мешает ли `HttpOnly` браузеру отправлять cookie?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "Secure",
-      "SameSite",
-      "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки."
+      "Нет. Оно ограничивает доступ из JavaScript. Браузер продолжает применять правила HTTP-отправки."
     ],
-    "short_answer": "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки.",
-    "junior_answer": "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки.",
-    "follow_up_question": "Что такое Cookies и как это работает?",
-    "follow_up_answer": "Cookie — пара name/value, которую response устанавливает header-ом, а browser автоматически возвращает с учётом domain, path, срока и security attributes. HttpOnly запрещает чтение из JavaScript, Secure ограничивает передачу HTTPS, SameSite ограничивает cross-site отправку; ни один атрибут не заменяет на стороне сервера authorization. Важное ограничение: Cookie аутентификацию требует защиты от CSRF, потому что browser прикрепляет cookies автоматически.",
+    "short_answer": "Нет. Оно ограничивает доступ из JavaScript. Браузер продолжает применять правила HTTP-отправки.",
+    "junior_answer": "Нет. Оно ограничивает доступ из JavaScript. Браузер продолжает применять правила HTTP-отправки.",
+    "follow_up_question": "Как сеансовая cookie возвращается в последующий запрос?",
+    "follow_up_answer": "Браузер получает её из Set-Cookie, проверяет область и контекст, затем может отправить пару имя–значение в Cookie.",
     "expected_answer": {
       "must_mention": [
-        "Secure",
-        "SameSite"
+        "Нет. Оно ограничивает доступ из JavaScript. Браузер продолжает применять правила HTTP-отправки."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "`HttpOnly` ограничивает доступ через скриптовый API браузера. `Secure` ограничивает отправку защищённым транспортом. `SameSite` влияет на отправку в контексте другого сайта. Эти атрибуты дополняют проверку полномочий на сервере."
       ],
       "common_wrong_answers": [],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Cookies и как это работает?"
+        "Как сеансовая cookie возвращается в последующий запрос?"
       ],
       "coding_mistakes": [
-        "Session cookie без HttpOnly, Secure и подходящего SameSite неоправданно расширяет поверхность атаки."
+        "Код ожидает прочитать `HttpOnly` cookie через `document.cookie`. Для такой сессии браузер сам отправляет подходящую cookie в запрос."
       ],
       "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Cookies и как это работает?"
+      "Как сеансовая cookie возвращается в последующий запрос?"
     ],
     "tags": [
       "stage-12",

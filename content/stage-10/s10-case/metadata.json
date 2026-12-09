@@ -13,7 +13,7 @@
     "conditional projection",
     "grouped reporting."
   ],
-  "description": "CASE вычисляет значение по условиям прямо в SQL.",
+  "description": "Преврати статус в метку через CASE и проверь запасное значение.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CASE и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Условное выражение помогает API вернуть метку или значение для каждой строки.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.18.recursive-cte"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

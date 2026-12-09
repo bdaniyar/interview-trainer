@@ -1,101 +1,123 @@
 # Dependency injection
 
-## Суть
-
-Dependency Injection передаёт зависимость компоненту снаружи. BookingService получает способ записать событие, поэтому сам не решает, использовать локальный notification module или durable outbox.
-
 ## Учебные цели
 
-Передать BookingService зависимость через constructor и собрать две реализации в composition root. Сравнить реальное поведение local adapter и outbox adapter, сохранив общий узкий контракт.
-
-## Зачем это нужно backend-разработчику
-
-В composition root передайте adapter, который намеренно бросает RuntimeError после record. Проверьте rollback. Затем верните LocalNotificationAdapter/OutboxAdapter и сравните expected consistency в `scripts/test_architecture_lab.sh -k rollback`.
+Передай зависимость через конструктор и покажи, как сборка приложения выбирает реализацию без правок бизнес-операции.
 
 ## Теория
 
 ### Что это
 
-Dependency Injection передаёт зависимость компоненту снаружи. BookingService получает способ записать событие, поэтому сам не решает, использовать локальный notification module или durable outbox.
+Внедрение зависимости (dependency injection) означает, что компонент получает нужного сотрудника снаружи. BookingService принимает способ записать событие и не выбирает его внутри сценария.
 
 ### Как работает
 
-Конструктор принимает BookingEvents Protocol. Composition root в api.py создаёт LocalNotificationAdapter для MODE=monolith, иначе OutboxAdapter. Код use case вызывает record через один контракт. Для такого решения не нужен отдельный DI framework или глобальный container.
+Конструктор принимает узкий BookingEvents Protocol. В месте создания приложения (composition root) API выбирает LocalNotificationAdapter для монолита или OutboxAdapter для раздельной доставки. Бизнес-сценарий вызывает record одинаково, но эффекты двух реализаций отличаются по времени.
 
-FastAPI Depends может создавать request dependencies, но не определяет автоматически правильную transaction boundary и lifetime DB session. Заводите ресурсы на понятное время, освобождайте их и не передавайте закрытую session в background callback.
-
-Service Locator скрывает обращения к глобальному реестру внутри функции; constructor injection делает требования видимыми в signature. Fake adapter полезен для маленького unit test, но корректность SQL locks/rollback доказывают отдельные real DB tests.
+FastAPI Depends может создавать ресурсы запроса. Внедрение как принцип работает и без фреймворка. Явный аргумент помогает тесту дать подмену и проверить вызов. Реальное управление транзакцией и временем жизни подключения остаётся частью приложения.
 
 ### Важный нюанс / ограничение
 
-DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом.
+Подходящий тип интерфейса не гарантирует одинаковую атомарность реализаций. Подмена в памяти подтверждает видимость зависимости, а поведение БД и внешнего вызова нужно проверить настоящим тестом.
 
 ## Модель понимания
 
-Проследите один booking от HTTP до durable state. Подпишите владельца данных и каждый COMMIT. На сетевой границе отдельно отметьте timeout, возможный повтор и наблюдаемое состояние receiver.
+Найди два места: где зависимость передаётся и где вызывается. По конструктору виден контракт, по сборке — выбранная реализация.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-DI — способ передачи зависимости, а не обязательный framework. Protocol описывает нужную операцию; composition root выбирает concrete implementation. Lifetime подключения и транзакции должен соответствовать одной операции, а не случайному глобальному singleton.
+- Зависимость может передаваться обычным аргументом.
+- Composition root решает, какие реализации соединить.
+- Имя метода и его эффекты — разные части контракта.
 
 ## Примеры кода
 
-Из корня репозитория запустите конкретный исполняемый пример на настоящих PostgreSQL и HTTP:
+Минимальная демонстрация передачи функции. Выполни обычным Python.
 
-```sh
-scripts/test_architecture_lab.sh -k 'rollback or two_requests'
+```python
+class BookingFlow:
+    def __init__(self, record_event):
+        self.record_event = record_event
+
+    def placed(self, booking_id):
+        self.record_event({"booking_id": booking_id})
+
+recorded = []
+flow = BookingFlow(recorded.append)
+flow.placed("booking-7")
+assert recorded == [{"booking_id": "booking-7"}]
 ```
 
-Полный workflow, endpoints и сравнение двух вариантов описаны в `projects/architecture_lab/README.md`. Test project использует собственный tmpfs и не читает SQLite Pythoria. Ожидаемые состояния заданы ниже и в соответствующем pytest; число реально запущенных tests отображается в выводе.
+При вызове flow не знает, что аргумент — метод списка. В проекте аналогичная зависимость записывает локальный эффект или intent в БД.
 
 ## Типичные ошибки
 
-Создать dependency внутри service — скрыть выбор реализации. Передавать целый service locator — сделать зависимости неявными. Подменить repository mock и считать доказанным PostgreSQL locking — проверить только взаимодействие объектов. Сохранить connection между запросами — смешать lifetime и ownership ресурса.
+- Скрывать выбор зависимости в функции с глобальным реестром.
+- Использовать один ресурс между запросами без управления его сроком жизни.
 
 ## Практика
 
-В composition root передайте adapter, который намеренно бросает RuntimeError после record. Проверьте rollback. Затем верните LocalNotificationAdapter/OutboxAdapter и сравните expected consistency в `scripts/test_architecture_lab.sh -k rollback`.
+В composition root заменили `LocalNotificationAdapter` на `OutboxAdapter`. Сигнатура `record` прежняя. Для брони `booking-7` какой результат должен увидеть клиент до запуска relay?
+
+<details>
+<summary>Подсказка 1</summary>
+
+Отметь, какой вызов виден для BookingService и кто строит объект.
+
+</details>
+
+<details>
+<summary>Подсказка 2</summary>
+
+Сравни, какие строки уже находятся в базе к моменту ответа при каждой реализации.
+
+</details>
+
+<details>
+<summary>Сверить ход решения</summary>
+
+В локальном варианте уведомление входит в тот же COMMIT. Новый адаптер сохраняет intent, а уведомление появится позже, поэтому тест должен проверить состояние до и после доставки.
+
+</details>
 
 ## Вопросы с собеседований
 
-1. Нужен ли container для Dependency Injection?
-2. Какой предел гарантии важно назвать в этой теме?
+1. Нужен ли для DI специальный контейнер?
+2. Почему подмена record в памяти не проверяет rollback?
 
 ## Хорошие ответы
 
 <details>
-<summary>Раскрыть ответы</summary>
+<summary>Сверить ответы</summary>
 
-Нет. Передача зависимости в конструктор уже является DI. Container лишь автоматизирует сборку и lifetime, которые всё равно нужно определить.
-
-DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом.
+1. Нет. Явная передача зависимости через конструктор уже реализует принцип. Фреймворк может автоматизировать сборку и освобождение ресурсов, если это полезно.
+2. Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL. Для атомарности нужен сценарий с обеими записями и управляемой ошибкой.
 
 </details>
 
 ## Критерии хорошего ответа
 
 <details>
-<summary>Раскрыть критерии</summary>
+<summary>Открыть критерии</summary>
 
-Назовите владельца данных, transaction boundary, поведение при partial failure и способ восстановления. Покажите конкретное доказательство в project test. Отличайте локальную атомарность, durable intent, доставку и внешний эффект.
+- Нет. Явная передача зависимости через конструктор уже реализует принцип. Не допускай ошибку: Скрывать обязательную зависимость за глобальным словарём.
+- Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL. Не допускай ошибку: Считать число вызовов доказательством изменения данных после COMMIT.
 
 </details>
 
 ## Задача
 
-В composition root передайте adapter, который намеренно бросает RuntimeError после record. Проверьте rollback. Затем верните LocalNotificationAdapter/OutboxAdapter и сравните expected consistency в `scripts/test_architecture_lab.sh -k rollback`.
-
-Сохраните working code своей копии и объяснение двух transaction boundaries. Соответствующий test должен проходить на корректном варианте и обнаруживать намеренно внесённую ошибку. Это локальный project exercise; обычный Python Runner не получает Docker/сеть, а текстовый ответ автоматически не оценивается.
+В учебном примере передай функцию, которая сохраняет только booking_id. Сравни наблюдаемые результаты, затем найди аналогичную точку сборки в `architecture/api.py`.
 
 ## Шпаргалка
 
-Компонент получает то, что ему нужно; composition root решает, какую реализацию дать. Сигнатура задаёт форму вызова, документация и integration tests — его эффекты, ошибки и transaction boundary.
+Конструктор сообщает нужные зависимости; composition root строит их. Тесты проверяют фактический эффект каждой реализации.
+
+Дальше — «Repository pattern». Репозиторий оформляет операции общего хранилища, сохраняя видимость границ.
 
 ## Источники
 
-- [Fowler 2004: Dependency Injection](https://martinfowler.com/articles/injection.html).
-- [FastAPI: dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/).
-
-Секции первоисточников сверены 2026-11-16. Практика: PostgreSQL 17.11, SQLAlchemy 2.0.43, FastAPI 0.116.1; точные pins и ограничения находятся в project README. Название architecture pattern не выдаётся за измерение performance или production readiness.
+- [Martin Fowler, Dependency Injection](https://martinfowler.com/articles/injection.html)
+- [FastAPI, зависимости](https://fastapi.tiangolo.com/tutorial/dependencies/)

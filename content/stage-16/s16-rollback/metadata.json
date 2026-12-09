@@ -14,7 +14,7 @@
     "rollback before reuse",
     "exception boundary."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Создание повторного email нарушило ограничение уникальности. Обработчик перехватил ошибку, а следующий запрос через ту же сессию тоже завершился ошибкой. Восстановим правильный порядок.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -51,5 +51,8 @@
     "sqlalchemy-2",
     "rollback"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

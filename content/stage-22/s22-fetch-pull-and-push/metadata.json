@@ -13,7 +13,7 @@
     "pull as fetch + integration",
     "upstream branch."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Раздели получение чужой истории, её интеграцию в локальную ветку и публикацию своей ветки.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить fetch, pull and push и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Удалённый репозиторий хранит общие ссылки. Локальный Git знает последний полученный снимок удалённой ветки, например origin/main. Это локальная ссылка, которая обновляется после обмена с origin.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.3.branch-and-switch"
@@ -42,5 +42,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

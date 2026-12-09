@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое OpenAPI and Swagger и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как FastAPI получает OpenAPI и что показывает Swagger UI?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "generation from hints/models",
-      "examples",
-      "operation IDs",
-      "contract value"
+      "маршруты и модели дают схему",
+      "/openapi.json",
+      "Swagger UI визуализирует"
     ],
-    "short_answer": "OpenAPI and Swagger: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.",
-    "junior_answer": "OpenAPI and Swagger — тема, в которой я сначала фиксирую `generation from hints/models`, затем объясняю `examples` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?",
-    "follow_up_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "FastAPI формирует документ из маршрутов и типов, Swagger UI его показывает.",
+    "junior_answer": "Маршрут объявляет типы, статусы и описание. Клиент читает контракт в OpenAPI и может сгенерировать код. Реальные ответы проверяются отдельно.",
+    "follow_up_question": "Зачем следить за стабильностью operationId?",
+    "follow_up_answer": "Генераторы часто используют `operationId` для имени функции и могут поменять интерфейс при его смене.",
     "expected_answer": {
       "must_mention": [
-        "generation from hints/models",
-        "examples",
-        "operation IDs",
-        "contract value"
+        "маршруты и модели дают схему",
+        "/openapi.json",
+        "Swagger UI визуализирует"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "В схеме начни с `paths`, выбери путь и HTTP-метод. Модель данных открой в `components.schemas`."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Swagger UI выполняет бизнес-валидацию».",
+        "«Пример в схеме автоматически становится новым ответом маршрута»."
+      ],
+      "red_flags": [
+        "«Swagger UI выполняет бизнес-валидацию»."
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?"
+        "Зачем следить за стабильностью operationId?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?"
+      "Зачем следить за стабильностью operationId?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?",
+    "question": "Зачем следить за стабильностью operationId?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать OpenAPI and Swagger с коротким рабочим примером",
-      "Открыть глобальный request resource или спрятать domain logic в framework hook."
+      "клиентские генераторы",
+      "стабильные имена операций"
     ],
-    "short_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "junior_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Что такое OpenAPI and Swagger и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "OpenAPI and Swagger — тема, в которой я сначала фиксирую `generation from hints/models`, затем объясняю `examples` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "Генераторы часто используют `operationId` для имени функции и могут поменять интерфейс при его смене.",
+    "junior_answer": "Генераторы часто используют `operationId` для имени функции и могут поменять интерфейс при его смене.",
+    "follow_up_question": "Как FastAPI получает OpenAPI и что показывает Swagger UI?",
+    "follow_up_answer": "Маршрут объявляет типы, статусы и описание. Клиент читает контракт в OpenAPI и может сгенерировать код. Реальные ответы проверяются отдельно.",
     "expected_answer": {
       "must_mention": [
-        "связать OpenAPI and Swagger с коротким рабочим примером"
+        "клиентские генераторы",
+        "стабильные имена операций"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "В схеме начни с `paths`, выбери путь и HTTP-метод. Модель данных открой в `components.schemas`."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Пример в схеме автоматически становится новым ответом маршрута».",
+        "«Swagger UI выполняет бизнес-валидацию»."
+      ],
+      "red_flags": [
+        "«Пример в схеме автоматически становится новым ответом маршрута»."
+      ],
       "follow_up_questions": [
-        "Что такое OpenAPI and Swagger и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как FastAPI получает OpenAPI и что показывает Swagger UI?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое OpenAPI and Swagger и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как FastAPI получает OpenAPI и что показывает Swagger UI?"
     ],
     "tags": [
       "stage-14",

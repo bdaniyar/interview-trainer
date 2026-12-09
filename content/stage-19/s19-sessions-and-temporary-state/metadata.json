@@ -14,7 +14,7 @@
     "TTL",
     "durable requirements."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Определи срок, владельца и восстановление для трёх временных данных: сессии, запроса сброса пароля и счётчика запросов.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Sessions and temporary state и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Временное состояние полезно до установленного срока. Redis подходит таким записям, когда приложение умеет обработать их исчезновение, потерю сервера и своевременное удаление.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.19.5.cache-invalidation"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

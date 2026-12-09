@@ -13,7 +13,7 @@
     "ties",
     "top-N per group."
   ],
-  "description": "Номер строки, место в рейтинге и номер группы одинаковых результатов — разные понятия.",
+  "description": "Сравни нумерацию и ранжирование на равных ценах.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `ROW_NUMBER`, `RANK`, `DENSE_RANK` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Неуникальный оконный порядок приводит к неоднозначной нумерации равных строк.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.21.window-functions"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

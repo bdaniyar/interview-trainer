@@ -16,7 +16,7 @@
     "FK",
     "business invariant in DB."
   ],
-  "description": "Ограничение — исполняемое правило целостности базы.",
+  "description": "Сопоставь правила целостности с кодами отказа PostgreSQL и наблюдением двух транзакций.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Constraints и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Ограничения применяются ко всем записям в базу и помогают сохранить инварианты при конкурентной работе.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.11.1.primary-and-foreign-keys"
@@ -46,5 +46,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

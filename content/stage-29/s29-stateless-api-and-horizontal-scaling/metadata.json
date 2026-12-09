@@ -14,7 +14,7 @@
     "shared DB/cache",
     "sticky sessions trade-off."
   ],
-  "description": "Stateless API не хранит единственную правду о пользователе или заказе в памяти конкретного процесса. Следующий запрос может попасть на другую replica и получить корректный ответ из устойчивого хранилища.",
+  "description": "Stateless API: две реплики, общее состояние PostgreSQL, идемпотентный повтор и бюджет соединений.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Stateless API and horizontal scaling и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Независимые процессы должны обслуживать один бизнес-контракт без зависимости от локальной памяти.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.1.basic-request-path"
@@ -42,7 +42,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

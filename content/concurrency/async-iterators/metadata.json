@@ -15,7 +15,7 @@
     "paginated I/O",
     "cleanup."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Прочитай поток по одному элементу и разберись, кто закроет его при раннем выходе.",
   "has_task": true,
   "has_solution": true,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Async iterators and generators и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Постраничный API позволяет обработать первую порцию данных до загрузки остальных.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.8.10.async-context-managers"
@@ -43,7 +43,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-08",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.8.11.async-iterators-and-generators.practice",
   "task_title": "AsyncRange",
@@ -54,6 +54,6 @@
   ],
   "task_estimated_minutes": 20,
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-11-08"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

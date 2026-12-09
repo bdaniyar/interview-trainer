@@ -3,163 +3,149 @@
 > [!IMPORTANT]
 > **P0 · вероятность на интервью: high · 12 минут.** Pydantic v2 — validation boundary основной FastAPI trajectory.
 
+PATCH профиля различает пропущенное поле и явное удаление имени. Проверь, какое представление передаёт эту разницу в сервис.
+
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Serialization and `model_dump`**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `JSON mode`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Различать Python-словарь, JSON-совместимый словарь и JSON-строку.
+- Выбирать ограничения выгрузки и имена полей.
 
 ## Теория
 
 ### Что это
 
-Это часть Pydantic v2 boundary между недоверенным input, validated model и serialized output.
+Сериализация превращает экземпляр модели в данные для границы API, журнала или очереди. Для этого служат `model_dump` и `model_dump_json`.
 
 ### Как работает
 
-Проверь четыре состояния: missing, явное значение null, invalid type/value и сериализованный результат.
-
-**JSON mode.** `JSON mode` влияет на Pydantic v2 validation/serialization и должен различать missing, явное значение null, некорректные входные данные и представление результата.
-
-**exclude unset.** `exclude unset` влияет на Pydantic v2 validation/serialization и должен различать missing, явное значение null, некорректные входные данные и представление результата.
-
-**aliases.** `aliases` влияет на Pydantic v2 validation/serialization и должен различать missing, явное значение null, некорректные входные данные и представление результата.
-
-**secret fields.** `secret fields` влияет на Pydantic v2 validation/serialization и должен различать missing, явное значение null, некорректные входные данные и представление результата.
-
-
-### Важный нюанс / ограничение
-
-Граница Junior: уверенно объясняй `JSON mode` и `exclude unset` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
+`model_dump()` сохраняет Python-представления типа `date`, а `model_dump(mode="json")` готовит JSON-совместимые значения. `model_dump_json()` возвращает строку. `by_alias=True` использует имена сериализации, а `exclude_unset=True` исключает неустановленные поля.
 
 ### Где используется в backend
 
-В backend эта тема важна в том месте, где применяется `JSON mode`; проверяй именно наблюдаемый contract, а не название инструмента.
+В PATCH явно переданный `None` может означать очистку поля. Выгрузка с `exclude_unset=True` оставляет его, а `exclude_none=True` удаляет. Секретные поля убираются публичной моделью или явным правилом исключения.
+
+### Важный нюанс / ограничение
+
+`exclude_defaults=True` сравнивает значения с умолчаниями, даже если значение явно передано. Он не заменяет `exclude_unset` в PATCH.
 
 ## Модель понимания
 
-Сначала приходит недоверенный input, затем core schema выполняет validation, после чего model_dump управляет serialization.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Сначала спроси, какие поля клиент передал, затем в каких типах и под какими именами их нужно отправить. Выбор полей и кодирование — отдельные решения.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- JSON mode
-- exclude unset
-- aliases
-- secret fields
-
-### Полезно
-
-- связать Serialization and `model_dump` с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- Python-объекты
+- JSON-совместимый словарь
+- JSON-строка
 
 ## Примеры кода
 
-### Serialization and `model_dump`: отдельный пример
+Сохрани пример в отдельном файле, например `demo.py`, и запусти `python demo.py` в окружении проекта с Python 3.12 и Pydantic 2.11.7.
 
 ```python
-def example_s15_serialization_and_model_dump() -> tuple[str, ...]:
-    # Serialization and `model_dump`: проверяем отдельный contract урока.
-    return ('JSON mode', 'exclude unset', 'aliases', 'secret fields',)
+from datetime import date
+from pydantic import BaseModel, Field
 
-assert example_s15_serialization_and_model_dump()
+class ProfilePatch(BaseModel):
+    display_name: str | None = Field(default=None, serialization_alias="displayName")
+    changed_on: date = date(2026, 1, 1)
+
+absent = ProfilePatch()
+explicit = ProfilePatch(display_name=None)
+print(absent.model_dump(exclude_unset=True))
+print(explicit.model_dump(mode="json", by_alias=True, exclude_unset=True))
+print(type(explicit.model_dump()["changed_on"]).__name__)
+print(type(explicit.model_dump(mode="json")["changed_on"]).__name__)
 ```
 
-Проверь missing, явное значение null, некорректные входные данные и serialized output Pydantic v2.
+Ожидаемый вывод:
+
+```text
+{}
+{'displayName': None}
+date
+str
+```
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Смешать missing и явное значение null либо считать coercion бизнес-валидацией.
+Заменить `exclude_unset=True` на `exclude_none=True` для PATCH. Тогда команда очистки имени может исчезнуть из данных для сервиса.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `JSON mode` до запуска.
+**A · Предсказание.** Появится ли `displayName` при `exclude_none=True`?
 
-**B · Найди ошибку.** Найди нарушение `exclude unset` и объясни конкретное последствие.
+**B · Найди ошибку.** Почему `model_dump(mode="json")` всё ещё даёт словарь?
 
-**E · Ответ на собеседовании.** Дай ответ про Serialization and `model_dump` за 60 секунд: определение, механизм, пример, ограничение.
+**D · Самостоятельная проверка.** Добавь явно переданный `changed_on`, равный умолчанию, и сравни `exclude_unset` с `exclude_defaults`.
 
 ## Вопросы с собеседований
 
 ### Основной вопрос
 
-Что такое Serialization and `model_dump` и какой механизм здесь важно понимать Junior-разработчику?
+Чем отличаются `model_dump()`, `model_dump(mode="json")` и `model_dump_json()`?
 
 ### Дополнительный вопрос
 
-Какое ограничение или типичная ошибка относится именно к теме Serialization and `model_dump`?
+Что выберешь для PATCH, который должен различать отсутствие и явный null?
 
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+Сначала ответь вслух или запиши ответ, затем сравни с примером.
 
 ## Хорошие ответы
 
 ### Короткий ответ
 
-Serialization and `model_dump`: Это часть Pydantic v2 boundary между недоверенным input, validated model и serialized output.
+Два режима model_dump дают словари с разными типами значений, model_dump_json даёт текст.
 
 ### Нормальный ответ уровня Junior
 
-> Serialization and `model_dump` — тема, в которой я сначала фиксирую `JSON mode`, затем объясняю `exclude unset` на коротком примере. Ключевой механизм: Проверь четыре состояния: missing, явное значение null, invalid type/value и сериализованный результат. Главная практическая ошибка — Смешать missing и явное значение null либо считать coercion бизнес-валидацией.
+> Обычный словарь может содержать дату Python. JSON-режим даёт строку даты, а model_dump_json уже возвращает JSON. Для PATCH исключаю только неустановленные поля и сохраняю явный None.
 
 ### Углубление / дополнительный вопрос
 
-**Какое ограничение или типичная ошибка относится именно к теме Serialization and `model_dump`?**
-
-Смешать missing и явное значение null либо считать coercion бизнес-валидацией.
+Использую `exclude_unset=True`, потому что это сохраняет явно переданное None. При необходимости включаю алиасы выходных полей.
 
 ## Критерии хорошего ответа
 
 ### Что обязательно упомянуть
 
-- JSON mode
-- exclude unset
-- aliases
-- secret fields
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
+- Python-объекты
+- JSON-совместимый словарь
+- JSON-строка
 
 ### Частые неправильные ответы
 
-- Смешать missing и явное значение null либо считать coercion бизнес-валидацией.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Serialization and `model_dump`?
+- «JSON-режим model_dump возвращает строку».
+- «exclude_none сохраняет команду очистки поля».
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Serialization and `model_dump`**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Обработай входы `{}`, `{"display_name": "Aida"}`, `{"display_name": None}`. При выгрузке с `exclude_unset=True` и `by_alias=True` первый не даёт поля имени, второй даёт новое имя, третий оставляет явное `None`. Проверь все три результата.
+
+<details><summary>Первая подсказка</summary>
+
+Отметь, был ли ключ передан, прежде чем смотреть его значение.
+
+</details>
+
+<details><summary>Сверить ход рассуждения</summary>
+
+Выбирай `exclude_unset` для сохранения различия между отсутствием и явным None. Обращение к alias — отдельная настройка выгрузки.
+
+</details>
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
-
-- **Что это:** Serialization and `model_dump`: Это часть Pydantic v2 boundary между недоверенным input, validated model и serialized output.
-- **Механизм:** Сначала приходит недоверенный input, затем core schema выполняет validation, после чего model_dump управляет serialization.
-- **Ограничение:** Смешать missing и явное значение null либо считать coercion бизнес-валидацией.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- `model_dump` возвращает словарь.
+- Режим JSON меняет представление значений.
+- `model_dump_json` возвращает JSON-строку.
+- Самопроверка. Какие флаги сохраняют явное None при частичном обновлении?
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
+- [Concepts · serialization](https://docs.pydantic.dev/2.11/concepts/serialization/)
+- [Concepts · fields](https://docs.pydantic.dev/2.11/concepts/fields/)
 
-- [Pydantic models](https://docs.pydantic.dev/2.11/concepts/models/)
-- [Pydantic validators](https://docs.pydantic.dev/2.11/concepts/validators/)
-
-Последняя проверка версий: **2026-08-27**.
+Документация сверена с поведением Pydantic 2.11.7 в окружении проекта. Дата проверки: **2026-12-09**.

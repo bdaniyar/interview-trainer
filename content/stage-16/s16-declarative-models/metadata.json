@@ -16,7 +16,7 @@
     "primary keys",
     "constraints."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "В сервисе заявки хранятся в таблице. Нужно читать id и тему как поля Python-объекта, сохранив первичный ключ и ограничения в схеме базы.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -53,5 +53,8 @@
     "sqlalchemy-2",
     "declarative"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

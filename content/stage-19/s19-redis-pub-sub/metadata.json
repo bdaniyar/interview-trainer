@@ -18,7 +18,7 @@
     "offline subscriber misses message",
     "no acknowledgement/replay."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проверь доставку события активному подписчику и спроектируй восстановление клиента, который был отключён.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -31,7 +31,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Redis Pub/Sub и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Redis Pub/Sub рассылает опубликованное сообщение тем, кто подписан на канал в этот момент. Канал связывает отправителя и получателей без хранения очереди сообщений.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.19.7.atomic-counters-and-rate-limiting"
@@ -47,5 +47,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

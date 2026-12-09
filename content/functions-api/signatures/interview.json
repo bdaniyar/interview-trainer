@@ -1,43 +1,30 @@
 [
   {
-    "question": "Что такое Parameters vs arguments и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем параметр функции отличается от аргумента?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "parameter",
-      "argument",
-      "positional",
-      "keyword"
+      "Параметр объявлен в def. Аргумент передаётся при вызове. Например, в def create_user(email) параметр называется email, а переданный адрес — аргумент."
     ],
-    "short_answer": "Parameters vs arguments: Это часть контракта Python function: важно различать definition time, call time, signature и разрешение имён.",
-    "junior_answer": "Parameters vs arguments — тема, в которой я сначала фиксирую `parameter`, затем объясняю `argument` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Parameters vs arguments?",
-    "follow_up_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Параметр объявлен в def. Аргумент передаётся при вызове. Например, в def create_user(email) параметр называется email, а переданный адрес — аргумент.",
+    "junior_answer": "Параметр объявлен в def. Аргумент передаётся при вызове. Например, в def create_user(email) параметр называется email, а переданный адрес — аргумент.",
+    "follow_up_question": "Что произойдёт при передаче email одновременно по позиции и по имени?",
+    "follow_up_answer": "Python поднимет TypeError до входа в тело. Оба аргумента пытаются занять один параметр.",
     "expected_answer": {
       "must_mention": [
-        "parameter",
-        "argument",
-        "positional",
-        "keyword"
-      ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "параметр в определении",
+        "аргумент при вызове"
       ],
       "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "Именованный аргумент всегда перезаписывает позиционный."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Parameters vs arguments?"
+        "Что произойдёт при передаче email одновременно по позиции и по имени?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Parameters vs arguments?"
+      "Что произойдёт при передаче email одновременно по позиции и по имени?"
     ],
     "tags": [
       "stage-03",
@@ -50,37 +37,28 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Parameters vs arguments?",
+    "question": "Что произойдёт при передаче email одновременно по позиции и по имени?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "binding process",
-      "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+      "Python поднимет TypeError до входа в тело. Оба аргумента пытаются занять один параметр."
     ],
-    "short_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "junior_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Что такое Parameters vs arguments и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Parameters vs arguments — тема, в которой я сначала фиксирую `parameter`, затем объясняю `argument` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Python поднимет TypeError до входа в тело. Оба аргумента пытаются занять один параметр.",
+    "junior_answer": "Python поднимет TypeError до входа в тело. Оба аргумента пытаются занять один параметр.",
+    "follow_up_question": "Чем параметр функции отличается от аргумента?",
+    "follow_up_answer": "Параметр объявлен в def. Аргумент передаётся при вызове. Например, в def create_user(email) параметр называется email, а переданный адрес — аргумент.",
     "expected_answer": {
       "must_mention": [
-        "binding process"
+        "Python поднимет TypeError до входа в тело. Оба аргумента пытаются занять один параметр."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
-      "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
-      ],
+      "common_wrong_answers": [],
       "follow_up_questions": [
-        "Что такое Parameters vs arguments и какой механизм здесь важно понимать Junior-разработчику?"
+        "Чем параметр функции отличается от аргумента?"
       ]
     },
     "follow_ups": [
-      "Что такое Parameters vs arguments и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем параметр функции отличается от аргумента?"
     ],
     "tags": [
       "stage-03",

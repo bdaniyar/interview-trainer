@@ -14,7 +14,7 @@
     "session dependency",
     "async pitfalls."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Доска уже прочитана, но карточки нужны только на части экранов. Узнаем, когда ORM загрузит коллекцию и почему важно понимать срок жизни сессии.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

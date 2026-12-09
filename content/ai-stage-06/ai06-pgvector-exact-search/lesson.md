@@ -9,7 +9,7 @@
 
 ## Теория
 
-Расширение pgvector добавляет тип `vector(n)`. Оно устанавливается доверенной миграцией с отдельным пользователем. `a <=> b` — cosine distance, `a <-> b` — L2, `a <#> b` — отрицательный inner product, чтобы поиск мог сортировать по возрастанию. Cosine similarity вычисляется как `1 - (a <=> b)`.
+Расширение pgvector добавляет тип `vector(n)`. Оно устанавливается доверенной миграцией с отдельным пользователем. `a <=> b` вычисляет косинусное расстояние, `a <-> b` — евклидово расстояние. `a <#> b` возвращает скалярное произведение со знаком минус, поэтому при сортировке по возрастанию первыми идут большие произведения. Cosine similarity вычисляется как `1 - (a <=> b)`.
 
 SQL связывает fragment с tenant, document version и embedding space. ACL здесь — список разрешённых пользователей. В запросе совпадают tenant и embedding space, версия активна, документ не удалён, а caller — владелец либо имеет grant внутри tenant. Параметры psycopg передаются отдельно от SQL. Названия таблиц фиксированы в коде. Exact baseline вычисляет distance для каждого разрешённого вектора. В P4 materialized CTE отделяет множество кандидатов от сортировки, поэтому ANN не подменяет скан.
 
@@ -76,7 +76,7 @@ for v in ((2, 0), (0, 3), (-1, 0)):
 
 ## Задача
 
-Реализуй `exact(scope, query, rows, k)`. DTO в contracts.py. При отсутствии may_read подними PermissionError. Проверяй tenant, space, active_version, deleted и права owner/readers до чтения вектора. Для разрешённых строк валидируй непустую конечную ненулевую форму без bool, совпадение размерности и k как строгий int >=0. Верни список (document, version, chunk_id, cosine distance), сортировка по distance/document/chunk ID, первые k. Пример Run выдаёт guide с distance 1.0. Браузерный Check проверяет только Python oracle. Для реальной практики запусти `docker compose -f projects/vector_search/compose.yaml up -d --wait`, затем `python -m projects.vector_search.cli seed`, `python -m projects.vector_search.cli exact` и `python -m pytest -o addopts='' -q projects/vector_search/tests`. Окружение и команды описаны в [P4](https://github.com/bdaniyar/interview-trainer/tree/main/projects/vector_search).
+Реализуй `exact(scope, query, rows, k)`. DTO в contracts.py. При отсутствии may_read подними PermissionError. До чтения вектора отфильтруй строки по tenant, пространству векторов, активной версии, признаку удаления и правам владельца или читателя. Для самопроверки подставь невалидный вектор в чужую строку: на законный поиск он влиять не должен. Для разрешённых строк валидируй непустую конечную ненулевую форму без bool, совпадение размерности и k как строгий int >=0. Верни список (document, version, chunk_id, cosine distance), сортировка по distance/document/chunk ID, первые k. Пример Run выдаёт guide с distance 1.0. Браузерный Check проверяет только Python oracle. Для реальной практики запусти `docker compose -f projects/vector_search/compose.yaml up -d --wait`, затем `python -m projects.vector_search.cli seed`, `python -m projects.vector_search.cli exact` и `python -m pytest -o addopts='' -q projects/vector_search/tests`. Окружение и команды описаны в [P4](https://github.com/bdaniyar/interview-trainer/tree/main/projects/vector_search).
 
 ## Шпаргалка
 

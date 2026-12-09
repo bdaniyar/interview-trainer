@@ -14,7 +14,7 @@
     "atomic service operation",
     "avoid commits hidden across repository calls."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Перевод баланса состоит из уменьшения одного остатка и увеличения другого. Если второй шаг падает, первый тоже должен исчезнуть из БД.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -51,5 +51,8 @@
     "sqlalchemy-2",
     "transaction"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

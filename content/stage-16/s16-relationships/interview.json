@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое Relationships и как это работает?",
+    "question": "Чем relationship отличается от внешнего ключа?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "one-to-many",
-      "many-to-one",
-      "many-to-many",
-      "`back_populates`"
+      "Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM."
     ],
-    "short_answer": "Relationship описывает ORM-навигацию между entities; внешний ключ column остаётся источником referential truth в БД.",
-    "junior_answer": "Relationship описывает ORM-навигацию между entities; внешний ключ column остаётся источником referential truth в БД. `back_populates` связывает направления; one-to-many, many-to-one и many-to-many определяют collection/scalar форму и loading behavior. Важное ограничение: Relationship не выбирает автоматически эффективный eager loading и безопасную cascade semantics.",
-    "follow_up_question": "Какая типичная ошибка связана с Relationships?",
-    "follow_up_answer": "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные.",
+    "short_answer": "Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM.",
+    "junior_answer": "Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM. При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией.",
+    "follow_up_question": "Когда обращение к коллекции приводит к SQL?",
+    "follow_up_answer": "При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией.",
     "expected_answer": {
       "must_mention": [
-        "one-to-many",
-        "many-to-one",
-        "many-to-many",
-        "`back_populates`"
+        "Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Relationships?"
-      ],
-      "coding_mistakes": [
-        "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Когда обращение к коллекции приводит к SQL?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Relationships?"
+      "Когда обращение к коллекции приводит к SQL?"
     ],
     "tags": [
       "stage-16",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Relationships?",
+    "question": "Когда обращение к коллекции приводит к SQL?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "ownership vs navigation",
-      "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные."
+      "При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией."
     ],
-    "short_answer": "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные.",
-    "junior_answer": "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные.",
-    "follow_up_question": "Что такое Relationships и как это работает?",
-    "follow_up_answer": "Relationship описывает ORM-навигацию между entities; внешний ключ column остаётся источником referential truth в БД. `back_populates` связывает направления; one-to-many, many-to-one и many-to-many определяют collection/scalar форму и loading behavior. Важное ограничение: Relationship не выбирает автоматически эффективный eager loading и безопасную cascade semantics.",
+    "short_answer": "При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией.",
+    "junior_answer": "При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией. Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM.",
+    "follow_up_question": "Чем relationship отличается от внешнего ключа?",
+    "follow_up_answer": "Внешний ключ описывает ссылку в таблице, а relationship задаёт доступ и синхронизацию объектов в ORM.",
     "expected_answer": {
       "must_mention": [
-        "ownership vs navigation"
+        "При ленивой загрузке не загруженной ранее коллекции у объекта, связанного с открытой сессией."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Relationships и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Смешение ORM relationship и ownership в БД может настроить delete cascade, удаляющий лишние данные."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Чем relationship отличается от внешнего ключа?"
+      ]
     },
     "follow_ups": [
-      "Что такое Relationships и как это работает?"
+      "Чем relationship отличается от внешнего ключа?"
     ],
     "tags": [
       "stage-16",

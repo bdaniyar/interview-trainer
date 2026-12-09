@@ -14,7 +14,7 @@
     "referential integrity",
     "delete/update actions."
   ],
-  "description": "Ключи связывают строки и защищают модель заказа даже при одновременных запросах.",
+  "description": "Свяжи доставку с заказом по двум полям и проверь, что при удалении задействован только нужный магазин.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Primary and foreign keys и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Составной ключ и ограничения ссылок защищают данные, когда номера заказов повторяются между магазинами.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.1.relational-model-and-tables"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-18",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

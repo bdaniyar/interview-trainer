@@ -8,7 +8,7 @@ uv pip sync --python /tmp/pythoria-sdk-check/bin/python --require-hashes tools/a
 /tmp/pythoria-sdk-check/bin/python -m pytest tools/ai_sdk_verify
 ```
 
-Первичная установка требует доступных пакетов или локального кэша. Тесты используют in-process MockTransport и блокируют подключение через обычные сокеты. Проверяются запрос POST /v1/responses, несколько элементов в выходе, aggregate output_text, usage, неполный ответ, 401, 429 и timeout. `max_retries=0` оставляет один вызов. Модель и ключ в тесте вымышленные.
+Первичная установка требует доступных пакетов или локального кэша. Этот профиль проверяет SDK за пределами [P1](../../projects/chat_api/README.md), [P2](../../projects/trip_extraction/README.md) и [P3](../../projects/booking_assistant/README.md). Его тесты запускаются независимо от их локальных FastAPI-сервисов. Тесты используют in-process MockTransport и блокируют подключение через обычные сокеты. Проверяются запрос POST /v1/responses, несколько элементов в выходе, aggregate output_text, usage, неполный ответ, 401, 429 и timeout. `max_retries=0` оставляет один вызов. Модель и ключ в тесте вымышленные.
 
 Основной пример находится в `example.py`; жизненным циклом клиента управляет вызывающий код. Урок использует SDK-shaped fake, совместимый с networkless Runner. Совместимость с живой моделью и её качество этими тестами не измеряются.
 

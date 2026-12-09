@@ -15,7 +15,7 @@
     "thundering herd basics",
     "stale values."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Подбери отдельный сценарий отказа для кэша, сессий и ограничителя нагрузки. Проверь, куда перейдёт нагрузка при массовом промахе.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Redis failure scenarios и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Потеря Redis проявляется по-разному: нет ответа, ключ отсутствует, ключ содержит старую версию. Реакция зависит от того, какие данные и гарантию Redis предоставляет конкретному маршруту.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.19.9.distributed-locks"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

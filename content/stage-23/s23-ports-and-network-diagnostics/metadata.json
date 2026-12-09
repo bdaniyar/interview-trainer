@@ -16,7 +16,7 @@
     "DNS",
     "service unavailable."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Отличи отсутствие слушающего порта, проблему разрешения имени и HTTP-ошибку приложения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Ports and network diagnostics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Слушающий порт — часть адреса TCP-сокета, на котором процесс принимает соединения. У сокета есть адрес привязки: 127.0.0.1 доступен внутри локального сетевого пространства, 0.0.0.0 слушает IPv4-интерфейсы этого пространства.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.23.6.permissions"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

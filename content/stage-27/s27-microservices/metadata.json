@@ -14,7 +14,7 @@
     "network/failure/observability cost",
     "not “many folders” or “many technologies”."
   ],
-  "description": "Микросервис — самостоятельно разворачиваемая часть системы вокруг определённой бизнес-возможности, с явным контрактом и владением своими данными. Несколько контейнеров с общими внутренними таблицами ещё не дают такую независимость.",
+  "description": "Сравни развёртывание, владение данными и частичный отказ в двух вариантах бронирования.",
   "has_task": false,
   "has_solution": false,
   "priority": "P2",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Microservices и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Микросервис — часть системы с понятной бизнес-ролью и независимой единицей выпуска. Он договаривается с соседями о публичном API или событиях и владеет своими данными.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.27.2.modular-monolith"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

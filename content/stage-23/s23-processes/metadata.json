@@ -16,7 +16,7 @@
     "kill",
     "graceful termination."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Найди PID запущенной команды, отличи фоновый запуск от завершения и отправь сигнал своей учебной задаче.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Processes и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Процесс — запущенный экземпляр программы со своим идентификатором PID, окружением и открытыми ресурсами. Оболочка показывает процессы командами ps, а текущие задания — jobs.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.23.4.environment-variables"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

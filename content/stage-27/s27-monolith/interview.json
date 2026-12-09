@@ -1,35 +1,36 @@
 [
   {
-    "question": "Можно ли масштабировать монолит горизонтально?",
+    "question": "Можно ли масштабировать монолит несколькими копиями?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Да, несколько instances могут обслуживать запросы с общей устойчивой БД. Нужно убрать process-local источники истины и учитывать connection/concurrency budget."
+      "Да, если операции с общими данными согласованы через подходящее хранилище."
     ],
-    "short_answer": "Да, несколько instances могут обслуживать запросы с общей устойчивой БД. Нужно убрать process-local источники истины и учитывать connection/concurrency budget.",
-    "junior_answer": "Да, несколько instances могут обслуживать запросы с общей устойчивой БД. Нужно убрать process-local источники истины и учитывать connection/concurrency budget.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k monolith`. Внесите исключение после notification до COMMIT: ни одна из двух строк новой операции не должна сохраниться. Сравните с unavailable-service test distributed версии.",
+    "short_answer": "Да, если операции с общими данными согласованы через подходящее хранилище.",
+    "junior_answer": "Да, если операции с общими данными согласованы через подходящее хранилище. В учебном проекте число мест проверяется PostgreSQL, поэтому процессы не полагаются на общий Python-словарь.",
+    "follow_up_question": "Почему уведомление откатывается вместе с бронью?",
+    "follow_up_answer": "Оба изменения используют одно соединение и одну транзакцию PostgreSQL.",
     "expected_answer": {
       "must_mention": [
-        "Да, несколько instances могут обслуживать запросы с общей устойчивой БД. Нужно убрать process-local источники истины и учитывать connection/concurrency budget."
+        "Да, если операции с общими данными согласованы через подходящее хранилище."
       ],
       "good_additions": [
-        "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией."
+        "В учебном проекте число мест проверяется PostgreSQL, поэтому процессы не полагаются на общий Python-словарь."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "У монолита может быть ровно один процесс."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Почему уведомление откатывается вместе с бронью?"
+      ],
+      "coding_mistakes": [
+        "Хранить доступность номера только в памяти экземпляра API."
       ]
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Почему уведомление откатывается вместе с бронью?"
     ],
     "tags": [
       "stage-27",
@@ -42,36 +43,37 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Почему уведомление откатывается вместе с бронью?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией."
+      "Оба изменения используют одно соединение и одну транзакцию PostgreSQL."
     ],
-    "short_answer": "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией.",
-    "junior_answer": "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k monolith`. Внесите исключение после notification до COMMIT: ни одна из двух строк новой операции не должна сохраниться. Сравните с unavailable-service test distributed версии.",
+    "short_answer": "Оба изменения используют одно соединение и одну транзакцию PostgreSQL.",
+    "junior_answer": "Оба изменения используют одно соединение и одну транзакцию PostgreSQL. После вынесения уведомления в другой сервис потребуется иной контракт согласованности.",
+    "follow_up_question": "Можно ли масштабировать монолит несколькими копиями?",
+    "follow_up_answer": "Да, если операции с общими данными согласованы через подходящее хранилище.",
     "expected_answer": {
       "must_mention": [
-        "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией."
+        "Оба изменения используют одно соединение и одну транзакцию PostgreSQL."
       ],
       "good_additions": [
-        "Монолит не обязан быть big ball of mud и не запрещает horizontal scaling. В этом проекте он сохраняет booking и notification одной локальной транзакцией."
+        "После вынесения уведомления в другой сервис потребуется иной контракт согласованности."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Монолит автоматически включает внешний HTTP в свою транзакцию."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Можно ли масштабировать монолит несколькими копиями?"
+      ],
+      "coding_mistakes": [
+        "Считать два независимо зафиксированных изменения одним COMMIT."
       ]
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Можно ли масштабировать монолит несколькими копиями?"
     ],
     "tags": [
       "stage-27",

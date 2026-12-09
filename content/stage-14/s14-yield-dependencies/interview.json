@@ -1,43 +1,41 @@
 [
   {
-    "question": "Что такое Yield dependencies и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Зачем зависимость FastAPI может использовать `yield`?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "setup/cleanup",
-      "session lifecycle",
-      "exception behavior"
+      "подготовка до yield",
+      "результат получает обработчик",
+      "закрытие при выходе"
     ],
-    "short_answer": "Yield dependencies: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.",
-    "junior_answer": "Yield dependencies — тема, в которой я сначала фиксирую `setup/cleanup`, затем объясняю `session lifecycle` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Yield dependencies?",
-    "follow_up_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "Перед `yield` можно открыть ресурс, после выдачи — закрыть его.",
+    "junior_answer": "Я использую `try/finally`, чтобы закрыть ресурс при разных путях выхода. Для потоковой передачи проверяю, совпадает ли срок жизни ресурса с реальным временем использования.",
+    "follow_up_question": "Можно ли в FastAPI 0.116.1 использовать её ресурс в теле StreamingResponse?",
+    "follow_up_answer": "В версии курса выход из зависимости происходит до отправки ответа, поэтому генератор ответа не должен рассчитывать на ещё открытую сессию.",
     "expected_answer": {
       "must_mention": [
-        "setup/cleanup",
-        "session lifecycle",
-        "exception behavior"
+        "подготовка до yield",
+        "результат получает обработчик",
+        "закрытие при выходе"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Отдельно отмечай точку возврата обработчика и отправку тела. В учебном `StreamingResponse` 0.116.1 уже закрывает зависимость до чтения первого фрагмента."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«После yield код выполняется только при успешном обработчике».",
+        "«Порядок закрытия одинаков во всех версиях FastAPI»."
+      ],
+      "red_flags": [
+        "«После yield код выполняется только при успешном обработчике»."
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Yield dependencies?"
+        "Можно ли в FastAPI 0.116.1 использовать её ресурс в теле StreamingResponse?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Yield dependencies?"
+      "Можно ли в FastAPI 0.116.1 использовать её ресурс в теле StreamingResponse?"
     ],
     "tags": [
       "stage-14",
@@ -50,38 +48,40 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Yield dependencies?",
+    "question": "Можно ли в FastAPI 0.116.1 использовать её ресурс в теле StreamingResponse?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Yield dependencies с коротким рабочим примером",
-      "Открыть глобальный request resource или спрятать domain logic в framework hook."
+      "0.116.1 закрывает до отправки",
+      "поток выделяет собственный ресурс"
     ],
-    "short_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "junior_answer": "Открыть глобальный request resource или спрятать domain logic в framework hook.",
-    "follow_up_question": "Что такое Yield dependencies и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Yield dependencies — тема, в которой я сначала фиксирую `setup/cleanup`, затем объясняю `session lifecycle` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.",
+    "short_answer": "В версии курса выход из зависимости происходит до отправки ответа, поэтому генератор ответа не должен рассчитывать на ещё открытую сессию.",
+    "junior_answer": "В версии курса выход из зависимости происходит до отправки ответа, поэтому генератор ответа не должен рассчитывать на ещё открытую сессию.",
+    "follow_up_question": "Зачем зависимость FastAPI может использовать `yield`?",
+    "follow_up_answer": "Я использую `try/finally`, чтобы закрыть ресурс при разных путях выхода. Для потоковой передачи проверяю, совпадает ли срок жизни ресурса с реальным временем использования.",
     "expected_answer": {
       "must_mention": [
-        "связать Yield dependencies с коротким рабочим примером"
+        "0.116.1 закрывает до отправки",
+        "поток выделяет собственный ресурс"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Отдельно отмечай точку возврата обработчика и отправку тела. В учебном `StreamingResponse` 0.116.1 уже закрывает зависимость до чтения первого фрагмента."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Порядок закрытия одинаков во всех версиях FastAPI».",
+        "«После yield код выполняется только при успешном обработчике»."
+      ],
+      "red_flags": [
+        "«Порядок закрытия одинаков во всех версиях FastAPI»."
+      ],
       "follow_up_questions": [
-        "Что такое Yield dependencies и какой механизм здесь важно понимать Junior-разработчику?"
+        "Зачем зависимость FastAPI может использовать `yield`?"
       ],
-      "coding_mistakes": [
-        "Открыть глобальный request resource или спрятать domain logic в framework hook."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Yield dependencies и какой механизм здесь важно понимать Junior-разработчику?"
+      "Зачем зависимость FastAPI может использовать `yield`?"
     ],
     "tags": [
       "stage-14",

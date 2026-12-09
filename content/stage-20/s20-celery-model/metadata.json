@@ -17,7 +17,7 @@
     "serialization",
     "retries."
   ],
-  "description": "Celery разделяет producer, broker и worker. Producer публикует имя зарегистрированной задачи и сериализованные аргументы. Worker получает сообщение и запускает код. Result backend — отдельный механизм хранения результата, а не само задание в broker.",
+  "description": "Проследи путь задачи от producer через Redis к Celery worker. Найди результат в отдельном хранилище и объясни, что означает подтверждение доставки.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Celery model и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "API может передать тяжёлую операцию другому процессу, но команде нужно различать наличие сообщения, исполнение задачи и подтверждённый бизнес-эффект.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.20.2.fastapi-backgroundtasks"
@@ -47,5 +47,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

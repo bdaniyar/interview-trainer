@@ -12,7 +12,7 @@
   "topics": [
     "Engine and connection pool"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Открой два Connection и проверь, что пул SQLAlchemy повторно использует физическое подключение.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Engine and connection pool и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Срок жизни Engine и бюджет пула определяют, сможет ли сервис обработать набор параллельных запросов.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.1.relational-model-and-tables"
@@ -41,5 +41,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

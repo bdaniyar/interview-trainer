@@ -16,7 +16,7 @@
     "idempotency key",
     "duplicate-safe external effect."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Конкурентный claim outbox, SKIP LOCKED, lease, generation и ограниченный retry.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Multiple outbox workers и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "При сбое или долгом ответе старый worker не должен перезаписать состояние попытки, выданной новому.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.32.9.why-outbox-instead-of-celery-in-studyhub"
@@ -44,6 +44,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

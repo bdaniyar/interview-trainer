@@ -16,7 +16,7 @@
     "`back_populates`",
     "ownership vs navigation."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "В ответе об обращении нужно показать автора и его сообщения. Таблицы уже связаны внешним ключом. Добавим удобный доступ на уровне Python и объясним, когда чтение атрибута отправляет SQL.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

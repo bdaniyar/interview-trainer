@@ -14,7 +14,7 @@
     "multi-column ordering",
     "pagination caveats."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Задай полный порядок строк и проверь границы двух страниц в SQL Lab.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить ORDER BY, LIMIT and OFFSET и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Служба с постраничной выдачей должна явно упорядочить заказы с одинаковым временем.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.4.null-and-three-valued-logic"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-14",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

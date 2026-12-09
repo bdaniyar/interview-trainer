@@ -15,7 +15,7 @@
     "quoting",
     "secrets."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Передай настройку дочерней команде и объясни, почему настройка в терминале не появилась в сервисе.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Environment variables и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Окружение процесса — набор строковых пар «имя → значение». Дочерняя программа получает окружение при запуске, поэтому уже работающий сервис не прочитает новое значение из соседнего терминала.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.23.3.reading-searching-logs-and-files"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

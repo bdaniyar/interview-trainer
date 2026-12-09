@@ -16,7 +16,7 @@
     "`COALESCE`",
     "aggregates and NULL."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Отличи NULL от пустой строки и напиши фильтр профилей без указанной страны.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить NULL and three-valued logic и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Отдельная проверка NULL сохраняет смысл отсутствующих данных в фильтрах и ответах API.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.3.where-and-boolean-logic"
@@ -46,5 +46,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-13",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

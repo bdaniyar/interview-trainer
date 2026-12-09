@@ -14,7 +14,7 @@
     "healthcheck",
     "retry/backoff."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Сделай зависимый сервис ожидающим фактической готовности. Объясни, как изменится реакция, если зависимость откажет позже.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `depends_on` and readiness и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Обычный depends_on задаёт порядок создания и старта контейнеров. Готовность — успешное исполнение доступной операции, например принятие соединения или ответа /health.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.12.build-vs-image"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

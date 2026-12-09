@@ -5,31 +5,38 @@
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "Первый связывает наблюдения по пути запроса, второй идентифицирует логическую бизнес-операцию для безопасного повтора. Их lifetime и область различаются."
+      "Разница идентификатора наблюдения и операции",
+      "Тот же ключ и тот же запрос при безопасном повторе"
     ],
-    "short_answer": "Первый связывает наблюдения по пути запроса, второй идентифицирует логическую бизнес-операцию для безопасного повтора. Их lifetime и область различаются.",
-    "junior_answer": "Первый связывает наблюдения по пути запроса, второй идентифицирует логическую бизнес-операцию для безопасного повтора. Их lifetime и область различаются.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Отправьте room_id=1 с ключом `path-one` и correlation `path-trace`. Найдите HTTP log producer и receiver. Повторите key с тем же body, затем с room_id=2: ожидаются тот же UUID/200 и отдельный 409.",
+    "short_answer": "Один связывает наблюдения, второй связывает попытки одной бизнес-операции.",
+    "junior_answer": "Correlation ID прохожу по логам на пути одного вызова. Idempotency key позволяет безопасно повторить операцию с тем же телом и получить прежний UUID. У уведомления отдельный event ID для дедупликации доставки.",
+    "follow_up_question": "Что означает потерянный HTTP-ответ при возможном коммите брони?",
+    "follow_up_answer": "При потере ответа запись могла сохраниться. Повторяю запрос с тем же ключом и телом, смотрю HTTP и UUID. Коммит брони и доставка уведомления — разные наблюдаемые результаты.",
     "expected_answer": {
       "must_mention": [
-        "Первый связывает наблюдения по пути запроса, второй идентифицирует логическую бизнес-операцию для безопасного повтора. Их lifetime и область различаются."
+        "Разница идентификатора наблюдения и операции",
+        "Тот же ключ и тот же запрос при безопасном повторе"
       ],
       "good_additions": [
-        "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay."
+        "Отдельный event ID для доставки"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Новый correlation ID создаёт новую бизнес-операцию независимо от ключа"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Что означает потерянный HTTP-ответ при возможном коммите брони?"
+      ],
+      "coding_mistakes": [
+        "Использовать trace ID как условие идемпотентности"
+      ],
+      "assessment_notes": [
+        "Ответ проверяет роль каждого ID на конкретном повторе."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Что означает потерянный HTTP-ответ при возможном коммите брони?"
     ],
     "tags": [
       "stage-29",
@@ -42,36 +49,45 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Что означает потерянный HTTP-ответ при возможном коммите брони?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay."
+      "Неопределённый исход",
+      "Повтор по прежнему ключу",
+      "Независимая доставка"
     ],
-    "short_answer": "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay.",
-    "junior_answer": "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Отправьте room_id=1 с ключом `path-one` и correlation `path-trace`. Найдите HTTP log producer и receiver. Повторите key с тем же body, затем с room_id=2: ожидаются тот же UUID/200 и отдельный 409.",
+    "short_answer": "Исход неизвестен, нужно повторить ту же операцию с прежним ключом.",
+    "junior_answer": "При потере ответа запись могла сохраниться. Повторяю запрос с тем же ключом и телом, смотрю HTTP и UUID. Коммит брони и доставка уведомления — разные наблюдаемые результаты.",
+    "follow_up_question": "Чем correlation ID отличается от idempotency key?",
+    "follow_up_answer": "Correlation ID прохожу по логам на пути одного вызова. Idempotency key позволяет безопасно повторить операцию с тем же телом и получить прежний UUID. У уведомления отдельный event ID для дедупликации доставки.",
     "expected_answer": {
       "must_mention": [
-        "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay."
+        "Неопределённый исход",
+        "Повтор по прежнему ключу",
+        "Независимая доставка"
       ],
       "good_additions": [
-        "Успешный booking response подтверждает локальный COMMIT, а не уже доставленную notification. Потерянный response требует idempotent replay."
+        "С тем же ключом изменить payload нельзя"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Потерянный HTTP равен автоматическому rollback"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Чем correlation ID отличается от idempotency key?"
+      ],
+      "coding_mistakes": [
+        "Создать новый ключ после таймаута и повторно списать остаток"
+      ],
+      "assessment_notes": [
+        "Не путать UUID результата и попытки."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Чем correlation ID отличается от idempotency key?"
     ],
     "tags": [
       "stage-29",

@@ -14,7 +14,7 @@
     "`localhost` means current container",
     "common DB connection bug."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Подключи один Compose-сервис к другому по имени и объясни, где разрешается этот адрес.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Networks and service discovery и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Compose по умолчанию создаёт сеть проекта. В этой сети сервис доступен по имени, даже если у очередного экземпляра изменился IP.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.7.environment-variables"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

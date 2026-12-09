@@ -14,7 +14,7 @@
     "substitution/testing",
     "framework DI vs general principle."
   ],
-  "description": "Dependency Injection передаёт зависимость компоненту снаружи. BookingService получает способ записать событие, поэтому сам не решает, использовать локальный notification module или durable outbox.",
+  "description": "Передай зависимость через конструктор и покажи, как сборка приложения выбирает реализацию без правок бизнес-операции.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Dependency injection и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Внедрение зависимости (dependency injection) означает, что компонент получает нужного сотрудника снаружи. BookingService принимает способ записать событие и не выбирает его внутри сценария.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.6.layered-architecture"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

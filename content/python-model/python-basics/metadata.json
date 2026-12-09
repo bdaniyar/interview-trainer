@@ -19,7 +19,7 @@
     "rebinding",
     "multiple names for one object."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи, как имена связываются с объектами, и проверь это на двух присваиваниях.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",

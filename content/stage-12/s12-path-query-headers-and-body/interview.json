@@ -1,43 +1,48 @@
 [
   {
-    "question": "Что такое Path, query, headers and body и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что передают путь и query в GET /orders/42?include=items?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "appropriate placement",
-      "validation",
-      "sensitive data not in URL"
+      "путь выбирает ресурс",
+      "query задаёт параметры запроса",
+      "данные операции в теле",
+      "заголовок сообщает формат"
     ],
-    "short_answer": "Path, query, headers and body: Это часть наблюдаемого HTTP contract: method/target/headers/body на входе и status/headers/body на выходе.",
-    "junior_answer": "Path, query, headers and body — тема, в которой я сначала фиксирую `appropriate placement`, затем объясняю `validation` на коротком примере. Ключевой механизм: Опиши один request и один response, включая поведение retry, cache и error contract только там, где они относятся к теме. Главная практическая ошибка — Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Path, query, headers and body?",
-    "follow_up_answer": "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency.",
+    "short_answer": "Путь выбирает заказ 42. Query просит дополнительно вернуть его позиции.",
+    "junior_answer": "Путь связываю с ресурсом, query — с вариантом представления. Для создания заметки выберу путь /orders/42/notes, передам текст в JSON-теле и укажу Content-Type. В обоих случаях проверю параметры до обработки.",
+    "follow_up_question": "Чем Content-Type этого POST отличается от Accept?",
+    "follow_up_answer": "Content-Type описывает реально отправленное JSON-тело, Accept сообщает предпочтение клиента для формата ответа.",
     "expected_answer": {
       "must_mention": [
-        "appropriate placement",
-        "validation",
-        "sensitive data not in URL"
+        "путь выбирает ресурс",
+        "query задаёт параметры запроса",
+        "данные операции в теле",
+        "заголовок сообщает формат"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "сравнение JSON-тела и параметров GET",
+        "валидация всех входных частей"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Content-Type всегда объявляет тип будущего ответа.",
+        "Query — часть тела."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Path, query, headers and body?"
+        "Чем Content-Type этого POST отличается от Accept?"
       ],
       "coding_mistakes": [
-        "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency."
+        "Передать текст заметки как фильтр в URL вместо тела по контракту API."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Попросить назвать точные значения и разделить их по частям запроса."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Path, query, headers and body?"
+      "Чем Content-Type этого POST отличается от Accept?"
     ],
     "tags": [
       "stage-12",
@@ -50,38 +55,47 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Path, query, headers and body?",
+    "question": "Почему нельзя рассчитывать на HTTPS как на защиту токена, помещённого в query-параметр?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "связать Path, query, headers and body с коротким рабочим примером",
-      "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency."
+      "HTTPS защищает транспорт",
+      "URL может быть записан конечной системой",
+      "секреты передаются по правилам протокола"
     ],
-    "short_answer": "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency.",
-    "junior_answer": "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency.",
-    "follow_up_question": "Что такое Path, query, headers and body и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Path, query, headers and body — тема, в которой я сначала фиксирую `appropriate placement`, затем объясняю `validation` на коротком примере. Ключевой механизм: Опиши один request и один response, включая поведение retry, cache и error contract только там, где они относятся к теме. Главная практическая ошибка — Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency.",
+    "short_answer": "HTTPS защищает транспорт. URL всё ещё может сохраниться на конечных устройствах, в истории и журналах.",
+    "junior_answer": "Использую предусмотренный протоколом способ отправки секретных данных, например заголовок авторизации. Проверяю, что журналы маскируют чувствительные данные и в заголовках, и в теле. В URL оставляю параметры, которые допустимо увидеть в журнале адресов.",
+    "follow_up_question": "Как определить, что заголовок с данными соответствует контракту?",
+    "follow_up_answer": "Обработчик проверяет наличие и формат данных по правилам API, как и для других частей запроса.",
     "expected_answer": {
       "must_mention": [
-        "связать Path, query, headers and body с коротким рабочим примером"
+        "HTTPS защищает транспорт",
+        "URL может быть записан конечной системой",
+        "секреты передаются по правилам протокола"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "настройка маскирования журналов",
+        "соблюдение формата заголовка"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "В HTTPS адрес запроса нигде не сохраняется.",
+        "Заголовки никогда не попадают в журнал."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Path, query, headers and body и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как определить, что заголовок с данными соответствует контракту?"
       ],
       "coding_mistakes": [
-        "Возвращать 200 для любой ошибки или проектировать retry без понимания idempotency."
+        "Поместить токен в обычный URL и сохранить полный URL в журнале."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Проверить, что кандидат различает передачу данных и их запись на конечных системах."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Path, query, headers and body и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как определить, что заголовок с данными соответствует контракту?"
     ],
     "tags": [
       "stage-12",

@@ -14,7 +14,7 @@
     "container port",
     "service-to-service uses container port."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Прочитай отображение порта и выбери правильный адрес для браузера на хосте и для другого Compose-сервиса.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Port mapping и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Отображение порта направляет подключение с адреса хоста к порту контейнера. В записи `127.0.0.1:18080:8000` первые два поля задают хост, последнее — порт приложения внутри контейнера.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.4.build-vs-run"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

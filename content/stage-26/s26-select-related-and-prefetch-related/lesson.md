@@ -1,157 +1,133 @@
 # `select_related` and `prefetch_related`
 
-> [!IMPORTANT]
-> **P1 · вероятность на интервью: high · 10 минут.** Django/DRF встречался в 7/18 и расширяет Казахстанскую junior-воронку.
-
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **`select_related` and `prefetch_related`**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `N+1`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Увидеть проблему N+1 и измерить её через счётчик запросов.
+- Применить JOIN для одиночного FK и пакетную загрузку для коллекции.
 
 ## Теория
 
 ### Что это
 
-Тема **`select_related` and `prefetch_related`** описывает отдельный контракт backend-разработки.
+API списка книг показывает название автора и отзывы. При обычном запросе список книг загружается одним SELECT, а первое обращение к `book.author` может сделать ещё один SELECT для каждой книги. Отдельные обращения к `book.reviews.all()` добавляют запросы на коллекции.
 
 ### Как работает
 
-Разложи механизм на вход, изменение состояния, наблюдаемый результат и специфичный для темы сценарий ошибки.
+`select_related("author")` добавляет SQL JOIN и получает одиночного автора вместе с книгой. Метод подходит для ForeignKey и OneToOne. Прямой JOIN коллекции размножил бы строки книг, поэтому `prefetch_related("reviews")` отдельно загружает связанные отзывы и сопоставляет их в Python с уже полученными книгами.
 
-**N+1.** N+1 возникает, когда список загружается одним query, а relationship каждого объекта — отдельным; query-count test и eager-loading делают проблему видимой.
-
-**FK/one-to-one vs collections.** `FK/one-to-one vs collections` входит в Django/DRF обработка запроса и влияет на ORM query count, validation, permissions или сериализация ответа.
-
+На трёх книгах в демонстрации без оптимизации получается 7 запросов: список, три автора и три обращения к отзывам. С двумя оптимизациями остаются 2: книги плюс авторы одним JOIN и все отзывы одним запросом.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `N+1` и `FK/one-to-one vs collections` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `N+1`; проверяй именно наблюдаемый contract, а не название инструмента.
+После `prefetch_related("reviews")` используйте `book.reviews.all()` для заполненного кэша. `book.reviews.filter(approved=True)` строит другой запрос. Для таких данных можно настроить `Prefetch` с отфильтрованным QuerySet и `to_attr`. Слишком большая выборка коллекций увеличивает потребление памяти, поэтому сначала выдели страницу и измерь план и объём результата.
 
 ## Модель понимания
 
-Проект Django содержит конфигурацию, приложения группируют доменную возможность, Сериализатор DRF задаёт API boundary.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Один объект рядом с каждой строкой подходит для JOIN. Переменное число объектов на строку удобно собрать второй выборкой и разложить по ключам.
 
 ## Что нужно знать на Junior
 
-### Обязательно
-
-- N+1
-- FK/one-to-one vs collections
-
-### Полезно
-
-- связать `select_related` and `prefetch_related` с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- N+1 возникает при ленивом доступе к связи внутри цикла.
+- Разница подходов для FK и обратной коллекции.
+- Тестировать число запросов вместе с фактическим содержимым ответа.
 
 ## Примеры кода
 
-### `select_related` and `prefetch_related`: отдельный пример
+Запусти файл локально в Python-окружении с Django 5.2 (`python -m pip install "Django~=5.2.0"`). Учебный Python Runner не включает Django. Здесь SQLite в памяти и `CaptureQueriesContext` для чтений одного списка.
 
 ```python
-def example_s26_select_related_and_prefetch_related() -> tuple[str, ...]:
-    # `select_related` and `prefetch_related`: проверяем отдельный contract урока.
-    return ('N+1', 'FK/one-to-one vs collections',)
+from django.conf import settings
 
-assert example_s26_select_related_and_prefetch_related()
+settings.configure(DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}})
+import django
+django.setup()
+
+from django.db import connection, models
+from django.test.utils import CaptureQueriesContext
+
+class Author(models.Model):
+    name = models.CharField(max_length=50)
+    class Meta:
+        app_label = "demo"
+
+class Book(models.Model):
+    author = models.ForeignKey(Author, on_delete=models.CASCADE)
+    class Meta:
+        app_label = "demo"
+
+class Review(models.Model):
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reviews")
+    body = models.CharField(max_length=80)
+    class Meta:
+        app_label = "demo"
+
+with connection.schema_editor() as editor:
+    for model in (Author, Book, Review):
+        editor.create_model(model)
+for name in ("Ли", "Нур", "Мая"):
+    book = Book.objects.create(author=Author.objects.create(name=name))
+    Review.objects.create(book=book, body="Хорошая книга")
+
+def serialize(queryset):
+    with CaptureQueriesContext(connection) as queries:
+        rows = [(book.author.name, [note.body for note in book.reviews.all()]) for book in queryset]
+    return rows, len(queries)
+
+plain, plain_count = serialize(Book.objects.order_by("pk"))
+eager, eager_count = serialize(Book.objects.order_by("pk").select_related("author").prefetch_related("reviews"))
+assert plain == eager
+assert (plain_count, eager_count) == (7, 2)
+print(f"{plain_count} запросов → {eager_count}")
 ```
-
-Проследи Django/DRF request, ORM query count, validation, permission и response.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Игнорировать ограничение механизма и проверять только основной сценарий.
+- Добавить `select_related()` без параметров и получить лишние JOIN в большой модели.
+- Посчитать оптимизацию по одному объекту, где рост числа запросов ещё незаметен.
+- После загрузки коллекции заново фильтровать её в цикле и снова получать N запросов.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `N+1` до запуска.
+В примере оставь `select_related("author")`, но убери загрузку отзывов. Сколько запросов понадобится, чтобы сформировать список из трёх книг? Проверь число локально.
 
-**B · Найди ошибку.** Найди нарушение `FK/one-to-one vs collections` и объясни конкретное последствие.
+<details>
+<summary>Сверка рассуждения</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про `select_related` and `prefetch_related` за 60 секунд: определение, механизм, пример, ограничение.
+Один запрос на книги и авторов вместе и три запроса на отзывы, всего четыре.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое `select_related` and `prefetch_related` и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Как устранить N+1 у книг с автором и коллекцией отзывов?
+2. Почему фильтрация book.reviews после prefetch может вернуть N+1?
 
 ## Хорошие ответы
 
-### Короткий ответ
+Сначала измеряю запросы на нескольких книгах. Для author использую select_related, для reviews — prefetch_related. Django получает книги и авторов одним запросом и сопоставляет отзывы из второго запроса в Python.
 
-`select_related` and `prefetch_related`: это отдельный технический контракт
-
-### Нормальный ответ уровня Junior
-
-> `select_related` and `prefetch_related` — тема, в которой я сначала фиксирую `N+1`, затем объясняю `FK/one-to-one vs collections` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма
-
-### Углубление / дополнительный вопрос
-
-**Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?**
-
-Нужно назвать конкретный сценарий ошибки и способ его проверить.
+Обычный prefetch помогает related manager получить все заранее загруженные отзывы. filter создаёт новый QuerySet. Если представлению нужны только одобренные отзывы, загружу их через Prefetch с нужным фильтром и использую to_attr.
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- N+1
-- FK/one-to-one vs collections
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Игнорировать ограничение механизма и проверять только основной сценарий.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?
+- Одиночная и множественная связь
+- JOIN и пакетное чтение
+- Измерение на нескольких строках
+- Кэш загруженного набора
+- filter меняет запрос
+- Prefetch с QuerySet
 
 ## Задача
 
-Сделай короткую письменную практику по теме **`select_related` and `prefetch_related`**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Добавь книге без отзывов отдельного автора. Сравни количество и одинаковость результатов для прямого и оптимизированного QuerySet. Затем вызови `book.reviews.filter(body="Хорошая книга")` внутри цикла и проверь, как изменится число запросов.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
-
-- **Что это:** `select_related` and `prefetch_related`: это отдельный технический контракт
-- **Механизм:** Проект Django содержит конфигурацию, приложения группируют доменную возможность, Сериализатор DRF задаёт API boundary.
-- **Ограничение:** Игнорировать ограничение механизма и проверять только основной сценарий.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- `select_related` выполняет JOIN одиночных связей.
+- `prefetch_related` добавляет пакетный запрос для коллекции.
+- Проверь запросы на нескольких строках и на тех вызовах related manager, которые делает представление.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [Django documentation](https://docs.djangoproject.com/en/5.2/)
-- [Django REST Framework guide](https://www.django-rest-framework.org/)
-
-Последняя проверка версий: **2026-08-27**.
+- [Django 5.2: select_related](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-related)
+- [Django 5.2: prefetch_related](https://docs.djangoproject.com/en/5.2/ref/models/querysets/#prefetch-related)

@@ -14,7 +14,7 @@
     "acknowledgement",
     "not an administration course."
   ],
-  "description": "Producer RabbitMQ публикует в exchange. Exchange маршрутизирует сообщение в queue по binding и routing key. Consumer получает delivery из queue; broker удерживает unacked message до подтверждения или потери соединения.",
+  "description": "Проследи exchange → очередь → потребитель. Проверь повтор после потери соединения и маршрут отклонённого сообщения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P2",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить RabbitMQ basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Брокер может подтвердить публикацию задолго до результата обработки. Чтобы отличить потерю и повтор, нужно знать, что уже подтвердил каждый участник.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.20.9.broker-fundamentals"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -15,7 +15,7 @@
     "membership",
     "indexing/iteration fallback."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Свяжи len, bool, in и чтение по индексу с методами класса и проверь резервные пути.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",

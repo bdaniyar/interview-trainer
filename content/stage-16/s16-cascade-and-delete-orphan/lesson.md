@@ -1,174 +1,129 @@
 # Cascade and delete-orphan
 
-> [!IMPORTANT]
-> **P1 · вероятность на интервью: medium · 10 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Пользователь убрал строку из своего черновика счёта. Строка существует только как часть этого счёта, поэтому нужно удалить её из таблицы при сохранении изменения.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Cascade and delete-orphan**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `ORM cascade vs DB cascade`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Чем каскад ORM отличается от каскада БД?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+Каскад ORM определяет, какие операции Session распространяет с объекта на связанные объекты. `delete-orphan` подходит для дочерней строки, которой положено существовать только у одного владельца.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**ORM cascade vs DB cascade.** `ORM cascade vs DB cascade` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**ownership.** `ownership` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**dangerous deletes.** `dangerous deletes` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
+Комбинация `cascade="all, delete-orphan"` на коллекции удаляет зависимую строку при удалении родителя через ORM или при исключении строки из коллекции. Внешний ключ с `ON DELETE CASCADE` задаёт действие уже в базе при удалении родительской строки, в том числе для клиентов вне ORM.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `ORM cascade vs DB cascade` и `ownership` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `ORM cascade vs DB cascade`; проверяй именно наблюдаемый contract, а не название инструмента.
+Массовый DELETE через SQLAlchemy Core или SQL не запускает объектные каскады Session. При совмещении с каскадом БД настрой `passive_deletes` и проверь ограничения базы. Для общих участников, тегов или ролей обычно удаляют строку связи, а не сам общий объект.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Сначала выясни, кто владеет дочерней записью и кто выполняет удаление.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- ORM cascade vs DB cascade
-- ownership
-- dangerous deletes
+ORM распространяет операции Session по объектным отношениям, БД применяет правило внешнего ключа при удалении строки.
 
 ### Полезно
 
-- связать Cascade and delete-orphan с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Когда дочерняя запись существует исключительно внутри коллекции своего владельца.
 
 ## Примеры кода
 
-### Cascade and delete-orphan: отдельный пример
+```python
+from sqlalchemy import ForeignKey, create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship
 
-```text
-Сценарий: Удаление parent неожиданно удалило shared children.
+class Base(DeclarativeBase):
+    pass
 
-Проверка:
-Настроить cascade по ownership и DB FK semantics; тестировать delete/replace relationship на реальной БД.
+class Draft(Base):
+    __tablename__ = "drafts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    lines: Mapped[list["Line"]] = relationship(cascade="all, delete-orphan")
+
+class Line(Base):
+    __tablename__ = "lines"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    draft_id: Mapped[int] = mapped_column(ForeignKey("drafts.id"))
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session, session.begin():
+    draft = Draft(lines=[Line(id=1), Line(id=2)])
+    session.add(draft)
+    session.flush()
+    draft.lines.pop(0)
+    session.flush()
+    print(session.scalars(select(Line.id).order_by(Line.id)).all())
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Остаётся `[2]`. Первая строка исключена из коллекции и удалена при flush. Внешний ключ не содержит настройки ON DELETE: сработало правило ORM.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Удалять общую роль при исключении её из списка одного пользователя.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `ORM cascade vs DB cascade` до запуска.
+У одного тега есть две статьи. Что должно произойти при снятии тега с первой? Подходит ли правило `delete-orphan` для самого Tag?
 
-**B · Найди ошибку.** Найди нарушение `ownership` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про Cascade and delete-orphan за 60 секунд: определение, механизм, пример, ограничение.
+Различи владельца строки и объект, который может использоваться совместно.
 
-## Практика: Отладка
+</details>
 
-### Wrong cascade
+<details>
+<summary>Сверить результат</summary>
 
-**Сценарий:** Удаление parent неожиданно удалило shared children.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Настроить cascade по ownership и DB FK semantics; тестировать delete/replace relationship на реальной БД.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Удаляется связь первой статьи с тегом. Сам тег и связь второй статьи сохраняются. Каскад удаления самого Tag не соответствует этому владению.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Cascade and delete-orphan и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме Cascade and delete-orphan?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Чем каскад ORM отличается от каскада БД?
+2. Когда использовать delete-orphan?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Cascade and delete-orphan: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Чем каскад ORM отличается от каскада БД?**
 
-### Нормальный ответ уровня Junior
+ORM распространяет операции Session по объектным отношениям, БД применяет правило внешнего ключа при удалении строки.
 
-> Cascade and delete-orphan — тема, в которой я сначала фиксирую `ORM cascade vs DB cascade`, затем объясняю `ownership` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Когда использовать delete-orphan?**
 
-### Углубление / дополнительный вопрос
+Когда дочерняя запись существует исключительно внутри коллекции своего владельца.
 
-**Какое ограничение или типичная ошибка относится именно к теме Cascade and delete-orphan?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- ORM cascade vs DB cascade
-- ownership
-- dangerous deletes
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Cascade and delete-orphan?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Cascade and delete-orphan**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Cascade and delete-orphan: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Сначала выясни, кто владеет дочерней записью и кто выполняет удаление.
+- Проверь оба случая: удаление родителя и отсоединение дочернего объекта.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Cascades](https://docs.sqlalchemy.org/en/20/orm/cascades.html)

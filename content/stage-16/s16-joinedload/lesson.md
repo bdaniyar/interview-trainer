@@ -1,165 +1,133 @@
 # `joinedload`
 
-> [!IMPORTANT]
-> **P1 · вероятность на интервью: high · 10 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Каждой карточке в списке нужно имя одной доски. ORM может загрузить это отношение тем же SQL. Для обратной связи к коллекции приходится учитывать повторяющиеся строки.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **`joinedload`**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `join`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Когда нужен Result.unique с joinedload?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+`joinedload` добавляет соединение для загрузки ORM-атрибута в текущем SELECT. Обычная настройка использует LEFT OUTER JOIN и сохраняет состав основного результата.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**join.** JOIN соединяет строки по условию и может изменить cardinality; перед SELECT полезно оценить связь one-to-one/one-to-many.
-
-**row multiplication.** `row multiplication` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**scalar relationships.** `scalar relationships` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**result uniqueness when relevant.** `result uniqueness when relevant` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
+У одной карточки не больше одной доски, поэтому при загрузке скалярного отношения строки не размножаются по этой связи. При загрузке коллекции одна строка родителя встречается столько раз, сколько подходит дочерних строк. Для результата ORM с joinedload коллекции вызови `unique()` перед сбором объектов.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `join` и `row multiplication` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `join`; проверяй именно наблюдаемый contract, а не название инструмента.
+Соединение `joinedload` предназначено для заполнения отношения. Чтобы фильтровать или сортировать по связанной таблице, задай обычный JOIN в основном запросе. Для широких коллекций оцени передачу повторённых данных родителя и рассмотри selectinload.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Разделяй число строк SQL и число объектов, которые выдаёт ORM.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- join
-- row multiplication
-- scalar relationships
-- result uniqueness when relevant
+При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей.
 
 ### Полезно
 
-- связать `joinedload` с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки.
 
 ## Примеры кода
 
-### `joinedload`: отдельный пример
-
 ```python
-def orders_with_user(Order):
-    raise NotImplementedError
+from sqlalchemy import ForeignKey, String, create_engine, event, inspect, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, joinedload, mapped_column, relationship, selectinload
+
+class Base(DeclarativeBase):
+    pass
+
+class Board(Base):
+    __tablename__ = "boards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    cards: Mapped[list["Card"]] = relationship(back_populates="board")
+
+class Card(Base):
+    __tablename__ = "cards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    board_id: Mapped[int] = mapped_column(ForeignKey("boards.id"))
+    board: Mapped[Board] = relationship(back_populates="cards")
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session, session.begin():
+    session.add_all([Board(name="ready", cards=[Card(), Card()]), Board(name="empty")])
+
+
+with Session(engine) as session:
+    cards = session.scalars(select(Card).options(joinedload(Card.board)).order_by(Card.id)).all()
+    print([card.board.name for card in cards])
+    boards = session.scalars(select(Board).options(joinedload(Board.cards)).order_by(Board.id)).unique().all()
+    print([(board.name, len(board.cards)) for board in boards])
 ```
 
-Это публичный starter contract практики «joinedload scalar». Реализация и hidden assertions в lesson Markdown не раскрываются.
+В первой выдаче `['ready', 'ready']` для двух карточек. Во второй получаем `[('ready', 2), ('empty', 0)]`. Unique сводит повторяющиеся строки к уникальным ORM-родителям в выдаче.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Воспринимать joinedload коллекции как обычный список родителей без unique.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `join` до запуска.
+У 10 записей по 100 связанных элементов. Что потенциально изменится в SQL-строках и наборе ORM-родителей, если применить joinedload коллекции?
 
-**B · Найди ошибку.** Найди нарушение `row multiplication` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про `joinedload` за 60 секунд: определение, механизм, пример, ограничение.
+Сначала посчитай пары «родитель + элемент», затем число разных родительских ключей.
+
+</details>
+
+<details>
+<summary>Сверить результат</summary>
+
+БД может вернуть 1000 строк. После unique останутся 10 родителей с коллекциями. При больших объёмах сравни с несколькими запросами через selectinload.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое `joinedload` и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме `joinedload`?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Когда нужен Result.unique с joinedload?
+2. Чем отличается скалярное отношение?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-`joinedload`: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Когда нужен Result.unique с joinedload?**
 
-### Нормальный ответ уровня Junior
+При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей.
 
-> `joinedload` — тема, в которой я сначала фиксирую `join`, затем объясняю `row multiplication` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Чем отличается скалярное отношение?**
 
-### Углубление / дополнительный вопрос
+На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки.
 
-**Какое ограничение или типичная ошибка относится именно к теме `joinedload`?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- join
-- row multiplication
-- scalar relationships
-- result uniqueness when relevant
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме `joinedload`?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-### joinedload scalar
+В `main.py` реализуй `orders_with_user(Order)`. Верни выражение с `select(Order)`, `joinedload(Order.user)` и сортировкой по `Order.id`. Например, заказ 7 отдаёт объект Order с уже загруженным скалярным атрибутом user.
 
-orders_with_user(Order): joinedload(Order.user), order id.
-
-Работай в main.py. Не меняй публичные имена и сигнатуры: скрытые тесты импортируют их напрямую. Проверь основной сценарий, граничные значения, повторные вызовы и распространение ошибок.
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** `joinedload`: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Разделяй число строк SQL и число объектов, которые выдаёт ORM.
+- Если связь нужна для фильтра, опиши JOIN в основном выражении.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Joined Eager Loading](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#joined-eager-loading)

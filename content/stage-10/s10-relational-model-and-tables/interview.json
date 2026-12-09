@@ -1,45 +1,46 @@
 [
   {
-    "question": "Что такое Relational model and таблицами и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем строка, столбец и схема таблицы отличаются друг от друга?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "row",
-      "column",
-      "relation",
-      "schema"
+      "строка — одна запись",
+      "столбец — именованное свойство",
+      "схема — набор столбцов, типов и ограничений"
     ],
-    "short_answer": "Relational model and таблицами: Это SQL-конструкция, преобразующая набор строк; корректность начинается с grain, cardinality, NULL и явного ordering.",
-    "junior_answer": "Relational model and таблицами — тема, в которой я сначала фиксирую `row`, затем объясняю `column` на коротком примере. Ключевой механизм: Мысленно выполняй FROM/JOIN → WHERE → GROUP/HAVING → SELECT → ORDER/LIMIT и считай строки после каждого этапа. Главная практическая ошибка — Не определить cardinality результата и замаскировать неверный query через DISTINCT.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Relational model and таблицами?",
-    "follow_up_answer": "Не определить cardinality результата и замаскировать неверный query через DISTINCT.",
+    "short_answer": "Строка хранит одну запись. Столбец задаёт именованное свойство записи. Схема описывает столбцы, типы и ограничения.",
+    "junior_answer": "В таблице authors строка описывает одного автора. Столбец name хранит имя каждого автора. В схеме таблицы указано, что name имеет тип text и не принимает NULL. Это правило действует и при добавлении данных, и при их изменении.",
+    "follow_up_question": "Допускает ли столбец name text NOT NULL пустую строку?",
+    "follow_up_answer": "Да. Пустая строка является текстовым значением. Для запрета пустой строки нужно дополнительное правило.",
     "expected_answer": {
       "must_mention": [
-        "row",
-        "column",
-        "relation",
-        "schema"
+        "строка — одна запись",
+        "столбец — именованное свойство",
+        "схема — набор столбцов, типов и ограничений"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "пример с authors.name",
+        "различие между NULL и пустой строкой"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Одна строка описывает тип данных для всей таблицы.",
+        "NOT NULL запрещает пустую строку."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Relational model and таблицами?"
+        "Допускает ли столбец name text NOT NULL пустую строку?"
       ],
       "coding_mistakes": [
-        "Не определить cardinality результата и замаскировать неверный query через DISTINCT."
+        "Считать порядок вставки гарантированным порядком чтения."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Попросить кандидата назвать хотя бы одно ограничение из схемы."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Relational model and таблицами?"
+      "Допускает ли столбец name text NOT NULL пустую строку?"
     ],
     "tags": [
       "stage-10",
@@ -52,40 +53,49 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Relational model and таблицами?",
+    "question": "Как связать каждую статью с существующим автором и разрешить автору написать несколько статей?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "data types",
-      "relational thinking",
-      "Не определить cardinality результата и замаскировать неверный query через DISTINCT."
+      "первичный ключ автора",
+      "внешний ключ статьи",
+      "NOT NULL для обязательной связи",
+      "ссылка может повторяться"
     ],
-    "short_answer": "Не определить cardinality результата и замаскировать неверный query через DISTINCT.",
-    "junior_answer": "Не определить cardinality результата и замаскировать неверный query через DISTINCT.",
-    "follow_up_question": "Что такое Relational model and таблицами и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Relational model and таблицами — тема, в которой я сначала фиксирую `row`, затем объясняю `column` на коротком примере. Ключевой механизм: Мысленно выполняй FROM/JOIN → WHERE → GROUP/HAVING → SELECT → ORDER/LIMIT и считай строки после каждого этапа. Главная практическая ошибка — Не определить cardinality результата и замаскировать неверный query через DISTINCT.",
+    "short_answer": "Задай первичный ключ authors.id и объяви articles.author_id обязательным внешним ключом на authors.id.",
+    "junior_answer": "authors.id однозначно определяет автора. В articles объявляю author_id NOT NULL REFERENCES authors(id). Так база требует указать автора и проверяет его наличие. У статей разные первичные ключи articles.id. Значение author_id может повторяться.",
+    "follow_up_question": "Что изменится, если объявить articles.author_id уникальным?",
+    "follow_up_answer": "Каждому автору сможет соответствовать максимум одна статья.",
     "expected_answer": {
       "must_mention": [
-        "data types",
-        "relational thinking"
+        "первичный ключ автора",
+        "внешний ключ статьи",
+        "NOT NULL для обязательной связи",
+        "ссылка может повторяться"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "отдельный первичный ключ articles.id",
+        "пример двух статей одного автора"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Внешний ключ сам запрещает NULL.",
+        "Одинаковый внешний ключ в двух статьях всегда нарушает ограничение."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Relational model and таблицами и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что изменится, если объявить articles.author_id уникальным?"
       ],
       "coding_mistakes": [
-        "Не определить cardinality результата и замаскировать неверный query через DISTINCT."
+        "Хранить author_id без REFERENCES и рассчитывать, что тип bigint проверит существование автора."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Попросить отличить проверку существования автора от проверки обязательности поля."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Relational model and таблицами и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что изменится, если объявить articles.author_id уникальным?"
     ],
     "tags": [
       "stage-10",

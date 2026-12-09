@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое CSRF и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Зачем отдельная проверка CSRF при cookie-сессии?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "браузер автоматически отправляет cookie",
-      "SameSite",
-      "CSRF token",
-      "bearer header differences"
+      "Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста."
     ],
-    "short_answer": "CSRF: Это security boundary: сервер проверяет утверждение и безопасно отказывает, не доверяя клиентскому UI.",
-    "junior_answer": "CSRF — тема, в которой я сначала фиксирую `browser automatically sends cookies`, затем объясняю `SameSite` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме CSRF?",
-    "follow_up_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста.",
+    "junior_answer": "Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста. Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным.",
+    "follow_up_question": "Какие запросы к состоянию следует проверить?",
+    "follow_up_answer": "Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным.",
     "expected_answer": {
       "must_mention": [
-        "браузер автоматически отправляет cookie",
-        "SameSite",
-        "CSRF token",
-        "bearer header differences"
+        "Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме CSRF?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Какие запросы к состоянию следует проверить?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме CSRF?"
+      "Какие запросы к состоянию следует проверить?"
     ],
     "tags": [
       "stage-13",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме CSRF?",
+    "question": "Какие запросы к состоянию следует проверить?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать CSRF с коротким рабочим примером",
-      "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
+      "Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным."
     ],
-    "short_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "junior_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Что такое CSRF и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "CSRF — тема, в которой я сначала фиксирую `browser automatically sends cookies`, затем объясняю `SameSite` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным.",
+    "junior_answer": "Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным. Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста.",
+    "follow_up_question": "Зачем отдельная проверка CSRF при cookie-сессии?",
+    "follow_up_answer": "Браузер может приложить cookie автоматически. Изменяющий endpoint проверяет дополнительное доказательство разрешённого контекста.",
     "expected_answer": {
       "must_mention": [
-        "связать CSRF с коротким рабочим примером"
+        "Пути записи, включая POST, PUT, PATCH и DELETE. GET должен оставаться безопасным."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое CSRF и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Зачем отдельная проверка CSRF при cookie-сессии?"
+      ]
     },
     "follow_ups": [
-      "Что такое CSRF и какой механизм здесь важно понимать Junior-разработчику?"
+      "Зачем отдельная проверка CSRF при cookie-сессии?"
     ],
     "tags": [
       "stage-13",

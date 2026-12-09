@@ -14,7 +14,7 @@
     "numeric time series",
     "request path across components."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Разбор медленной ручки через метрику p95, распределённую трассу и журнал запроса.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Logs vs metrics vs traces и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "При расследовании сбоя важно быстро определить масштаб и найти шаг запроса, где возникает задержка.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.25.2.structured-logs"
@@ -42,6 +42,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,168 +1,125 @@
 # Async engine and AsyncSession
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Два асинхронных запроса одновременно читают статистику. Они могут использовать общий движок, но каждой операции нужна отдельная сессия и собственное состояние транзакции.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Async engine and AsyncSession**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `async driver`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Как связаны AsyncEngine и AsyncSession?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop.
+`AsyncEngine` использует асинхронный драйвер и управляет подключениями. `async_sessionmaker(engine)` создаёт `AsyncSession` для отдельных операций.
 
 ### Как работает
 
-ORM state и transaction semantics сохраняются: одна AsyncSession на request или task, явный await для I/O и понятный владелец commit/rollback.
-
+Создай движок на срок жизни приложения. В каждом обработчике используй `async with maker() as session`. Методы с SQL I/O, например `execute`, `flush` и `commit`, требуют await. Для одной явной транзакции используй `async with session.begin()`. На остановке приложения освободи ресурсы через `await engine.dispose()`.
 
 ### Важный нюанс / ограничение
 
-Не разделяй одну AsyncSession между tasks в `gather`: каждой concurrent единице нужна своя session и transaction.
+`AsyncSession` хранит изменяемое состояние одной операции. Если запускаешь независимые задачи через `gather`, дай каждой свою сессию. Async освобождает event loop на ожидании подходящего драйвера; CPU-обработка и синхронный код сами по себе асинхронными не становятся.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Выдели общие ресурсы приложения и отдельное транзакционное состояние запроса.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- async driver
-- awaitable operations
-- one session per task/request
-- не использовать одну AsyncSession конкурентно
+Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции.
 
 ### Полезно
 
-- один короткий пример кода с результатом
-
-### Можно не учить глубоко
-
-- внутренние детали реализации за пределами обычных Junior дополнительный вопрос
+Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими.
 
 ## Примеры кода
 
-### Async engine and AsyncSession: отдельный пример
+Запусти пример локально с SQLAlchemy 2.0.43 и драйвером `aiosqlite==0.21.0`. В стандартном Python Runner SQLite-драйвер для asyncio не установлен. Пример использует временную БД в памяти.
 
-```text
-Сценарий: Две tasks используют одну AsyncSession.
+```python
+import asyncio
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-Проверка:
-Session per concurrent task/use case.
+async def main():
+    engine = create_async_engine("sqlite+aiosqlite://")
+    make_session = async_sessionmaker(engine)
+    try:
+        async with make_session() as session, session.begin():
+            await session.execute(text("CREATE TABLE metrics (value INTEGER)"))
+            await session.execute(text("INSERT INTO metrics VALUES (7)"))
+
+        async with make_session() as session:
+            result = await session.execute(text("SELECT value FROM metrics"))
+            print(result.scalar_one())
+    finally:
+        await engine.dispose()
+
+asyncio.run(main())
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Вывод `7`. Один движок переживает обе сессии. Первая транзакция фиксирует запись, вторая выполняет своё чтение.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.
+Заменить Session на AsyncSession, но оставить общий объект сессии для конкурентных задач.
 
 ## Практика
 
-**A · Предсказание результата.** Измени один input в примере `async driver` и предскажи результат до запуска.
+Два обработчика отчёта запускаются через `asyncio.gather`. Какие объекты приложения можно разделить между ними, а какие нужны каждому отдельно?
 
-**B · Найди ошибку.** Найди код, нарушающий `awaitable operations`, и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**D · Небольшая задача.** Реализуй минимальную функцию или query, демонстрирующие `async driver`, и добавь один граничный случай test.
+Определи, где хранится пул подключений, а где текущая транзакция.
 
-**E · Ответ на собеседовании.** Объясни Async engine and AsyncSession за 45–60 секунд и назови одно ограничение.
+</details>
 
-## Практика: Отладка
+<details>
+<summary>Сверить результат</summary>
 
-### Shared AsyncSession
-
-**Сценарий:** Две tasks используют одну AsyncSession.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Session per concurrent task/use case.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Можно использовать один движок и фабрику. Каждый обработчик создаёт свою AsyncSession и сам ограничивает свою единицу работы.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Async engine and AsyncSession и как это работает?
-
-### Дополнительный вопрос
-
-Какая типичная ошибка связана с Async engine and AsyncSession?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Как связаны AsyncEngine и AsyncSession?
+2. Можно ли передать одну AsyncSession нескольким задачам?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop.
+**Как связаны AsyncEngine и AsyncSession?**
 
-### Нормальный ответ уровня Junior
+Движок управляет асинхронным драйвером, а отдельная сессия хранит состояние одной операции.
 
-> AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop. ORM state и transaction semantics сохраняются: одна AsyncSession на request или task, явный await для I/O и понятный владелец commit/rollback. Важное ограничение: Не разделяй одну AsyncSession между tasks в `gather`: каждой concurrent единице нужна своя session и transaction.
+**Можно ли передать одну AsyncSession нескольким задачам?**
 
-### Углубление / дополнительный вопрос
+Каждой параллельной задаче нужна своя сессия. Движок и фабрика могут быть общими.
 
-**Какая типичная ошибка связана с Async engine and AsyncSession?**
-
-Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- async driver
-- awaitable operations
-- one session per task/request
-- не использовать одну AsyncSession конкурентно
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какая типичная ошибка связана с Async engine and AsyncSession?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Async engine and AsyncSession**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** AsyncEngine и AsyncSession используют async DB driver, поэтому SQL I/O можно await без остановки event loop.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Переход на AsyncSession без async driver или с blocking data path не делает работу асинхронной.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Выдели общие ресурсы приложения и отдельное транзакционное состояние запроса.
+- Перечисли точки, где действительно выполняется await.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Asynchronous I/O](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
