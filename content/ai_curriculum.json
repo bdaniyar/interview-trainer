@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R4",
   "release_status": "in_progress",
-  "release_lesson_count": 52,
+  "release_lesson_count": 54,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -765,7 +765,34 @@
       "slug": "ai-stage-08",
       "title": "Agentic workflows и MCP",
       "lesson_count": 6,
-      "lessons": []
+      "lessons": [
+        {
+          "id": "ai-engineering.08.01.workflow-versus-agent",
+          "slug": "ai08-workflow-versus-agent",
+          "number": "AI8.1",
+          "title": "Детерминированный workflow и агент",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.06.framework-comparison-review"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.08.02.agent-state-and-stop",
+          "slug": "ai08-agent-state-and-stop",
+          "number": "AI8.2",
+          "title": "Состояние агента и явная остановка",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.01.workflow-versus-agent",
+            "ai-engineering.05.04.bounded-tool-loop",
+            "ai-engineering.05.05.conversation-state"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        }
+      ]
     },
     {
       "slug": "ai-stage-09",
