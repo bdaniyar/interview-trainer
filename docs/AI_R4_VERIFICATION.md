@@ -1,4 +1,6 @@
-# AI R4 verification: 14A in progress
+# AI R4 verification
+
+## 14A: model and message foundations
 
 Base: `7bcf364f2a617c56b059f4cdb68d621bdc9106c3`. This branch delivers only 14A;
 it does not complete AI7, AI8, P6, or P7. The catalog contains 48/72 AI lessons
@@ -119,3 +121,60 @@ Catalog: 56/72 AI lessons, 47 graded AI labs. P7 remains in progress.
   cancelled read cleanup. See [redacted wire projection](../projects/multi_tool_assistant/README.md).
 - No external MCP, HTTP server, payment, real account or booking writes.
   Durable synthetic approval and final evaluation are deferred to 14F.
+
+## 14F: durable operator decision, P7 evaluation, and final R4 baseline
+
+The complete R4 branch registers **58/72 AI lessons**, 49 graded AI labs,
+seven local projects and all 370 prior Backend lessons. AI9 and AI10 remain planned.
+
+| Lesson ID (task adds `.practice`) | Workspace | Hidden cases | Negative control |
+| --- | --- | ---: | --- |
+| `ai-engineering.08.05.agent-approval-and-recovery` | Python Run/Check + local SQLite project | 10 | Expired approval wrongly allows execution |
+| `ai-engineering.08.06.multi-tool-agent-project` | Python Run/Check + local G project | 9 | Wrong effect count is ignored |
+
+- Full 14A–14F API Run/Check: 12 lessons, 132 hidden cases passed; all 12
+  starters and all 12 mutants rejected. Verified save and idempotent XP with
+  disposable SQLite and the local runner. Full content validator:
+  428 published lessons and 117 executable tasks. The separate strict legacy
+  audit was not cleared; 222 previously tracked lessons await editorial work.
+- Frontend: 85 tests, lint, TypeScript and production build passed.
+  Repo pytest: 326 passed, including R3 → R4 upgrade against synthetic data
+  (46 → 58 while preserving old lesson files, theme/preference, interview
+  progress, XP and Backend progress; new lessons incomplete). P1 26 tests,
+  P2 33 tests, P3 33 tests, P4/P5 23 tests and OpenAI SDK mock suite 22 tests
+  passed. Combined P6/profile suite: 60 passed. PG17.12 + pgvector 0.8.2;
+  the upstream extension tag was built against the disposable local server.
+- P7: 35 tests passed. Its independent frozen evaluation matched 20/20
+  cases, zero security/effect mismatches, with repeated deterministic outputs.
+  Valid coverage includes alternate action order, authorized calls, explicit
+  approval and timeout reconciliation. [Stable evaluation output](../projects/multi_tool_assistant/EVALUATION.json)
+  omits measured timing; in one run, 20 in-memory workflows had p50/p95
+  4.65/10.42 ms, with no external provider. Error paths including invalid
+  protocol, closed transport and cancellation also have focused tests.
+- The stdio CLI demo verified two distinct outcomes with an isolated temp DB:
+  explicit approval reconciles one effect after an intentionally lost response;
+  denial produces zero. Tests verify expiry, owner, revision, forged arguments,
+  byte-identical unrelated DB, reopen, eight concurrent duplicate requests and
+  one effect at most. No MCP write tool, real deployment, or live calls.
+- Browser smoke harness now knows the 58-lesson release. Chromium could not
+  start in this cloud shell (sandbox forbids its local socket startup), and
+  Docker is not installed. Browser/Monaco, Docker isolation checks, macOS
+  ARM64, live provider quality, and independent editorial review remain
+  unverified. Browser actions are not inferred from the HTTP smoke. No learner
+  DB or deployment was used during the tests.
+
+### Review stack
+
+| Phase | PR or branch | Parent head | Scope |
+| --- | --- | --- | --- |
+| 14A | [#42](https://github.com/bdaniyar/interview-trainer/pull/42), `404c782` | `7bcf364` | AI7.1–7.2 |
+| 14B | [#43](https://github.com/bdaniyar/interview-trainer/pull/43), `b1158f9` | `404c782` | AI7.3–7.4 |
+| 14C | [#44](https://github.com/bdaniyar/interview-trainer/pull/44), `a877928` | `b1158f9` | AI7.5–7.6, P6 |
+| 14D | [#45](https://github.com/bdaniyar/interview-trainer/pull/45), `4cc75b7` | `a877928` | AI8.1–8.2 |
+| 14E | [#46](https://github.com/bdaniyar/interview-trainer/pull/46), `bb13bb7` | `4cc75b7` | AI8.3–8.4, MCP reads |
+| 14F | `feat/ai-mcp-approval-evaluation-phase14f` | `bb13bb7` | AI8.5–8.6, P7 |
+
+After review, merge one at a time, 14A → 14B → 14C → 14D → 14E → 14F.
+Before each subsequent merge, retarget that PR to current `main`, and verify
+the new diff contains only its own changes. A normal merge preserves the stack's
+commit ancestry. Do not deploy before the remaining browser and isolation checks.

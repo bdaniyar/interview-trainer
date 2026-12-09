@@ -1,0 +1,53 @@
+{
+  "id": "ai-engineering.08.05.agent-approval-and-recovery",
+  "slug": "ai08-agent-approval-and-recovery",
+  "number": "AI8.5",
+  "title": "Подтверждение действия и сверка результата",
+  "prerequisites": [
+    "ai-engineering.08.02.agent-state-and-stop",
+    "ai-engineering.08.04.mcp-server-client"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-08",
+  "module_order": 108,
+  "module_title": "Agentic workflows и MCP",
+  "order": 1805,
+  "description": "Привязываем согласие к конкретной операции и отличаем неизвестный ответ от отсутствия эффекта.",
+  "duration": 150,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Подтверждение действия и сверка результата",
+    "Привязываем согласие к конкретной операции и отличаем неизвестный ответ от отсутствия эффекта."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "section": "Transactions: BEGIN IMMEDIATE, COMMIT and rollback",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.08.05.agent-approval-and-recovery.practice"
+}
