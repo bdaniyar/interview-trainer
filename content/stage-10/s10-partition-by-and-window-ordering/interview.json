@@ -21,15 +21,17 @@
       "common_wrong_answers": [
         "ROWS и RANGE всегда включают одинаковые строки."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему LAST_VALUE часто возвращает текущую цену?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Неправильная рамка включает в сумму дополнительные строки с равным ключом."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `PARTITION BY` and window ordering?"
+      "Почему LAST_VALUE часто возвращает текущую цену?"
     ],
     "tags": [
       "stage-10",
@@ -63,15 +65,17 @@
       "common_wrong_answers": [
         "ROWS и RANGE всегда включают одинаковые строки."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему RANGE и ROWS дают разные префиксы при ties?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Неправильная рамка включает в сумму дополнительные строки с равным ключом."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое `PARTITION BY` and window ordering и какой механизм здесь важно понимать Junior-разработчику?"
+      "Почему RANGE и ROWS дают разные префиксы при ties?"
     ],
     "tags": [
       "stage-10",

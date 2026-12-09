@@ -78,13 +78,13 @@ for text in ("limit=48", "limit=24"):
 
 ## Задача
 
-Реализуй `assess(caller,records,supplied,draft,support,conflicting=False)`. DTO в contracts.py, records отображает ID в текущий Source, supplied содержит Ref из контекста, support сопоставляет Ref с exact поддержанными строками. Неверная форма, пустой claim или отсутствие ссылок дают invalid. При валидном envelope conflicting=True даёт conflicting_evidence; нет evidence или claims — insufficient_evidence. Каждый Ref проверяй по существованию, tombstone, tenant и owner (invalid_reference), затем version (stale_reference), membership (invalid_reference) и support (unsupported). Успех answered. Пример Run выдаёт unsupported для допустимой ссылки и неверного срока. Check подменяет catalog, supplied, claims и support.
+Реализуй `assess(caller,records,supplied,draft,support,conflicting=False)`. DTO в contracts.py, records отображает ID в текущий Source, supplied содержит Ref из контекста, support сопоставляет Ref с exact поддержанными строками. Сначала проверь форму контейнера ответа. Затем верни `conflicting_evidence` при `conflicting=True` или `insufficient_evidence`, если нет контекста либо утверждений. Если дошёл до проверки утверждений, неверная форма утверждения, пустой текст или отсутствие ссылок дают `invalid`. Каждый Ref проверяй по существованию, tombstone, tenant и owner (invalid_reference), затем version (stale_reference), membership (invalid_reference) и support (unsupported). Успех answered. Пример Run выдаёт unsupported для допустимой ссылки и неверного срока. Check подменяет catalog, supplied, claims и support.
 
 ## Шпаргалка
 
 ### Краткий конспект
 
-Формальная проверка: каталог → текущая версия → права → membership. Для `rule v2` с фактом limit=48 ссылка верна, но limit=24 не поддержано. Отсутствие данных и конфликт — самостоятельные исходы.
+Сначала проверь, что запись существует и доступна пользователю. Затем сверь версию и принадлежность ссылки к переданному контексту. Для `rule v2` с фактом limit=48 ссылка верна, но limit=24 не поддержано. Отсутствие данных и конфликт — самостоятельные исходы.
 
 - Можно ли дать генератору gold labels?
 - Что считать безопасным при revoke?

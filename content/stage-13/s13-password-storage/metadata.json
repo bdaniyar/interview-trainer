@@ -16,7 +16,7 @@
     "Argon2/bcrypt concepts",
     "never reversible encryption/plain hash."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Узнай, как сервис хранит проверочную запись пароля, применяет соль и обновляет устаревшие параметры.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Password storage и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Проверка пароля не требует сохранять его исходное значение в базе данных.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.13.1.authentication-vs-authorization"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

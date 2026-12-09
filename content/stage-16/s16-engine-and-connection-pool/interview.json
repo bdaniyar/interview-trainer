@@ -1,39 +1,46 @@
 [
   {
-    "question": "Что такое Engine and пулом соединений и как это работает?",
+    "question": "Почему два последовательных блока with engine.connect() могут использовать одно физическое подключение?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "Engine and пулом соединений"
+      "Engine и пул живут дольше одного запроса",
+      "выданный Connection освобождается после блока",
+      "подключение может использоваться повторно"
     ],
-    "short_answer": "SQLAlchemy Engine владеет Диалектом SQL и пулом соединений; это долгоживущая фабрика уровня приложения, а не ORM Session.",
-    "junior_answer": "SQLAlchemy Engine владеет Диалектом SQL и пулом соединений; это долгоживущая фабрика уровня приложения, а не ORM Session. Session получает connection, когда нужен SQL, и возвращает его согласно transaction и session lifecycle. Важное ограничение: Pool size согласуют с возможностями БД и workload; новый Engine на каждый request уничтожает пользу pooling.",
-    "follow_up_question": "Какая типичная ошибка связана с Engine and пулом соединений?",
-    "follow_up_answer": "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается.",
+    "short_answer": "Когда первый Connection закрывается, пул может сохранить физическое подключение. Второй блок может получить его повторно.",
+    "junior_answer": "Engine соединяет диалект и пул. При запросе Connection пул даёт готовое либо новое подключение. После выхода из блока Connection закрыт для вызывающего кода, а подключение обычно снова доступно через пул. Событие connect отслеживает именно открытие физического подключения.",
+    "follow_up_question": "Нужно ли создавать новый Engine для каждого запроса к API?",
+    "follow_up_answer": "Нет. Обычно Engine разделяют внутри процесса для одной конфигурации базы и берут отдельный Connection на время конкретной работы.",
     "expected_answer": {
       "must_mention": [
-        "Engine and пулом соединений"
+        "Engine и пул живут дольше одного запроса",
+        "выданный Connection освобождается после блока",
+        "подключение может использоваться повторно"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "диалект зависит от базы и драйвера",
+        "событие connect"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Выход из with всегда закрывает TCP-подключение.",
+        "По одному Engine на запрос упрощает переиспользование."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Engine and пулом соединений?"
+        "Нужно ли создавать новый Engine для каждого запроса к API?"
       ],
       "coding_mistakes": [
-        "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается."
+        "Не освобождать Connection после окончания работы."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Попросить объяснить разницу между выходом из with и закрытием физического подключения."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Engine and пулом соединений?"
+      "Нужно ли создавать новый Engine для каждого запроса к API?"
     ],
     "tags": [
       "stage-16",
@@ -46,38 +53,47 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Engine and пулом соединений?",
+    "question": "Как рассчитать максимум подключений у четырёх процессов с pool_size=5 и max_overflow=2?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается."
+      "pool_size плюс max_overflow для одного QueuePool",
+      "учёт общего числа процессов",
+      "ожидание и таймаут"
     ],
-    "short_answer": "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается.",
-    "junior_answer": "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается.",
-    "follow_up_question": "Что такое Engine and пулом соединений и как это работает?",
-    "follow_up_answer": "SQLAlchemy Engine владеет Диалектом SQL и пулом соединений; это долгоживущая фабрика уровня приложения, а не ORM Session. Session получает connection, когда нужен SQL, и возвращает его согласно transaction и session lifecycle. Важное ограничение: Pool size согласуют с возможностями БД и workload; новый Engine на каждый request уничтожает пользу pooling.",
+    "short_answer": "У одного QueuePool максимум семь подключений. Четыре одинаковых процесса могут открыть до 28.",
+    "junior_answer": "Учитываю размер основного пула и разрешённые дополнительные подключения у каждого Engine. Если один Engine используется в каждом процессе, суммарный максимум составляет 4 × (5 + 2). При планировании оставляю запас для остальных клиентов базы.",
+    "follow_up_question": "Что произойдёт при следующем запросе, если все слоты заняты?",
+    "follow_up_answer": "Он ждёт освободившийся слот до pool_timeout. При превышении этого времени возникает TimeoutError.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "pool_size плюс max_overflow для одного QueuePool",
+        "учёт общего числа процессов",
+        "ожидание и таймаут"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "резерв для служебных клиентов",
+        "измерение ожидания пула отдельно от SQL"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Все процессы автоматически используют один общий QueuePool.",
+        "pool_size не влияет на предел физических подключений."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Engine and пулом соединений и как это работает?"
+        "Что произойдёт при следующем запросе, если все слоты заняты?"
       ],
       "coding_mistakes": [
-        "Незакрытая Session удерживает transaction или connection, пока pool не исчерпается."
+        "Рассчитывать бюджет только по pool_size одного процесса, забывая max_overflow."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Попросить уточнить допущение об одном Engine на процесс."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Engine and пулом соединений и как это работает?"
+      "Что произойдёт при следующем запросе, если все слоты заняты?"
     ],
     "tags": [
       "stage-16",

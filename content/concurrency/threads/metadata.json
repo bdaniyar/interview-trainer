@@ -16,7 +16,7 @@
     "locks",
     "GIL limitations."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи потерянное обновление и защити общую операцию одним Lock.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Threading и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Счётчики и другие объекты в общей памяти требуют защиты при составных изменениях.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.8.1.sync-concurrency-and-parallelism"
@@ -44,9 +44,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-08",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-11-08"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

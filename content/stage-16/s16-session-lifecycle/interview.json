@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое Session lifecycle и как это работает?",
+    "question": "Что гарантирует контекст Session?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "create",
-      "use",
-      "commit/rollback",
-      "close"
+      "Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции."
     ],
-    "short_answer": "Session lifecycle: создать, использовать в одном unit of work, выполнить commit или rollback и закрыть.",
-    "junior_answer": "Session lifecycle: создать, использовать в одном unit of work, выполнить commit или rollback и закрыть. FastAPI yield-dependency может владеть одной Session на request; service решает исход transaction, а cleanup всегда закрывает Session. Важное ограничение: Одну AsyncSession нельзя одновременно использовать в нескольких tasks: она содержит mutable transaction и identity state.",
-    "follow_up_question": "Какая типичная ошибка связана с Session lifecycle?",
-    "follow_up_answer": "Module-global Session переносит tracked objects и transaction failures между requests.",
+    "short_answer": "Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции.",
+    "junior_answer": "Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции. Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию.",
+    "follow_up_question": "Кто обычно владеет commit в сценарии с двумя репозиториями?",
+    "follow_up_answer": "Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию.",
     "expected_answer": {
       "must_mention": [
-        "create",
-        "use",
-        "commit/rollback",
-        "close"
+        "Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Session lifecycle?"
-      ],
-      "coding_mistakes": [
-        "Module-global Session переносит tracked objects и transaction failures между requests."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Кто обычно владеет commit в сценарии с двумя репозиториями?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Session lifecycle?"
+      "Кто обычно владеет commit в сценарии с двумя репозиториями?"
     ],
     "tags": [
       "stage-16",
@@ -52,40 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Session lifecycle?",
+    "question": "Кто обычно владеет commit в сценарии с двумя репозиториями?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "request-scoped session",
-      "never share one session globally",
-      "Module-global Session переносит tracked objects и transaction failures между requests."
+      "Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию."
     ],
-    "short_answer": "Module-global Session переносит tracked objects и transaction failures между requests.",
-    "junior_answer": "Module-global Session переносит tracked objects и transaction failures между requests.",
-    "follow_up_question": "Что такое Session lifecycle и как это работает?",
-    "follow_up_answer": "Session lifecycle: создать, использовать в одном unit of work, выполнить commit или rollback и закрыть. FastAPI yield-dependency может владеть одной Session на request; service решает исход transaction, а cleanup всегда закрывает Session. Важное ограничение: Одну AsyncSession нельзя одновременно использовать в нескольких tasks: она содержит mutable transaction и identity state.",
+    "short_answer": "Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию.",
+    "junior_answer": "Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию. Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции.",
+    "follow_up_question": "Что гарантирует контекст Session?",
+    "follow_up_answer": "Он закрывает Session и освобождает её ресурсы. Для фиксации нужен отдельный commit или контекст транзакции.",
     "expected_answer": {
       "must_mention": [
-        "request-scoped session",
-        "never share one session globally"
+        "Внешний сервис, который знает границы всей операции и передаёт обоим одну сессию."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Session lifecycle и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Module-global Session переносит tracked objects и transaction failures между requests."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Что гарантирует контекст Session?"
+      ]
     },
     "follow_ups": [
-      "Что такое Session lifecycle и как это работает?"
+      "Что гарантирует контекст Session?"
     ],
     "tags": [
       "stage-16",

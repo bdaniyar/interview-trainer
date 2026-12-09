@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое `joinedload` и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Когда нужен Result.unique с joinedload?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "join",
-      "row multiplication",
-      "scalar relationships",
-      "result uniqueness when relevant"
+      "При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей."
     ],
-    "short_answer": "`joinedload`: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "`joinedload` — тема, в которой я сначала фиксирую `join`, затем объясняю `row multiplication` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме `joinedload`?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей.",
+    "junior_answer": "При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей. На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки.",
+    "follow_up_question": "Чем отличается скалярное отношение?",
+    "follow_up_answer": "На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки.",
     "expected_answer": {
       "must_mention": [
-        "join",
-        "row multiplication",
-        "scalar relationships",
-        "result uniqueness when relevant"
+        "При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме `joinedload`?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Чем отличается скалярное отношение?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `joinedload`?"
+      "Чем отличается скалярное отношение?"
     ],
     "tags": [
       "stage-16",
@@ -52,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме `joinedload`?",
+    "question": "Чем отличается скалярное отношение?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать `joinedload` с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое `joinedload` и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "`joinedload` — тема, в которой я сначала фиксирую `join`, затем объясняю `row multiplication` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки.",
+    "junior_answer": "На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки. При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей.",
+    "follow_up_question": "Когда нужен Result.unique с joinedload?",
+    "follow_up_answer": "При joinedload коллекции, когда SQL повторяет родителя по дочерним строкам и ORM выдаёт уникальных родителей.",
     "expected_answer": {
       "must_mention": [
-        "связать `joinedload` с коротким рабочим примером"
+        "На одну строку основного результата приходится не больше одного объекта этой связи, поэтому его загрузка не размножает строки."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое `joinedload` и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Когда нужен Result.unique с joinedload?"
+      ]
     },
     "follow_ups": [
-      "Что такое `joinedload` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда нужен Result.unique с joinedload?"
     ],
     "tags": [
       "stage-16",

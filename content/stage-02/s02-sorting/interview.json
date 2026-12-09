@@ -1,43 +1,40 @@
 [
   {
-    "question": "Что такое Sorting и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем `sorted` отличается от `list.sort` и что означает стабильная сортировка?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "`sorted` vs `.sort`",
-      "`key`",
-      "stability",
-      "multiple fields"
+      "`sorted` создаёт список",
+      "сортировка на месте возвращает `None`",
+      "равные ключи сохраняют относительный порядок"
     ],
-    "short_answer": "Sorting: Это операция или гарантия стандартной коллекции Python; выбор структуры зависит от порядка, уникальности и стоимости основных операций.",
-    "junior_answer": "Sorting — тема, в которой я сначала фиксирую ``sorted` vs `.sort``, затем объясняю ``key`` на коротком примере. Ключевой механизм: Сравни порядок, duplicates, mutability, lookup/membership и стоимость изменения; затем проверь edge cases коротким кодом. Главная практическая ошибка — Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Sorting?",
-    "follow_up_answer": "Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
+    "short_answer": "`sorted` возвращает новый список, а `list.sort` меняет исходный. Ключ указывает, по какому признаку сравнивать элементы.",
+    "junior_answer": "Сортировка Python стабильна: при равных ключах взаимный порядок элементов сохраняется. `sorted` принимает перебираемый объект и возвращает список. `list.sort` работает на месте и возвращает `None`. Для нескольких полей можно вернуть кортеж из `key`, например `(-score, user_id)`.",
+    "follow_up_question": "Что произойдёт при ключе `(score, user_id)` и `reverse=True`?",
+    "follow_up_answer": "Если `reverse=True` использовать с ключом `(score, user_id)`, порядок для обоих полей станет убывающим. При равных кортежах исходный порядок сохранится.",
     "expected_answer": {
       "must_mention": [
-        "`sorted` vs `.sort`",
-        "`key`",
-        "stability",
-        "multiple fields"
+        "`sorted` создаёт список",
+        "сортировка на месте возвращает `None`",
+        "равные ключи сохраняют относительный порядок"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
-        "Ответ без механизма, примера и ограничения"
+        "«`list.sort()` возвращает отсортированный список».",
+        "«`reverse=True` также меняет порядок элементов с равным ключом»."
       ],
       "red_flags": [
-        "Выбрать collection по привычке и не проверить duplicates, order или lookup cost."
+        "«`list.sort()` возвращает отсортированный список»."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Sorting?"
+        "Что произойдёт при ключе `(score, user_id)` и `reverse=True`?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Sorting?"
+      "Что произойдёт при ключе `(score, user_id)` и `reverse=True`?"
     ],
     "tags": [
       "stage-02",
@@ -50,39 +47,39 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Sorting?",
+    "question": "Что произойдёт при ключе `(score, user_id)` и `reverse=True`?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "`reverse`",
-      "sorting dictionaries/objects",
-      "Выбрать collection по привычке и не проверить duplicates, order или lookup cost."
+      "убывание по обоим полям",
+      "равные кортежи сохраняют порядок"
     ],
-    "short_answer": "Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
-    "junior_answer": "Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
-    "follow_up_question": "Что такое Sorting и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Sorting — тема, в которой я сначала фиксирую ``sorted` vs `.sort``, затем объясняю ``key`` на коротком примере. Ключевой механизм: Сравни порядок, duplicates, mutability, lookup/membership и стоимость изменения; затем проверь edge cases коротким кодом. Главная практическая ошибка — Выбрать collection по привычке и не проверить duplicates, order или lookup cost.",
+    "short_answer": "Если `reverse=True` использовать с ключом `(score, user_id)`, порядок для обоих полей станет убывающим. При равных кортежах исходный порядок сохранится.",
+    "junior_answer": "Если `reverse=True` использовать с ключом `(score, user_id)`, порядок для обоих полей станет убывающим. При равных кортежах исходный порядок сохранится.",
+    "follow_up_question": "Чем `sorted` отличается от `list.sort` и что означает стабильная сортировка?",
+    "follow_up_answer": "Сортировка Python стабильна: при равных ключах взаимный порядок элементов сохраняется. `sorted` принимает перебираемый объект и возвращает список. `list.sort` работает на месте и возвращает `None`. Для нескольких полей можно вернуть кортеж из `key`, например `(-score, user_id)`.",
     "expected_answer": {
       "must_mention": [
-        "`reverse`",
-        "sorting dictionaries/objects"
+        "убывание по обоим полям",
+        "равные кортежи сохраняют порядок"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Выбрать collection по привычке и не проверить duplicates, order или lookup cost."
+        "«`reverse=True` также меняет порядок элементов с равным ключом».",
+        "«`list.sort()` возвращает отсортированный список»."
       ],
       "red_flags": [
-        "Выбрать collection по привычке и не проверить duplicates, order или lookup cost."
+        "«`reverse=True` также меняет порядок элементов с равным ключом»."
       ],
       "follow_up_questions": [
-        "Что такое Sorting и какой механизм здесь важно понимать Junior-разработчику?"
+        "Чем `sorted` отличается от `list.sort` и что означает стабильная сортировка?"
       ]
     },
     "follow_ups": [
-      "Что такое Sorting и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем `sorted` отличается от `list.sort` и что означает стабильная сортировка?"
     ],
     "tags": [
       "stage-02",

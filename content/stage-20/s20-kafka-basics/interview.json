@@ -10,32 +10,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Чем consumer group отличается от отдельной очереди для каждого читателя?",
+    "question": "Что отличает две группы потребителей Kafka?",
     "answer": [
-      "Group распределяет partition ownership и offsets; другая group может независимо читать тот же retained log."
+      "Каждая группа распределяет разделы между своими потребителями и хранит собственные позиции."
     ],
-    "short_answer": "Group распределяет partition ownership и offsets; другая group может независимо читать тот же retained log.",
-    "junior_answer": "Group распределяет partition ownership и offsets; другая group может независимо читать тот же retained log.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Лаборатория использует одну partition и два consumer groups: она доказывает retained replay и порядок этих двух records. Она не тестирует replicated cluster, rebalance или Kafka exactly-once transactions.",
+    "short_answer": "Каждая группа распределяет разделы между своими потребителями и хранит собственные позиции.",
+    "junior_answer": "Каждая группа распределяет разделы между своими потребителями и хранит собственные позиции.",
+    "follow_up_question": "Удалится ли запись сразу после чтения A?",
+    "follow_up_answer": "Нет, хранение определяется retention и настройками журнала, не фактом чтения отдельной группой.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Удалится ли запись сразу после чтения A?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Group распределяет partition ownership и offsets; другая group может независимо читать тот же retained log."
+        "Каждая группа распределяет разделы между своими потребителями и хранит собственные позиции."
       ],
       "good_additions": [
-        "Лаборатория использует одну partition и два consumer groups: она доказывает retained replay и порядок этих двух records. Она не тестирует replicated cluster, rebalance или Kafka exactly-once transactions."
+        "Нет, хранение определяется retention и настройками журнала, не фактом чтения отдельной группой."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Прочитанное группой A сообщение пропадает для группы B."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Моделировать разные группы как одну очередь без истории."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Удалится ли запись сразу после чтения A?"
       ]
     }
   },
@@ -50,32 +51,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Делает ли offset commit внешний SQL effect атомарным?",
+    "question": "Делает ли offset commit внешний SQL-эффект атомарным?",
     "answer": [
-      "Нет. Нужно определить границу consumer business transaction и дедупликацию; Kafka offset не является частью обычной PostgreSQL-транзакции."
+      "Граница Kafka не охватывает обычную транзакцию во внешней PostgreSQL."
     ],
-    "short_answer": "Нет. Нужно определить границу consumer business transaction и дедупликацию; Kafka offset не является частью обычной PostgreSQL-транзакции.",
-    "junior_answer": "Нет. Нужно определить границу consumer business transaction и дедупликацию; Kafka offset не является частью обычной PostgreSQL-транзакции.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Лаборатория использует одну partition и два consumer groups: она доказывает retained replay и порядок этих двух records. Она не тестирует replicated cluster, rebalance или Kafka exactly-once transactions.",
+    "short_answer": "Граница Kafka не охватывает обычную транзакцию во внешней PostgreSQL.",
+    "junior_answer": "Граница Kafka не охватывает обычную транзакцию во внешней PostgreSQL.",
+    "follow_up_question": "Как обработать повтор в SQL?",
+    "follow_up_answer": "Использовать устойчивый ключ и сохранять дедупликацию вместе с бизнес-эффектом.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Как обработать повтор в SQL?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Нет. Нужно определить границу consumer business transaction и дедупликацию; Kafka offset не является частью обычной PostgreSQL-транзакции."
+        "Граница Kafka не охватывает обычную транзакцию во внешней PostgreSQL."
       ],
       "good_additions": [
-        "Лаборатория использует одну partition и два consumer groups: она доказывает retained replay и порядок этих двух records. Она не тестирует replicated cluster, rebalance или Kafka exactly-once transactions."
+        "Использовать устойчивый ключ и сохранять дедупликацию вместе с бизнес-эффектом."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Commit offset автоматически фиксирует внешний SQL."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Подтверждать позицию до неизвестного результата и не учитывать потерю работы."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Как обработать повтор в SQL?"
       ]
     }
   }

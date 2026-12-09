@@ -8,7 +8,7 @@
       "snippet": "a = [1]\nb = [1]\nprint(a == b, a is b)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "True False",
-      "step_by_step": "Списки равны по содержимому, но созданы как два разных объекта.",
+      "step_by_step": "Два вычисления `[1]` создают разные списки. Их содержимое равно, поэтому `==` даёт True, а `is` даёт False.",
       "misconception_tag": "identity-vs-equality"
     },
     {
@@ -18,7 +18,7 @@
       "snippet": "a = []\nb = a\nb.append(1)\nprint(a)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[1]",
-      "step_by_step": "Assignment связал b с тем же mutable list; append виден через оба имени.",
+      "step_by_step": "Присваивание `b = a` связывает оба имени с одним списком. После вызова `append` изменение видно через оба имени.",
       "misconception_tag": "aliasing"
     },
     {
@@ -28,7 +28,7 @@
       "snippet": "rows = [[0]] * 3\nrows[0].append(1)\nprint(rows)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[[0, 1], [0, 1], [0, 1]]",
-      "step_by_step": "Оператор * повторил одну ссылку на внутренний список, а не создал три списка.",
+      "step_by_step": "Оператор `*` помещает в три ячейки ссылки на один вложенный список. Изменение одной строки видно через все три ссылки.",
       "misconception_tag": "nested-aliasing"
     },
     {
@@ -38,7 +38,7 @@
       "snippet": "source = {'roles': ['reader']}\ncopy = source.copy()\ncopy['roles'].append('writer')\nprint(source['roles'])",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "['reader', 'writer']",
-      "step_by_step": "Копия отделила внешний dict, но вложенный list остался общим.",
+      "step_by_step": "У поверхностной копии свой внешний словарь, но оба ключа `\"roles\"` ссылаются на один вложенный список. `append` его меняет.",
       "misconception_tag": "shallow-copy"
     },
     {
@@ -48,7 +48,7 @@
       "snippet": "class Queue:\n    def __len__(self):\n        return 0\n\nprint(bool(Queue()))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "False",
-      "step_by_step": "Если __bool__ не определён, bool использует __len__; нулевая длина означает falsy.",
+      "step_by_step": "Если `__bool__` отсутствует, логическая проверка использует `__len__`. Длина ноль даёт False.",
       "misconception_tag": "truthiness"
     },
     {
@@ -58,7 +58,7 @@
       "snippet": "data = {True: 'yes', 1: 'one'}\nprint(len(data), data[True])",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "1 one",
-      "step_by_step": "True == 1 и их hashes равны, поэтому второй assignment заменяет значение того же ключа.",
+      "step_by_step": "`True == 1`, и хеши совпадают. Вторая пара заменяет значение существующего ключа. Длина словаря остаётся равной 1.",
       "misconception_tag": "hash-equality-contract"
     },
     {
@@ -68,7 +68,7 @@
       "snippet": "items = [1, 2, 3]\npart = items[:]\npart.append(4)\nprint(items, part)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[1, 2, 3] [1, 2, 3, 4]",
-      "step_by_step": "Срез создаёт новый внешний список; для immutable int этого достаточно для независимости.",
+      "step_by_step": "Срез создаёт отдельный внешний список с теми же ссылками на элементы. `append(4)` меняет только новый список.",
       "misconception_tag": "slice-copy"
     },
     {
@@ -78,7 +78,7 @@
       "snippet": "values = {3, 1, 3, 2}\nprint(len(values), sorted(values))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "3 [1, 2, 3]",
-      "step_by_step": "set хранит уникальные hashable значения; порядок вывода делают явным через sorted.",
+      "step_by_step": "Множество оставляет три уникальных значения. `sorted` задаёт порядок в напечатанном списке.",
       "misconception_tag": "set-order"
     },
     {
@@ -88,7 +88,7 @@
       "snippet": "data = {'b': 2, 'a': 1}\ndata['b'] = 3\nprint(list(data))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "['b', 'a']",
-      "step_by_step": "Замена значения существующего ключа не переносит ключ в конец.",
+      "step_by_step": "Обновление значения не меняет порядок вставки ключей. Первым по-прежнему идёт `\"b\"`.",
       "misconception_tag": "dict-order"
     },
     {
@@ -98,7 +98,7 @@
       "snippet": "first, *middle, last = [1, 2, 3, 4]\nprint(first, middle, last)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "1 [2, 3] 4",
-      "step_by_step": "Starred target собирает промежуточные элементы в новый list.",
+      "step_by_step": "Переменная со звёздочкой `middle` получает список значений между первым и последним элементом.",
       "misconception_tag": "unpacking"
     },
     {
@@ -107,8 +107,8 @@
       "title": "Default вычисляется один раз",
       "snippet": "def add(value, bucket=[]):\n    bucket.append(value)\n    return bucket\n\nprint(add(1), add(2))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
-      "expected_output": "[1] [1, 2]",
-      "step_by_step": "Mutable default создаётся при выполнении def и переиспользуется следующими вызовами.",
+      "expected_output": "[1, 2] [1, 2]",
+      "step_by_step": "Оба вызова возвращают один и тот же список по умолчанию. Аргументы print вычисляются до вывода. К этому моменту второй вызов уже добавил 2, поэтому обе ссылки показывают [1, 2].",
       "misconception_tag": "mutable-default"
     },
     {
@@ -118,7 +118,7 @@
       "snippet": "value = 'global'\ndef read():\n    value = 'local'\n    return value\nprint(read(), value)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "local global",
-      "step_by_step": "Assignment внутри функции создаёт local binding и не меняет global binding.",
+      "step_by_step": "Внутреннее присваивание создаёт локальное имя. Вызов возвращает `\"local\"`, а модульное имя сохраняет `\"global\"`.",
       "misconception_tag": "legb"
     },
     {
@@ -128,7 +128,7 @@
       "snippet": "def make(prefix):\n    def render(value):\n        return f'{prefix}:{value}'\n    return render\nprint(make('id')(7))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "id:7",
-      "step_by_step": "Внутренняя функция замыкает свободное имя prefix после завершения make.",
+      "step_by_step": "Внутренняя функция сохраняет доступ к `prefix` после выхода из `make`. При вызове соединяет `\"id\"` и 7.",
       "misconception_tag": "closure"
     },
     {
@@ -138,7 +138,7 @@
       "snippet": "funcs = [lambda: i for i in range(3)]\nprint([fn() for fn in funcs])",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[2, 2, 2]",
-      "step_by_step": "Свободное имя i разрешается при вызове; после цикла оно равно 2.",
+      "step_by_step": "Все функции используют одно имя `i` из области цикла. Ко времени вызова последнее значение этого имени равно 2.",
       "misconception_tag": "late-binding"
     },
     {
@@ -148,7 +148,7 @@
       "snippet": "def twice(fn):\n    def wrapper():\n        return fn() * 2\n    return wrapper\n\n@twice\ndef answer():\n    return 21\nprint(answer())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "42",
-      "step_by_step": "После декорирования имя answer связано с wrapper, который вызывает исходную функцию.",
+      "step_by_step": "При определении `answer` декоратор возвращает обёртку. Она вызывает исходную функцию и удваивает её результат.",
       "misconception_tag": "decorator"
     },
     {
@@ -158,7 +158,7 @@
       "snippet": "def page(limit, *, offset=0):\n    return limit, offset\nprint(page(10, offset=20))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "(10, 20)",
-      "step_by_step": "Параметр после * можно передать только по имени, что делает API вызова явным.",
+      "step_by_step": "Параметр `offset` после звёздочки передаётся по имени. Функция возвращает оба аргумента кортежем.",
       "misconception_tag": "keyword-only"
     },
     {
@@ -168,7 +168,7 @@
       "snippet": "it = iter([1, 2])\nprint(list(it), list(it))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[1, 2] []",
-      "step_by_step": "list потребил stateful iterator; повторный обход продолжается после его конца.",
+      "step_by_step": "Первый `list(it)` дочитывает итератор до конца. Второй начинает с той же исчерпанной позиции и возвращает пустой список.",
       "misconception_tag": "iterator-exhaustion"
     },
     {
@@ -178,7 +178,7 @@
       "snippet": "def values():\n    print('start')\n    yield 1\ng = values()\nprint('made')\nprint(next(g))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "made\nstart\n1",
-      "step_by_step": "Тело generator не выполняется при вызове функции, а стартует на первом next.",
+      "step_by_step": "Вызов функции создаёт объект-генератор. Тело печатает `start` только при первом `next`, затем выдаёт число 1.",
       "misconception_tag": "generator-laziness"
     },
     {
@@ -188,7 +188,7 @@
       "snippet": "def numbers():\n    yield from [1, 2]\n    yield 3\nprint(list(numbers()))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[1, 2, 3]",
-      "step_by_step": "yield from делегирует итерацию вложенному iterable до его исчерпания.",
+      "step_by_step": "`yield from` сначала выдаёт все элементы вложенного источника. Следующий `yield` затем выдаёт 3.",
       "misconception_tag": "yield-from"
     },
     {
@@ -198,7 +198,7 @@
       "snippet": "def run():\n    try:\n        return 'result'\n    finally:\n        print('cleanup')\nprint(run())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "cleanup\nresult",
-      "step_by_step": "Перед фактическим выходом из функции Python выполняет finally.",
+      "step_by_step": "`finally` выполняется до завершения возврата. Поэтому `cleanup` появляется раньше результата внешнего `print`.",
       "misconception_tag": "finally"
     },
     {
@@ -208,7 +208,7 @@
       "snippet": "try:\n    int('x')\nexcept ValueError as exc:\n    try:\n        raise RuntimeError('bad input') from exc\n    except RuntimeError as wrapped:\n        print(type(wrapped.__cause__).__name__)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "ValueError",
-      "step_by_step": "raise from записывает исходное исключение в __cause__ и делает цепочку явной.",
+      "step_by_step": "`raise ... from exc` связывает новое исключение с исходным через `__cause__`.",
       "misconception_tag": "exception-chaining"
     },
     {
@@ -218,7 +218,7 @@
       "snippet": "class Guard:\n    def __enter__(self): return self\n    def __exit__(self, kind, value, tb):\n        print(kind.__name__)\n        return True\nwith Guard():\n    raise ValueError('x')\nprint('after')",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "ValueError\nafter",
-      "step_by_step": "__exit__ получил тип ошибки и вернул True, поэтому исключение было подавлено.",
+      "step_by_step": "`__exit__` получает тип ошибки. Возвращённое True подавляет исключение, поэтому выполнение доходит до строки после блока.",
       "misconception_tag": "context-manager-suppression"
     },
     {
@@ -228,7 +228,7 @@
       "snippet": "class User:\n    roles = []\na = User(); b = User()\na.roles.append('admin')\nprint(b.roles)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "['admin']",
-      "step_by_step": "До instance assignment оба объекта находят один mutable class attribute.",
+      "step_by_step": "На экземплярах нет собственных `roles`. Оба читают один список класса и видят изменение через `append`.",
       "misconception_tag": "class-attribute"
     },
     {
@@ -238,7 +238,7 @@
       "snippet": "class A:\n    def name(self): return 'A'\nclass B(A):\n    def name(self): return 'B>' + super().name()\nclass C(B): pass\nprint(C().name())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "B>A",
-      "step_by_step": "super в B продолжает поиск после B в MRO фактического класса C.",
+      "step_by_step": "В `B.name` вызов `super()` ищет следующий метод после B в порядке классов фактического объекта C. Найденный метод A возвращает `\"A\"`.",
       "misconception_tag": "mro"
     },
     {
@@ -248,7 +248,7 @@
       "snippet": "from dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\nprint(Point(1) == Point(1), Point(1) is Point(1))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "True False",
-      "step_by_step": "dataclass генерирует equality по полям, но каждый constructor call создаёт новый объект.",
+      "step_by_step": "При стандартных настройках dataclass сравнивает объявленные поля. Каждый вызов конструктора создаёт отдельный объект.",
       "misconception_tag": "dataclass-equality"
     },
     {
@@ -258,7 +258,7 @@
       "snippet": "class Score:\n    def __init__(self): self._value = 0\n    @property\n    def value(self): return self._value\n    @value.setter\n    def value(self, value): self._value = max(0, value)\ns = Score(); s.value = -3\nprint(s.value)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "0",
-      "step_by_step": "Assignment проходит через property setter, который сохраняет нормализованное значение.",
+      "step_by_step": "Присваивание вызывает сеттер `property`. Он заменяет отрицательное значение нулём.",
       "misconception_tag": "descriptor-property"
     },
     {
@@ -268,7 +268,7 @@
       "snippet": "def double(value: int) -> int:\n    return value * 2\nprint(double('a'))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "aa",
-      "step_by_step": "Обычная annotation не вставляет runtime type check; строка использует собственный operator *.",
+      "step_by_step": "Обычная аннотация не запускает проверку типов при вызове. Выражение `\"a\" * 2` повторяет строку.",
       "misconception_tag": "typing-runtime"
     },
     {
@@ -278,17 +278,17 @@
       "snippet": "def parse(value: str | None):\n    return value is None\ntry:\n    parse()\nexcept TypeError:\n    print('missing')",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "missing",
-      "step_by_step": "Union с None разрешает значение None, но параметр остаётся обязательным без default.",
+      "step_by_step": "Объединение со значением None описывает допустимые значения. Без умолчания сам аргумент остаётся обязательным.",
       "misconception_tag": "optional-vs-default"
     },
     {
       "id": "python.prediction.29",
       "lesson_number": "7.1",
-      "title": "Cycle не означает немедленное удаление",
+      "title": "Список ссылается на себя",
       "snippet": "a = []\na.append(a)\nprint(a[0] is a)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "True",
-      "step_by_step": "Список может ссылаться на себя; цикл обрабатывает cyclic GC, а identity сохраняется.",
+      "step_by_step": "Список ссылается на себя, поэтому `a[0] is a` даёт True. Пока имя `a` доступно, объект достижим из программы и не подлежит циклической сборке.",
       "misconception_tag": "reference-cycle"
     },
     {
@@ -298,7 +298,7 @@
       "snippet": "async def answer():\n    return 42\nvalue = answer()\nprint(type(value).__name__)\nvalue.close()",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "coroutine",
-      "step_by_step": "Вызов async def создаёт coroutine object; выполнение требует await/event loop.",
+      "step_by_step": "Вызов `async def` создаёт объект корутины. Тело ещё не выполнялось. В учебном примере объект явно закрывается.",
       "misconception_tag": "coroutine-object"
     },
     {
@@ -308,7 +308,7 @@
       "snippet": "import asyncio\nasync def main():\n    print('a')\n    await asyncio.sleep(0)\n    print('b')\nasyncio.run(main())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "a\nb",
-      "step_by_step": "await может отдать управление loop, но эта программа содержит только одну пользовательскую task.",
+      "step_by_step": "Уступка управления на `await` не меняет порядок строк внутри текущей задачи. После ожидания та же задача допечатывает `b`.",
       "misconception_tag": "await-order"
     },
     {
@@ -318,7 +318,7 @@
       "snippet": "import asyncio\nasync def child():\n    print('child')\nasync def main():\n    task = asyncio.create_task(child())\n    print('parent')\n    await task\nasyncio.run(main())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "parent\nchild",
-      "step_by_step": "create_task ставит coroutine в планирование; текущая task продолжает до await.",
+      "step_by_step": "Стандартная фабрика Task планирует дочернюю корутину. Родитель успевает напечатать `parent` до `await task`. Фабрика с немедленным стартом может изменить порядок.",
       "misconception_tag": "task-scheduling"
     },
     {
@@ -328,7 +328,7 @@
       "snippet": "import asyncio\nasync def item(value, delay):\n    await asyncio.sleep(delay)\n    return value\nasync def main():\n    print(await asyncio.gather(item('a', .01), item('b', 0)))\nasyncio.run(main())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "['a', 'b']",
-      "step_by_step": "Coroutines завершаются в разное время, но gather возвращает results в порядке awaitables.",
+      "step_by_step": "Задачи завершаются в разном порядке. Gather возвращает список в порядке переданных аргументов.",
       "misconception_tag": "gather-order"
     },
     {
@@ -338,7 +338,7 @@
       "snippet": "import asyncio\nasync def main():\n    try:\n        await asyncio.wait_for(asyncio.sleep(1), timeout=0.001)\n    except TimeoutError:\n        print('timeout')\nasyncio.run(main())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "timeout",
-      "step_by_step": "wait_for отменяет слишком долгий awaitable и поднимает TimeoutError вызывающему коду.",
+      "step_by_step": "При истечении времени `wait_for` отменяет ожидаемую работу и поднимает `TimeoutError`. Завершение отмены может занять дополнительное время.",
       "misconception_tag": "async-timeout"
     },
     {
@@ -348,7 +348,7 @@
       "snippet": "from threading import Thread\nitems = []\nt = Thread(target=items.append, args=(1,))\nt.start(); t.join()\nprint(items)",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[1]",
-      "step_by_step": "Thread работает в памяти процесса; join гарантирует завершение перед print.",
+      "step_by_step": "Поток меняет тот же список в памяти процесса. `join` ждёт завершения и только затем выполняется `print`.",
       "misconception_tag": "thread-shared-memory"
     },
     {
@@ -356,9 +356,9 @@
       "lesson_number": "18.5",
       "title": "parametrize создаёт отдельные cases",
       "snippet": "import pytest\n@pytest.mark.parametrize('value', [1, 2, 3])\ndef test_positive(value):\n    assert value > 0",
-      "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
+      "prompt": "Сохрани фрагмент как `test_positive.py` и запусти `pytest -q test_positive.py`. Сколько тестов пройдёт и почему?",
       "expected_output": "3 passed",
-      "step_by_step": "pytest создаёт отдельный test case для каждого параметра; точное оформление строки зависит от verbosity.",
+      "step_by_step": "Pytest создаёт по одному тестовому случаю на каждое из трёх значений. Все три проходят, а точный текст вывода зависит от настроек запуска.",
       "misconception_tag": "pytest-parametrize"
     },
     {
@@ -368,7 +368,7 @@
       "snippet": "rows = [('a', 2), ('b', 1), ('c', 2)]\nprint(sorted(rows, key=lambda row: row[1]))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[('b', 1), ('a', 2), ('c', 2)]",
-      "step_by_step": "При равных keys sorted сохраняет исходный относительный порядок элементов.",
+      "step_by_step": "Сортировка сохраняет исходный относительный порядок элементов с равным ключом. Поэтому `\"a\"` идёт перед `\"c\"`.",
       "misconception_tag": "stable-sort"
     },
     {
@@ -378,7 +378,7 @@
       "snippet": "values = [2, 1, 2, 3, 1]\nprint(list(dict.fromkeys(values)))",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "[2, 1, 3]",
-      "step_by_step": "dict сохраняет порядок первого появления каждого hashable key.",
+      "step_by_step": "Словарь хранит один ключ на значение и сохраняет порядок первой вставки. Повторы не перемещают ключи.",
       "misconception_tag": "ordered-dedup"
     },
     {
@@ -388,7 +388,7 @@
       "snippet": "from collections import Counter\ncounts = Counter('aba')\nprint(counts['a'], counts['x'])",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "2 0",
-      "step_by_step": "Counter возвращает ноль для отсутствующего ключа вместо KeyError.",
+      "step_by_step": "У `Counter` отсутствующий ключ читается как частота 0. Это не добавляет ключ в словарь.",
       "misconception_tag": "counter"
     },
     {
@@ -398,7 +398,7 @@
       "snippet": "class Service:\n    def __init__(self, clock): self.clock = clock\n    def now(self): return self.clock()\ns = Service(lambda: 42)\nprint(s.now())",
       "prompt": "Что выведет код и почему? Сначала ответь без запуска.",
       "expected_output": "42",
-      "step_by_step": "Explicit dependency делает поведение заменяемым в тесте без global patch.",
+      "step_by_step": "Сервис получает вызываемый объект явным аргументом. В тесте можно передать функцию, возвращающую фиксированное время.",
       "misconception_tag": "dependency-injection"
     }
   ],
@@ -1187,98 +1187,98 @@
     {
       "id": "testing.01",
       "lesson_number": "18.1",
-      "title": "Test boundary",
-      "prompt": "Раздели booking flow на unit, integration и API tests.",
-      "expected_reasoning": "Unit domain decision; integration DB constraint; API status/body.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Границы теста бронирования",
+      "prompt": "Два клиента бронируют одну комнату на одинаковые даты. Раздели проверки правила, ограничения БД и HTTP-ответа.",
+      "expected_reasoning": "В модульном тесте вызови бизнес-правило на заданных данных. В интеграционном тесте проверь конфликт конкурентных записей в настоящей тестовой БД. В тесте API проверь 201 для принятой заявки и 409 для конфликта.",
+      "common_weak_answer": "Проверить только успешный 201 и принять это за доказательство защиты от конкурентной записи."
     },
     {
       "id": "testing.02",
       "lesson_number": "18.2",
-      "title": "Readable assertion",
-      "prompt": "Тест падает без понятного expected/actual.",
-      "expected_reasoning": "Один observable contract и plain assert.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Понятное утверждение",
+      "prompt": "Тест GET /orders/7 падает на `assert result`. Как показать, какой контракт нарушен?",
+      "expected_reasoning": "Сравни наблюдаемые части ответа с ожидаемыми: статус и существенные поля JSON. Обычное сравнение в assert даёт pytest значения для диагностики.",
+      "common_weak_answer": "Заменить проверку на ещё один тест истинности без ожидаемого ответа."
     },
     {
       "id": "testing.03",
       "lesson_number": "18.3",
-      "title": "Fixture cleanup",
-      "prompt": "Resource остаётся после failed test.",
-      "expected_reasoning": "yield fixture, cleanup in finally, narrow scope.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Очистка fixture",
+      "prompt": "Тест создаёт временный файл, затем падает на проверке. Как гарантировать, что следующие тесты его не увидят?",
+      "expected_reasoning": "Открой ресурс в fixture и освобождай его через контекстный менеджер либо finally вокруг yield. Если подготовка включает несколько шагов, каждый выделенный ресурс должен иметь свою безопасную очистку.",
+      "common_weak_answer": "Удалять файл только после последнего assert в самом тесте."
     },
     {
       "id": "testing.04",
       "lesson_number": "18.4",
-      "title": "Fixture scope",
-      "prompt": "Mutable session fixture течёт между tests.",
-      "expected_reasoning": "Function scope или reset; scope по isolation.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Область жизни fixture",
+      "prompt": "Два теста меняют настройки одного объекта в fixture уровня модуля. По отдельности оба проходят. Что исправить?",
+      "expected_reasoning": "Сделай зависимость с изменяемым состоянием новой для каждого теста или надёжно восстанавливай состояние в teardown. Общий неизменяемый ресурс можно оставить в более широкой области.",
+      "common_weak_answer": "Сохранить общее состояние и рассчитывать на определённый порядок запуска тестов."
     },
     {
       "id": "testing.05",
       "lesson_number": "18.5",
-      "title": "Parametrization",
-      "prompt": "Пять копий теста отличаются input/result.",
-      "expected_reasoning": "parametrize cases с ids и boundaries.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Параметризация границ",
+      "prompt": "Пять тестов размера страницы отличаются только входом и ожидаемым статусом. Как собрать таблицу на границах 1 и 100?",
+      "expected_reasoning": "Передай пары входа и статуса в pytest.mark.parametrize, назови случаи. Проверь 0, 1, 100 и 101, а отдельно добавь умолчание при пропуске параметра.",
+      "common_weak_answer": "Проверить только несколько обычных положительных значений, не включая границы."
     },
     {
       "id": "testing.06",
       "lesson_number": "18.6",
-      "title": "Mock boundary",
-      "prompt": "Тест mock-ает private calls.",
-      "expected_reasoning": "Mock external boundary; assert outcome.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Подмена внешней зависимости",
+      "prompt": "При переносе внутреннего метода тест уведомлений ломается, хотя видимое сообщение прежнее. Как уменьшить привязку теста к устройству кода?",
+      "expected_reasoning": "Подмени внешний отправитель тестовым объектом. Проверь одно сообщение, адресата и исход сценария вместо порядка вызовов приватных методов.",
+      "common_weak_answer": "Заглушить каждый вспомогательный метод и проверять только число внутренних вызовов."
     },
     {
       "id": "testing.07",
       "lesson_number": "18.7",
-      "title": "Patch namespace",
-      "prompt": "patch library.client не влияет на imported symbol.",
-      "expected_reasoning": "Patch имя в module under test.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Место применения patch",
+      "prompt": "Модуль orders импортирует `from payments import client`. Подмена `payments.client` не меняет вызов в orders. Где применять patch?",
+      "expected_reasoning": "Подмени имя `orders.client`, потому что orders обращается к уже связанной локальной ссылке. Убедись, что тест действительно прошёл через новую зависимость.",
+      "common_weak_answer": "Продолжать менять объект в модуле-источнике, игнорируя место его использования."
     },
     {
       "id": "testing.08",
       "lesson_number": "18.8",
-      "title": "Dependency override",
-      "prompt": "FastAPI test ходит в real DB.",
-      "expected_reasoning": "app.dependency_overrides и cleanup.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "FastAPI dependency override",
+      "prompt": "Тест запроса открывает сессию рабочего приложения, хотя данные должны быть синтетическими. Как изолировать тест?",
+      "expected_reasoning": "Для ключа возьми именно функцию, переданную в Depends, и через app.dependency_overrides подставь явно тестовый источник. После теста восстанови настройку в finally или teardown. В интеграционной проверке используй отдельную безопасную тестовую БД.",
+      "common_weak_answer": "Менять переменные среды рабочего процесса или оставлять замену глобальной для следующих тестов."
     },
     {
       "id": "testing.09",
       "lesson_number": "18.9",
-      "title": "Database isolation",
-      "prompt": "Порядок tests влияет на rows.",
-      "expected_reasoning": "Transaction rollback/recreated schema.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Изоляция данных БД",
+      "prompt": "Второй тест находит записи первого, поэтому результат меняется от порядка запуска. Как получить независимые проверки?",
+      "expected_reasoning": "Подготовь отдельные данные на тест и откатывай транзакцию после каждого сценария. Если код приложения самостоятельно коммитит или тестируется DDL, выбери схему изоляции, которая это учитывает, например отдельную временную схему.",
+      "common_weak_answer": "Чистить таблицы только перед первым тестом и надеяться на постоянный порядок запуска."
     },
     {
       "id": "testing.10",
       "lesson_number": "18.10",
-      "title": "Redis fake",
-      "prompt": "Fake не моделирует TTL/failure.",
-      "expected_reasoning": "Отдельные unit fake и integration Redis tests.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Redis и его тестовая замена",
+      "prompt": "Тестовая замена Redis подтверждает сохранение ключа, но не воспроизводит истечение TTL. Какая дополнительная проверка нужна?",
+      "expected_reasoning": "Оставь быстрый модульный тест сценария с заменой. Для TTL и ошибок связи добавь отдельную интеграционную проверку на временном Redis с контролируемым ожиданием.",
+      "common_weak_answer": "Принять зелёный тест на fake за подтверждение реального поведения TTL."
     },
     {
       "id": "testing.11",
       "lesson_number": "18.11",
-      "title": "Async task leak",
-      "prompt": "Test завершился, background task осталась.",
-      "expected_reasoning": "Await/cancel tasks; deterministic event.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Завершение асинхронной задачи",
+      "prompt": "Тест создал задачу, но после окончания она ещё ждёт событие. Как избежать подвешенных задач и задержек на случайных sleep?",
+      "expected_reasoning": "Удержи ссылку и наблюдай результат через await. Если сценарий должен завершиться раньше, отмени задачу и дождись обработки отмены и очистки. Для ожидания состояния используй Event или другой явный сигнал.",
+      "common_weak_answer": "Просто увеличить sleep и закончить проверку без наблюдения состояния задачи."
     },
     {
       "id": "testing.12",
       "lesson_number": "18.14",
-      "title": "Flaky order",
-      "prompt": "Test зависит от timezone/unordered SELECT.",
-      "expected_reasoning": "Fixed clock и explicit ORDER BY.",
-      "common_weak_answer": "Сразу назвать инструмент без symptom, boundary и verification."
+      "title": "Стабильный порядок и время",
+      "prompt": "Тест журнала иногда меняет порядок строк с одинаковой отметкой времени, а локально зависит от часового пояса. Как сделать результат воспроизводимым?",
+      "expected_reasoning": "Передай фиксированные часы и явно согласуй часовой пояс. Для запроса укажи ORDER BY по времени и стабильному дополнительному ключу, например ID для равных отметок.",
+      "common_weak_answer": "Округлить время или отсортировать только в тесте, оставив порядок API неопределённым."
     }
   ],
   "operations": [

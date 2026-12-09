@@ -16,7 +16,7 @@
     "worker",
     "shared network."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Раздели HTTP, очередь, хранилище и обработчик на сервисы одной учебной конфигурации.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Docker Compose services и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Compose описывает совместный запуск нескольких ролей. Сервис задаёт образ или сборку, команду, сеть и окружение. Из этого описания Docker создаёт контейнеры.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.10.cmd-vs-entrypoint"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

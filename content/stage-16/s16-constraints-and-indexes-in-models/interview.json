@@ -1,41 +1,26 @@
 [
   {
-    "question": "Что такое Constraints and indexes in models и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Зачем отдельно обсуждать ограничение и индекс?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "DB migration still required",
-      "объявление модели не является миграцией рабочей схемы базы данных"
+      "Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения."
     ],
-    "short_answer": "Constraints and indexes in models: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "Constraints and indexes in models — тема, в которой я сначала фиксирую `DB migration still required`, затем объясняю `model declaration is not production schema migration` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения.",
+    "junior_answer": "Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения. Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы.",
+    "follow_up_question": "Как добавить объявленный в модели индекс в существующую базу?",
+    "follow_up_answer": "Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы.",
     "expected_answer": {
       "must_mention": [
-        "DB migration still required",
-        "объявление модели не является миграцией рабочей схемы базы данных"
+        "Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Как добавить объявленный в модели индекс в существующую базу?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?"
+      "Как добавить объявленный в модели индекс в существующую базу?"
     ],
     "tags": [
       "stage-16",
@@ -48,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?",
+    "question": "Как добавить объявленный в модели индекс в существующую базу?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Constraints and indexes in models с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое Constraints and indexes in models и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Constraints and indexes in models — тема, в которой я сначала фиксирую `DB migration still required`, затем объясняю `model declaration is not production schema migration` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы.",
+    "junior_answer": "Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы. Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения.",
+    "follow_up_question": "Зачем отдельно обсуждать ограничение и индекс?",
+    "follow_up_answer": "Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения.",
     "expected_answer": {
       "must_mention": [
-        "связать Constraints and indexes in models с коротким рабочим примером"
+        "Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Constraints and indexes in models и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Зачем отдельно обсуждать ограничение и индекс?"
+      ]
     },
     "follow_ups": [
-      "Что такое Constraints and indexes in models и какой механизм здесь важно понимать Junior-разработчику?"
+      "Зачем отдельно обсуждать ограничение и индекс?"
     ],
     "tags": [
       "stage-16",

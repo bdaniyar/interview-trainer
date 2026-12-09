@@ -12,7 +12,7 @@
   "topics": [
     "Basic request path"
   ],
-  "description": "Путь backend-запроса проходит HTTP-вход, валидацию, use case, БД и ответ. Ошибка на каждом участке имеет разный смысл: неверный room_id, sold out и потеря DB connection не должны выглядеть одинаково.",
+  "description": "Запрос FastAPI от формы входа до коммита, повтор при неопределённом результате и наблюдаемые идентификаторы.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Basic request path и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Правильная диагностика разделяет HTTP, состояние брони и независимое уведомление.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.1.http-request-and-response"
@@ -40,7 +40,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

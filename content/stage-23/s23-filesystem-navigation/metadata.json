@@ -15,7 +15,7 @@
     "cd",
     "relative/absolute paths."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проверь рабочий каталог процесса и предскажи, к какому файлу приведёт относительный путь.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Filesystem navigation и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Абсолютный путь в Linux начинается с корня `/`. Относительный путь вычисляется от текущего рабочего каталога. У каждого процесса их текущие координаты могут отличаться.",
   "difficulty": "junior",
   "prerequisites": [],
   "modes": [
@@ -42,5 +42,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

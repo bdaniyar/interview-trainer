@@ -21,15 +21,17 @@
       "common_wrong_answers": [
         "RANK и ROW_NUMBER всегда присваивают одинаковые номера."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему у ROW_NUMBER нужен tie-breaker?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Неуникальный оконный порядок приводит к неоднозначной нумерации равных строк."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `ROW_NUMBER`, `RANK`, `DENSE_RANK`?"
+      "Почему у ROW_NUMBER нужен tie-breaker?"
     ],
     "tags": [
       "stage-10",
@@ -63,15 +65,17 @@
       "common_wrong_answers": [
         "RANK и ROW_NUMBER всегда присваивают одинаковые номера."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Чем RANK отличается от DENSE_RANK?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Неуникальный оконный порядок приводит к неоднозначной нумерации равных строк."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое `ROW_NUMBER`, `RANK`, `DENSE_RANK` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем RANK отличается от DENSE_RANK?"
     ],
     "tags": [
       "stage-10",

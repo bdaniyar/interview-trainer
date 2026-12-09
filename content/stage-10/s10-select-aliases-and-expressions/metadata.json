@@ -15,7 +15,7 @@
     "aliases",
     "readable formatting."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери нужные столбцы, вычисли поле и назови его через AS. Проверь запрос в SQL Lab.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить SELECT, aliases and expressions и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Явный список полей и псевдонимы помогают сохранить понятный и стабильный результат запроса.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.1.relational-model-and-tables"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

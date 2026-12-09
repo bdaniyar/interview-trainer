@@ -1,43 +1,26 @@
 [
   {
-    "question": "Что такое `selectinload` и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как selectinload загружает коллекцию?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "separate IN query",
-      "collections",
-      "common safe default"
+      "Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям."
     ],
-    "short_answer": "`selectinload`: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "`selectinload` — тема, в которой я сначала фиксирую `separate IN query`, затем объясняю `collections` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме `selectinload`?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям.",
+    "junior_answer": "Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям. Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число.",
+    "follow_up_question": "Всегда ли это два запроса?",
+    "follow_up_answer": "Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число.",
     "expected_answer": {
       "must_mention": [
-        "separate IN query",
-        "collections",
-        "common safe default"
+        "Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме `selectinload`?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Всегда ли это два запроса?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `selectinload`?"
+      "Всегда ли это два запроса?"
     ],
     "tags": [
       "stage-16",
@@ -50,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме `selectinload`?",
+    "question": "Всегда ли это два запроса?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать `selectinload` с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое `selectinload` и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "`selectinload` — тема, в которой я сначала фиксирую `separate IN query`, затем объясняю `collections` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число.",
+    "junior_answer": "Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число. Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям.",
+    "follow_up_question": "Как selectinload загружает коллекцию?",
+    "follow_up_answer": "Выбирает родителей, затем читает связанные строки пачкой по их ключам и распределяет по коллекциям.",
     "expected_answer": {
       "must_mention": [
-        "связать `selectinload` с коротким рабочим примером"
+        "Два для обычного небольшого непустого набора и одной связи. Пустой список родителей или несколько пачек меняют число."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое `selectinload` и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Как selectinload загружает коллекцию?"
+      ]
     },
     "follow_ups": [
-      "Что такое `selectinload` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как selectinload загружает коллекцию?"
     ],
     "tags": [
       "stage-16",

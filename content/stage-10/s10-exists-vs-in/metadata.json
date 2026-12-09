@@ -14,7 +14,7 @@
     "NULL caveats",
     "no simplistic universal performance rule."
   ],
-  "description": "EXISTS отвечает на вопрос «есть ли хотя бы одна подходящая строка?».",
+  "description": "Сравни EXISTS, IN и NOT IN на повторяющихся и неизвестных значениях.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить EXISTS vs IN и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Запросу о наличии связи достаточно проверяемого условия, без увеличения числа внешних строк.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.15.correlated-subquery"
@@ -44,5 +44,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

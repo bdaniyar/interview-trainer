@@ -16,7 +16,7 @@
     "cleanup",
     "order independence."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Стабилизируй тест, зависящий от времени, случайности, порядка строк или остатка данных от предыдущего запуска.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Test isolation and determinism и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Изолированный тест получает своё состояние, а детерминированный при одних и тех же условиях выдаёт один результат. Неустойчивость случается, когда условия не заданы явно.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.13.coverage"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

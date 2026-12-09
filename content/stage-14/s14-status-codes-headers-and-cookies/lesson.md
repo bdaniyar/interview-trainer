@@ -3,94 +3,92 @@
 > [!IMPORTANT]
 > **P0 · вероятность на интервью: high · 12 минут.** FastAPI явно встречался в 9/18, любой Python web framework — в 16/18.
 
+Клиент создал документ и должен узнать адрес новой записи. Ответу нужны код результата, заголовок с адресом и отдельно JSON-представление.
+
+Клиент создал документ и должен узнать адрес новой записи. Ответу нужны код результата, заголовок с адресом и отдельно JSON-представление.
+
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Status codes, headers and cookies**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `Status codes, headers and cookies`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Включать статус, заголовок и cookie в ответ FastAPI.
+- Различать протокольные сведения и смысл тела ответа.
 
 ## Теория
 
 ### Что это
 
-Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
+Статус сообщает результат HTTP-операции. Заголовки описывают метаданные сообщения. Cookie передаётся от сервера через специальный заголовок `Set-Cookie`.
 
 ### Как работает
 
-Проследи request через router, Pydantic validation, dependency graph, service и response model.
-
-**Status codes, headers and cookies.** Status code сообщает результат HTTP operation: 2xx success, 4xx client/request state, 5xx server failure; error body добавляет стабильный machine-readable code.
-
-
-### Важный нюанс / ограничение
-
-Граница Junior: уверенно объясняй `Status codes, headers and cookies` и `Status codes, headers and cookies` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
+Декоратор может задавать статус 201. Если FastAPI подставляет объект `Response`, обработчик может задать заголовок `Location` или вызвать `set_cookie`, а вернуть обычные данные для JSON.
 
 ### Где используется в backend
 
-В backend эта тема важна в том месте, где применяется `Status codes, headers and cookies`; проверяй именно наблюдаемый contract, а не название инструмента.
+У нового ресурса `Location` указывает на адрес. Cookie может хранить настройку интерфейса или идентификатор сессии при корректных параметрах безопасности.
+
+### Важный нюанс / ограничение
+
+Статус 204 означает ответ без тела. Ограничения cookie по домену, пути и флагам применяются клиентом. Для аутентификации cookie отдельно нужны политика безопасности и серверная проверка.
 
 ## Модель понимания
 
-Path operation — внешний адаптер; бизнес-правила лучше держать в сервисе, а ресурсы закрывать в lifespan/yield dependency.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Разбирай ответ как несколько частей. Для запроса создания проверь код, адрес в заголовке и само тело отдельными утверждениями.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- Status codes, headers and cookies
-
-### Полезно
-
-- связать Status codes, headers and cookies с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- HTTP код состояния
+- метаданные в заголовках
+- тело данных
 
 ## Примеры кода
 
-### Status codes, headers and cookies: отдельный пример
+Сохрани пример в отдельном файле, например `demo.py`, и запусти `python demo.py` в окружении проекта с FastAPI 0.116.1, Pydantic 2.11.7 и HTTPX 0.28.1. `TestClient` выполняет запросы к приложению в памяти.
 
-```text
-Сценарий: API отдаёт 403 пользователю без валидной authentication.
+```python
+from fastapi import FastAPI, Response
+from fastapi.testclient import TestClient
 
-Проверка:
-401 — нет/невалидна authentication (с challenge), 403 — identity известна, permission недостаточно.
+app = FastAPI()
+
+@app.post("/drafts", status_code=201)
+def create_draft(response: Response):
+    response.headers["Location"] = "/drafts/7"
+    response.set_cookie("view", "compact", httponly=True)
+    return {"id": 7}
+
+result = TestClient(app).post("/drafts")
+print(result.status_code, result.headers["location"])
+print(result.cookies["view"], result.json())
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Ожидаемый вывод:
+
+```text
+201 /drafts/7
+compact {'id': 7}
+```
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Открыть глобальный request resource или спрятать domain logic в framework hook.
+Возвращать `{"status": 201}` как единственный способ задать код: это меняет тело, а HTTP-статус остаётся заданным маршрутом.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `Status codes, headers and cookies` до запуска.
+**A · Предсказание.** Что напечатает код, если убрать `status_code=201`?
 
-**B · Найди ошибку.** Найди нарушение `Status codes, headers and cookies` и объясни конкретное последствие.
+**B · Найди ошибку.** Найди различие между полем `status` в JSON и `result.status_code`.
 
-**E · Ответ на собеседовании.** Дай ответ про Status codes, headers and cookies за 60 секунд: определение, механизм, пример, ограничение.
+**D · Самостоятельная проверка.** Добавь заголовок `X-Draft-Id` и проверь значение независимо от JSON.
 
 ## Практика: Отладка
 
-### Wrong 401/403
+Защищённый аккаунт отдаёт 403 для запроса с отсутствующими учётными данными.
 
-**Сценарий:** API отдаёт 403 пользователю без валидной authentication.
+<details><summary>Проверка</summary>
 
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** 401 — нет/невалидна authentication (с challenge), 403 — identity известна, permission недостаточно.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Для проверки аутентификации сравни случай без подходящих учётных данных (401 с подходящим `WWW-Authenticate`) и случай, когда сервер отказывается дать доступ с представленными правами (403).
 
 </details>
 
@@ -98,69 +96,68 @@ Path operation — внешний адаптер; бизнес-правила л
 
 ### Основной вопрос
 
-Что такое Status codes, headers and cookies и какой механизм здесь важно понимать Junior-разработчику?
+Чем отличаются статус, заголовок и тело ответа?
 
 ### Дополнительный вопрос
 
-Какое ограничение или типичная ошибка относится именно к теме Status codes, headers and cookies?
+Как в FastAPI добавить cookie к обычному JSON-ответу?
 
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+Сначала ответь вслух или запиши ответ, затем сравни с примером.
 
 ## Хорошие ответы
 
 ### Короткий ответ
 
-Status codes, headers and cookies: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
+Код, заголовки и тело несут разные части HTTP-ответа.
 
 ### Нормальный ответ уровня Junior
 
-> Status codes, headers and cookies — тема, в которой я сначала фиксирую `Status codes, headers and cookies`, затем объясняю `Status codes, headers and cookies` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.
+> Для создания ресурса я задаю HTTP-статус 201, могу указать `Location` и возвращаю JSON с публичными полями. Cookie записывается как `Set-Cookie`.
 
 ### Углубление / дополнительный вопрос
 
-**Какое ограничение или типичная ошибка относится именно к теме Status codes, headers and cookies?**
-
-Открыть глобальный request resource или спрятать domain logic в framework hook.
+Можно принять аргумент `Response` и вызвать `response.set_cookie` перед возвратом обычного значения.
 
 ## Критерии хорошего ответа
 
 ### Что обязательно упомянуть
 
-- Status codes, headers and cookies
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
+- HTTP код состояния
+- метаданные в заголовках
+- тело данных
 
 ### Частые неправильные ответы
 
-- Открыть глобальный request resource или спрятать domain logic в framework hook.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Status codes, headers and cookies?
+- «Поле status в JSON изменяет HTTP-статус».
+- «Cookie передаётся специальным значением в JSON».
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Status codes, headers and cookies**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Скопируй пример в отдельный файл. Измени значение настройки на `list` и адрес на `/drafts/8`. Проверь, что код 201 сохранился, заголовок адреса изменился и новый cookie виден клиенту.
+
+<details><summary>Первая подсказка</summary>
+
+Распредели ожидаемые значения по коду, заголовкам и телу.
+
+</details>
+
+<details><summary>Сверить ход рассуждения</summary>
+
+Проверь каждый результат через свой интерфейс `TestClient`. Для cookie используй `result.cookies` и заголовок `Set-Cookie`.
+
+</details>
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
-
-- **Что это:** Status codes, headers and cookies: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
-- **Механизм:** Path operation — внешний адаптер; бизнес-правила лучше держать в сервисе, а ресурсы закрывать в lifespan/yield dependency.
-- **Ограничение:** Открыть глобальный request resource или спрятать domain logic в framework hook.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- HTTP-статус хранится отдельно от тела.
+- `Set-Cookie` задаёт cookie.
+- `Location` указывает на ресурс.
+- Самопроверка. Что должен получить клиент после создания ресурса, если следующий шаг — открыть его?
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
+- [Tutorial · response status code](https://fastapi.tiangolo.com/tutorial/response-status-code/)
+- [Advanced · response headers](https://fastapi.tiangolo.com/advanced/response-headers/)
+- [Advanced · response cookies](https://fastapi.tiangolo.com/advanced/response-cookies/)
 
-- [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/)
-- [FastAPI dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
-
-Последняя проверка версий: **2026-08-27**.
+Документация сверена с поведением FastAPI 0.116.1 в окружении проекта. Дата проверки: **2026-12-09**.

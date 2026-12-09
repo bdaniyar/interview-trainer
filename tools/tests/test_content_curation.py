@@ -122,7 +122,7 @@ def test_saved_stage_8_submissions_remain_accepted(tmp_path):
 def test_curated_python_examples_execute_as_explained(tmp_path):
     import re
     outputs = {
-        '8.1': '5\n3\n',
+        '8.1': '4\n2\n',
         '8.2': 'created\ninside\nПривет, Алия\n',
         '8.3': 'start a\nend a\nstart b\nend b\nAB\n',
         '8.4': 'before\ncallback\nafter\n',
@@ -134,13 +134,17 @@ def test_curated_python_examples_execute_as_explained(tmp_path):
         '8.10': "['open', 'connection', 'close', 'handled']\n",
         '8.11': "page-1\n['closed']\n",
         '8.12': "['A', 'B'] 1\n",
-        '9.1': '300\n', '9.2': '[4, 9, 16]\n', '9.3': '[450, 120]\n',
+        '9.1': '300\n', '9.2': '[4, 9, 16]\n[]\n', '9.3': '[450, 120]\n',
     }
     curriculum = json.loads((ROOT / 'content/curriculum.json').read_text())
     lessons = {l['number']: l for s in curriculum['stages'] for l in s['lessons']}
     for number, expected in outputs.items():
         bundle = reviewed_bundle(ROOT / 'content', lessons[number])
         markdown = (bundle / 'lesson.md').read_text()
+        if number == '8.6':
+            # The preceding timing demo reports actual wall time. Keep the
+            # exact-output assertion on the example about argument order.
+            markdown = markdown.split('### Порядок завершения и порядок результата', 1)[1]
         example = re.findall(r'```python\n(.*?)```', markdown, re.S)[0]
         script = tmp_path / ('example_' + number.replace('.', '_') + '.py')
         script.write_text(example)

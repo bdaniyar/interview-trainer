@@ -3,163 +3,155 @@
 > [!IMPORTANT]
 > **P0 · вероятность на интервью: high · 12 минут.** FastAPI явно встречался в 9/18, любой Python web framework — в 16/18.
 
+Фронтенд генерирует клиент для API. Найди имя операции и описание полей в фактической схеме.
+
+Фронтенд генерирует клиент для API. Найди имя операции и описание полей в фактической схеме.
+
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **OpenAPI and Swagger**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `generation from hints/models`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Читать тип ответа и идентификатор операции из OpenAPI.
+- Различать OpenAPI и Swagger UI.
 
 ## Теория
 
 ### Что это
 
-Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
+OpenAPI — структурированный документ с контрактом API. Swagger UI делает этот контракт доступным через интерфейс браузера.
 
 ### Как работает
 
-Проследи request через router, Pydantic validation, dependency graph, service и response model.
-
-**generation from hints/models.** `generation from hints/models` занимает конкретный этап FastAPI жизненный цикл запроса между router, validation/dependencies, handler и сериализация ответа.
-
-**examples.** `examples` занимает конкретный этап FastAPI жизненный цикл запроса между router, validation/dependencies, handler и сериализация ответа.
-
-**operation IDs.** `operation IDs` занимает конкретный этап FastAPI жизненный цикл запроса между router, validation/dependencies, handler и сериализация ответа.
-
-**contract value.** `contract value` занимает конкретный этап FastAPI жизненный цикл запроса между router, validation/dependencies, handler и сериализация ответа.
-
-
-### Важный нюанс / ограничение
-
-Граница Junior: уверенно объясняй `generation from hints/models` и `examples` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
+FastAPI собирает схему из маршрутов, моделей и объявленных метаданных. JSON обычно доступен на `/openapi.json`, UI — на `/docs`. `operation_id` задаёт `operationId` в документе.
 
 ### Где используется в backend
 
-В backend эта тема важна в том месте, где применяется `generation from hints/models`; проверяй именно наблюдаемый contract, а не название инструмента.
+Генератор SDK использует схему. Смена стабильного идентификатора может поменять видимое клиенту имя метода без смены URL.
+
+### Важный нюанс / ограничение
+
+Пример в схеме поясняет допустимый вариант, а рабочее поведение подтверждает отдельный HTTP-тест.
 
 ## Модель понимания
 
-Path operation — внешний адаптер; бизнес-правила лучше держать в сервисе, а ресурсы закрывать в lifespan/yield dependency.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+В схеме начни с `paths`, выбери путь и HTTP-метод. Модель данных открой в `components.schemas`.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- generation from hints/models
-- examples
-- operation IDs
-- contract value
-
-### Полезно
-
-- связать OpenAPI and Swagger с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- маршруты и модели дают схему
+- /openapi.json
+- Swagger UI визуализирует
 
 ## Примеры кода
 
-### OpenAPI and Swagger: отдельный пример
+Сохрани пример в отдельном файле, например `demo.py`, и запусти `python demo.py` в окружении проекта с FastAPI 0.116.1, Pydantic 2.11.7 и HTTPX 0.28.1. `TestClient` выполняет запросы к приложению в памяти.
 
 ```python
-def example_s14_openapi_and_swagger() -> tuple[str, ...]:
-    # OpenAPI and Swagger: проверяем отдельный contract урока.
-    return ('generation from hints/models', 'examples', 'operation IDs', 'contract value',)
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
 
-assert example_s14_openapi_and_swagger()
+class ProductView(BaseModel):
+    name: str = Field(examples=["Notebook"])
+
+app = FastAPI()
+
+@app.get("/catalog", response_model=ProductView, operation_id="read_catalog")
+def catalog():
+    return {"name": "Notebook"}
+
+client = TestClient(app)
+schema = client.get("/openapi.json").json()
+print(schema["paths"]["/catalog"]["get"]["operationId"])
+print(schema["components"]["schemas"]["ProductView"]["properties"]["name"]["examples"])
+print(client.get("/docs").status_code)
 ```
 
-Проследи request через router, validation, dependency, service и response model.
+Ожидаемый вывод:
+
+```text
+read_catalog
+['Notebook']
+200
+```
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Открыть глобальный request resource или спрятать domain logic в framework hook.
+Исправить пример в документации, забыв проверить запускаемую операцию. Ожидания клиента могут разойтись с реальным ответом.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `generation from hints/models` до запуска.
+**A · Предсказание.** Что поменяет новый `operation_id`?
 
-**B · Найди ошибку.** Найди нарушение `examples` и объясни конкретное последствие.
+**B · Найди ошибку.** Что потеряет сгенерированный клиент после смены идентификатора?
 
-**E · Ответ на собеседовании.** Дай ответ про OpenAPI and Swagger за 60 секунд: определение, механизм, пример, ограничение.
+**D · Самостоятельная проверка.** Добавь обязательное поле и сравни схему с фактическим результатом.
 
 ## Вопросы с собеседований
 
 ### Основной вопрос
 
-Что такое OpenAPI and Swagger и какой механизм здесь важно понимать Junior-разработчику?
+Как FastAPI получает OpenAPI и что показывает Swagger UI?
 
 ### Дополнительный вопрос
 
-Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?
+Зачем следить за стабильностью operationId?
 
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+Сначала ответь вслух или запиши ответ, затем сравни с примером.
 
 ## Хорошие ответы
 
 ### Короткий ответ
 
-OpenAPI and Swagger: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
+FastAPI формирует документ из маршрутов и типов, Swagger UI его показывает.
 
 ### Нормальный ответ уровня Junior
 
-> OpenAPI and Swagger — тема, в которой я сначала фиксирую `generation from hints/models`, затем объясняю `examples` на коротком примере. Ключевой механизм: Проследи request через router, Pydantic validation, dependency graph, service и response model. Главная практическая ошибка — Открыть глобальный request resource или спрятать domain logic в framework hook.
+> Маршрут объявляет типы, статусы и описание. Клиент читает контракт в OpenAPI и может сгенерировать код. Реальные ответы проверяются отдельно.
 
 ### Углубление / дополнительный вопрос
 
-**Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?**
-
-Открыть глобальный request resource или спрятать domain logic в framework hook.
+Генераторы часто используют `operationId` для имени функции и могут поменять интерфейс при его смене.
 
 ## Критерии хорошего ответа
 
 ### Что обязательно упомянуть
 
-- generation from hints/models
-- examples
-- operation IDs
-- contract value
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
+- маршруты и модели дают схему
+- /openapi.json
+- Swagger UI визуализирует
 
 ### Частые неправильные ответы
 
-- Открыть глобальный request resource или спрятать domain logic в framework hook.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме OpenAPI and Swagger?
+- «Swagger UI выполняет бизнес-валидацию».
+- «Пример в схеме автоматически становится новым ответом маршрута».
 
 ## Задача
 
-Сделай короткую письменную практику по теме **OpenAPI and Swagger**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Добавь второй элемент в `examples` для поля `name`. Проверь оба значения в `/openapi.json` и отдельным запросом подтверди, что обработчик по-прежнему возвращает одну запись.
+
+<details><summary>Первая подсказка</summary>
+
+Открой секцию `components.schemas` для модели.
+
+</details>
+
+<details><summary>Сверить ход рассуждения</summary>
+
+Пример схемы и тело ответа проверяются двумя разными HTTP-запросами.
+
+</details>
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
-
-- **Что это:** OpenAPI and Swagger: Это часть FastAPI жизненный цикл запроса между routing, validation, dependencies, handler и сериализация ответа.
-- **Механизм:** Path operation — внешний адаптер; бизнес-правила лучше держать в сервисе, а ресурсы закрывать в lifespan/yield dependency.
-- **Ограничение:** Открыть глобальный request resource или спрятать domain logic в framework hook.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- OpenAPI — документ, Swagger UI — интерфейс его просмотра.
+- `operationId` является частью контракта клиента.
+- Самопроверка. Почему удачный пример в OpenAPI не заменяет тест отправленного ответа?
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
+- [Tutorial · metadata](https://fastapi.tiangolo.com/tutorial/metadata/)
+- [Tutorial · schema extra example](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+- [Advanced · path operation advanced configuration](https://fastapi.tiangolo.com/advanced/path-operation-advanced-configuration/)
 
-- [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/)
-- [FastAPI dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
-
-Последняя проверка версий: **2026-08-27**.
+Документация сверена с поведением FastAPI 0.116.1 в окружении проекта. Дата проверки: **2026-12-09**.

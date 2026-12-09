@@ -1,35 +1,44 @@
 [
   {
-    "question": "Почему нельзя отмечать delivered перед HTTP?",
+    "question": "Почему outbox нельзя отметить delivered до отправки?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Падение после отметки до отправки потеряет событие. Отметка после отправки допускает повтор, который должен безопасно обработать receiver."
+      "Окно потери при раннем ack",
+      "Возможность повтора при позднем ack",
+      "Стабильный ID и устойчивый inbox"
     ],
-    "short_answer": "Падение после отметки до отправки потеряет событие. Отметка после отправки допускает повтор, который должен безопасно обработать receiver.",
-    "junior_answer": "Падение после отметки до отправки потеряет событие. Отметка после отправки допускает повтор, который должен безопасно обработать receiver.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k timeout`. Receiver успевает COMMIT, sender получает timeout, затем повторяет прежний event_id. Проверьте одну inbox/notification строку и delivered outbox после удачного ack.",
+    "short_answer": "Падение после ранней отметки оставит событие недоставленным без повторной попытки.",
+    "junior_answer": "Ставлю delivered после подтверждённого результата. Если ответ потерялся, тот же ID повторяется. Получатель атомарно сохраняет inbox и эффект, чтобы причина повторной попытки не создала ещё одну notification.",
+    "follow_up_question": "Что произойдёт при том же event ID, но другом payload?",
+    "follow_up_answer": "В inbox сохраняется ID и hash сериализованного контракта. При совпадении ID сверяю payload. Идентичный повтор остаётся одним эффектом; разный payload конфликтует и требует диагностики.",
     "expected_answer": {
       "must_mention": [
-        "Падение после отметки до отправки потеряет событие. Отметка после отправки допускает повтор, который должен безопасно обработать receiver."
+        "Окно потери при раннем ack",
+        "Возможность повтора при позднем ack",
+        "Стабильный ID и устойчивый inbox"
       ],
       "good_additions": [
-        "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне."
+        "Проверять совместимость payload на прежнем ID"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Ранний delivered безопасен, если HTTP обычно доступен"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Что произойдёт при том же event ID, но другом payload?"
+      ],
+      "coding_mistakes": [
+        "Отмечать успех перед сетевой границей"
+      ],
+      "assessment_notes": [
+        "Вывод относится к этой архитектуре доставки."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Что произойдёт при том же event ID, но другом payload?"
     ],
     "tags": [
       "stage-29",
@@ -42,36 +51,43 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Что произойдёт при том же event ID, но другом payload?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне."
+      "ID и проверка содержимого",
+      "Идентичный повтор против конфликта"
     ],
-    "short_answer": "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне.",
-    "junior_answer": "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k timeout`. Receiver успевает COMMIT, sender получает timeout, затем повторяет прежний event_id. Проверьте одну inbox/notification строку и delivered outbox после удачного ack.",
+    "short_answer": "Сервис должен вернуть конфликт, а не дедуплицировать как идентичный повтор.",
+    "junior_answer": "В inbox сохраняется ID и hash сериализованного контракта. При совпадении ID сверяю payload. Идентичный повтор остаётся одним эффектом; разный payload конфликтует и требует диагностики.",
+    "follow_up_question": "Почему outbox нельзя отметить delivered до отправки?",
+    "follow_up_answer": "Ставлю delivered после подтверждённого результата. Если ответ потерялся, тот же ID повторяется. Получатель атомарно сохраняет inbox и эффект, чтобы причина повторной попытки не создала ещё одну notification.",
     "expected_answer": {
       "must_mention": [
-        "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне."
+        "ID и проверка содержимого",
+        "Идентичный повтор против конфликта"
       ],
       "good_additions": [
-        "Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне."
+        "Тест consumer restart сохраняет ключи"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Одинаковый ID позволяет обработать изменённый payload как ту же доставку"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Почему outbox нельзя отметить delivered до отправки?"
+      ],
+      "coding_mistakes": [
+        "Перегенерировать ID при retry для обхода дедупликации"
+      ],
+      "assessment_notes": [
+        "Повтор технического конверта не подменяет новое событие."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Почему outbox нельзя отметить delivered до отправки?"
     ],
     "tags": [
       "stage-29",

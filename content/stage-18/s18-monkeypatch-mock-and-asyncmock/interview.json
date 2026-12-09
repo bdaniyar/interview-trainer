@@ -1,45 +1,36 @@
 [
   {
-    "question": "Что такое `monkeypatch`, Mock and AsyncMock и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Где заменить charge после from-импорта в checkout?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "окружением",
-      "functions",
-      "async dependencies",
-      "correct patch location"
+      "Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout."
     ],
-    "short_answer": "`monkeypatch`, Mock and AsyncMock: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.",
-    "junior_answer": "`monkeypatch`, Mock and AsyncMock — тема, в которой я сначала фиксирую `environment`, затем объясняю `functions` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?",
-    "follow_up_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout.",
+    "junior_answer": "Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout. При обращении через объект модуля нужно менять атрибут этого объекта.",
+    "follow_up_question": "Как убедиться, что асинхронная зависимость не только вызвана?",
+    "follow_up_answer": "Проверить `assert_awaited_once_with` у AsyncMock.",
     "expected_answer": {
       "must_mention": [
-        "окружением",
-        "functions",
-        "async dependencies",
-        "correct patch location"
+        "Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "При обращении через объект модуля нужно менять атрибут этого объекта."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "После from-импорта нужно всегда подменять только имя в исходном модуле."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?"
+        "Как убедиться, что асинхронная зависимость не только вызвана?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Подменить `payments.charge` после копирования ссылки в checkout."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?"
+      "Как убедиться, что асинхронная зависимость не только вызвана?"
     ],
     "tags": [
       "stage-18",
@@ -52,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме `monkeypatch`, Mock and AsyncMock?",
+    "question": "Как убедиться, что асинхронная зависимость не только вызвана?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать `monkeypatch`, Mock and AsyncMock с коротким рабочим примером",
-      "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
+      "Проверить `assert_awaited_once_with` у AsyncMock."
     ],
-    "short_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "junior_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Что такое `monkeypatch`, Mock and AsyncMock и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "`monkeypatch`, Mock and AsyncMock — тема, в которой я сначала фиксирую `environment`, затем объясняю `functions` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Проверить `assert_awaited_once_with` у AsyncMock.",
+    "junior_answer": "Проверить `assert_awaited_once_with` у AsyncMock. Обычная проверка вызова может пройти даже при забытом await.",
+    "follow_up_question": "Где заменить charge после from-импорта в checkout?",
+    "follow_up_answer": "Подменить checkout.charge, так как вызов разрешает имя в пространстве checkout.",
     "expected_answer": {
       "must_mention": [
-        "связать `monkeypatch`, Mock and AsyncMock с коротким рабочим примером"
+        "Проверить `assert_awaited_once_with` у AsyncMock."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Обычная проверка вызова может пройти даже при забытом await."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "У coroutine вызов автоматически означает ожидание результата."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое `monkeypatch`, Mock and AsyncMock и какой механизм здесь важно понимать Junior-разработчику?"
+        "Где заменить charge после from-импорта в checkout?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Проверить только `assert_called_once_with` для операции, которая должна быть ожидаема."
+      ]
     },
     "follow_ups": [
-      "Что такое `monkeypatch`, Mock and AsyncMock и какой механизм здесь важно понимать Junior-разработчику?"
+      "Где заменить charge после from-импорта в checkout?"
     ],
     "tags": [
       "stage-18",

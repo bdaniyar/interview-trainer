@@ -14,7 +14,7 @@
     "validation",
     "sensitive data not in URL."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Раздели ID заказа, параметры представления, заголовки и данные заметки по частям HTTP-запроса.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Path, query, headers and body и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Предсказуемое размещение полей упрощает контракт API и снижает риск записи секретов в URL-журналы.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.1.http-request-and-response"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

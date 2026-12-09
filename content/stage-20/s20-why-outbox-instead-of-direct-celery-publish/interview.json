@@ -1,35 +1,36 @@
 [
   {
-    "question": "Решает ли on_commit callback потерю publish?",
+    "question": "Решает ли on_commit потерю publish?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Он не публикует до COMMIT, но process crash после COMMIT до callback всё ещё теряет событие. Durable outbox сохраняет intent."
+      "Он откладывает publish до фиксации, но сам вызов может потеряться с процессом после commit."
     ],
-    "short_answer": "Он не публикует до COMMIT, но process crash после COMMIT до callback всё ещё теряет событие. Durable outbox сохраняет intent.",
-    "junior_answer": "Он не публикует до COMMIT, но process crash после COMMIT до callback всё ещё теряет событие. Durable outbox сохраняет intent.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Outbox не требует заменить Celery своей очередью. Можно использовать Celery как delivery/execution layer, сохраняя DB intent и consumer idempotency. Нельзя заявлять distributed atomicity по одному факту наличия broker.",
+    "short_answer": "Он откладывает publish до фиксации, но сам вызов может потеряться с процессом после commit.",
+    "junior_answer": "Он откладывает publish до фиксации, но сам вызов может потеряться с процессом после commit.",
+    "follow_up_question": "Зачем сохранённый intent?",
+    "follow_up_answer": "Другой процесс после запуска сможет прочитать и отправить событие.",
     "expected_answer": {
       "must_mention": [
-        "Он не публикует до COMMIT, но process crash после COMMIT до callback всё ещё теряет событие. Durable outbox сохраняет intent."
+        "Он откладывает publish до фиксации, но сам вызов может потеряться с процессом после commit."
       ],
       "good_additions": [
-        "Outbox не требует заменить Celery своей очередью. Можно использовать Celery как delivery/execution layer, сохраняя DB intent и consumer idempotency. Нельзя заявлять distributed atomicity по одному факту наличия broker."
+        "Другой процесс после запуска сможет прочитать и отправить событие."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "On_commit копирует ожидающий callback в базу."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Хранить обязательную отправку только как Python-функцию."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Зачем сохранённый intent?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Зачем сохранённый intent?"
     ],
     "tags": [
       "stage-20",
@@ -47,31 +48,32 @@
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Да. Outbox хранит локальный durable intent, relay публикует Celery task, consumer защищает business effect от повторов."
+      "Да. Relay публикует существующую outbox-запись как Celery-задачу."
     ],
-    "short_answer": "Да. Outbox хранит локальный durable intent, relay публикует Celery task, consumer защищает business effect от повторов.",
-    "junior_answer": "Да. Outbox хранит локальный durable intent, relay публикует Celery task, consumer защищает business effect от повторов.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Outbox не требует заменить Celery своей очередью. Можно использовать Celery как delivery/execution layer, сохраняя DB intent и consumer idempotency. Нельзя заявлять distributed atomicity по одному факту наличия broker.",
+    "short_answer": "Да. Relay публикует существующую outbox-запись как Celery-задачу.",
+    "junior_answer": "Да. Relay публикует существующую outbox-запись как Celery-задачу.",
+    "follow_up_question": "Кто отвечает за дубль после ack?",
+    "follow_up_answer": "Исполнитель использует стабильный event_id и собственную защиту эффекта.",
     "expected_answer": {
       "must_mention": [
-        "Да. Outbox хранит локальный durable intent, relay публикует Celery task, consumer защищает business effect от повторов."
+        "Да. Relay публикует существующую outbox-запись как Celery-задачу."
       ],
       "good_additions": [
-        "Outbox не требует заменить Celery своей очередью. Можно использовать Celery как delivery/execution layer, сохраняя DB intent и consumer idempotency. Нельзя заявлять distributed atomicity по одному факту наличия broker."
+        "Исполнитель использует стабильный event_id и собственную защиту эффекта."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Celery автоматически объединяет commit PostgreSQL и свою очередь."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Смешивать подтверждение transport и фиксацию базы."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Кто отвечает за дубль после ack?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Кто отвечает за дубль после ack?"
     ],
     "tags": [
       "stage-20",

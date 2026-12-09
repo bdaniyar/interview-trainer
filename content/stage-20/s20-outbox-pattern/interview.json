@@ -1,35 +1,36 @@
 [
   {
-    "question": "Что атомарно гарантирует outbox?",
+    "question": "Что гарантирует outbox в момент COMMIT?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Business row и event intent фиксируются вместе в одной БД. Сам remote publish в эту транзакцию не входит."
+      "Локальная запись заказа и намерение доставить событие фиксируются вместе."
     ],
-    "short_answer": "Business row и event intent фиксируются вместе в одной БД. Сам remote publish в эту транзакцию не входит.",
-    "junior_answer": "Business row и event intent фиксируются вместе в одной БД. Сам remote publish в эту транзакцию не входит.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Outbox обеспечивает атомарность записи intent с локальным бизнес-состоянием. Доставка обычно at-least-once, внешний эффект требует собственного idempotency contract. Удаление outbox до подтверждения может потерять событие.",
+    "short_answer": "Локальная запись заказа и намерение доставить событие фиксируются вместе.",
+    "junior_answer": "Локальная запись заказа и намерение доставить событие фиксируются вместе.",
+    "follow_up_question": "Кто доставит событие после падения producer?",
+    "follow_up_answer": "Другой relay сможет прочитать недоставленную строку с тем же event_id.",
     "expected_answer": {
       "must_mention": [
-        "Business row и event intent фиксируются вместе в одной БД. Сам remote publish в эту транзакцию не входит."
+        "Локальная запись заказа и намерение доставить событие фиксируются вместе."
       ],
       "good_additions": [
-        "Outbox обеспечивает атомарность записи intent с локальным бизнес-состоянием. Доставка обычно at-least-once, внешний эффект требует собственного idempotency contract. Удаление outbox до подтверждения может потерять событие."
+        "Другой relay сможет прочитать недоставленную строку с тем же event_id."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Outbox включает сетевой вызов в обычную транзакцию PostgreSQL."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Создавать intent отдельно после фиксации заказа."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Кто доставит событие после падения producer?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Кто доставит событие после падения producer?"
     ],
     "tags": [
       "stage-20",
@@ -42,36 +43,37 @@
     ]
   },
   {
-    "question": "Почему receiver всё равно должен дедуплицировать?",
+    "question": "Зачем получателю учитывать event_id?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Relay может умереть после remote success до локального ack. Повтор того же event_id должен дать один business effect."
+      "Потому что relay может повторить отправку после успешного эффекта и потерянного подтверждения."
     ],
-    "short_answer": "Relay может умереть после remote success до локального ack. Повтор того же event_id должен дать один business effect.",
-    "junior_answer": "Relay может умереть после remote success до локального ack. Повтор того же event_id должен дать один business effect.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Outbox обеспечивает атомарность записи intent с локальным бизнес-состоянием. Доставка обычно at-least-once, внешний эффект требует собственного idempotency contract. Удаление outbox до подтверждения может потерять событие.",
+    "short_answer": "Потому что relay может повторить отправку после успешного эффекта и потерянного подтверждения.",
+    "junior_answer": "Потому что relay может повторить отправку после успешного эффекта и потерянного подтверждения.",
+    "follow_up_question": "Где сохранить дедупликацию?",
+    "follow_up_answer": "В границе транзакции получателя вместе с защищаемым эффектом.",
     "expected_answer": {
       "must_mention": [
-        "Relay может умереть после remote success до локального ack. Повтор того же event_id должен дать один business effect."
+        "Потому что relay может повторить отправку после успешного эффекта и потерянного подтверждения."
       ],
       "good_additions": [
-        "Outbox обеспечивает атомарность записи intent с локальным бизнес-состоянием. Доставка обычно at-least-once, внешний эффект требует собственного idempotency contract. Удаление outbox до подтверждения может потерять событие."
+        "В границе транзакции получателя вместе с защищаемым эффектом."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Успешная отправка всегда исключает повтор."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Генерировать новый event_id с каждой попыткой."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Где сохранить дедупликацию?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Где сохранить дедупликацию?"
     ],
     "tags": [
       "stage-20",

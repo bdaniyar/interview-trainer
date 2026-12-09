@@ -1,43 +1,26 @@
 [
   {
-    "question": "Что такое Explicit transactions и как это работает?",
+    "question": "Где должна быть граница транзакции перевода?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "`begin`",
-      "atomic service operation",
-      "избегать скрытой фиксации транзакции внутри вызовов репозитория"
+      "Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод."
     ],
-    "short_answer": "Explicit transaction boundary объединяет все database changes одного use case в одно решение commit или rollback.",
-    "junior_answer": "Explicit transaction boundary объединяет все database changes одного use case в одно решение commit или rollback. `with session.begin()` делает commit при normal exit и rollback при exception; repositories не должны незаметно фиксировать отдельные части. Важное ограничение: External network calls по возможности выносят за transaction, чтобы не удерживать locks и connection.",
-    "follow_up_question": "Какая типичная ошибка связана с Explicit transactions?",
-    "follow_up_answer": "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага.",
+    "short_answer": "Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод.",
+    "junior_answer": "Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод. Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок.",
+    "follow_up_question": "Как отличить атомарность от защиты от гонки?",
+    "follow_up_answer": "Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок.",
     "expected_answer": {
       "must_mention": [
-        "`begin`",
-        "atomic service operation",
-        "избегать скрытой фиксации транзакции внутри вызовов репозитория"
+        "Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Explicit transactions?"
-      ],
-      "coding_mistakes": [
-        "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Как отличить атомарность от защиты от гонки?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Explicit transactions?"
+      "Как отличить атомарность от защиты от гонки?"
     ],
     "tags": [
       "stage-16",
@@ -50,38 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Explicit transactions?",
+    "question": "Как отличить атомарность от защиты от гонки?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага."
+      "Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок."
     ],
-    "short_answer": "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага.",
-    "junior_answer": "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага.",
-    "follow_up_question": "Что такое Explicit transactions и как это работает?",
-    "follow_up_answer": "Explicit transaction boundary объединяет все database changes одного use case в одно решение commit или rollback. `with session.begin()` делает commit при normal exit и rollback при exception; repositories не должны незаметно фиксировать отдельные части. Важное ограничение: External network calls по возможности выносят за transaction, чтобы не удерживать locks и connection.",
+    "short_answer": "Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок.",
+    "junior_answer": "Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок. Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод.",
+    "follow_up_question": "Где должна быть граница транзакции перевода?",
+    "follow_up_answer": "Вокруг проверки и обеих записей. Так один сбой не оставит частично сохранённый перевод.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "Атомарность объединяет изменения одной операции. Конкурентные проверки остатка требуют отдельной стратегии изоляции или блокировок."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Explicit transactions и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Несколько скрытых commits в repository оставляют частичные данные после ошибки позднего шага."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Где должна быть граница транзакции перевода?"
+      ]
     },
     "follow_ups": [
-      "Что такое Explicit transactions и как это работает?"
+      "Где должна быть граница транзакции перевода?"
     ],
     "tags": [
       "stage-16",

@@ -17,7 +17,7 @@
     "data types",
     "relational thinking."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "На примере блога разберись в строках, столбцах и схеме таблицы. Свяжи авторов и статьи ключами.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Relational model and tables и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Первичный ключ определяет запись, а внешний ключ помогает базе поддерживать связь с существующей записью.",
   "difficulty": "junior",
   "prerequisites": [],
   "modes": [
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

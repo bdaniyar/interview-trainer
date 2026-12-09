@@ -14,7 +14,7 @@
     "fakes only when semantics are sufficient",
     "TTL/invalidation."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Спроектируй отдельные проверки политики кэша и поведения настоящего Redis, включая TTL и очистку данных.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Redis tests и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Модульный тест может подменить Redis простым объектом. Интеграционный тест выполняет реальные команды Redis и замечает отличия в сроке жизни, сериализации и атомарности.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.9.database-tests"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

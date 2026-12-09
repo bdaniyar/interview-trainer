@@ -14,7 +14,7 @@
     "overlapping execution",
     "lock/idempotency."
   ],
-  "description": "Scheduler решает, когда пора создать работу; worker решает, как её выполнить. Если два scheduler одновременно увидели наступление минуты, они могут создать дубль. Отключение второго процесса не заменяет устойчивый контракт идентичности периода.",
+  "description": "Вычисли устойчивый ключ интервала, проверь границы времени и отдели от них запрет одновременного выполнения разных интервалов.",
   "has_task": true,
   "has_solution": true,
   "priority": "P2",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Periodic tasks и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Память планировщика теряется при перезапуске. База с одним ключом на интервал позволяет повторить постановку, не создав дубль.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.20.5.idempotency"
@@ -43,5 +43,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

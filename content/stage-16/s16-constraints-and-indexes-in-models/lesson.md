@@ -1,157 +1,121 @@
 # Constraints and indexes in models
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Сервис фильтрует заявки по клиенту и статусу, а номер заявки клиента должен быть уникален. Первую задачу решает индекс доступа, вторую — ограничение уникальности.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Constraints and indexes in models**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `DB migration still required`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Зачем отдельно обсуждать ограничение и индекс?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+Constraint задаёт правило, которое проверяет база данных. Индекс помогает выбрать строки для подходящего условия и оплачивается хранением и работой при записи. Уникальное ограничение в PostgreSQL обычно поддерживается автоматически созданным уникальным индексом.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**DB migration still required.** `DB migration still required` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**объявление модели не является миграцией рабочей схемы базы данных.** `model declaration is not production schema migration` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
+В SQLAlchemy `UniqueConstraint` объявляет уникальность одного или нескольких столбцов. `Index` задаёт индекс и порядок ключей. Например, индекс по `(customer_id, state)` может помочь запросам по клиенту и состоянию. План PostgreSQL проверяй на реальных запросах с `EXPLAIN`.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `DB migration still required` и `model declaration is not production schema migration` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `DB migration still required`; проверяй именно наблюдаемый contract, а не название инструмента.
+Новая модель описывает желаемую схему. Уже созданная таблица от изменения класса не получит ограничение или индекс. Для существующей базы сначала проверь дубликаты и разработай миграцию с учётом блокировок и размера таблицы.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Начни с правила данных и фактического запроса, затем проверь рабочую схему отдельно.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- DB migration still required
-- объявление модели не является миграцией рабочей схемы базы данных
+Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения.
 
 ### Полезно
 
-- связать Constraints and indexes in models с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы.
 
 ## Примеры кода
 
-### Constraints and indexes in models: отдельный пример
-
 ```python
-def example_s16_constraints_and_indexes_in_models() -> tuple[str, ...]:
-    # Constraints and indexes in models: проверяем отдельный contract урока.
-    return ('DB migration still required', 'model declaration is not production schema migration',)
+from sqlalchemy import Column, Index, Integer, MetaData, String, Table, UniqueConstraint, create_engine, inspect
 
-assert example_s16_constraints_and_indexes_in_models()
+engine = create_engine("sqlite://")
+metadata = MetaData()
+tickets = Table(
+    "requests", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("customer_id", Integer, nullable=False),
+    Column("serial", Integer, nullable=False),
+    Column("state", String(15), nullable=False),
+    UniqueConstraint("customer_id", "serial", name="uq_requests_customer_serial"),
+    Index("ix_requests_customer_state", "customer_id", "state"),
+)
+metadata.create_all(engine)
+schema = inspect(engine)
+print(schema.get_unique_constraints("requests")[0]["column_names"])
+print(schema.get_indexes("requests")[0]["column_names"])
 ```
 
-Укажи владельца Session/transaction и момент фактического SQL I/O.
+SQLite сообщает `['customer_id', 'serial']` для правила уникальности и `['customer_id', 'state']` для индекса. Это проверка структуры примера. Выбор плана и конкурентное добавление индекса оценивай в PostgreSQL.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Объявить Index в модели и считать, что он появился в уже работающей базе.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `DB migration still required` до запуска.
+В существующей таблице есть два одинаковых `(customer_id, serial)`. Что случится, если Alembic попробует добавить уникальность? Как спланировать переход?
 
-**B · Найди ошибку.** Найди нарушение `model declaration is not production schema migration` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про Constraints and indexes in models за 60 секунд: определение, механизм, пример, ограничение.
+Проверь, удовлетворяют ли уже сохранённые строки новому правилу, и реши, что означает дубликат для продукта.
+
+</details>
+
+<details>
+<summary>Сверить результат</summary>
+
+Добавление не пройдёт до устранения конфликтов. Сначала определи политику исправления данных и убедись, что новые записи не создают дубли. Затем введи ограничение и проверь схему.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Constraints and indexes in models и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Зачем отдельно обсуждать ограничение и индекс?
+2. Как добавить объявленный в модели индекс в существующую базу?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Constraints and indexes in models: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Зачем отдельно обсуждать ограничение и индекс?**
 
-### Нормальный ответ уровня Junior
+Ограничение гарантирует допустимость данных, а индекс ускоряет подходящий доступ и может поддерживать отдельные ограничения.
 
-> Constraints and indexes in models — тема, в которой я сначала фиксирую `DB migration still required`, затем объясняю `model declaration is not production schema migration` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Как добавить объявленный в модели индекс в существующую базу?**
 
-### Углубление / дополнительный вопрос
+Подготовить и проверить миграцию, оценив влияние на записи и размер таблицы.
 
-**Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- DB migration still required
-- объявление модели не является миграцией рабочей схемы базы данных
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Constraints and indexes in models?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Constraints and indexes in models**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Constraints and indexes in models: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Начни с правила данных и фактического запроса, затем проверь рабочую схему отдельно.
+- Проверь обе стороны: метаданные миграции и индекс или ограничение в БД.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Constraints and Indexes](https://docs.sqlalchemy.org/en/20/core/constraints.html)

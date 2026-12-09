@@ -14,7 +14,7 @@
     "do not mock implementation details",
     "verify behavior carefully."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери, где в тесте стоит подменить внешний сервис и каким результатом проверить собственное правило.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Mocking и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Тестовая подмена даёт управляемый ответ вместо внешней зависимости. С её помощью удобно проверить, как код поведёт себя при успехе и при отказе.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.5.parametrization"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

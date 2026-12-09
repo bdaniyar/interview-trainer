@@ -1,41 +1,37 @@
 [
   {
-    "question": "Что такое Exception chaining и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Для чего используют raise InvalidUserId(...) from exc?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "`raise ... from ...`",
-      "preserving root cause",
-      "преобразование инфраструктурных ошибок в доменные ошибки или ошибки API"
+      "Объяснено преобразование типа.",
+      "Исходное исключение доступно через __cause__."
     ],
-    "short_answer": "Exception chaining: Это протокол управления потоком: consumer и объект договариваются о шагах, завершении и обработке ошибок.",
-    "junior_answer": "Exception chaining — тема, в которой я сначала фиксирую ``raise ... from ...``, затем объясняю `preserving root cause` на коротком примере. Ключевой механизм: Определи инициатора шага, сохраняемое state, сигнал нормального завершения и cleanup при exception. Главная практическая ошибка — Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Exception chaining?",
-    "follow_up_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
+    "short_answer": "Доменная ошибка сохраняет явную причину для диагностики.",
+    "junior_answer": "Код API ловит понятный тип InvalidUserId. При этом у новой ошибки __cause__ указывает на исходный ValueError, поэтому можно объяснить, на какой границе начался сбой.",
+    "follow_up_question": "Что меняет raise error from None?",
+    "follow_up_answer": "Явная причина будет None, а стандартное отображение контекста подавляется. Исходная ошибка в __context__ может остаться для диагностики.",
     "expected_answer": {
       "must_mention": [
-        "`raise ... from ...`",
-        "preserving root cause",
-        "преобразование инфраструктурных ошибок в доменные ошибки или ошибки API"
+        "Объяснено преобразование типа.",
+        "Исходное исключение доступно через __cause__."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Отделить публичный текст от диагностики."
       ],
       "common_wrong_answers": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-        "Ответ без механизма, примера и ограничения"
+        "Извлекать причину только из строки доменной ошибки."
       ],
       "red_flags": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "Извлекать причину только из строки доменной ошибки."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Exception chaining?"
+        "Что меняет raise error from None?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Exception chaining?"
+      "Что меняет raise error from None?"
     ],
     "tags": [
       "stage-04",
@@ -48,37 +44,38 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Exception chaining?",
+    "question": "Что меняет raise error from None?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Exception chaining с коротким рабочим примером",
-      "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+      "Различены отображение и хранение контекста.",
+      "Причина в __cause__ равна None."
     ],
-    "short_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "junior_answer": "Забыть состояние protocol, сигнал завершения или cleanup при exception.",
-    "follow_up_question": "Что такое Exception chaining и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Exception chaining — тема, в которой я сначала фиксирую ``raise ... from ...``, затем объясняю `preserving root cause` на коротком примере. Ключевой механизм: Определи инициатора шага, сохраняемое state, сигнал нормального завершения и cleanup при exception. Главная практическая ошибка — Забыть состояние protocol, сигнал завершения или cleanup при exception.",
+    "short_answer": "Оно скрывает отображение неявного контекста в traceback.",
+    "junior_answer": "Явная причина будет None, а стандартное отображение контекста подавляется. Исходная ошибка в __context__ может остаться для диагностики.",
+    "follow_up_question": "Для чего используют raise InvalidUserId(...) from exc?",
+    "follow_up_answer": "Код API ловит понятный тип InvalidUserId. При этом у новой ошибки __cause__ указывает на исходный ValueError, поэтому можно объяснить, на какой границе начался сбой.",
     "expected_answer": {
       "must_mention": [
-        "связать Exception chaining с коротким рабочим примером"
+        "Различены отображение и хранение контекста.",
+        "Причина в __cause__ равна None."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Назвать ситуацию, где публичный текст отделяют от журналов."
       ],
       "common_wrong_answers": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "from None удаляет исходный объект исключения из __context__ всегда."
       ],
       "red_flags": [
-        "Забыть состояние protocol, сигнал завершения или cleanup при exception."
+        "from None удаляет исходный объект исключения из __context__ всегда."
       ],
       "follow_up_questions": [
-        "Что такое Exception chaining и какой механизм здесь важно понимать Junior-разработчику?"
+        "Для чего используют raise InvalidUserId(...) from exc?"
       ]
     },
     "follow_ups": [
-      "Что такое Exception chaining и какой механизм здесь важно понимать Junior-разработчику?"
+      "Для чего используют raise InvalidUserId(...) from exc?"
     ],
     "tags": [
       "stage-04",

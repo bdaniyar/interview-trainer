@@ -15,7 +15,7 @@
     "`StopIteration`",
     "custom iterator exercise."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи текущую позицию итератора и реализуй отсчёт с правильным сигналом завершения.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",

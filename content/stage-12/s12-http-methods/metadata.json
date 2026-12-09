@@ -18,7 +18,7 @@
     "OPTIONS",
     "HEAD basics."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Подобрать HTTP-метод по намерению клиента и объяснить, как сервер отвечает на метод, недоступный ресурсу.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -31,7 +31,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить HTTP methods и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "При `405` смотри таблицу маршрутов и `Allow`. Реализация чтения не должна выполнять изменение, запрошенное ссылкой GET.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.2.path-query-headers-and-body"
@@ -46,6 +46,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

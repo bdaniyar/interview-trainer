@@ -5,7 +5,9 @@
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Порядок даёт интервальный поиск, обратный проход, совместимый ORDER BY и возможность остановиться после LIMIT. Условие ведущего ключа определяет небольшую область составного индекса."
+      "границы диапазона",
+      "совместимый ORDER BY",
+      "обратный проход"
     ],
     "short_answer": "Порядок даёт интервальный поиск, обратный проход, совместимый ORDER BY и возможность остановиться после LIMIT. Условие ведущего ключа определяет небольшую область составного индекса.",
     "junior_answer": "Порядок даёт интервальный поиск, обратный проход, совместимый ORDER BY и возможность остановиться после LIMIT. Условие ведущего ключа определяет небольшую область составного индекса.",
@@ -13,16 +15,23 @@
     "follow_up_answer": "Это обращения для проверки видимости при отсутствии all-visible отметки.",
     "expected_answer": {
       "must_mention": [
-        "Порядок даёт интервальный поиск, обратный проход, совместимый ORDER BY и возможность остановиться после LIMIT. Условие ведущего ключа определяет небольшую область составного индекса."
+        "границы диапазона",
+        "совместимый ORDER BY",
+        "обратный проход"
       ],
       "good_additions": [
-        "Это обращения для проверки видимости при отсутствии all-visible отметки."
+        "Попросить объяснить различие покрытия и видимости."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "B-tree ускоряет только условия равенства."
+      ],
       "red_flags": [],
       "follow_up_questions": [
         "Что означает Heap Fetches в Index Only Scan?"
-      ]
+      ],
+      "coding_mistakes": [],
+      "assessment_notes": [],
+      "review_status": "reviewed"
     },
     "follow_ups": [
       "Что означает Heap Fetches в Index Only Scan?"
@@ -43,7 +52,9 @@
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "В видимости есть данные heap. All-visible в visibility map позволяет не идти в heap для такой страницы. Иначе для версии строки нужна проверка."
+      "поля доступны в индексе",
+      "visibility map и all-visible",
+      "Heap Fetches"
     ],
     "short_answer": "В видимости есть данные heap. All-visible в visibility map позволяет не идти в heap для такой страницы. Иначе для версии строки нужна проверка.",
     "junior_answer": "В видимости есть данные heap. All-visible в visibility map позволяет не идти в heap для такой страницы. Иначе для версии строки нужна проверка.",
@@ -51,16 +62,23 @@
     "follow_up_answer": "Это обращения для проверки видимости при отсутствии all-visible отметки.",
     "expected_answer": {
       "must_mention": [
-        "В видимости есть данные heap. All-visible в visibility map позволяет не идти в heap для такой страницы. Иначе для версии строки нужна проверка."
+        "поля доступны в индексе",
+        "visibility map и all-visible",
+        "Heap Fetches"
       ],
       "good_additions": [
-        "Это обращения для проверки видимости при отсутствии all-visible отметки."
+        "Попросить объяснить различие покрытия и видимости."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Любой Index Only Scan гарантирует ноль Heap Fetches."
+      ],
       "red_flags": [],
       "follow_up_questions": [
         "Что означает Heap Fetches в Index Only Scan?"
-      ]
+      ],
+      "coding_mistakes": [],
+      "assessment_notes": [],
+      "review_status": "reviewed"
     },
     "follow_ups": [
       "Что означает Heap Fetches в Index Only Scan?"

@@ -12,7 +12,7 @@
   "topics": [
     "Separation of concerns"
   ],
-  "description": "Separation of concerns отделяет HTTP-формат, бизнес-правило и хранение данных. Это помогает менять транспорт, не переписывая правило «последнее место нельзя продать дважды».",
+  "description": "Размести HTTP-валидацию, правило бронирования и SQL в подходящих зонах ответственности.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Separation of concerns и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Разделение ответственности (separation of concerns) предлагает группировать код по вопросу, на который он отвечает. HTTP слою нужен протокол, бизнес-операции — правила, хранению — запросы и ограничения.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.4.coupling-and-cohesion"
@@ -42,5 +42,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

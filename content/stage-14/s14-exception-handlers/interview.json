@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Exception handlers и как это работает?",
+    "question": "Где преобразовать известное исключение сервиса в HTTP-ответ?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "domain exception",
-      "HTTP mapping",
-      "global handler",
-      "avoid leaking internals"
+      "регистрация типа исключения",
+      "код состояния",
+      "безопасный JSON"
     ],
-    "short_answer": "Exception handler преобразует определённый тип исключения в единый HTTP response на границе application или router.",
-    "junior_answer": "Exception handler преобразует определённый тип исключения в единый HTTP response на границе application или router. Domain code поднимает domain exception, а FastAPI handler сопоставляет его со status и безопасным payload; неожиданные ошибки остаются server failures. Важное ограничение: Не преобразуй любой Exception в 400: так programming bugs маскируются под ошибку client.",
-    "follow_up_question": "Какая типичная ошибка связана с Exception handlers?",
-    "follow_up_answer": "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract.",
+    "short_answer": "HTTP-слой сопоставляет известной ошибке подходящий ответ.",
+    "junior_answer": "Предметный сервис поднимает свой тип ошибки. Обработчик на `app` назначает код состояния и публичный JSON. Запись внутренних деталей остаётся частью серверной диагностики.",
+    "follow_up_question": "Почему вредно превращать любой `Exception` в 400?",
+    "follow_up_answer": "Общий 400 неверно приписывает серверный дефект клиенту и осложняет расследование.",
     "expected_answer": {
       "must_mention": [
-        "domain exception",
-        "HTTP mapping",
-        "global handler",
-        "avoid leaking internals"
+        "регистрация типа исключения",
+        "код состояния",
+        "безопасный JSON"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Фиксируй три значения: тип исключения сервиса, статус на границе и публичный JSON. Они должны сохраняться независимо от внутреннего текста ошибки."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Любое исключение означает неверный запрос».",
+        "«Текст любой внутренней ошибки безопасен для JSON»."
+      ],
+      "red_flags": [
+        "«Любое исключение означает неверный запрос»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Exception handlers?"
+        "Почему вредно превращать любой `Exception` в 400?"
       ],
-      "coding_mistakes": [
-        "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Exception handlers?"
+      "Почему вредно превращать любой `Exception` в 400?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Exception handlers?",
+    "question": "Почему вредно превращать любой `Exception` в 400?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract."
+      "ошибка сервера остаётся серверной",
+      "диагностика не утекает клиенту"
     ],
-    "short_answer": "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract.",
-    "junior_answer": "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract.",
-    "follow_up_question": "Что такое Exception handlers и как это работает?",
-    "follow_up_answer": "Exception handler преобразует определённый тип исключения в единый HTTP response на границе application или router. Domain code поднимает domain exception, а FastAPI handler сопоставляет его со status и безопасным payload; неожиданные ошибки остаются server failures. Важное ограничение: Не преобразуй любой Exception в 400: так programming bugs маскируются под ошибку client.",
+    "short_answer": "Общий 400 неверно приписывает серверный дефект клиенту и осложняет расследование.",
+    "junior_answer": "Общий 400 неверно приписывает серверный дефект клиенту и осложняет расследование.",
+    "follow_up_question": "Где преобразовать известное исключение сервиса в HTTP-ответ?",
+    "follow_up_answer": "Предметный сервис поднимает свой тип ошибки. Обработчик на `app` назначает код состояния и публичный JSON. Запись внутренних деталей остаётся частью серверной диагностики.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "ошибка сервера остаётся серверной",
+        "диагностика не утекает клиенту"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Фиксируй три значения: тип исключения сервиса, статус на границе и публичный JSON. Они должны сохраняться независимо от внутреннего текста ошибки."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Текст любой внутренней ошибки безопасен для JSON».",
+        "«Любое исключение означает неверный запрос»."
+      ],
+      "red_flags": [
+        "«Текст любой внутренней ошибки безопасен для JSON»."
+      ],
       "follow_up_questions": [
-        "Что такое Exception handlers и как это работает?"
+        "Где преобразовать известное исключение сервиса в HTTP-ответ?"
       ],
-      "coding_mistakes": [
-        "Передача `str(database_error)` клиенту раскрывает SQL/schema details и создаёт нестабильный contract."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Exception handlers и как это работает?"
+      "Где преобразовать известное исключение сервиса в HTTP-ответ?"
     ],
     "tags": [
       "stage-14",

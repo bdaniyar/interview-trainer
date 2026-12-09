@@ -1,174 +1,146 @@
 # Async lazy-loading pitfalls
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Асинхронный обработчик получил альбом, а сборщик JSON читает `album.tracks`. Незагруженный атрибут пытается отправить SQL там, где в коде нет await.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Async lazy-loading pitfalls**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `unexpected I/O`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Как избежать неявного SQL при async-сериализации?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+Ленивая загрузка отношений или обновление истёкших атрибутов способны вызвать ввод-вывод при обычном обращении к атрибуту. Для AsyncSession безопаснее заранее выбрать точки, где данные ожидаются явно.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**unexpected I/O.** `unexpected I/O` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**missing greenlet-style problems.** `missing greenlet-style problems` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**explicit eager loading.** `explicit eager loading` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
+`selectinload` получает нужные отношения внутри ожидаемого запроса. Альтернативы — явный `await session.refresh(album, ["tracks"])` или `AsyncAttrs.awaitable_attrs`, если модель использует AsyncAttrs. `lazy="raise"` помогает показать незапланированное чтение на тестовом пути.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `unexpected I/O` и `missing greenlet-style problems` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `unexpected I/O`; проверяй именно наблюдаемый contract, а не название инструмента.
+`MissingGreenlet` может означать, что драйвер пытается выполнить асинхронный ввод-вывод вне ожидаемого контекста SQLAlchemy. Настройка `expire_on_commit=False` сохраняет уже загруженные значения после commit. Она не подгружает неизвестные отношения и не делает данные автоматически свежими.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Для каждого поля ответа отследи состояние загрузки и явное место await.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- unexpected I/O
-- missing greenlet-style problems
-- explicit eager loading
+Явно загрузить нужные отношения в ожидаемом запросе либо явно await нужный атрибут, затем подготовить DTO.
 
 ### Полезно
 
-- связать Async lazy-loading pitfalls с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Сохраняет уже загруженные значения после commit. Незагруженные связи сами не появятся.
 
 ## Примеры кода
 
-### Async lazy-loading pitfalls: отдельный пример
+Запусти пример локально с SQLAlchemy 2.0.43 и драйвером `aiosqlite==0.21.0`. В стандартном Python Runner SQLite-драйвер для asyncio не установлен. Пример использует временную БД в памяти.
 
-```text
-Сценарий: Response validation выполняет queries после service return.
+```python
+import asyncio
+from sqlalchemy import ForeignKey, select
+from sqlalchemy.exc import MissingGreenlet
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, selectinload
 
-Проверка:
-Map ORM to response data при открытой session; query-count test обнаруживает hidden I/O.
+class Base(DeclarativeBase):
+    pass
+
+class Album(Base):
+    __tablename__ = "albums"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    tracks: Mapped[list["Track"]] = relationship()
+
+class Track(Base):
+    __tablename__ = "tracks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    album_id: Mapped[int] = mapped_column(ForeignKey("albums.id"))
+
+async def main():
+    engine = create_async_engine("sqlite+aiosqlite://")
+    make_session = async_sessionmaker(engine)
+    try:
+        async with engine.begin() as connection:
+            await connection.run_sync(Base.metadata.create_all)
+        async with make_session() as session, session.begin():
+            session.add(Album(tracks=[Track()]))
+        async with make_session() as session:
+            album = await session.get(Album, 1)
+            try:
+                print(len(album.tracks))
+            except MissingGreenlet:
+                print("неявное чтение")
+        async with make_session() as session:
+            result = await session.scalars(select(Album).options(selectinload(Album.tracks)))
+            print(len(result.one().tracks))
+    finally:
+        await engine.dispose()
+
+asyncio.run(main())
 ```
 
-Это отдельный debugging example для данного subtopic, а не общий пример stage.
+Сначала выводится `неявное чтение`, затем `1`. Во второй сессии коллекция загружена внутри await и доступна сборщику ответа.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Лечить MissingGreenlet включением повторов или оборачиванием сериализации в общий try/except.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `unexpected I/O` до запуска.
+Отношение заранее загрузилось, затем сервис сделал commit с настройками по умолчанию. Гарантирует ли исходная загрузка, что последующее чтение всех атрибутов не потребует SQL?
 
-**B · Найди ошибку.** Найди нарушение `missing greenlet-style problems` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про Async lazy-loading pitfalls за 60 секунд: определение, механизм, пример, ограничение.
+Отдельно проверь состояние атрибутов до и после commit.
 
-## Практика: Отладка
+</details>
 
-### Serialization hits DB
+<details>
+<summary>Сверить результат</summary>
 
-**Сценарий:** Response validation выполняет queries после service return.
-
-<details><summary>Показать ответ</summary>
-
-**Критерии ответа:** Map ORM to response data при открытой session; query-count test обнаруживает hidden I/O.
-
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Commit может пометить атрибуты истёкшими. Для нужного ответа собери DTO до окончания известной границы или явно прочитай необходимые поля после. Сохранение уже загруженных данных через `expire_on_commit=False` нужно выбирать с учётом их свежести.
 
 </details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Async lazy-loading pitfalls и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме Async lazy-loading pitfalls?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Как избежать неявного SQL при async-сериализации?
+2. Что меняет expire_on_commit=False?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Async lazy-loading pitfalls: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Как избежать неявного SQL при async-сериализации?**
 
-### Нормальный ответ уровня Junior
+Явно загрузить нужные отношения в ожидаемом запросе либо явно await нужный атрибут, затем подготовить DTO.
 
-> Async lazy-loading pitfalls — тема, в которой я сначала фиксирую `unexpected I/O`, затем объясняю `missing greenlet-style problems` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Что меняет expire_on_commit=False?**
 
-### Углубление / дополнительный вопрос
+Сохраняет уже загруженные значения после commit. Незагруженные связи сами не появятся.
 
-**Какое ограничение или типичная ошибка относится именно к теме Async lazy-loading pitfalls?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- unexpected I/O
-- missing greenlet-style problems
-- explicit eager loading
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Async lazy-loading pitfalls?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Async lazy-loading pitfalls**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Async lazy-loading pitfalls: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Для каждого поля ответа отследи состояние загрузки и явное место await.
+- Отдельный тест должен читать ответ после той же последовательности запросов и commit.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Preventing Implicit IO when Using AsyncSession](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#preventing-implicit-io-when-using-asyncsession)

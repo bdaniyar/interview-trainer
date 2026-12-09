@@ -12,7 +12,7 @@
   "topics": [
     "Image vs container"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Запусти два контейнера из одного образа и объясни, почему файл первой копии не попадёт во вторую.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Image vs container и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Образ — готовый набор слоёв файловой системы и настроек запуска. Контейнер — конкретный экземпляр с собственным изменяемым слоем, процессами и настройками окружения.",
   "difficulty": "junior",
   "prerequisites": [],
   "modes": [
@@ -39,5 +39,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

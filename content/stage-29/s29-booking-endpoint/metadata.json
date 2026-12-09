@@ -18,7 +18,7 @@
     "conflict response",
     "notification."
   ],
-  "description": "Booking endpoint — не только INSERT брони. Он должен атомарно проверить доступность, зарезервировать единицу, сохранить идентичность запроса и не потерять notification intent.",
+  "description": "Контракт POST /bookings: новая операция, replay, конфликт ключа, исчерпание и проверка состояния.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -31,7 +31,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Booking endpoint и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "API должен различать форму, конкурентный конфликт и безопасный повтор, не меняя состояние лишний раз.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.5.database-bottlenecks"
@@ -46,7 +46,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -12,7 +12,7 @@
   "topics": [
     "Scaling sequence"
   ],
-  "description": "Масштабирование начинается с наблюдаемого bottleneck и нужного service contract. Добавить replicas полезно, когда нагрузка действительно распределяется и общий ресурс не становится следующим ограничением.",
+  "description": "Масштабирование по метрикам, предел общего ресурса, backlog, retries и отдельная проверка capacity.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Scaling sequence и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Добавление инстансов должно решать подтверждённое узкое место и сохранять корректность действий.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.10.outbox-design"
@@ -40,7 +40,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -15,7 +15,7 @@
     "default",
     "PATCH semantics."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Различи пропуск поля и явный null, сохранив намерение клиента при частичном обновлении.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Optional, nullable and default values и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Сериализация только переданных полей защищает соседние значения профиля от случайного сброса.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.15.3.field-constraints"
@@ -52,5 +52,8 @@
     "pydantic-v2",
     "optional-nullable"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

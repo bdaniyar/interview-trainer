@@ -9,32 +9,33 @@
       "stage-27",
       "full-junior-backend"
     ],
-    "question": "Почему repository method не должен всегда сам делать COMMIT?",
+    "question": "Чем reserve_one полезнее произвольного вызова execute?",
     "answer": [
-      "Несколько операций могут входить в один use case. Общая transaction boundary должна сохранить возможность отката reserve, booking и intent вместе."
+      "Он сообщает цель и возможный отказ, оставляя SQL внутри границы хранения."
     ],
-    "short_answer": "Несколько операций могут входить в один use case. Общая transaction boundary должна сохранить возможность отката reserve, booking и intent вместе.",
-    "junior_answer": "Несколько операций могут входить в один use case. Общая transaction boundary должна сохранить возможность отката reserve, booking и intent вместе.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Найдите reserve_one в `architecture/orders.py`. В своей копии замените conditional UPDATE на read/compute/write и добавьте синхронизацию двух чтений: double-booking test должен обнаружить проблему. Верните атомарную запись и запустите оба варианта workflow.",
+    "short_answer": "Он сообщает цель и возможный отказ, оставляя SQL внутри границы хранения.",
+    "junior_answer": "Он сообщает цель и возможный отказ, оставляя SQL внутри границы хранения. Внешнему сервису не нужно знать колонки и условие запроса.",
+    "follow_up_question": "Где проверять конкурс двух запросов за последнее место?",
+    "follow_up_answer": "На настоящей БД с независимыми транзакциями и проверкой итоговой записи.",
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Где проверять конкурс двух запросов за последнее место?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Несколько операций могут входить в один use case. Общая transaction boundary должна сохранить возможность отката reserve, booking и intent вместе."
+        "Он сообщает цель и возможный отказ, оставляя SQL внутри границы хранения."
       ],
       "good_additions": [
-        "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE."
+        "Внешнему сервису не нужно знать колонки и условие запроса."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Репозиторий обязан скрывать всякий след SQL любой ценой."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Где проверять конкурс двух запросов за последнее место?"
+      ],
+      "coding_mistakes": [
+        "Создать слой из универсальных методов, раскрывающих все детали таблиц."
       ]
     }
   },
@@ -48,32 +49,33 @@
       "stage-27",
       "full-junior-backend"
     ],
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Где проверять конкурс двух запросов за последнее место?",
     "answer": [
-      "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE."
+      "На настоящей БД с независимыми транзакциями и проверкой итоговой записи."
     ],
-    "short_answer": "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE.",
-    "junior_answer": "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Найдите reserve_one в `architecture/orders.py`. В своей копии замените conditional UPDATE на read/compute/write и добавьте синхронизацию двух чтений: double-booking test должен обнаружить проблему. Верните атомарную запись и запустите оба варианта workflow.",
+    "short_answer": "На настоящей БД с независимыми транзакциями и проверкой итоговой записи.",
+    "junior_answer": "На настоящей БД с независимыми транзакциями и проверкой итоговой записи. Условный UPDATE и контракт транзакции должны дать одного победителя.",
+    "follow_up_question": "Чем reserve_one полезнее произвольного вызова execute?",
+    "follow_up_answer": "Он сообщает цель и возможный отказ, оставляя SQL внутри границы хранения.",
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Чем reserve_one полезнее произвольного вызова execute?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE."
+        "На настоящей БД с независимыми транзакциями и проверкой итоговой записи."
       ],
       "good_additions": [
-        "Абстракция хранения не отменяет знание нужного concurrency contract. Fake in-memory repository не способен доказать поведение PostgreSQL при concurrent UPDATE."
+        "Условный UPDATE и контракт транзакции должны дать одного победителя."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Достаточно вызвать fake-словарь дважды последовательно."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Чем reserve_one полезнее произвольного вызова execute?"
+      ],
+      "coding_mistakes": [
+        "Переносить свойства конкурентного PostgreSQL на тестовый список."
       ]
     }
   }

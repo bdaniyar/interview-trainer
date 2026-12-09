@@ -1,45 +1,48 @@
 [
   {
-    "question": "Что такое HTTP request and response и как это работает?",
+    "question": "Какие части есть у запроса GET /products/42 и у ответа на него?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "start line",
-      "method",
-      "path",
-      "headers"
+      "метод и цель запроса",
+      "заголовки",
+      "статус ответа",
+      "тело может отсутствовать"
     ],
-    "short_answer": "HTTP — request/response protocol: request содержит method, target, headers и необязательное body, response — status, headers и необязательное body.",
-    "junior_answer": "HTTP — request/response protocol: request содержит method, target, headers и необязательное body, response — status, headers и необязательное body. Server разбирает request, выбирает route, выполняет application logic и сериализует response. HTTP semantics отделены от JSON и framework implementation. Важное ограничение: Успешная передача по сети не означает успех бизнес-операции: результат выражают status и body.",
-    "follow_up_question": "Какая типичная ошибка связана с HTTP request and response?",
-    "follow_up_answer": "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics.",
+    "short_answer": "Запрос передаёт метод, цель, заголовки и, если нужны, данные в теле. Ответ содержит статус, заголовки и иногда тело.",
+    "junior_answer": "Метод GET запрашивает представление товара. Путь /products/42 указывает товар. В HTTP/1.1 Host сообщает, к какому узлу обращается клиент. Статус 200 в ответе сообщает об успехе, а Content-Type описывает формат возвращаемого тела.",
+    "follow_up_question": "Где в HTTP/1.1 заканчиваются заголовки?",
+    "follow_up_answer": "Пустая строка завершает блок заголовков. Если у сообщения есть тело, оно передаётся после этой строки.",
     "expected_answer": {
       "must_mention": [
-        "start line",
-        "method",
-        "path",
-        "headers"
+        "метод и цель запроса",
+        "заголовки",
+        "статус ответа",
+        "тело может отсутствовать"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "пустая строка после заголовков",
+        "HTTP/2 передаёт ту же семантику в другом формате"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "В первой строке запроса находится код состояния.",
+        "Каждый ответ содержит тело."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с HTTP request and response?"
+        "Где в HTTP/1.1 заканчиваются заголовки?"
       ],
       "coding_mistakes": [
-        "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics."
+        "Определять формат тела по пути к ресурсу."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Попросить разметить части короткого сообщения HTTP/1.1."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с HTTP request and response?"
+      "Где в HTTP/1.1 заканчиваются заголовки?"
     ],
     "tags": [
       "stage-12",
@@ -52,40 +55,47 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с HTTP request and response?",
+    "question": "При GET /products/99 клиент получил 404 с JSON. Что можно заключить?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "body",
-      "status",
-      "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics."
+      "HTTP-ответ получен",
+      "статус сообщает исход",
+      "тело может содержать пояснение"
     ],
-    "short_answer": "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics.",
-    "junior_answer": "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics.",
-    "follow_up_question": "Что такое HTTP request and response и как это работает?",
-    "follow_up_answer": "HTTP — request/response protocol: request содержит method, target, headers и необязательное body, response — status, headers и необязательное body. Server разбирает request, выбирает route, выполняет application logic и сериализует response. HTTP semantics отделены от JSON и framework implementation. Важное ограничение: Успешная передача по сети не означает успех бизнес-операции: результат выражают status и body.",
+    "short_answer": "HTTP-обмен состоялся. Сервер сообщил, что запрошенный товар не найден или его наличие не раскрывается.",
+    "junior_answer": "404 находится в статусе ответа. JSON может объяснять ошибку. Клиент проверяет статус перед тем, как обрабатывать объект товара. Формат JSON объявляется через Content-Type.",
+    "follow_up_question": "Что сообщает Accept: application/json в запросе?",
+    "follow_up_answer": "Клиент готов принять ответ в JSON. Этот заголовок не указывает формат тела запроса.",
     "expected_answer": {
       "must_mention": [
-        "body",
-        "status"
+        "HTTP-ответ получен",
+        "статус сообщает исход",
+        "тело может содержать пояснение"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "отличие Accept от Content-Type",
+        "пример ответа 204 без тела"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Статус 404 означает отсутствие сетевого ответа.",
+        "Если тело — JSON, операция всегда успешна."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое HTTP request and response и как это работает?"
+        "Что сообщает Accept: application/json в запросе?"
       ],
       "coding_mistakes": [
-        "Ответ 200 с ошибкой внутри JSON ломает clients, monitoring и стандартную retry/cache semantics."
+        "Обрабатывать любой JSON как успешный ответ с товаром."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Ожидается различие результата запроса и возможности обмена HTTP-сообщениями."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое HTTP request and response и как это работает?"
+      "Что сообщает Accept: application/json в запросе?"
     ],
     "tags": [
       "stage-12",

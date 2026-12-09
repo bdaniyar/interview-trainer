@@ -13,7 +13,7 @@
     "primary-key lookup",
     "identity map behavior."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Из URL приходит id заявки. Нужно найти именно её и понять, почему повторный поиск в одном обработчике иногда обходится без нового SQL.",
   "has_task": true,
   "has_solution": true,
   "priority": "P1",
@@ -50,5 +50,8 @@
     "sqlalchemy-2",
     "session-get"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

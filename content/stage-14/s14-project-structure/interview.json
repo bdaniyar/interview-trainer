@@ -1,45 +1,43 @@
 [
   {
-    "question": "Что такое Project structure и как это работает?",
+    "question": "Как распределить код между роутером, схемой и сервисом?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "routers",
-      "schemas",
-      "services",
-      "repositories/data access"
+      "роутер адаптирует HTTP",
+      "схема описывает формат",
+      "сервис выполняет сценарий",
+      "хранение отделяется при необходимости"
     ],
-    "short_answer": "Практичная структура FastAPI отделяет HTTP routers и schemas от use-case services и деталей data access.",
-    "junior_answer": "Практичная структура FastAPI отделяет HTTP routers и schemas от use-case services и деталей data access. Routers адаптируют request/response, services содержат business workflow и transaction decisions, repositories или query modules изолируют persistence, когда добавляют реальную ценность. Важное ограничение: Не создавай pass-through layers без поведения: boundary должна соответствовать изменению или test seam.",
-    "follow_up_question": "Какая типичная ошибка связана с Project structure?",
-    "follow_up_answer": "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework.",
+    "short_answer": "Разделение определяется ответственностью кода.",
+    "junior_answer": "HTTP-слой занимается входом и выходом. Правила сценария можно проверить напрямую в сервисе. Доступ к базе выделяю, когда это упрощает замену, тестирование или развитие запросов.",
+    "follow_up_question": "Когда отдельный слой доступа к данным не нужен?",
+    "follow_up_answer": "Прокидывающий модуль без самостоятельной ответственности не обязательно улучшает маленький проект.",
     "expected_answer": {
       "must_mention": [
-        "routers",
-        "schemas",
-        "services",
-        "repositories/data access"
+        "роутер адаптирует HTTP",
+        "схема описывает формат",
+        "сервис выполняет сценарий",
+        "хранение отделяется при необходимости"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Нарисуй зависимости в одном направлении: приложение подключает роутер, роутер вызывает сервис. В примере обычная функция сервиса не импортирует FastAPI."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«На каждый маршрут обязательно заводить сервис и репозиторий».",
+        "«Сервис должен импортировать FastAPI ради выбора HTTP-кода»."
+      ],
+      "red_flags": [
+        "«На каждый маршрут обязательно заводить сервис и репозиторий»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Project structure?"
+        "Когда отдельный слой доступа к данным не нужен?"
       ],
-      "coding_mistakes": [
-        "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Project structure?"
+      "Когда отдельный слой доступа к данным не нужен?"
     ],
     "tags": [
       "stage-14",
@@ -52,40 +50,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Project structure?",
+    "question": "Когда отдельный слой доступа к данным не нужен?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "dependencies",
-      "settings",
-      "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework."
+      "граница нужна при самостоятельной ответственности",
+      "лишний pass-through не улучшает код"
     ],
-    "short_answer": "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework.",
-    "junior_answer": "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework.",
-    "follow_up_question": "Что такое Project structure и как это работает?",
-    "follow_up_answer": "Практичная структура FastAPI отделяет HTTP routers и schemas от use-case services и деталей data access. Routers адаптируют request/response, services содержат business workflow и transaction decisions, repositories или query modules изолируют persistence, когда добавляют реальную ценность. Важное ограничение: Не создавай pass-through layers без поведения: boundary должна соответствовать изменению или test seam.",
+    "short_answer": "Прокидывающий модуль без самостоятельной ответственности не обязательно улучшает маленький проект.",
+    "junior_answer": "Прокидывающий модуль без самостоятельной ответственности не обязательно улучшает маленький проект.",
+    "follow_up_question": "Как распределить код между роутером, схемой и сервисом?",
+    "follow_up_answer": "HTTP-слой занимается входом и выходом. Правила сценария можно проверить напрямую в сервисе. Доступ к базе выделяю, когда это упрощает замену, тестирование или развитие запросов.",
     "expected_answer": {
       "must_mention": [
-        "dependencies",
-        "settings"
+        "граница нужна при самостоятельной ответственности",
+        "лишний pass-through не улучшает код"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Нарисуй зависимости в одном направлении: приложение подключает роутер, роутер вызывает сервис. В примере обычная функция сервиса не импортирует FastAPI."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Сервис должен импортировать FastAPI ради выбора HTTP-кода».",
+        "«На каждый маршрут обязательно заводить сервис и репозиторий»."
+      ],
+      "red_flags": [
+        "«Сервис должен импортировать FastAPI ради выбора HTTP-кода»."
+      ],
       "follow_up_questions": [
-        "Что такое Project structure и как это работает?"
+        "Как распределить код между роутером, схемой и сервисом?"
       ],
-      "coding_mistakes": [
-        "Все concerns внутри routes усложняют transaction tests и проверку business logic без framework."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Project structure и как это работает?"
+      "Как распределить код между роутером, схемой и сервисом?"
     ],
     "tags": [
       "stage-14",

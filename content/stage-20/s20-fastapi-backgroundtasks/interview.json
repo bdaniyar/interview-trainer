@@ -1,35 +1,36 @@
 [
   {
-    "question": "Когда запускается BackgroundTasks?",
+    "question": "Когда вызывается функция BackgroundTasks?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "После отправки response в том же приложении; callback не является отдельным durable worker."
+      "После передачи завершающей части ответа ASGI-серверу, в том же приложении."
     ],
-    "short_answer": "После отправки response в том же приложении; callback не является отдельным durable worker.",
-    "junior_answer": "После отправки response в том же приложении; callback не является отдельным durable worker.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "При SIGKILL процесса callback может не выполниться. Здесь нет persistent retry, lease или восстановления. Для обязательной обработки используйте job/outbox; не переносите критичный business effect в память лишь ради быстрого HTTP.",
+    "short_answer": "После передачи завершающей части ответа ASGI-серверу, в том же приложении.",
+    "junior_answer": "После передачи завершающей части ответа ASGI-серверу, в том же приложении.",
+    "follow_up_question": "Как проверить порядок?",
+    "follow_up_answer": "Записать ASGI body-сообщение и вызов sink, затем сравнить их порядок.",
     "expected_answer": {
       "must_mention": [
-        "После отправки response в том же приложении; callback не является отдельным durable worker."
+        "После передачи завершающей части ответа ASGI-серверу, в том же приложении."
       ],
       "good_additions": [
-        "При SIGKILL процесса callback может не выполниться. Здесь нет persistent retry, lease или восстановления. Для обязательной обработки используйте job/outbox; не переносите критичный business effect в память лишь ради быстрого HTTP."
+        "Записать ASGI body-сообщение и вызов sink, затем сравнить их порядок."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Клиент успел получить ответ в сети, значит можно точнее измерять порядок через время client.post."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Вызывать sink до передачи тела."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Как проверить порядок?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Как проверить порядок?"
     ],
     "tags": [
       "stage-20",
@@ -42,36 +43,37 @@
     ]
   },
   {
-    "question": "Можно ли передать request DB session в callback?",
+    "question": "Стоит ли передавать живую DB-сессию запроса дальше?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Нужно передать устойчивые данные и открыть независимую сессию. Нельзя опираться на lifetime ресурса запроса после response."
+      "Лучше передать устойчивый идентификатор и открыть сессию внутри фоновой функции."
     ],
-    "short_answer": "Нужно передать устойчивые данные и открыть независимую сессию. Нельзя опираться на lifetime ресурса запроса после response.",
-    "junior_answer": "Нужно передать устойчивые данные и открыть независимую сессию. Нельзя опираться на lifetime ресурса запроса после response.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "При SIGKILL процесса callback может не выполниться. Здесь нет persistent retry, lease или восстановления. Для обязательной обработки используйте job/outbox; не переносите критичный business effect в память лишь ради быстрого HTTP.",
+    "short_answer": "Лучше передать устойчивый идентификатор и открыть сессию внутри фоновой функции.",
+    "junior_answer": "Лучше передать устойчивый идентификатор и открыть сессию внутри фоновой функции.",
+    "follow_up_question": "Что будет при остановке процесса?",
+    "follow_up_answer": "Если вызов ещё не произошёл, память процесса потеряет запланированную функцию.",
     "expected_answer": {
       "must_mention": [
-        "Нужно передать устойчивые данные и открыть независимую сессию. Нельзя опираться на lifetime ресурса запроса после response."
+        "Лучше передать устойчивый идентификатор и открыть сессию внутри фоновой функции."
       ],
       "good_additions": [
-        "При SIGKILL процесса callback может не выполниться. Здесь нет persistent retry, lease или восстановления. Для обязательной обработки используйте job/outbox; не переносите критичный business effect в память лишь ради быстрого HTTP."
+        "Если вызов ещё не произошёл, память процесса потеряет запланированную функцию."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Сессия запроса гарантированно всегда остаётся пригодной после ответа."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Использовать зависимость запроса без собственного управления жизненным циклом."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Что будет при остановке процесса?"
       ]
     },
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Что будет при остановке процесса?"
     ],
     "tags": [
       "stage-20",

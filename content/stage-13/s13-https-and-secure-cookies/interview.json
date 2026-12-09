@@ -1,39 +1,26 @@
 [
   {
-    "question": "Что такое HTTPS and secure cookies и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что защищают Secure и HttpOnly?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "HTTPS and secure cookies"
+      "Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API."
     ],
-    "short_answer": "HTTPS and secure cookies: Это security boundary: сервер проверяет утверждение и безопасно отказывает, не доверяя клиентскому UI.",
-    "junior_answer": "HTTPS and secure cookies — тема, в которой я сначала фиксирую `HTTPS and secure cookies`, затем объясняю `HTTPS and secure cookies` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме HTTPS and secure cookies?",
-    "follow_up_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API.",
+    "junior_answer": "Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API. Отозвать серверную запись и очистить cookie по тем же параметрам области.",
+    "follow_up_question": "Как корректно завершить сессию?",
+    "follow_up_answer": "Отозвать серверную запись и очистить cookie по тем же параметрам области.",
     "expected_answer": {
       "must_mention": [
-        "HTTPS and secure cookies"
+        "Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме HTTPS and secure cookies?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Как корректно завершить сессию?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме HTTPS and secure cookies?"
+      "Как корректно завершить сессию?"
     ],
     "tags": [
       "stage-13",
@@ -46,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме HTTPS and secure cookies?",
+    "question": "Как корректно завершить сессию?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать HTTPS and secure cookies с коротким рабочим примером",
-      "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
+      "Отозвать серверную запись и очистить cookie по тем же параметрам области."
     ],
-    "short_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "junior_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Что такое HTTPS and secure cookies и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "HTTPS and secure cookies — тема, в которой я сначала фиксирую `HTTPS and secure cookies`, затем объясняю `HTTPS and secure cookies` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Отозвать серверную запись и очистить cookie по тем же параметрам области.",
+    "junior_answer": "Отозвать серверную запись и очистить cookie по тем же параметрам области. Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API.",
+    "follow_up_question": "Что защищают Secure и HttpOnly?",
+    "follow_up_answer": "Secure ограничивает условия сетевой передачи, HttpOnly — чтение cookie через браузерные JavaScript API.",
     "expected_answer": {
       "must_mention": [
-        "связать HTTPS and secure cookies с коротким рабочим примером"
+        "Отозвать серверную запись и очистить cookie по тем же параметрам области."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое HTTPS and secure cookies и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Что защищают Secure и HttpOnly?"
+      ]
     },
     "follow_ups": [
-      "Что такое HTTPS and secure cookies и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что защищают Secure и HttpOnly?"
     ],
     "tags": [
       "stage-13",

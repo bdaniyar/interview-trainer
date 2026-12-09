@@ -21,15 +21,17 @@
       "common_wrong_answers": [
         "NOT IN просто игнорирует NULL справа."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Как NULL влияет на NOT IN?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Использовать NOT IN без учёта NULL в возвращаемом списке."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме EXISTS vs IN?"
+      "Как NULL влияет на NOT IN?"
     ],
     "tags": [
       "stage-10",
@@ -63,15 +65,17 @@
       "common_wrong_answers": [
         "NOT IN просто игнорирует NULL справа."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему EXISTS не умножает строки?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Использовать NOT IN без учёта NULL в возвращаемом списке."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое EXISTS vs IN и какой механизм здесь важно понимать Junior-разработчику?"
+      "Почему EXISTS не умножает строки?"
     ],
     "tags": [
       "stage-10",

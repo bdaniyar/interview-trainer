@@ -16,7 +16,7 @@
     "state transition",
     "side-effect deduplication."
   ],
-  "description": "Идемпотентный обработчик позволяет безопасно повторить один логический запрос. Повторная доставка сообщения и повтор HTTP после timeout должны ссылаться на тот же business operation, а не создавать новую работу.",
+  "description": "Различи устойчивый ключ запроса, отпечаток содержимого и ключ внешнего события. Проверь конкурентный повтор на ограничении уникальности базы.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Idempotency и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Без повторного чтения созданной работы клиент может создать два заказа из-за одной сетевой ошибки.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.20.4.retry-and-backoff"
@@ -46,5 +46,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -12,7 +12,7 @@
   "topics": [
     "`.dockerignore`"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Исключи локальные конфиги и ненужные папки из контекста сборки и проверь, что доступен безопасный пример настроек.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `.dockerignore` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": ".dockerignore определяет, какие пути сборщик исключит из контекста. Это уменьшает объём передачи и риск случайно скопировать локальные данные в образ.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.8.networks-and-service-discovery"
@@ -41,5 +41,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

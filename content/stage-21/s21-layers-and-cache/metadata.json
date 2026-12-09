@@ -14,7 +14,7 @@
     "source later",
     "cache invalidation."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Расположи файлы зависимостей и исходники так, чтобы небольшая правка кода не заставляла переустанавливать пакеты.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Layers and cache и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Кэш сборки позволяет Docker повторно использовать результат шага, если его входы и предыдущие шаги совпадают. Один из самых дорогих шагов Python-сервиса — установка зависимостей.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.2.dockerfile"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -14,7 +14,7 @@
     "ownership",
     "dangerous deletes."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Пользователь убрал строку из своего черновика счёта. Строка существует только как часть этого счёта, поэтому нужно удалить её из таблицы при сохранении изменения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

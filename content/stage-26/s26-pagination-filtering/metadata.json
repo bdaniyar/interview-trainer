@@ -12,7 +12,7 @@
   "topics": [
     "Pagination/filtering"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Фильтры, права видимости и стабильная последовательность получения страниц в DRF.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Pagination/filtering и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Пагинация затрагивает корректность выдачи и доступность данных, особенно при изменениях списка.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.26.9.authentication-and-permissions"
@@ -40,6 +40,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

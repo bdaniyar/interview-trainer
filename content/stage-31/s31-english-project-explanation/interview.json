@@ -1,45 +1,37 @@
 [
   {
-    "question": "Что такое English project explanation и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Could you describe your backend project and one part you implemented?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "self-introduction",
-      "StudyHub summary",
-      "explaining a bug",
-      "explaining async/transaction компромисс"
+      "В английском ответе понятны назначение и личный вклад.",
+      "Назван конкретный тест."
     ],
-    "short_answer": "English project explanation: это отдельный технический контракт",
-    "junior_answer": "English project explanation — тема, в которой я сначала фиксирую `self-introduction`, затем объясняю `StudyHub summary` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме English project explanation?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Начни с пользователя, затем назови свой вклад и проверку.",
+    "junior_answer": "StudyHub helps students share study materials. I implemented the upload endpoint. I tested a valid file and a request with invalid metadata.",
+    "follow_up_question": "How did you handle a failed upload, and what did you test?",
+    "follow_up_answer": "When an upload fails, the API does not publish the item. I tested the failure response and checked that the item is missing from the published list.",
     "expected_answer": {
       "must_mention": [
-        "self-introduction",
-        "StudyHub summary",
-        "explaining a bug",
-        "explaining async/transaction компромисс"
+        "В английском ответе понятны назначение и личный вклад.",
+        "Назван конкретный тест."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Добавить короткий факт о результате ошибки."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "Перечислить языки и сервисы без пользовательского сценария."
+      ],
+      "red_flags": [
+        "Перечислить языки и сервисы без пользовательского сценария."
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме English project explanation?"
-      ],
-      "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "How did you handle a failed upload, and what did you test?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме English project explanation?"
+      "How did you handle a failed upload, and what did you test?"
     ],
     "tags": [
       "stage-31",
@@ -52,38 +44,38 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме English project explanation?",
+    "question": "How did you handle a failed upload, and what did you test?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "PR description",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Назван сценарий отказа.",
+      "Тест проверяет наблюдаемый результат."
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое English project explanation и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "English project explanation — тема, в которой я сначала фиксирую `self-introduction`, затем объясняю `StudyHub summary` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Опиши наблюдаемое поведение и один тест на английском.",
+    "junior_answer": "When an upload fails, the API does not publish the item. I tested the failure response and checked that the item is missing from the published list.",
+    "follow_up_question": "Could you describe your backend project and one part you implemented?",
+    "follow_up_answer": "StudyHub helps students share study materials. I implemented the upload endpoint. I tested a valid file and a request with invalid metadata.",
     "expected_answer": {
       "must_mention": [
-        "PR description"
+        "Назван сценарий отказа.",
+        "Тест проверяет наблюдаемый результат."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Если есть, указать статус ответа и границы своей проверки."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "Сказать, что всё работает, без конкретной проверки."
+      ],
+      "red_flags": [
+        "Сказать, что всё работает, без конкретной проверки."
+      ],
       "follow_up_questions": [
-        "Что такое English project explanation и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Could you describe your backend project and one part you implemented?"
+      ]
     },
     "follow_ups": [
-      "Что такое English project explanation и какой механизм здесь важно понимать Junior-разработчику?"
+      "Could you describe your backend project and one part you implemented?"
     ],
     "tags": [
       "stage-31",

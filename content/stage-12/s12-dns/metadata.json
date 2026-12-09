@@ -14,7 +14,7 @@
     "service/container names",
     "common failure scenarios."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Определить, на каком этапе требуется исправление, и объяснить роль TTL и контейнерных имён.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить DNS и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "В общей сети Compose имя сервиса доступно соседям. Имя `backend` из этой сети обычно не имеет значения для клиентского браузера вне сети.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.14.ip-ports-and-sockets"
@@ -42,6 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -12,30 +12,31 @@
     ],
     "question": "Чем publisher confirm отличается от consumer ack?",
     "answer": [
-      "Confirm подтверждает принятие broker публикации; consumer ack сообщает завершение delivery со стороны consumer. Ни один сам по себе не доказывает внешний business effect."
+      "Первое относится к тому, принял ли брокер публикацию, второе завершает доставку со стороны потребителя."
     ],
-    "short_answer": "Confirm подтверждает принятие broker публикации; consumer ack сообщает завершение delivery со стороны consumer. Ни один сам по себе не доказывает внешний business effect.",
-    "junior_answer": "Confirm подтверждает принятие broker публикации; consumer ack сообщает завершение delivery со стороны consumer. Ни один сам по себе не доказывает внешний business effect.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Durable queue, persistent message и publisher confirm закрывают разные сбои. Наш single-node lab доказывает конкретный redelivery/ack, но не отказ всего кластера или репликацию.",
+    "short_answer": "Первое относится к тому, принял ли брокер публикацию, второе завершает доставку со стороны потребителя.",
+    "junior_answer": "Первое относится к тому, принял ли брокер публикацию, второе завершает доставку со стороны потребителя.",
+    "follow_up_question": "Подтверждают ли они запись во внешней базе?",
+    "follow_up_answer": "Только отдельный контракт приложения может связать эти подтверждения с фиксацией бизнес-изменения.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Подтверждают ли они запись во внешней базе?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Confirm подтверждает принятие broker публикации; consumer ack сообщает завершение delivery со стороны consumer. Ни один сам по себе не доказывает внешний business effect."
+        "Первое относится к тому, принял ли брокер публикацию, второе завершает доставку со стороны потребителя."
       ],
       "good_additions": [
-        "Durable queue, persistent message и publisher confirm закрывают разные сбои. Наш single-node lab доказывает конкретный redelivery/ack, но не отказ всего кластера или репликацию."
+        "Только отдельный контракт приложения может связать эти подтверждения с фиксацией бизнес-изменения."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Publisher confirm означает, что SQL-коммит потребителя состоялся."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Возвращать бизнес-успех сразу после подтверждения публикации."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Подтверждают ли они запись во внешней базе?"
       ]
     }
   },
@@ -50,32 +51,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Почему at-least-once требует идемпотентность?",
+    "question": "Почему при at-least-once возможен дубль эффекта?",
     "answer": [
-      "После эффекта ack может потеряться и сообщение будет доставлено снова. Receiver должен связать устойчивый message key с одним эффектом."
+      "После записи эффекта подтверждение может потеряться, и сообщение придёт ещё раз."
     ],
-    "short_answer": "После эффекта ack может потеряться и сообщение будет доставлено снова. Receiver должен связать устойчивый message key с одним эффектом.",
-    "junior_answer": "После эффекта ack может потеряться и сообщение будет доставлено снова. Receiver должен связать устойчивый message key с одним эффектом.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "Durable queue, persistent message и publisher confirm закрывают разные сбои. Наш single-node lab доказывает конкретный redelivery/ack, но не отказ всего кластера или репликацию.",
+    "short_answer": "После записи эффекта подтверждение может потеряться, и сообщение придёт ещё раз.",
+    "junior_answer": "После записи эффекта подтверждение может потеряться, и сообщение придёт ещё раз.",
+    "follow_up_question": "Как его обнаружить?",
+    "follow_up_answer": "Сохранить стабильный идентификатор вместе с результатом на границе эффекта.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Как его обнаружить?"
     ],
     "expected_answer": {
       "must_mention": [
-        "После эффекта ack может потеряться и сообщение будет доставлено снова. Receiver должен связать устойчивый message key с одним эффектом."
+        "После записи эффекта подтверждение может потеряться, и сообщение придёт ещё раз."
       ],
       "good_additions": [
-        "Durable queue, persistent message и publisher confirm закрывают разные сбои. Наш single-node lab доказывает конкретный redelivery/ack, но не отказ всего кластера или репликацию."
+        "Сохранить стабильный идентификатор вместе с результатом на границе эффекта."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "При повторной доставке первый эффект обязательно откатился."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Моделировать уникальность просто отсутствием сетевых ошибок."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Как его обнаружить?"
       ]
     }
   }

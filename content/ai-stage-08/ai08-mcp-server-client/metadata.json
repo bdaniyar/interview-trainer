@@ -12,7 +12,7 @@
   "module_order": 108,
   "module_title": "Agentic workflows и MCP",
   "order": 1804,
-  "description": "Соединяем существующий сервис чтения с реальным MCP SDK без удалённого доступа.",
+  "description": "Подключи локальный MCP к существующему сервису чтения и проверь права вызывающего.",
   "duration": 150,
   "xp": 25,
   "tracks": [

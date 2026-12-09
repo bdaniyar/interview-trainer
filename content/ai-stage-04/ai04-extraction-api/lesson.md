@@ -12,7 +12,7 @@
 
 FastAPI на входе проверяет форму и предел запроса. **Dependency injection** передаёт выбранный сервером provider. Отправляем текст один раз и ограничиваем таймаут. Статус transport показывает доставку, extraction status — качество и полноту операции. HTTP 200 с needs_clarification означает, что пришёл допустимый объект с неизвестными полями. При provider refusal и incomplete тоже возвращаем явный outcome без DTO поездки. Malformed или domain invalid даёт 502. Timeout даёт 504, invalid request 422.
 
-DTO ответа содержит request_id, status, trip, model, prompt_version, schema_version и category. Request ID создаётся для каждого HTTP-входа, чтобы соединить сырые метрики и события без текста. Версия схемы задаёт значение каждого поля, версия промпта объясняет, какие факты заполнялись. Сырые provider exceptions могут содержать текст, authorization header или сведения о клиенте. Переводи ожидаемые ошибки в безопасные категории. При логировании оставляй поля allowlist. FastAPI валидацию 422 можно переопределить, иначе details могут содержать отклонённый input.
+DTO ответа содержит request_id, status, trip, model, prompt_version, schema_version и category. Request ID создаётся для каждого HTTP-входа, чтобы связать метрики и события без записи текста. Версия схемы задаёт значение каждого поля, версия промпта объясняет, какие факты заполнялись. Сырые provider exceptions могут содержать текст, authorization header или сведения о клиенте. Переводи ожидаемые ошибки в безопасные категории. При логировании оставляй поля allowlist. FastAPI валидацию 422 можно переопределить, иначе details могут содержать отклонённый input.
 
 Конкурентные запросы могут делить HTTP-клиент и неизменяемую конфигурацию. Переменная текущего текста или ответа должна быть локальной для вызова. Тест отправляет два разных обращения через ASGITransport и проверяет соответствие каждого DTO исходному запросу. Тест таймаута использует отменяемое ожидание Event. Проверка контракта не требует порта, а отдельный loopback smoke проверяет запуск Uvicorn.
 
@@ -86,7 +86,13 @@ print("Результат прошёл через схему")
 
 ## Задача
 
-Реализуй `create_app(provider, *, timeout=0.5)`. POST /extract-trip принимает JSON с единственным text длиной 1–500 после strip. Неизвестные ключи и неверный ввод дают HTTP 422, status=invalid_request, без исходного текста. `provider.extract(text)` возвращает `Raw(status, data)` или поднимает TimeoutError/ProviderFailure. Completed принимает словарь четырёх nullable полей. Даты — ISO YYYY-MM-DD и выезд строго позже въезда; guests — положительный strict int; city — непустой str; extra запрещены. Пример валидного результата с city=Рига и датами null даёт needs_clarification. Refusal/incomplete возвращаем отдельно с trip=null. Неверный completed даёт invalid_trip/502; TimeoutError — timeout/504; ProviderFailure — unavailable/503. Ответ содержит request_id UUID, status, trip, model из provider.identity, версии из fixtures и category (None при completed, иначе равную status). В неверном DTO провайдер не вызван; ошибки и исходный текст не попадают в ответ или лог. Check использует другое содержимое и конкурентные запросы.
+В `create_app(provider, *, timeout=0.5)` добавь `POST /extract-trip`. JSON должен содержать только поле `text` из 1–500 символов после `strip()`. Неверный вход даёт 422 и `invalid_request` без обращения к провайдеру. Передай текст один раз в асинхронный `provider.extract(text)` с таймаутом.
+
+- Для `Raw("completed", data)` проверь четыре обязательных поля, каждое может быть `null`. Город — непустая строка, число гостей — положительное целое без приведения типа, даты — календарные строки `YYYY-MM-DD`. Выезд строго позже въезда, если обе даты известны. Лишние поля запрещены.
+- Валидная поездка со всеми значениями даёт HTTP 200 и `completed`. Если есть `null`, оставь его и верни `needs_clarification`. При `refusal` или `incomplete` верни HTTP 200 с этим статусом и `trip=null`.
+- Невалидный результат даёт 502 и `invalid_trip`. `TimeoutError` даёт 504 и `timeout`, а `ProviderFailure` — 503 и `unavailable`.
+
+Верни в каждой ветке уникальный `request_id` в формате UUID, `status`, `trip`, `model` из `provider.identity`, версии из `fixtures.py` и `category` (для `completed` — `None`, иначе совпадает со статусом). Ответ или лог не должны содержать исходного текста и внутренних ошибок. Например, для Риги с неизвестными датами проверь HTTP 200, сохранённый город и `needs_clarification`. В Check есть параллельные запросы.
 
 ## Шпаргалка
 

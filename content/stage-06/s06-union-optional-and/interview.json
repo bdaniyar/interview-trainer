@@ -1,41 +1,40 @@
 [
   {
-    "question": "Что такое Union, Optional and `|` и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем различаются `x: str | None` и `x: str | None = None`?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "optional value",
-      "различие между обязательным и допускающим null полем",
-      "narrowing"
+      "объединение типов",
+      "умолчание определяет пропуск",
+      "сужение типа проверкой"
     ],
-    "short_answer": "Union, Optional and `|`: Это статический контракт для checker и IDE; runtime-поведение Python и validation остаются отдельными слоями.",
-    "junior_answer": "Union, Optional and `|` — тема, в которой я сначала фиксирую `optional value`, затем объясняю `required nullable field distinction` на коротком примере. Ключевой механизм: Покажи, что проверит static analyzer, что произойдёт runtime и где boundary должна добавить validation. Главная практическая ошибка — Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Union, Optional and `|`?",
-    "follow_up_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
+    "short_answer": "`Optional[T]` означает `T | None`. Пропуск аргумента разрешает значение по умолчанию.",
+    "junior_answer": "Тип `str | None` разрешает два варианта значения. Проверка `is not None` позволяет анализатору считать тип строковым внутри ветки. Чтобы параметр можно было не передавать, требуется `= None` или другое подходящее значение по умолчанию.",
+    "follow_up_question": "Как различить отсутствующий ключ и ключ со значением `None`?",
+    "follow_up_answer": "Отсутствующий ключ и ключ со значением `None` различай проверкой принадлежности. Они могут описывать разные действия.",
     "expected_answer": {
       "must_mention": [
-        "optional value",
-        "различие между обязательным и допускающим null полем",
-        "narrowing"
+        "объединение типов",
+        "умолчание определяет пропуск",
+        "сужение типа проверкой"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-        "Ответ без механизма, примера и ограничения"
+        "«`Optional[str]` автоматически задаёт значение аргумента по умолчанию».",
+        "«Аннотация `str | None` заставит Python проверить тип каждого вызова»."
       ],
       "red_flags": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«`Optional[str]` автоматически задаёт значение аргумента по умолчанию»."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Union, Optional and `|`?"
+        "Как различить отсутствующий ключ и ключ со значением `None`?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Union, Optional and `|`?"
+      "Как различить отсутствующий ключ и ключ со значением `None`?"
     ],
     "tags": [
       "stage-06",
@@ -48,37 +47,39 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Union, Optional and `|`?",
+    "question": "Как различить отсутствующий ключ и ключ со значением `None`?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать Union, Optional and `|` с коротким рабочим примером",
-      "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+      "проверка ключа через `in`",
+      "разные действия для отсутствия и явного null"
     ],
-    "short_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "junior_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "follow_up_question": "Что такое Union, Optional and `|` и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Union, Optional and `|` — тема, в которой я сначала фиксирую `optional value`, затем объясняю `required nullable field distinction` на коротком примере. Ключевой механизм: Покажи, что проверит static analyzer, что произойдёт runtime и где boundary должна добавить validation. Главная практическая ошибка — Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
+    "short_answer": "Отсутствующий ключ и ключ со значением `None` различай проверкой принадлежности. Они могут описывать разные действия.",
+    "junior_answer": "Отсутствующий ключ и ключ со значением `None` различай проверкой принадлежности. Они могут описывать разные действия.",
+    "follow_up_question": "Чем различаются `x: str | None` и `x: str | None = None`?",
+    "follow_up_answer": "Тип `str | None` разрешает два варианта значения. Проверка `is not None` позволяет анализатору считать тип строковым внутри ветки. Чтобы параметр можно было не передавать, требуется `= None` или другое подходящее значение по умолчанию.",
     "expected_answer": {
       "must_mention": [
-        "связать Union, Optional and `|` с коротким рабочим примером"
+        "проверка ключа через `in`",
+        "разные действия для отсутствия и явного null"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«Аннотация `str | None` заставит Python проверить тип каждого вызова».",
+        "«`Optional[str]` автоматически задаёт значение аргумента по умолчанию»."
       ],
       "red_flags": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«Аннотация `str | None` заставит Python проверить тип каждого вызова»."
       ],
       "follow_up_questions": [
-        "Что такое Union, Optional and `|` и какой механизм здесь важно понимать Junior-разработчику?"
+        "Чем различаются `x: str | None` и `x: str | None = None`?"
       ]
     },
     "follow_ups": [
-      "Что такое Union, Optional and `|` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем различаются `x: str | None` и `x: str | None = None`?"
     ],
     "tags": [
       "stage-06",

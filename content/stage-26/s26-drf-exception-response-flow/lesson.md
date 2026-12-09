@@ -1,153 +1,122 @@
 # DRF exception/response flow
 
-> [!IMPORTANT]
-> **P1 · вероятность на интервью: medium · 10 минут.** Django/DRF встречался в 7/18 и расширяет Казахстанскую junior-воронку.
-
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **DRF exception/response flow**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `DRF exception/response flow`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Различать исключение, объект DRF Response и финальный HTTP-ответ.
+- Преобразовать известную ошибку в согласованный формат, сохранив её статус и заголовки.
 
 ## Теория
 
 ### Что это
 
-Тема **DRF exception/response flow** описывает отдельный контракт backend-разработки.
+При создании заявки клиент передал некорректный приоритет, а при чтении указал отсутствующий ID. Клиенту нужен предсказуемый код и структура ошибки, разработчику — внутренние детали сбоя только в журнале.
 
 ### Как работает
 
-Разложи механизм на вход, изменение состояния, наблюдаемый результат и специфичный для темы сценарий ошибки.
+`APIView` инициализирует DRF Request, запускает проверки и вызывает действие. Исключения из этого конвейера могут попасть в `handle_exception()` и настроенный exception handler. Стандартный handler обслуживает `APIException`, Django `Http404` и `PermissionDenied` и возвращает DRF Response. Сериализатор с `is_valid(raise_exception=True)` поднимает `ValidationError`, поэтому его ошибки полей проходят через тот же путь.
 
-**DRF exception/response flow.** `DRF exception/response flow` входит в Django/DRF обработка запроса и влияет на ORM query count, validation, permissions или сериализация ответа.
-
+Через `REST_FRAMEWORK["EXCEPTION_HANDLER"]` можно добавить собственный формат. Сначала вызови стандартный обработчик. Если он вернул Response, измени его `.data` или оставь его как есть. Так сохранятся статус и заголовки, например `Retry-After` у throttling. Если вернул `None`, верни `None` и здесь: неожиданная ошибка должна попасть в обычную обработку 500. После выбора объекта Response renderer формирует JSON или другое согласованное представление.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `DRF exception/response flow` и `DRF exception/response flow` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `DRF exception/response flow`; проверяй именно наблюдаемый contract, а не название инструмента.
+Ответ, который view уже вернул вручную, не был выброшенным исключением и не проходит через exception handler. Для единого контракта отдельно проверяй такие ветви или выдавай предусмотренные исключения. Не пересылай traceback, внутренние идентификаторы секретов и сообщения неизвестных исключений в HTTP-ответе.
 
 ## Модель понимания
 
-Проект Django содержит конфигурацию, приложения группируют доменную возможность, Сериализатор DRF задаёт API boundary.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Различай ошибку внутри сервера, договорённый HTTP-статус и форму тела. Изменение JSON-представления не должно подменять причину отказа и транспортные заголовки.
 
 ## Что нужно знать на Junior
 
-### Обязательно
-
-- DRF exception/response flow
-
-### Полезно
-
-- связать DRF exception/response flow с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+- Когда `ValidationError`, `NotFound` и `Throttled` превращаются в Response.
+- Почему неизвестное исключение нельзя превращать в 400.
+- Какого пути не касается обработчик брошенных исключений.
 
 ## Примеры кода
 
-### DRF exception/response flow: отдельный пример
+Запусти файл локально с Django 5.2 и DRF 3.16 (`python -m pip install "Django~=5.2.0" "djangorestframework~=3.16.0"`). Учебный Runner не включает Django и DRF. Пример вызывает APIView через APIRequestFactory и проверяет 400, 429 и Retry-After.
 
 ```python
-def example_s26_drf_exception_response_flow() -> tuple[str, ...]:
-    # DRF exception/response flow: проверяем отдельный contract урока.
-    return ('DRF exception/response flow',)
+from django.conf import settings
 
-assert example_s26_drf_exception_response_flow()
+settings.configure(
+    USE_I18N=False,
+    REST_FRAMEWORK={"UNAUTHENTICATED_USER": None, "EXCEPTION_HANDLER": "__main__.wrap_error"},
+)
+import django
+django.setup()
+
+from rest_framework.exceptions import Throttled, ValidationError
+from rest_framework.test import APIRequestFactory
+from rest_framework.views import APIView, exception_handler
+
+def wrap_error(exc, context):
+    response = exception_handler(exc, context)
+    if response is not None:
+        response.data = {"error": response.data}
+    return response
+
+class TicketView(APIView):
+    def post(self, request):
+        if request.data.get("wait"):
+            raise Throttled(wait=8)
+        raise ValidationError({"priority": ["Недопустимое значение"]})
+
+caller = APIRequestFactory()
+view = TicketView.as_view()
+invalid = view(caller.post("/tickets/", {"priority": 0}, format="json"))
+throttled = view(caller.post("/tickets/", {"wait": True}, format="json"))
+assert invalid.status_code == 400 and "priority" in invalid.data["error"]
+assert throttled.status_code == 429 and throttled.headers["Retry-After"] == "8"
+assert wrap_error(RuntimeError("internal"), {}) is None
+print(invalid.status_code, throttled.status_code, throttled.headers["Retry-After"])
 ```
-
-Проследи Django/DRF request, ORM query count, validation, permission и response.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Игнорировать ограничение механизма и проверять только основной сценарий.
+- В обработчике ошибок заворачивать все исключения в 400, включая недоступность зависимости.
+- Построить новый Response только по полям JSON, потеряв Retry-After или WWW-Authenticate.
+- Оборачивать внутреннее сообщение RuntimeError и возвращать его клиенту.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `DRF exception/response flow` до запуска.
+Одна ветка вызывает `raise ValidationError({"quantity": ["Минимум один"]})`, другая возвращает `Response({"message": "неверно"}, status=400)`. Какая пройдёт через `wrap_error` из примера? Что должно остаться у ответа 429?
 
-**B · Найди ошибку.** Найди нарушение `DRF exception/response flow` и объясни конкретное последствие.
+<details>
+<summary>Сверка рассуждения</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про DRF exception/response flow за 60 секунд: определение, механизм, пример, ограничение.
+Обёртка сработает для выброшенного ValidationError. Возвращённый вручную Response передастся дальше без неё. У 429 должен сохраниться исходный статус и заголовок Retry-After, если штатный ответ его выставил.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое DRF exception/response flow и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме DRF exception/response flow?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Как изменить формат ошибок DRF и сохранить HTTP-семантику?
+2. Пройдёт ли вручную возвращённый Response(status=400) через exception handler?
 
 ## Хорошие ответы
 
-### Короткий ответ
+Штатный обработчик превращает известные исключения в Response со статусом и заголовками. Оборачиваю его data и возвращаю тот же объект. При неизвестном сбое штатный handler возвращает None, я сохраняю этот путь к 500.
 
-DRF exception/response flow: это отдельный технический контракт
-
-### Нормальный ответ уровня Junior
-
-> DRF exception/response flow — тема, в которой я сначала фиксирую `DRF exception/response flow`, затем объясняю `DRF exception/response flow` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма
-
-### Углубление / дополнительный вопрос
-
-**Какое ограничение или типичная ошибка относится именно к теме DRF exception/response flow?**
-
-Нужно назвать конкретный сценарий ошибки и способ его проверить.
+Обработчик нужен для exceptions, перехваченных в DRF view. Вручную возвращённый Response продолжит обычный pipeline. Согласованный контракт для этой ветки нужно обеспечить отдельно.
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- DRF exception/response flow
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Игнорировать ограничение механизма и проверять только основной сценарий.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме DRF exception/response flow?
+- Делегирование стандартному обработчику
+- Сохранение статуса и заголовков
+- Неизвестные исключения остаются 500
+- Различие exception и Response
+- Проверка формата обоих путей
 
 ## Задача
 
-Сделай короткую письменную практику по теме **DRF exception/response flow**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Добавь тестовую ветку `raise NotFound` и проверь обёрнутое тело со статусом 404. Затем добавь возвращаемый вручную 400 и сравни формат. Объясни, как сохранить договорённый формат в обоих случаях.
 
 ## Шпаргалка
 
-Перед собеседованием запомни:
-
-- **Что это:** DRF exception/response flow: это отдельный технический контракт
-- **Механизм:** Проект Django содержит конфигурацию, приложения группируют доменную возможность, Сериализатор DRF задаёт API boundary.
-- **Ограничение:** Игнорировать ограничение механизма и проверять только основной сценарий.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Exception handler обрабатывает исключения. Формат тела выбирай отдельно от HTTP-статуса.
+- Делегируй штатному обработчику и сохраняй выданные им transport headers.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [Django documentation](https://docs.djangoproject.com/en/5.2/)
-- [Django REST Framework guide](https://www.django-rest-framework.org/)
-
-Последняя проверка версий: **2026-08-27**.
+- [DRF: Exceptions](https://www.django-rest-framework.org/api-guide/exceptions/)
+- [DRF: Responses](https://www.django-rest-framework.org/api-guide/responses/)

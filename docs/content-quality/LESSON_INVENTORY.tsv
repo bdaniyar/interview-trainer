@@ -1,0 +1,490 @@
+track	stage	number	status	lesson_id	slug	title	manifest_practice	source
+Backend	stage-00	0.1	published	backend-interview.0.1.diagnosticheskii-junior-python-backend-interview	s00-diagnosticheskii-junior-python-backend-interview	Диагностический Junior Python Backend interview		content/stage-00/s00-diagnosticheskii-junior-python-backend-interview/lesson.md
+Backend	stage-00	0.2	published	backend-interview.0.2.kak-otvechat-na-tehnicheskii-vopros	s00-kak-otvechat-na-tehnicheskii-vopros	Как отвечать на технический вопрос		content/stage-00/s00-kak-otvechat-na-tehnicheskii-vopros/lesson.md
+Backend	stage-00	0.3	published	backend-interview.0.3.kak-zaschischat-proekt	s00-kak-zaschischat-proekt	Как защищать проект		content/stage-00/s00-kak-zaschischat-proekt/lesson.md
+Backend	stage-01	1.1	published	backend-interview.1.1.object-type-name-and-binding	python-basics	Object, type, name and binding	Python Check	content/python-model/python-basics/lesson.md
+Backend	stage-01	1.2	published	backend-interview.1.2.identity-and-equality	is-vs-eq	Identity and equality	Python Check	content/python-model/is-vs-eq/lesson.md
+Backend	stage-01	1.3	published	backend-interview.1.3.mutability-and-immutability	mutability-references	Mutability and immutability	Python Check	content/python-model/mutability-references/lesson.md
+Backend	stage-01	1.4	published	backend-interview.1.4.hashability	s01-hashability	Hashability		content/stage-01/s01-hashability/lesson.md
+Backend	stage-01	1.5	published	backend-interview.1.5.truthiness	s01-truthiness	Truthiness	Python Check	content/stage-01/s01-truthiness/lesson.md
+Backend	stage-01	1.6	published	backend-interview.1.6.assignment-aliases-and-nested-mutation	s01-assignment-aliases-and-nested-mutation	Assignment, aliases and nested mutation		content/stage-01/s01-assignment-aliases-and-nested-mutation/lesson.md
+Backend	stage-01	1.7	published	backend-interview.1.7.shallow-and-deep-copy	copying	Shallow and deep copy	Python Check	content/memory-performance/copying/lesson.md
+Backend	stage-01	1.8	published	backend-interview.1.8.numbers-strings-bytes-and-encoding	s01-numbers-strings-bytes-and-encoding	Numbers, strings, bytes and encoding		content/stage-01/s01-numbers-strings-bytes-and-encoding/lesson.md
+Backend	stage-02	2.1	published	backend-interview.2.1.list	s02-list	List		content/stage-02/s02-list/lesson.md
+Backend	stage-02	2.2	published	backend-interview.2.2.tuple	s02-tuple	Tuple		content/stage-02/s02-tuple/lesson.md
+Backend	stage-02	2.3	published	backend-interview.2.3.dict	s02-dict	Dict	Python Check	content/stage-02/s02-dict/lesson.md
+Backend	stage-02	2.4	published	backend-interview.2.4.set-and-frozenset	s02-set-and-frozenset	Set and frozenset	Python Check	content/stage-02/s02-set-and-frozenset/lesson.md
+Backend	stage-02	2.5	published	backend-interview.2.5.choosing-a-collection	s02-choosing-a-collection	Choosing a collection		content/stage-02/s02-choosing-a-collection/lesson.md
+Backend	stage-02	2.6	published	backend-interview.2.6.comprehensions	s02-comprehensions	Comprehensions	Python Check	content/stage-02/s02-comprehensions/lesson.md
+Backend	stage-02	2.7	published	backend-interview.2.7.sorting	s02-sorting	Sorting	Python Check	content/stage-02/s02-sorting/lesson.md
+Backend	stage-03	3.1	published	backend-interview.3.1.function-objects-and-first-class-functions	functions-as-objects	Function objects and first-class functions		content/functions-api/functions-as-objects/lesson.md
+Backend	stage-03	3.2	published	backend-interview.3.2.parameters-vs-arguments	signatures	Parameters vs arguments		content/functions-api/signatures/lesson.md
+Backend	stage-03	3.3	published	backend-interview.3.3.positional-only-and-keyword-only-parameters	positional-only	Positional-only and keyword-only parameters	Python Check	content/functions-api/positional-only/lesson.md
+Backend	stage-03	3.4	published	backend-interview.3.4.default-arguments	mutable-default-arguments	Default arguments	Python Check	content/functions-api/mutable-default-arguments/lesson.md
+Backend	stage-03	3.5	published	backend-interview.3.5.args-kwargs-and-unpacking	args-kwargs	`*args`, `**kwargs` and unpacking	Python Check	content/functions-api/args-kwargs/lesson.md
+Backend	stage-03	3.6	published	backend-interview.3.6.function-annotations	annotations	Function annotations		content/functions-api/annotations/lesson.md
+Backend	stage-03	3.7	published	backend-interview.3.7.legb	legb	LEGB		content/functions-api/legb/lesson.md
+Backend	stage-03	3.8	published	backend-interview.3.8.global-and-nonlocal	s03-global-and-nonlocal	`global` and `nonlocal`		content/stage-03/s03-global-and-nonlocal/lesson.md
+Backend	stage-03	3.9	published	backend-interview.3.9.closures-and-free-variables	closures	Closures and free variables	Python Check	content/functions-api/closures/lesson.md
+Backend	stage-03	3.10	published	backend-interview.3.10.late-binding	late-binding	Late binding	Python Check	content/functions-api/late-binding/lesson.md
+Backend	stage-03	3.11	published	backend-interview.3.11.basic-decorators	decorators	Basic decorators	Python Check	content/functions-api/decorators/lesson.md
+Backend	stage-03	3.12	published	backend-interview.3.12.functools-wraps	functools-wraps	`functools.wraps`	Python Check	content/functions-api/functools-wraps/lesson.md
+Backend	stage-03	3.13	published	backend-interview.3.13.decorator-factory-and-decorator-arguments	s03-decorator-factory-and-decorator-arguments	Decorator factory and decorator arguments	Python Check	content/stage-03/s03-decorator-factory-and-decorator-arguments/lesson.md
+Backend	stage-03	3.14	published	backend-interview.3.14.multiple-decorators-and-order	s03-multiple-decorators-and-order	Multiple decorators and order		content/stage-03/s03-multiple-decorators-and-order/lesson.md
+Backend	stage-03	3.15	planned	backend-interview.3.15.method-and-class-decorators	s03-method-and-class-decorators	Method and class decorators		content/stage-03/s03-method-and-class-decorators/metadata.json
+Backend	stage-04	4.1	published	backend-interview.4.1.iterable-vs-iterator	s04-iterable-vs-iterator	Iterable vs iterator	Python Check	content/stage-04/s04-iterable-vs-iterator/lesson.md
+Backend	stage-04	4.2	published	backend-interview.4.2.iterator-protocol	iterator-protocol	Iterator protocol	Python Check	content/python-model/iterator-protocol/lesson.md
+Backend	stage-04	4.3	published	backend-interview.4.3.generator-function-and-yield	generators	Generator function and `yield`	Python Check	content/python-model/generators/lesson.md
+Backend	stage-04	4.4	published	backend-interview.4.4.generator-expression-vs-list-comprehension	s04-generator-expression-vs-list-comprehension	Generator expression vs list comprehension		content/stage-04/s04-generator-expression-vs-list-comprehension/lesson.md
+Backend	stage-04	4.5	planned	backend-interview.4.5.yield-from	s04-yield-from	`yield from`		content/stage-04/s04-yield-from/metadata.json
+Backend	stage-04	4.6	planned	backend-interview.4.6.generator-send	s04-generator-send	Generator `.send()`		content/stage-04/s04-generator-send/metadata.json
+Backend	stage-04	4.7	published	backend-interview.4.7.exception-hierarchy	exceptions	Exception hierarchy		content/reliability/exceptions/lesson.md
+Backend	stage-04	4.8	published	backend-interview.4.8.try-except-else-finally	s04-try-except-else-finally	`try/except/else/finally`	Python Check	content/stage-04/s04-try-except-else-finally/lesson.md
+Backend	stage-04	4.9	published	backend-interview.4.9.raising-and-re-raising	s04-raising-and-re-raising	Raising and re-raising		content/stage-04/s04-raising-and-re-raising/lesson.md
+Backend	stage-04	4.10	published	backend-interview.4.10.exception-chaining	exception-chaining	Exception chaining		content/reliability/exception-chaining/lesson.md
+Backend	stage-04	4.11	published	backend-interview.4.11.custom-exceptions	custom-exceptions	Custom exceptions		content/reliability/custom-exceptions/lesson.md
+Backend	stage-04	4.12	published	backend-interview.4.12.context-manager-protocol	context-managers	Context manager protocol	Python Check	content/python-model/context-managers/lesson.md
+Backend	stage-04	4.13	published	backend-interview.4.13.contextlib-contextmanager	s04-contextlib-contextmanager	`contextlib.contextmanager`		content/stage-04/s04-contextlib-contextmanager/lesson.md
+Backend	stage-05	5.1	published	backend-interview.5.1.class-instance-and-attributes	s05-class-instance-and-attributes	Class, instance and attributes		content/stage-05/s05-class-instance-and-attributes/lesson.md
+Backend	stage-05	5.2	published	backend-interview.5.2.instance-vs-class-attributes	s05-instance-vs-class-attributes	Instance vs class attributes		content/stage-05/s05-instance-vs-class-attributes/lesson.md
+Backend	stage-05	5.3	published	backend-interview.5.3.methods-and-self	s05-methods-and-self	Methods and `self`		content/stage-05/s05-methods-and-self/lesson.md
+Backend	stage-05	5.4	published	backend-interview.5.4.classmethod-and-staticmethod	s05-classmethod-and-staticmethod	`classmethod` and `staticmethod`	Python Check	content/stage-05/s05-classmethod-and-staticmethod/lesson.md
+Backend	stage-05	5.5	published	backend-interview.5.5.encapsulation-abstraction-and-polymorphism	s05-encapsulation-abstraction-and-polymorphism	Encapsulation, abstraction and polymorphism		content/stage-05/s05-encapsulation-abstraction-and-polymorphism/lesson.md
+Backend	stage-05	5.6	published	backend-interview.5.6.inheritance-vs-composition	inheritance-composition	Inheritance vs composition		content/reliability/inheritance-composition/lesson.md
+Backend	stage-05	5.7	published	backend-interview.5.7.method-overriding-and-super	s05-method-overriding-and-super	Method overriding and `super()`		content/stage-05/s05-method-overriding-and-super/lesson.md
+Backend	stage-05	5.8	published	backend-interview.5.8.mro-and-multiple-inheritance	s05-mro-and-multiple-inheritance	MRO and multiple inheritance		content/stage-05/s05-mro-and-multiple-inheritance/lesson.md
+Backend	stage-05	5.9	published	backend-interview.5.9.abstract-base-classes	s05-abstract-base-classes	Abstract base classes		content/stage-05/s05-abstract-base-classes/lesson.md
+Backend	stage-05	5.10	published	backend-interview.5.10.dataclasses	dataclasses	Dataclasses	Python Check	content/functions-api/dataclasses/lesson.md
+Backend	stage-05	5.11	published	backend-interview.5.11.new-vs-init	s05-new-vs-init	`__new__` vs `__init__`		content/stage-05/s05-new-vs-init/lesson.md
+Backend	stage-05	5.12	published	backend-interview.5.12.repr-and-str	s05-repr-and-str	`__repr__` and `__str__`		content/stage-05/s05-repr-and-str/lesson.md
+Backend	stage-05	5.13	published	backend-interview.5.13.eq-and-hash	s05-eq-and-hash	`__eq__` and `__hash__`		content/stage-05/s05-eq-and-hash/lesson.md
+Backend	stage-05	5.14	published	backend-interview.5.14.len-bool-contains-getitem	data-model	`__len__`, `__bool__`, `__contains__`, `__getitem__`		content/python-model/data-model/lesson.md
+Backend	stage-05	5.15	planned	backend-interview.5.15.callable-objects	s05-callable-objects	Callable objects		content/stage-05/s05-callable-objects/metadata.json
+Backend	stage-05	5.16	planned	backend-interview.5.16.property-and-descriptors	descriptors	Property and descriptors		content/python-model/descriptors/lesson.md
+Backend	stage-05	5.17	planned	backend-interview.5.17.slots	s05-slots	`__slots__`		content/stage-05/s05-slots/metadata.json
+Backend	stage-05	5.18	planned	backend-interview.5.18.init-subclass-and-class-creation	metaclasses	`__init_subclass__` and class creation		content/python-model/metaclasses/lesson.md
+Backend	stage-05	5.19	planned	backend-interview.5.19.metaclasses	s05-metaclasses	Metaclasses		content/stage-05/s05-metaclasses/metadata.json
+Backend	stage-06	6.1	published	backend-interview.6.1.static-hints-vs-runtime-behavior	advanced-typing	Static hints vs runtime behavior		content/functions-api/advanced-typing/lesson.md
+Backend	stage-06	6.2	published	backend-interview.6.2.union-optional-and	s06-union-optional-and	Union, Optional and `|`		content/stage-06/s06-union-optional-and/lesson.md
+Backend	stage-06	6.3	published	backend-interview.6.3.collection-and-callable-types	s06-collection-and-callable-types	Collection and callable types		content/stage-06/s06-collection-and-callable-types/lesson.md
+Backend	stage-06	6.4	published	backend-interview.6.4.literal-and-typeddict	typeddict	Literal and TypedDict		content/functions-api/typeddict/lesson.md
+Backend	stage-06	6.5	planned	backend-interview.6.5.typevar-and-generic	generic	TypeVar and Generic		content/functions-api/generic/lesson.md
+Backend	stage-06	6.6	published	backend-interview.6.6.protocol	protocol	Protocol		content/functions-api/protocol/lesson.md
+Backend	stage-06	6.7	planned	backend-interview.6.7.self	s06-self	Self		content/stage-06/s06-self/metadata.json
+Backend	stage-06	6.8	planned	backend-interview.6.8.covariance-and-contravariance	s06-covariance-and-contravariance	Covariance and contravariance		content/stage-06/s06-covariance-and-contravariance/metadata.json
+Backend	stage-07	7.1	planned	backend-interview.7.1.reference-counting-and-object-lifetime	object-lifetime	Reference counting and object lifetime		content/memory-performance/object-lifetime/lesson.md
+Backend	stage-07	7.2	planned	backend-interview.7.2.cyclic-garbage-collector	cyclic-gc	Cyclic garbage collector		content/memory-performance/cyclic-gc/lesson.md
+Backend	stage-07	7.3	planned	backend-interview.7.3.weak-references	weak-references	Weak references		content/memory-performance/weak-references/lesson.md
+Backend	stage-07	7.4	planned	backend-interview.7.4.memory-allocation-basics	s07-memory-allocation-basics	Memory allocation basics		content/stage-07/s07-memory-allocation-basics/metadata.json
+Backend	stage-07	7.5	published	backend-interview.7.5.gil	gil	GIL		content/concurrency/gil/lesson.md
+Backend	stage-07	7.6	published	backend-interview.7.6.race-conditions-and-locks	race-conditions	Race conditions and locks		content/concurrency/race-conditions/lesson.md
+Backend	stage-08	8.1	published	backend-interview.8.1.sync-concurrency-and-parallelism	s08-sync-concurrency-and-parallelism	Sync, concurrency and parallelism	Python Check	content/stage-08/s08-sync-concurrency-and-parallelism/lesson.md
+Backend	stage-08	8.2	published	backend-interview.8.2.coroutine-function-and-coroutine-object	coroutine	Coroutine function and coroutine object	Python Check	content/concurrency/coroutine/lesson.md
+Backend	stage-08	8.3	published	backend-interview.8.3.await-and-cooperative-scheduling	async-await	`await` and cooperative scheduling	Python Check	content/concurrency/async-await/lesson.md
+Backend	stage-08	8.4	published	backend-interview.8.4.event-loop	event-loop	Event loop	Python Check	content/concurrency/event-loop/lesson.md
+Backend	stage-08	8.5	published	backend-interview.8.5.tasks-and-asyncio-create-task	tasks	Tasks and `asyncio.create_task`	Python Check	content/concurrency/tasks/lesson.md
+Backend	stage-08	8.6	published	backend-interview.8.6.asyncio-gather	gather	`asyncio.gather`	Python Check	content/concurrency/gather/lesson.md
+Backend	stage-08	8.7	published	backend-interview.8.7.timeouts	s08-timeouts	Timeouts	Python Check	content/stage-08/s08-timeouts/lesson.md
+Backend	stage-08	8.8	published	backend-interview.8.8.cancellation	cancellation	Cancellation	Python Check	content/concurrency/cancellation/lesson.md
+Backend	stage-08	8.9	published	backend-interview.8.9.blocking-code-inside-async-code	s08-blocking-code-inside-async-code	Blocking code inside async code	Python Check	content/stage-08/s08-blocking-code-inside-async-code/lesson.md
+Backend	stage-08	8.10	published	backend-interview.8.10.async-context-managers	async-context-managers	Async context managers	Python Check	content/concurrency/async-context-managers/lesson.md
+Backend	stage-08	8.11	published	backend-interview.8.11.async-iterators-and-generators	async-iterators	Async iterators and generators	Python Check	content/concurrency/async-iterators/lesson.md
+Backend	stage-08	8.12	published	backend-interview.8.12.threads-vs-processes-vs-async	s08-threads-vs-processes-vs-async	Threads vs processes vs async	Python Check	content/stage-08/s08-threads-vs-processes-vs-async/lesson.md
+Backend	stage-09	9.1	published	backend-interview.9.1.threading	threads	Threading		content/concurrency/threads/lesson.md
+Backend	stage-09	9.2	published	backend-interview.9.2.multiprocessing	processes	Multiprocessing		content/concurrency/processes/lesson.md
+Backend	stage-09	9.3	published	backend-interview.9.3.threadpoolexecutor	thread-pool	ThreadPoolExecutor		content/concurrency/thread-pool/lesson.md
+Backend	stage-09	9.4	planned	backend-interview.9.4.processpoolexecutor	process-pool	ProcessPoolExecutor		content/concurrency/process-pool/lesson.md
+Backend	stage-09	9.5	planned	backend-interview.9.5.shared-state-and-synchronization	s09-shared-state-and-synchronization	Shared state and synchronization		content/stage-09/s09-shared-state-and-synchronization/metadata.json
+Backend	stage-10	10.1	published	backend-interview.10.1.relational-model-and-tables	s10-relational-model-and-tables	Relational model and tables		content/stage-10/s10-relational-model-and-tables/lesson.md
+Backend	stage-10	10.2	published	backend-interview.10.2.select-aliases-and-expressions	s10-select-aliases-and-expressions	SELECT, aliases and expressions		content/stage-10/s10-select-aliases-and-expressions/lesson.md
+Backend	stage-10	10.3	published	backend-interview.10.3.where-and-boolean-logic	s10-where-and-boolean-logic	WHERE and boolean logic		content/stage-10/s10-where-and-boolean-logic/lesson.md
+Backend	stage-10	10.4	published	backend-interview.10.4.null-and-three-valued-logic	s10-null-and-three-valued-logic	NULL and three-valued logic		content/stage-10/s10-null-and-three-valued-logic/lesson.md
+Backend	stage-10	10.5	published	backend-interview.10.5.order-by-limit-and-offset	s10-order-by-limit-and-offset	ORDER BY, LIMIT and OFFSET		content/stage-10/s10-order-by-limit-and-offset/lesson.md
+Backend	stage-10	10.6	published	backend-interview.10.6.distinct	s10-distinct	DISTINCT		content/stage-10/s10-distinct/lesson.md
+Backend	stage-10	10.7	published	backend-interview.10.7.aggregates	s10-aggregates	Aggregates		content/stage-10/s10-aggregates/lesson.md
+Backend	stage-10	10.8	published	backend-interview.10.8.group-by	s10-group-by	GROUP BY		content/stage-10/s10-group-by/lesson.md
+Backend	stage-10	10.9	published	backend-interview.10.9.having	s10-having	HAVING		content/stage-10/s10-having/lesson.md
+Backend	stage-10	10.10	published	backend-interview.10.10.inner-join	s10-inner-join	INNER JOIN		content/stage-10/s10-inner-join/lesson.md
+Backend	stage-10	10.11	published	backend-interview.10.11.left-join	s10-left-join	LEFT JOIN		content/stage-10/s10-left-join/lesson.md
+Backend	stage-10	10.12	published	backend-interview.10.12.right-and-full-outer-join	s10-right-and-full-outer-join	RIGHT and FULL OUTER JOIN		content/stage-10/s10-right-and-full-outer-join/lesson.md
+Backend	stage-10	10.13	published	backend-interview.10.13.self-join	s10-self-join	Self join		content/stage-10/s10-self-join/lesson.md
+Backend	stage-10	10.14	published	backend-interview.10.14.subqueries	s10-subqueries	Subqueries		content/stage-10/s10-subqueries/lesson.md
+Backend	stage-10	10.15	published	backend-interview.10.15.correlated-subquery	s10-correlated-subquery	Correlated subquery		content/stage-10/s10-correlated-subquery/lesson.md
+Backend	stage-10	10.16	published	backend-interview.10.16.exists-vs-in	s10-exists-vs-in	EXISTS vs IN		content/stage-10/s10-exists-vs-in/lesson.md
+Backend	stage-10	10.17	published	backend-interview.10.17.cte	s10-cte	CTE		content/stage-10/s10-cte/lesson.md
+Backend	stage-10	10.18	published	backend-interview.10.18.recursive-cte	s10-recursive-cte	Recursive CTE		content/stage-10/s10-recursive-cte/lesson.md
+Backend	stage-10	10.19	published	backend-interview.10.19.case	s10-case	CASE		content/stage-10/s10-case/lesson.md
+Backend	stage-10	10.20	published	backend-interview.10.20.set-operations	s10-set-operations	Set operations		content/stage-10/s10-set-operations/lesson.md
+Backend	stage-10	10.21	published	backend-interview.10.21.window-functions	s10-window-functions	Window functions		content/stage-10/s10-window-functions/lesson.md
+Backend	stage-10	10.22	published	backend-interview.10.22.row-number-rank-dense-rank	s10-row-number-rank-dense-rank	`ROW_NUMBER`, `RANK`, `DENSE_RANK`		content/stage-10/s10-row-number-rank-dense-rank/lesson.md
+Backend	stage-10	10.23	published	backend-interview.10.23.partition-by-and-window-ordering	s10-partition-by-and-window-ordering	`PARTITION BY` and window ordering		content/stage-10/s10-partition-by-and-window-ordering/lesson.md
+Backend	stage-10	10.24	published	backend-interview.10.24.lag-and-lead	s10-lag-and-lead	`LAG` and `LEAD`		content/stage-10/s10-lag-and-lead/lesson.md
+Backend	stage-10	10.25	published	backend-interview.10.25.data-modification	s10-data-modification	Data modification		content/stage-10/s10-data-modification/lesson.md
+Backend	stage-11	11.1	published	backend-interview.11.1.primary-and-foreign-keys	s11-primary-and-foreign-keys	Primary and foreign keys		content/stage-11/s11-primary-and-foreign-keys/lesson.md
+Backend	stage-11	11.2	published	backend-interview.11.2.constraints	s11-constraints	Constraints		content/stage-11/s11-constraints/lesson.md
+Backend	stage-11	11.3	published	backend-interview.11.3.normalization	s11-normalization	Normalization		content/stage-11/s11-normalization/lesson.md
+Backend	stage-11	11.4	published	backend-interview.11.4.index-mental-model	s11-index-mental-model	Index mental model		content/stage-11/s11-index-mental-model/lesson.md
+Backend	stage-11	11.5	published	backend-interview.11.5.postgresql-b-tree	s11-postgresql-b-tree	PostgreSQL B-tree		content/stage-11/s11-postgresql-b-tree/lesson.md
+Backend	stage-11	11.6	published	backend-interview.11.6.composite-indexes-and-column-order	s11-composite-indexes-and-column-order	Composite indexes and column order		content/stage-11/s11-composite-indexes-and-column-order/lesson.md
+Backend	stage-11	11.7	published	backend-interview.11.7.selectivity	s11-selectivity	Selectivity		content/stage-11/s11-selectivity/lesson.md
+Backend	stage-11	11.8	published	backend-interview.11.8.explain-and-explain-analyze	s11-explain-and-explain-analyze	EXPLAIN and EXPLAIN ANALYZE		content/stage-11/s11-explain-and-explain-analyze/lesson.md
+Backend	stage-11	11.9	published	backend-interview.11.9.transactions-and-acid	s11-transactions-and-acid	Transactions and ACID		content/stage-11/s11-transactions-and-acid/lesson.md
+Backend	stage-11	11.10	published	backend-interview.11.10.isolation-levels	s11-isolation-levels	Isolation levels		content/stage-11/s11-isolation-levels/lesson.md
+Backend	stage-11	11.11	published	backend-interview.11.11.mvcc-basics	s11-mvcc-basics	MVCC basics		content/stage-11/s11-mvcc-basics/lesson.md
+Backend	stage-11	11.12	published	backend-interview.11.12.locks	s11-locks	Locks		content/stage-11/s11-locks/lesson.md
+Backend	stage-11	11.13	published	backend-interview.11.13.deadlocks	s11-deadlocks	Deadlocks		content/stage-11/s11-deadlocks/lesson.md
+Backend	stage-11	11.14	published	backend-interview.11.14.connection-pooling	s11-connection-pooling	Connection pooling		content/stage-11/s11-connection-pooling/lesson.md
+Backend	stage-11	11.15	published	backend-interview.11.15.pagination	s11-pagination	Pagination		content/stage-11/s11-pagination/lesson.md
+Backend	stage-11	11.16	published	backend-interview.11.16.jsonb	s11-jsonb	JSONB		content/stage-11/s11-jsonb/lesson.md
+Backend	stage-11	11.17	published	backend-interview.11.17.booking-concurrency	s11-booking-concurrency	Booking concurrency		content/stage-11/s11-booking-concurrency/lesson.md
+Backend	stage-12	12.1	published	backend-interview.12.1.http-request-and-response	s12-http-request-and-response	HTTP request and response		content/stage-12/s12-http-request-and-response/lesson.md
+Backend	stage-12	12.2	published	backend-interview.12.2.path-query-headers-and-body	s12-path-query-headers-and-body	Path, query, headers and body		content/stage-12/s12-path-query-headers-and-body/lesson.md
+Backend	stage-12	12.3	published	backend-interview.12.3.http-methods	s12-http-methods	HTTP methods		content/stage-12/s12-http-methods/lesson.md
+Backend	stage-12	12.4	published	backend-interview.12.4.safe-and-idempotent-methods	s12-safe-and-idempotent-methods	Safe and idempotent methods		content/stage-12/s12-safe-and-idempotent-methods/lesson.md
+Backend	stage-12	12.5	published	backend-interview.12.5.put-vs-patch	s12-put-vs-patch	PUT vs PATCH		content/stage-12/s12-put-vs-patch/lesson.md
+Backend	stage-12	12.6	published	backend-interview.12.6.post-vs-put	s12-post-vs-put	POST vs PUT		content/stage-12/s12-post-vs-put/lesson.md
+Backend	stage-12	12.7	published	backend-interview.12.7.status-codes	s12-status-codes	Status codes		content/stage-12/s12-status-codes/lesson.md
+Backend	stage-12	12.8	published	backend-interview.12.8.401-vs-403	s12-401-vs-403	401 vs 403		content/stage-12/s12-401-vs-403/lesson.md
+Backend	stage-12	12.9	published	backend-interview.12.9.400-vs-422	s12-400-vs-422	400 vs 422		content/stage-12/s12-400-vs-422/lesson.md
+Backend	stage-12	12.10	published	backend-interview.12.10.content-negotiation-and-content-type	s12-content-negotiation-and-content-type	Content negotiation and Content-Type		content/stage-12/s12-content-negotiation-and-content-type/lesson.md
+Backend	stage-12	12.11	published	backend-interview.12.11.cookies	s12-cookies	Cookies		content/stage-12/s12-cookies/lesson.md
+Backend	stage-12	12.12	published	backend-interview.12.12.http-caching	s12-http-caching	HTTP caching		content/stage-12/s12-http-caching/lesson.md
+Backend	stage-12	12.13	published	backend-interview.12.13.http-https-and-tls-basics	s12-http-https-and-tls-basics	HTTP/HTTPS and TLS basics		content/stage-12/s12-http-https-and-tls-basics/lesson.md
+Backend	stage-12	12.14	published	backend-interview.12.14.ip-ports-and-sockets	s12-ip-ports-and-sockets	IP, ports and sockets		content/stage-12/s12-ip-ports-and-sockets/lesson.md
+Backend	stage-12	12.15	published	backend-interview.12.15.dns	s12-dns	DNS		content/stage-12/s12-dns/lesson.md
+Backend	stage-12	12.16	planned	backend-interview.12.16.tcp-vs-udp	s12-tcp-vs-udp	TCP vs UDP		content/stage-12/s12-tcp-vs-udp/metadata.json
+Backend	stage-12	12.17	published	backend-interview.12.17.reverse-proxy	s12-reverse-proxy	Reverse proxy		content/stage-12/s12-reverse-proxy/lesson.md
+Backend	stage-12	12.18	published	backend-interview.12.18.rest-resources-and-urls	s12-rest-resources-and-urls	REST resources and URLs		content/stage-12/s12-rest-resources-and-urls/lesson.md
+Backend	stage-12	12.19	published	backend-interview.12.19.api-pagination-filtering-sorting	s12-api-pagination-filtering-sorting	API pagination/filtering/sorting		content/stage-12/s12-api-pagination-filtering-sorting/lesson.md
+Backend	stage-12	12.20	published	backend-interview.12.20.error-contracts	s12-error-contracts	Error contracts		content/stage-12/s12-error-contracts/lesson.md
+Backend	stage-12	12.21	published	backend-interview.12.21.api-versioning-and-compatibility	s12-api-versioning-and-compatibility	API versioning and compatibility		content/stage-12/s12-api-versioning-and-compatibility/lesson.md
+Backend	stage-12	12.22	published	backend-interview.12.22.openapi	s12-openapi	OpenAPI		content/stage-12/s12-openapi/lesson.md
+Backend	stage-13	13.1	published	backend-interview.13.1.authentication-vs-authorization	s13-authentication-vs-authorization	Authentication vs authorization		content/stage-13/s13-authentication-vs-authorization/lesson.md
+Backend	stage-13	13.2	published	backend-interview.13.2.password-storage	s13-password-storage	Password storage		content/stage-13/s13-password-storage/lesson.md
+Backend	stage-13	13.3	published	backend-interview.13.3.sessions	s13-sessions	Sessions		content/stage-13/s13-sessions/lesson.md
+Backend	stage-13	13.4	published	backend-interview.13.4.jwt-structure	s13-jwt-structure	JWT structure		content/stage-13/s13-jwt-structure/lesson.md
+Backend	stage-13	13.5	published	backend-interview.13.5.access-and-refresh-tokens	s13-access-and-refresh-tokens	Access and refresh tokens		content/stage-13/s13-access-and-refresh-tokens/lesson.md
+Backend	stage-13	13.6	published	backend-interview.13.6.jwt-pitfalls	s13-jwt-pitfalls	JWT pitfalls		content/stage-13/s13-jwt-pitfalls/lesson.md
+Backend	stage-13	13.7	published	backend-interview.13.7.rbac-and-permissions	s13-rbac-and-permissions	RBAC and permissions		content/stage-13/s13-rbac-and-permissions/lesson.md
+Backend	stage-13	13.8	published	backend-interview.13.8.oauth2-basics	s13-oauth2-basics	OAuth2 basics		content/stage-13/s13-oauth2-basics/lesson.md
+Backend	stage-13	13.9	published	backend-interview.13.9.authorization-code-plus-pkce	s13-authorization-code-plus-pkce	Authorization Code + PKCE		content/stage-13/s13-authorization-code-plus-pkce/lesson.md
+Backend	stage-13	13.10	published	backend-interview.13.10.sql-injection	s13-sql-injection	SQL injection		content/stage-13/s13-sql-injection/lesson.md
+Backend	stage-13	13.11	published	backend-interview.13.11.xss	s13-xss	XSS		content/stage-13/s13-xss/lesson.md
+Backend	stage-13	13.12	published	backend-interview.13.12.csrf	s13-csrf	CSRF		content/stage-13/s13-csrf/lesson.md
+Backend	stage-13	13.13	published	backend-interview.13.13.cors	s13-cors	CORS		content/stage-13/s13-cors/lesson.md
+Backend	stage-13	13.14	published	backend-interview.13.14.secret-management	s13-secret-management	Secret management		content/stage-13/s13-secret-management/lesson.md
+Backend	stage-13	13.15	published	backend-interview.13.15.rate-limiting	s13-rate-limiting	Rate limiting		content/stage-13/s13-rate-limiting/lesson.md
+Backend	stage-13	13.16	published	backend-interview.13.16.https-and-secure-cookies	s13-https-and-secure-cookies	HTTPS and secure cookies		content/stage-13/s13-https-and-secure-cookies/lesson.md
+Backend	stage-13	13.17	published	backend-interview.13.17.input-validation-and-file-upload-security	s13-input-validation-and-file-upload-security	Input validation and file upload security		content/stage-13/s13-input-validation-and-file-upload-security/lesson.md
+Backend	stage-14	14.1	published	backend-interview.14.1.application-and-asgi-mental-model	s14-application-and-asgi-mental-model	Application and ASGI mental model		content/stage-14/s14-application-and-asgi-mental-model/lesson.md
+Backend	stage-14	14.2	published	backend-interview.14.2.routes-and-routers	s14-routes-and-routers	Routes and routers	Python Check	content/stage-14/s14-routes-and-routers/lesson.md
+Backend	stage-14	14.3	published	backend-interview.14.3.path-parameters	s14-path-parameters	Path parameters	Python Check	content/stage-14/s14-path-parameters/lesson.md
+Backend	stage-14	14.4	published	backend-interview.14.4.query-parameters	s14-query-parameters	Query parameters	Python Check	content/stage-14/s14-query-parameters/lesson.md
+Backend	stage-14	14.5	published	backend-interview.14.5.request-bodies	s14-request-bodies	Request bodies	Python Check	content/stage-14/s14-request-bodies/lesson.md
+Backend	stage-14	14.6	published	backend-interview.14.6.response-models	s14-response-models	Response models	Python Check	content/stage-14/s14-response-models/lesson.md
+Backend	stage-14	14.7	published	backend-interview.14.7.status-codes-headers-and-cookies	s14-status-codes-headers-and-cookies	Status codes, headers and cookies		content/stage-14/s14-status-codes-headers-and-cookies/lesson.md
+Backend	stage-14	14.8	published	backend-interview.14.8.dependency-injection-with-depends	s14-dependency-injection-with-depends	Dependency injection with `Depends`	Python Check	content/stage-14/s14-dependency-injection-with-depends/lesson.md
+Backend	stage-14	14.9	published	backend-interview.14.9.annotated-dependencies	s14-annotated-dependencies	`Annotated` dependencies		content/stage-14/s14-annotated-dependencies/lesson.md
+Backend	stage-14	14.10	published	backend-interview.14.10.yield-dependencies	s14-yield-dependencies	Yield dependencies	Python Check	content/stage-14/s14-yield-dependencies/lesson.md
+Backend	stage-14	14.11	published	backend-interview.14.11.validation-errors	s14-validation-errors	Validation errors		content/stage-14/s14-validation-errors/lesson.md
+Backend	stage-14	14.12	published	backend-interview.14.12.exception-handlers	s14-exception-handlers	Exception handlers	Python Check	content/stage-14/s14-exception-handlers/lesson.md
+Backend	stage-14	14.13	published	backend-interview.14.13.middleware	s14-middleware	Middleware	Python Check	content/stage-14/s14-middleware/lesson.md
+Backend	stage-14	14.14	published	backend-interview.14.14.lifespan	s14-lifespan	Lifespan		content/stage-14/s14-lifespan/lesson.md
+Backend	stage-14	14.15	published	backend-interview.14.15.sync-vs-async-endpoints	s14-sync-vs-async-endpoints	Sync vs async endpoints		content/stage-14/s14-sync-vs-async-endpoints/lesson.md
+Backend	stage-14	14.16	published	backend-interview.14.16.backgroundtasks	s14-backgroundtasks	BackgroundTasks		content/stage-14/s14-backgroundtasks/lesson.md
+Backend	stage-14	14.17	published	backend-interview.14.17.cors-configuration	s14-cors-configuration	CORS configuration		content/stage-14/s14-cors-configuration/lesson.md
+Backend	stage-14	14.18	published	backend-interview.14.18.openapi-and-swagger	s14-openapi-and-swagger	OpenAPI and Swagger		content/stage-14/s14-openapi-and-swagger/lesson.md
+Backend	stage-14	14.19	published	backend-interview.14.19.websockets	s14-websockets	WebSockets		content/stage-14/s14-websockets/lesson.md
+Backend	stage-14	14.20	published	backend-interview.14.20.project-structure	s14-project-structure	Project structure		content/stage-14/s14-project-structure/lesson.md
+Backend	stage-14	14.21	published	backend-interview.14.21.settings-configuration	s14-settings-configuration	Settings/configuration		content/stage-14/s14-settings-configuration/lesson.md
+Backend	stage-14	14.22	published	backend-interview.14.22.service-layer	s14-service-layer	Service layer		content/stage-14/s14-service-layer/lesson.md
+Backend	stage-14	14.23	planned	backend-interview.14.23.repository-pattern	s14-repository-pattern	Repository pattern		content/stage-14/s14-repository-pattern/metadata.json
+Backend	stage-14	14.24	published	backend-interview.14.24.testing-fastapi	s14-testing-fastapi	Testing FastAPI		content/stage-14/s14-testing-fastapi/lesson.md
+Backend	stage-15	15.1	published	backend-interview.15.1.basemodel-and-validation	s15-basemodel-and-validation	BaseModel and validation	Python Check	content/stage-15/s15-basemodel-and-validation/lesson.md
+Backend	stage-15	15.2	published	backend-interview.15.2.parsing-vs-validation-mental-model	s15-parsing-vs-validation-mental-model	Parsing vs validation mental model		content/stage-15/s15-parsing-vs-validation-mental-model/lesson.md
+Backend	stage-15	15.3	published	backend-interview.15.3.field-constraints	s15-field-constraints	Field constraints	Python Check	content/stage-15/s15-field-constraints/lesson.md
+Backend	stage-15	15.4	published	backend-interview.15.4.optional-nullable-and-default-values	s15-optional-nullable-and-default-values	Optional, nullable and default values	Python Check	content/stage-15/s15-optional-nullable-and-default-values/lesson.md
+Backend	stage-15	15.5	published	backend-interview.15.5.nested-models	s15-nested-models	Nested models	Python Check	content/stage-15/s15-nested-models/lesson.md
+Backend	stage-15	15.6	published	backend-interview.15.6.field-validators	s15-field-validators	Field validators	Python Check	content/stage-15/s15-field-validators/lesson.md
+Backend	stage-15	15.7	published	backend-interview.15.7.model-validators	s15-model-validators	Model validators	Python Check	content/stage-15/s15-model-validators/lesson.md
+Backend	stage-15	15.8	published	backend-interview.15.8.serialization-and-model-dump	s15-serialization-and-model-dump	Serialization and `model_dump`		content/stage-15/s15-serialization-and-model-dump/lesson.md
+Backend	stage-15	15.9	published	backend-interview.15.9.model-validate	s15-model-validate	`model_validate`		content/stage-15/s15-model-validate/lesson.md
+Backend	stage-15	15.10	published	backend-interview.15.10.configdict	s15-configdict	ConfigDict		content/stage-15/s15-configdict/lesson.md
+Backend	stage-15	15.11	published	backend-interview.15.11.orm-integration	s15-orm-integration	ORM integration		content/stage-15/s15-orm-integration/lesson.md
+Backend	stage-16	16.1	published	backend-interview.16.1.engine-and-connection-pool	s16-engine-and-connection-pool	Engine and connection pool		content/stage-16/s16-engine-and-connection-pool/lesson.md
+Backend	stage-16	16.2	published	backend-interview.16.2.declarative-models	s16-declarative-models	Declarative models	Python Check	content/stage-16/s16-declarative-models/lesson.md
+Backend	stage-16	16.3	published	backend-interview.16.3.relationships	s16-relationships	Relationships		content/stage-16/s16-relationships/lesson.md
+Backend	stage-16	16.4	published	backend-interview.16.4.session-mental-model	s16-session-mental-model	Session mental model	Python Check	content/stage-16/s16-session-mental-model/lesson.md
+Backend	stage-16	16.5	published	backend-interview.16.5.session-lifecycle	s16-session-lifecycle	Session lifecycle		content/stage-16/s16-session-lifecycle/lesson.md
+Backend	stage-16	16.6	published	backend-interview.16.6.sqlalchemy-2-x-select	s16-sqlalchemy-2-x-select	SQLAlchemy 2.x `select`	Python Check	content/stage-16/s16-sqlalchemy-2-x-select/lesson.md
+Backend	stage-16	16.7	published	backend-interview.16.7.session-get	s16-session-get	`Session.get`	Python Check	content/stage-16/s16-session-get/lesson.md
+Backend	stage-16	16.8	published	backend-interview.16.8.add-flush-commit-and-refresh	s16-add-flush-commit-and-refresh	Add, flush, commit and refresh	Python Check	content/stage-16/s16-add-flush-commit-and-refresh/lesson.md
+Backend	stage-16	16.9	published	backend-interview.16.9.rollback	s16-rollback	Rollback	Python Check	content/stage-16/s16-rollback/lesson.md
+Backend	stage-16	16.10	published	backend-interview.16.10.explicit-transactions	s16-explicit-transactions	Explicit transactions	Python Check	content/stage-16/s16-explicit-transactions/lesson.md
+Backend	stage-16	16.11	published	backend-interview.16.11.joins	s16-joins	Joins	Python Check	content/stage-16/s16-joins/lesson.md
+Backend	stage-16	16.12	published	backend-interview.16.12.lazy-loading	s16-lazy-loading	Lazy loading		content/stage-16/s16-lazy-loading/lesson.md
+Backend	stage-16	16.13	published	backend-interview.16.13.n-plus-1	s16-n-plus-1	N+1	Python Check	content/stage-16/s16-n-plus-1/lesson.md
+Backend	stage-16	16.14	published	backend-interview.16.14.selectinload	s16-selectinload	`selectinload`	Python Check	content/stage-16/s16-selectinload/lesson.md
+Backend	stage-16	16.15	published	backend-interview.16.15.joinedload	s16-joinedload	`joinedload`	Python Check	content/stage-16/s16-joinedload/lesson.md
+Backend	stage-16	16.16	published	backend-interview.16.16.cascade-and-delete-orphan	s16-cascade-and-delete-orphan	Cascade and delete-orphan		content/stage-16/s16-cascade-and-delete-orphan/lesson.md
+Backend	stage-16	16.17	published	backend-interview.16.17.async-engine-and-asyncsession	s16-async-engine-and-asyncsession	Async engine and AsyncSession		content/stage-16/s16-async-engine-and-asyncsession/lesson.md
+Backend	stage-16	16.18	published	backend-interview.16.18.async-lazy-loading-pitfalls	s16-async-lazy-loading-pitfalls	Async lazy-loading pitfalls		content/stage-16/s16-async-lazy-loading-pitfalls/lesson.md
+Backend	stage-16	16.19	published	backend-interview.16.19.constraints-and-indexes-in-models	s16-constraints-and-indexes-in-models	Constraints and indexes in models		content/stage-16/s16-constraints-and-indexes-in-models/lesson.md
+Backend	stage-17	17.1	published	backend-interview.17.1.why-migrations-exist	s17-why-migrations-exist	Why migrations exist		content/stage-17/s17-why-migrations-exist/lesson.md
+Backend	stage-17	17.2	published	backend-interview.17.2.revision-upgrade-and-downgrade	s17-revision-upgrade-and-downgrade	Revision, upgrade and downgrade		content/stage-17/s17-revision-upgrade-and-downgrade/lesson.md
+Backend	stage-17	17.3	published	backend-interview.17.3.autogenerate	s17-autogenerate	Autogenerate	Python Check	content/stage-17/s17-autogenerate/lesson.md
+Backend	stage-17	17.4	published	backend-interview.17.4.data-migrations	s17-data-migrations	Data migrations		content/stage-17/s17-data-migrations/lesson.md
+Backend	stage-17	17.5	published	backend-interview.17.5.safe-schema-changes	s17-safe-schema-changes	Safe schema changes		content/stage-17/s17-safe-schema-changes/lesson.md
+Backend	stage-17	17.6	published	backend-interview.17.6.migration-history-conflicts	s17-migration-history-conflicts	Migration history conflicts		content/stage-17/s17-migration-history-conflicts/lesson.md
+Backend	stage-18	18.1	published	backend-interview.18.1.test-pyramid-and-test-types	s18-test-pyramid-and-test-types	Test pyramid and test types		content/stage-18/s18-test-pyramid-and-test-types/lesson.md
+Backend	stage-18	18.2	published	backend-interview.18.2.pytest-fundamentals	pytest	pytest fundamentals		content/reliability/pytest/lesson.md
+Backend	stage-18	18.3	published	backend-interview.18.3.fixtures	fixtures	Fixtures		content/reliability/fixtures/lesson.md
+Backend	stage-18	18.4	published	backend-interview.18.4.fixture-scope	s18-fixture-scope	Fixture scope		content/stage-18/s18-fixture-scope/lesson.md
+Backend	stage-18	18.5	published	backend-interview.18.5.parametrization	parametrization	Parametrization		content/reliability/parametrization/lesson.md
+Backend	stage-18	18.6	published	backend-interview.18.6.mocking	mocks	Mocking		content/reliability/mocks/lesson.md
+Backend	stage-18	18.7	published	backend-interview.18.7.monkeypatch-mock-and-asyncmock	s18-monkeypatch-mock-and-asyncmock	`monkeypatch`, Mock and AsyncMock		content/stage-18/s18-monkeypatch-mock-and-asyncmock/lesson.md
+Backend	stage-18	18.8	published	backend-interview.18.8.fastapi-tests	s18-fastapi-tests	FastAPI tests		content/stage-18/s18-fastapi-tests/lesson.md
+Backend	stage-18	18.9	published	backend-interview.18.9.database-tests	s18-database-tests	Database tests		content/stage-18/s18-database-tests/lesson.md
+Backend	stage-18	18.10	published	backend-interview.18.10.redis-tests	s18-redis-tests	Redis tests		content/stage-18/s18-redis-tests/lesson.md
+Backend	stage-18	18.11	published	backend-interview.18.11.async-tests	async-testing	Async tests		content/reliability/async-testing/lesson.md
+Backend	stage-18	18.12	published	backend-interview.18.12.what-to-test	s18-what-to-test	What to test		content/stage-18/s18-what-to-test/lesson.md
+Backend	stage-18	18.13	published	backend-interview.18.13.coverage	s18-coverage	Coverage		content/stage-18/s18-coverage/lesson.md
+Backend	stage-18	18.14	published	backend-interview.18.14.test-isolation-and-determinism	s18-test-isolation-and-determinism	Test isolation and determinism		content/stage-18/s18-test-isolation-and-determinism/lesson.md
+Backend	stage-19	19.1	published	backend-interview.19.1.redis-mental-model	s19-redis-mental-model	Redis mental model		content/stage-19/s19-redis-mental-model/lesson.md
+Backend	stage-19	19.2	published	backend-interview.19.2.data-structures	s19-data-structures	Data structures		content/stage-19/s19-data-structures/lesson.md
+Backend	stage-19	19.3	published	backend-interview.19.3.ttl-and-expiration	s19-ttl-and-expiration	TTL and expiration		content/stage-19/s19-ttl-and-expiration/lesson.md
+Backend	stage-19	19.4	published	backend-interview.19.4.cache-aside	s19-cache-aside	Cache-aside		content/stage-19/s19-cache-aside/lesson.md
+Backend	stage-19	19.5	published	backend-interview.19.5.cache-invalidation	s19-cache-invalidation	Cache invalidation		content/stage-19/s19-cache-invalidation/lesson.md
+Backend	stage-19	19.6	published	backend-interview.19.6.sessions-and-temporary-state	s19-sessions-and-temporary-state	Sessions and temporary state		content/stage-19/s19-sessions-and-temporary-state/lesson.md
+Backend	stage-19	19.7	published	backend-interview.19.7.atomic-counters-and-rate-limiting	s19-atomic-counters-and-rate-limiting	Atomic counters and rate limiting		content/stage-19/s19-atomic-counters-and-rate-limiting/lesson.md
+Backend	stage-19	19.8	published	backend-interview.19.8.redis-pub-sub	s19-redis-pub-sub	Redis Pub/Sub		content/stage-19/s19-redis-pub-sub/lesson.md
+Backend	stage-19	19.9	planned	backend-interview.19.9.distributed-locks	s19-distributed-locks	Distributed locks		content/stage-19/s19-distributed-locks/metadata.json
+Backend	stage-19	19.10	published	backend-interview.19.10.redis-failure-scenarios	s19-redis-failure-scenarios	Redis failure scenarios		content/stage-19/s19-redis-failure-scenarios/lesson.md
+Backend	stage-20	20.1	published	backend-interview.20.1.in-request-vs-background-work	s20-in-request-vs-background-work	In-request vs background work		content/stage-20/s20-in-request-vs-background-work/lesson.md
+Backend	stage-20	20.2	published	backend-interview.20.2.fastapi-backgroundtasks	s20-fastapi-backgroundtasks	FastAPI BackgroundTasks	Python Check	content/stage-20/s20-fastapi-backgroundtasks/lesson.md
+Backend	stage-20	20.3	published	backend-interview.20.3.celery-model	s20-celery-model	Celery model		content/stage-20/s20-celery-model/lesson.md
+Backend	stage-20	20.4	published	backend-interview.20.4.retry-and-backoff	s20-retry-and-backoff	Retry and backoff	Python Check	content/stage-20/s20-retry-and-backoff/lesson.md
+Backend	stage-20	20.5	published	backend-interview.20.5.idempotency	s20-idempotency	Idempotency	Python Check	content/stage-20/s20-idempotency/lesson.md
+Backend	stage-20	20.6	published	backend-interview.20.6.periodic-tasks	s20-periodic-tasks	Periodic tasks	Python Check	content/stage-20/s20-periodic-tasks/lesson.md
+Backend	stage-20	20.7	published	backend-interview.20.7.outbox-pattern	s20-outbox-pattern	Outbox pattern		content/stage-20/s20-outbox-pattern/lesson.md
+Backend	stage-20	20.8	published	backend-interview.20.8.why-outbox-instead-of-direct-celery-publish	s20-why-outbox-instead-of-direct-celery-publish	Why outbox instead of direct Celery publish		content/stage-20/s20-why-outbox-instead-of-direct-celery-publish/lesson.md
+Backend	stage-20	20.9	published	backend-interview.20.9.broker-fundamentals	s20-broker-fundamentals	Broker fundamentals		content/stage-20/s20-broker-fundamentals/lesson.md
+Backend	stage-20	20.10	published	backend-interview.20.10.rabbitmq-basics	s20-rabbitmq-basics	RabbitMQ basics		content/stage-20/s20-rabbitmq-basics/lesson.md
+Backend	stage-20	20.11	published	backend-interview.20.11.kafka-basics	s20-kafka-basics	Kafka basics		content/stage-20/s20-kafka-basics/lesson.md
+Backend	stage-20	20.12	published	backend-interview.20.12.delivery-semantics	s20-delivery-semantics	Delivery semantics	Python Check	content/stage-20/s20-delivery-semantics/lesson.md
+Backend	stage-21	21.1	published	backend-interview.21.1.image-vs-container	s21-image-vs-container	Image vs container		content/stage-21/s21-image-vs-container/lesson.md
+Backend	stage-21	21.2	published	backend-interview.21.2.dockerfile	s21-dockerfile	Dockerfile		content/stage-21/s21-dockerfile/lesson.md
+Backend	stage-21	21.3	published	backend-interview.21.3.layers-and-cache	s21-layers-and-cache	Layers and cache		content/stage-21/s21-layers-and-cache/lesson.md
+Backend	stage-21	21.4	published	backend-interview.21.4.build-vs-run	s21-build-vs-run	Build vs run		content/stage-21/s21-build-vs-run/lesson.md
+Backend	stage-21	21.5	published	backend-interview.21.5.port-mapping	s21-port-mapping	Port mapping		content/stage-21/s21-port-mapping/lesson.md
+Backend	stage-21	21.6	published	backend-interview.21.6.volumes	s21-volumes	Volumes		content/stage-21/s21-volumes/lesson.md
+Backend	stage-21	21.7	published	backend-interview.21.7.environment-variables	s21-environment-variables	Environment variables		content/stage-21/s21-environment-variables/lesson.md
+Backend	stage-21	21.8	published	backend-interview.21.8.networks-and-service-discovery	s21-networks-and-service-discovery	Networks and service discovery		content/stage-21/s21-networks-and-service-discovery/lesson.md
+Backend	stage-21	21.9	published	backend-interview.21.9.dockerignore	s21-dockerignore	`.dockerignore`		content/stage-21/s21-dockerignore/lesson.md
+Backend	stage-21	21.10	planned	backend-interview.21.10.cmd-vs-entrypoint	s21-cmd-vs-entrypoint	CMD vs ENTRYPOINT		content/stage-21/s21-cmd-vs-entrypoint/metadata.json
+Backend	stage-21	21.11	published	backend-interview.21.11.docker-compose-services	s21-docker-compose-services	Docker Compose services		content/stage-21/s21-docker-compose-services/lesson.md
+Backend	stage-21	21.12	published	backend-interview.21.12.build-vs-image	s21-build-vs-image	`build` vs `image`		content/stage-21/s21-build-vs-image/lesson.md
+Backend	stage-21	21.13	published	backend-interview.21.13.depends-on-and-readiness	s21-depends-on-and-readiness	`depends_on` and readiness		content/stage-21/s21-depends-on-and-readiness/lesson.md
+Backend	stage-21	21.14	published	backend-interview.21.14.compose-volumes-networks-env-file	s21-compose-volumes-networks-env-file	Compose volumes/networks/env_file		content/stage-21/s21-compose-volumes-networks-env-file/lesson.md
+Backend	stage-21	21.15	published	backend-interview.21.15.compose-commands	s21-compose-commands	Compose commands		content/stage-21/s21-compose-commands/lesson.md
+Backend	stage-21	21.16	published	backend-interview.21.16.container-debugging	s21-container-debugging	Container debugging		content/stage-21/s21-container-debugging/lesson.md
+Backend	stage-22	22.1	published	backend-interview.22.1.repository-working-tree-index-and-commit	s22-repository-working-tree-index-and-commit	Repository, working tree, index and commit		content/stage-22/s22-repository-working-tree-index-and-commit/lesson.md
+Backend	stage-22	22.2	published	backend-interview.22.2.init-clone-status-add-and-commit	s22-init-clone-status-add-and-commit	init, clone, status, add and commit		content/stage-22/s22-init-clone-status-add-and-commit/lesson.md
+Backend	stage-22	22.3	published	backend-interview.22.3.branch-and-switch	s22-branch-and-switch	branch and switch		content/stage-22/s22-branch-and-switch/lesson.md
+Backend	stage-22	22.4	published	backend-interview.22.4.fetch-pull-and-push	s22-fetch-pull-and-push	fetch, pull and push		content/stage-22/s22-fetch-pull-and-push/lesson.md
+Backend	stage-22	22.5	published	backend-interview.22.5.merge	s22-merge	merge		content/stage-22/s22-merge/lesson.md
+Backend	stage-22	22.6	published	backend-interview.22.6.rebase-basics	s22-rebase-basics	rebase basics		content/stage-22/s22-rebase-basics/lesson.md
+Backend	stage-22	22.7	published	backend-interview.22.7.conflict-resolution	s22-conflict-resolution	Conflict resolution		content/stage-22/s22-conflict-resolution/lesson.md
+Backend	stage-22	22.8	published	backend-interview.22.8.stash	s22-stash	stash		content/stage-22/s22-stash/lesson.md
+Backend	stage-22	22.9	published	backend-interview.22.9.reset-vs-revert	s22-reset-vs-revert	reset vs revert		content/stage-22/s22-reset-vs-revert/lesson.md
+Backend	stage-22	22.10	published	backend-interview.22.10.gitignore-and-secrets	s22-gitignore-and-secrets	`.gitignore` and secrets		content/stage-22/s22-gitignore-and-secrets/lesson.md
+Backend	stage-22	22.11	published	backend-interview.22.11.pull-request-and-code-review	s22-pull-request-and-code-review	Pull request and code review		content/stage-22/s22-pull-request-and-code-review/lesson.md
+Backend	stage-22	22.12	published	backend-interview.22.12.practical-git-scenarios	s22-practical-git-scenarios	Practical Git scenarios		content/stage-22/s22-practical-git-scenarios/lesson.md
+Backend	stage-23	23.1	published	backend-interview.23.1.filesystem-navigation	s23-filesystem-navigation	Filesystem navigation		content/stage-23/s23-filesystem-navigation/lesson.md
+Backend	stage-23	23.2	published	backend-interview.23.2.file-operations	s23-file-operations	File operations		content/stage-23/s23-file-operations/lesson.md
+Backend	stage-23	23.3	published	backend-interview.23.3.reading-searching-logs-and-files	s23-reading-searching-logs-and-files	Reading/searching logs and files		content/stage-23/s23-reading-searching-logs-and-files/lesson.md
+Backend	stage-23	23.4	published	backend-interview.23.4.environment-variables	s23-environment-variables	Environment variables		content/stage-23/s23-environment-variables/lesson.md
+Backend	stage-23	23.5	published	backend-interview.23.5.processes	s23-processes	Processes		content/stage-23/s23-processes/lesson.md
+Backend	stage-23	23.6	published	backend-interview.23.6.permissions	s23-permissions	Permissions		content/stage-23/s23-permissions/lesson.md
+Backend	stage-23	23.7	published	backend-interview.23.7.ports-and-network-diagnostics	s23-ports-and-network-diagnostics	Ports and network diagnostics		content/stage-23/s23-ports-and-network-diagnostics/lesson.md
+Backend	stage-23	23.8	published	backend-interview.23.8.application-logs-and-exit-codes	s23-application-logs-and-exit-codes	Application logs and exit codes		content/stage-23/s23-application-logs-and-exit-codes/lesson.md
+Backend	stage-24	24.1	published	backend-interview.24.1.ci-pipeline-mental-model	s24-ci-pipeline-mental-model	CI pipeline mental model		content/stage-24/s24-ci-pipeline-mental-model/lesson.md
+Backend	stage-24	24.2	planned	backend-interview.24.2.cd-basics	s24-cd-basics	CD basics		content/stage-24/s24-cd-basics/metadata.json
+Backend	stage-24	24.3	published	backend-interview.24.3.github-actions-or-existing-ci	s24-github-actions-or-existing-ci	GitHub Actions or existing CI		content/stage-24/s24-github-actions-or-existing-ci/lesson.md
+Backend	stage-24	24.4	published	backend-interview.24.4.quality-gates	s24-quality-gates	Quality gates		content/stage-24/s24-quality-gates/lesson.md
+Backend	stage-24	24.5	published	backend-interview.24.5.ci-debugging	s24-ci-debugging	CI debugging		content/stage-24/s24-ci-debugging/lesson.md
+Backend	stage-25	25.1	published	backend-interview.25.1.logging-fundamentals	s25-logging-fundamentals	Logging fundamentals		content/stage-25/s25-logging-fundamentals/lesson.md
+Backend	stage-25	25.2	planned	backend-interview.25.2.structured-logs	s25-structured-logs	Structured logs		content/stage-25/s25-structured-logs/metadata.json
+Backend	stage-25	25.3	published	backend-interview.25.3.logs-vs-metrics-vs-traces	s25-logs-vs-metrics-vs-traces	Logs vs metrics vs traces		content/stage-25/s25-logs-vs-metrics-vs-traces/lesson.md
+Backend	stage-25	25.4	planned	backend-interview.25.4.prometheus-basics	s25-prometheus-basics	Prometheus basics		content/stage-25/s25-prometheus-basics/metadata.json
+Backend	stage-25	25.5	planned	backend-interview.25.5.grafana-basics	s25-grafana-basics	Grafana basics		content/stage-25/s25-grafana-basics/metadata.json
+Backend	stage-25	25.6	planned	backend-interview.25.6.sentry-basics	s25-sentry-basics	Sentry basics		content/stage-25/s25-sentry-basics/metadata.json
+Backend	stage-25	25.7	published	backend-interview.25.7.backend-signals	s25-backend-signals	Backend signals		content/stage-25/s25-backend-signals/lesson.md
+Backend	stage-26	26.1	published	backend-interview.26.1.django-project-app-mental-model	s26-django-project-app-mental-model	Django project/app mental model		content/stage-26/s26-django-project-app-mental-model/lesson.md
+Backend	stage-26	26.2	published	backend-interview.26.2.settings-and-environment	s26-settings-and-environment	Settings and environment		content/stage-26/s26-settings-and-environment/lesson.md
+Backend	stage-26	26.3	published	backend-interview.26.3.models-and-migrations	s26-models-and-migrations	Models and migrations		content/stage-26/s26-models-and-migrations/lesson.md
+Backend	stage-26	26.4	published	backend-interview.26.4.django-orm-query-basics	s26-django-orm-query-basics	Django ORM query basics		content/stage-26/s26-django-orm-query-basics/lesson.md
+Backend	stage-26	26.5	published	backend-interview.26.5.select-related-and-prefetch-related	s26-select-related-and-prefetch-related	`select_related` and `prefetch_related`		content/stage-26/s26-select-related-and-prefetch-related/lesson.md
+Backend	stage-26	26.6	planned	backend-interview.26.6.admin	s26-admin	Admin		content/stage-26/s26-admin/metadata.json
+Backend	stage-26	26.7	published	backend-interview.26.7.drf-serializers	s26-drf-serializers	DRF serializers		content/stage-26/s26-drf-serializers/lesson.md
+Backend	stage-26	26.8	published	backend-interview.26.8.apiview-generic-views-and-viewset	s26-apiview-generic-views-and-viewset	APIView, generic views and ViewSet		content/stage-26/s26-apiview-generic-views-and-viewset/lesson.md
+Backend	stage-26	26.9	published	backend-interview.26.9.authentication-and-permissions	s26-authentication-and-permissions	Authentication and permissions		content/stage-26/s26-authentication-and-permissions/lesson.md
+Backend	stage-26	26.10	published	backend-interview.26.10.pagination-filtering	s26-pagination-filtering	Pagination/filtering		content/stage-26/s26-pagination-filtering/lesson.md
+Backend	stage-26	26.11	published	backend-interview.26.11.drf-exception-response-flow	s26-drf-exception-response-flow	DRF exception/response flow		content/stage-26/s26-drf-exception-response-flow/lesson.md
+Backend	stage-26	26.12	published	backend-interview.26.12.drf-testing	s26-drf-testing	DRF testing		content/stage-26/s26-drf-testing/lesson.md
+Backend	stage-26	26.13	published	backend-interview.26.13.fastapi-vs-django-drf	s26-fastapi-vs-django-drf	FastAPI vs Django/DRF		content/stage-26/s26-fastapi-vs-django-drf/lesson.md
+Backend	stage-27	27.1	published	backend-interview.27.1.monolith	s27-monolith	Monolith		content/stage-27/s27-monolith/lesson.md
+Backend	stage-27	27.2	published	backend-interview.27.2.modular-monolith	s27-modular-monolith	Modular monolith		content/stage-27/s27-modular-monolith/lesson.md
+Backend	stage-27	27.3	published	backend-interview.27.3.microservices	s27-microservices	Microservices		content/stage-27/s27-microservices/lesson.md
+Backend	stage-27	27.4	published	backend-interview.27.4.coupling-and-cohesion	s27-coupling-and-cohesion	Coupling and cohesion		content/stage-27/s27-coupling-and-cohesion/lesson.md
+Backend	stage-27	27.5	published	backend-interview.27.5.separation-of-concerns	package-design	Separation of concerns		content/reliability/package-design/lesson.md
+Backend	stage-27	27.6	published	backend-interview.27.6.layered-architecture	architecture-basics	Layered architecture		content/reliability/architecture-basics/lesson.md
+Backend	stage-27	27.7	published	backend-interview.27.7.dependency-injection	dependency-injection	Dependency injection		content/reliability/dependency-injection/lesson.md
+Backend	stage-27	27.8	published	backend-interview.27.8.repository-pattern	s27-repository-pattern	Repository pattern		content/stage-27/s27-repository-pattern/lesson.md
+Backend	stage-27	27.9	planned	backend-interview.27.9.solid-basics	s27-solid-basics	SOLID basics		content/stage-27/s27-solid-basics/metadata.json
+Backend	stage-27	27.10	planned	backend-interview.27.10.strategy	s27-strategy	Strategy		content/stage-27/s27-strategy/metadata.json
+Backend	stage-27	27.11	planned	backend-interview.27.11.factory	s27-factory	Factory		content/stage-27/s27-factory/metadata.json
+Backend	stage-27	27.12	published	backend-interview.27.12.adapter	s27-adapter	Adapter		content/stage-27/s27-adapter/lesson.md
+Backend	stage-27	27.13	planned	backend-interview.27.13.observer-pub-sub	s27-observer-pub-sub	Observer / Pub-Sub		content/stage-27/s27-observer-pub-sub/metadata.json
+Backend	stage-28	28.1	published	backend-interview.28.1.big-o	s28-big-o	Big O		content/stage-28/s28-big-o/lesson.md
+Backend	stage-28	28.2	published	backend-interview.28.2.array-list	s28-array-list	Array/list		content/stage-28/s28-array-list/lesson.md
+Backend	stage-28	28.3	published	backend-interview.28.3.hash-table-dict-set	s28-hash-table-dict-set	Hash table/dict/set		content/stage-28/s28-hash-table-dict-set/lesson.md
+Backend	stage-28	28.4	published	backend-interview.28.4.stack	s28-stack	Stack		content/stage-28/s28-stack/lesson.md
+Backend	stage-28	28.5	published	backend-interview.28.5.queue-deque	s28-queue-deque	Queue/deque		content/stage-28/s28-queue-deque/lesson.md
+Backend	stage-28	28.6	published	backend-interview.28.6.binary-search	s28-binary-search	Binary search		content/stage-28/s28-binary-search/lesson.md
+Backend	stage-28	28.7	published	backend-interview.28.7.sorting-basics	s28-sorting-basics	Sorting basics		content/stage-28/s28-sorting-basics/lesson.md
+Backend	stage-28	28.8	published	backend-interview.28.8.backend-oriented-coding-set	s28-backend-oriented-coding-set	Backend-oriented coding set		content/stage-28/s28-backend-oriented-coding-set/lesson.md
+Backend	stage-29	29.1	published	backend-interview.29.1.basic-request-path	backend-core-project	Basic request path		content/reliability/backend-core-project/lesson.md
+Backend	stage-29	29.2	published	backend-interview.29.2.stateless-api-and-horizontal-scaling	s29-stateless-api-and-horizontal-scaling	Stateless API and horizontal scaling		content/stage-29/s29-stateless-api-and-horizontal-scaling/lesson.md
+Backend	stage-29	29.3	published	backend-interview.29.3.cache-placement	s29-cache-placement	Cache placement		content/stage-29/s29-cache-placement/lesson.md
+Backend	stage-29	29.4	published	backend-interview.29.4.background-jobs	s29-background-jobs	Background jobs		content/stage-29/s29-background-jobs/lesson.md
+Backend	stage-29	29.5	published	backend-interview.29.5.database-bottlenecks	s29-database-bottlenecks	Database bottlenecks		content/stage-29/s29-database-bottlenecks/lesson.md
+Backend	stage-29	29.6	published	backend-interview.29.6.booking-endpoint	s29-booking-endpoint	Booking endpoint		content/stage-29/s29-booking-endpoint/lesson.md
+Backend	stage-29	29.7	published	backend-interview.29.7.preventing-double-booking	s29-preventing-double-booking	Preventing double booking		content/stage-29/s29-preventing-double-booking/lesson.md
+Backend	stage-29	29.8	published	backend-interview.29.8.chat-websocket-design	s29-chat-websocket-design	Chat/WebSocket design		content/stage-29/s29-chat-websocket-design/lesson.md
+Backend	stage-29	29.9	published	backend-interview.29.9.file-upload-design	s29-file-upload-design	File upload design		content/stage-29/s29-file-upload-design/lesson.md
+Backend	stage-29	29.10	published	backend-interview.29.10.outbox-design	s29-outbox-design	Outbox design		content/stage-29/s29-outbox-design/lesson.md
+Backend	stage-29	29.11	published	backend-interview.29.11.scaling-sequence	s29-scaling-sequence	Scaling sequence		content/stage-29/s29-scaling-sequence/lesson.md
+Backend	stage-30	30.1	planned	backend-interview.30.1.cloud-concepts	s30-cloud-concepts	Cloud concepts		content/stage-30/s30-cloud-concepts/metadata.json
+Backend	stage-30	30.2	planned	backend-interview.30.2.one-simple-deployment-mental-model	s30-one-simple-deployment-mental-model	One simple deployment mental model		content/stage-30/s30-one-simple-deployment-mental-model/metadata.json
+Backend	stage-30	30.3	planned	backend-interview.30.3.nginx-plus-fastapi	s30-nginx-plus-fastapi	Nginx + FastAPI		content/stage-30/s30-nginx-plus-fastapi/metadata.json
+Backend	stage-30	30.4	planned	backend-interview.30.4.kubernetes	s30-kubernetes	Kubernetes		content/stage-30/s30-kubernetes/metadata.json
+Backend	stage-30	30.5	planned	backend-interview.30.5.terraform	s30-terraform	Terraform		content/stage-30/s30-terraform/metadata.json
+Backend	stage-31	31.1	published	backend-interview.31.1.tell-me-about-yourself	s31-tell-me-about-yourself	Tell me about yourself		content/stage-31/s31-tell-me-about-yourself/lesson.md
+Backend	stage-31	31.2	published	backend-interview.31.2.why-python	s31-why-python	Why Python?		content/stage-31/s31-why-python/lesson.md
+Backend	stage-31	31.3	published	backend-interview.31.3.why-backend	s31-why-backend	Why backend?		content/stage-31/s31-why-backend/lesson.md
+Backend	stage-31	31.4	published	backend-interview.31.4.why-fastapi	s31-why-fastapi	Why FastAPI?		content/stage-31/s31-why-fastapi/lesson.md
+Backend	stage-31	31.5	published	backend-interview.31.5.why-postgresql	s31-why-postgresql	Why PostgreSQL?		content/stage-31/s31-why-postgresql/lesson.md
+Backend	stage-31	31.6	published	backend-interview.31.6.why-redis	s31-why-redis	Why Redis?		content/stage-31/s31-why-redis/lesson.md
+Backend	stage-31	31.7	published	backend-interview.31.7.why-docker	s31-why-docker	Why Docker?		content/stage-31/s31-why-docker/lesson.md
+Backend	stage-31	31.8	published	backend-interview.31.8.difficult-bug	s31-difficult-bug	Difficult bug		content/stage-31/s31-difficult-bug/lesson.md
+Backend	stage-31	31.9	published	backend-interview.31.9.what-would-you-improve	s31-what-would-you-improve	What would you improve?		content/stage-31/s31-what-would-you-improve/lesson.md
+Backend	stage-31	31.10	published	backend-interview.31.10.teamwork-and-code-review	s31-teamwork-and-code-review	Teamwork and code review		content/stage-31/s31-teamwork-and-code-review/lesson.md
+Backend	stage-31	31.11	published	backend-interview.31.11.student-schedule-and-availability	s31-student-schedule-and-availability	Student schedule and availability		content/stage-31/s31-student-schedule-and-availability/lesson.md
+Backend	stage-31	31.12	published	backend-interview.31.12.english-project-explanation	s31-english-project-explanation	English project explanation		content/stage-31/s31-english-project-explanation/lesson.md
+Backend	stage-32	32.1	published	backend-interview.32.1.studyhub-in-60-seconds	s32-studyhub-in-60-seconds	StudyHub in 60 seconds		content/stage-32/s32-studyhub-in-60-seconds/lesson.md
+Backend	stage-32	32.2	published	backend-interview.32.2.why-python-and-fastapi	s32-why-python-and-fastapi	Why Python and FastAPI?		content/stage-32/s32-why-python-and-fastapi/lesson.md
+Backend	stage-32	32.3	published	backend-interview.32.3.why-one-backend-language	s32-why-one-backend-language	Why one backend language?		content/stage-32/s32-why-one-backend-language/lesson.md
+Backend	stage-32	32.4	published	backend-interview.32.4.why-async	s32-why-async	Why async?		content/stage-32/s32-why-async/lesson.md
+Backend	stage-32	32.5	published	backend-interview.32.5.why-postgresql-and-redis-together	s32-why-postgresql-and-redis-together	Why PostgreSQL and Redis together?		content/stage-32/s32-why-postgresql-and-redis-together/lesson.md
+Backend	stage-32	32.6	published	backend-interview.32.6.websockets-plus-redis-pub-sub	s32-websockets-plus-redis-pub-sub	WebSockets + Redis Pub/Sub		content/stage-32/s32-websockets-plus-redis-pub-sub/lesson.md
+Backend	stage-32	32.7	published	backend-interview.32.7.why-pub-sub-is-not-storage	s32-why-pub-sub-is-not-storage	Why Pub/Sub is not storage		content/stage-32/s32-why-pub-sub-is-not-storage/lesson.md
+Backend	stage-32	32.8	published	backend-interview.32.8.outbox-pattern	s32-outbox-pattern	Outbox pattern		content/stage-32/s32-outbox-pattern/lesson.md
+Backend	stage-32	32.9	published	backend-interview.32.9.why-outbox-instead-of-celery-in-studyhub	s32-why-outbox-instead-of-celery-in-studyhub	Why outbox instead of Celery in StudyHub		content/stage-32/s32-why-outbox-instead-of-celery-in-studyhub/lesson.md
+Backend	stage-32	32.10	published	backend-interview.32.10.multiple-outbox-workers	s32-multiple-outbox-workers	Multiple outbox workers		content/stage-32/s32-multiple-outbox-workers/lesson.md
+Backend	stage-32	32.11	published	backend-interview.32.11.jwt-refresh-sessions	s32-jwt-refresh-sessions	JWT refresh sessions		content/stage-32/s32-jwt-refresh-sessions/lesson.md
+Backend	stage-32	32.12	published	backend-interview.32.12.roles-and-permissions	s32-roles-and-permissions	Roles and permissions		content/stage-32/s32-roles-and-permissions/lesson.md
+Backend	stage-32	32.13	published	backend-interview.32.13.rate-limiting	s32-rate-limiting	Rate limiting		content/stage-32/s32-rate-limiting/lesson.md
+Backend	stage-32	32.14	published	backend-interview.32.14.minio-and-presigned-urls	s32-minio-and-presigned-urls	MinIO and presigned URLs		content/stage-32/s32-minio-and-presigned-urls/lesson.md
+Backend	stage-32	32.15	published	backend-interview.32.15.alembic	s32-alembic	Alembic		content/stage-32/s32-alembic/lesson.md
+Backend	stage-32	32.16	published	backend-interview.32.16.pytest-and-80-coverage-gate	s32-pytest-and-80-coverage-gate	pytest and 80% coverage gate		content/stage-32/s32-pytest-and-80-coverage-gate/lesson.md
+Backend	stage-32	32.17	published	backend-interview.32.17.hotel-booking-and-double-booking	s32-hotel-booking-and-double-booking	Hotel Booking and double booking		content/stage-32/s32-hotel-booking-and-double-booking/lesson.md
+Backend	stage-32	32.18	published	backend-interview.32.18.redis-caching-in-hotel-booking	s32-redis-caching-in-hotel-booking	Redis caching in Hotel Booking		content/stage-32/s32-redis-caching-in-hotel-booking/lesson.md
+Backend	stage-32	32.19	published	backend-interview.32.19.celery-workers	s32-celery-workers	Celery workers		content/stage-32/s32-celery-workers/lesson.md
+Backend	stage-32	32.20	published	backend-interview.32.20.prometheus-grafana-sentry	s32-prometheus-grafana-sentry	Prometheus/Grafana/Sentry		content/stage-32/s32-prometheus-grafana-sentry/lesson.md
+Backend	stage-32	32.21	published	backend-interview.32.21.oauth2-authorization-code-plus-pkce	s32-oauth2-authorization-code-plus-pkce	OAuth2 Authorization Code + PKCE		content/stage-32/s32-oauth2-authorization-code-plus-pkce/lesson.md
+Backend	stage-32	32.22	published	backend-interview.32.22.redis-backed-password-reset	s32-redis-backed-password-reset	Redis-backed password reset		content/stage-32/s32-redis-backed-password-reset/lesson.md
+Backend	stage-32	32.23	published	backend-interview.32.23.honest-boundaries	s32-honest-boundaries	Honest boundaries		content/stage-32/s32-honest-boundaries/lesson.md
+AI Engineering	ai-stage-01	AI1.1	published	ai-engineering.01.01.backend-diagnostic	ai01-backend-diagnostic	Диагностика backend-основ	diagnostic	content/ai-stage-01/ai01-backend-diagnostic/lesson.md
+AI Engineering	ai-stage-01	AI1.2	published	ai-engineering.01.02.ai-roles-and-boundaries	ai01-ai-roles-and-boundaries	AI, ML, Deep Learning и работа AI Engineer	concept	content/ai-stage-01/ai01-ai-roles-and-boundaries/lesson.md
+AI Engineering	ai-stage-01	AI1.3	published	ai-engineering.01.03.ai-backend-architecture	ai01-ai-backend-architecture	Архитектура AI-приложения	guided	content/ai-stage-01/ai01-ai-backend-architecture/lesson.md
+AI Engineering	ai-stage-01	AI1.4	published	ai-engineering.01.04.ai-task-and-baseline	ai01-ai-task-and-baseline	Как поставить проверяемую AI-задачу	concept	content/ai-stage-01/ai01-ai-task-and-baseline/lesson.md
+AI Engineering	ai-stage-02	AI2.1	published	ai-engineering.02.01.data-and-model-lifecycle	ai02-data-and-model-lifecycle	Данные, признаки и жизненный цикл модели	guided	content/ai-stage-02/ai02-data-and-model-lifecycle/lesson.md
+AI Engineering	ai-stage-02	AI2.2	published	ai-engineering.02.02.vectors-and-matrices	ai02-vectors-and-matrices	Векторы, матрицы и их размеры	Python Check	content/ai-stage-02/ai02-vectors-and-matrices/lesson.md
+AI Engineering	ai-stage-02	AI2.3	published	ai-engineering.02.03.loss-and-gradient-step	ai02-loss-and-gradient-step	Ошибка модели и шаг градиентного спуска	Python Check	content/ai-stage-02/ai02-loss-and-gradient-step/lesson.md
+AI Engineering	ai-stage-02	AI2.4	published	ai-engineering.02.04.neural-network-forward	ai02-neural-network-forward	Два нейронных слоя и прямой проход	Python Check	content/ai-stage-02/ai02-neural-network-forward/lesson.md
+AI Engineering	ai-stage-02	AI2.5	published	ai-engineering.02.05.tokens-and-tokenization	ai02-tokens-and-tokenization	Токены и токенизация	guided	content/ai-stage-02/ai02-tokens-and-tokenization/lesson.md
+AI Engineering	ai-stage-02	AI2.6	published	ai-engineering.02.06.transformer-attention	ai02-transformer-attention	Как Transformer вычисляет внимание	Python Check	content/ai-stage-02/ai02-transformer-attention/lesson.md
+AI Engineering	ai-stage-02	AI2.7	published	ai-engineering.02.07.pretraining-and-alignment	ai02-pretraining-and-alignment	Предобучение LLM и настройка поведения	Python Check	content/ai-stage-02/ai02-pretraining-and-alignment/lesson.md
+AI Engineering	ai-stage-02	AI2.8	published	ai-engineering.02.08.context-window-and-token-budget	ai02-context-window-budget	Контекстное окно и бюджет токенов	guided	content/ai-stage-02/ai02-context-window-budget/lesson.md
+AI Engineering	ai-stage-02	AI2.9	published	ai-engineering.02.09.embedding-intuition	ai02-embedding-intuition	Embeddings, длина и смысловая близость	Python Check	content/ai-stage-02/ai02-embedding-intuition/lesson.md
+AI Engineering	ai-stage-02	AI2.10	published	ai-engineering.02.10.sampling-and-limitations	ai02-sampling-and-limitations	Sampling и ограничения LLM	guided	content/ai-stage-02/ai02-sampling-and-limitations/lesson.md
+AI Engineering	ai-stage-03	AI3.1	published	ai-engineering.03.01.direct-provider-adapter	ai03-direct-provider-adapter	Прямой адаптер провайдера	Python Check	content/ai-stage-03/ai03-direct-provider-adapter/lesson.md
+AI Engineering	ai-stage-03	AI3.2	published	ai-engineering.03.02.messages-and-instructions	ai03-messages-and-instructions	Сообщения, инструкции и внешние данные	Python Check	content/ai-stage-03/ai03-messages-and-instructions/lesson.md
+AI Engineering	ai-stage-03	AI3.3	published	ai-engineering.03.03.async-provider-lifecycle	ai03-async-provider-lifecycle	Жизненный цикл async-клиента и отмена	Python Check	content/ai-stage-03/ai03-async-provider-lifecycle/lesson.md
+AI Engineering	ai-stage-03	AI3.4	published	ai-engineering.03.04.retries-and-rate-limits	ai03-retries-and-rate-limits	Повторы и лимиты запросов	Python Check	content/ai-stage-03/ai03-retries-and-rate-limits/lesson.md
+AI Engineering	ai-stage-03	AI3.5	published	ai-engineering.03.05.streaming-events	ai03-streaming-events	Streaming и события потока	Python Check	content/ai-stage-03/ai03-streaming-events/lesson.md
+AI Engineering	ai-stage-03	AI3.6	published	ai-engineering.03.06.usage-and-cost-budget	ai03-usage-and-cost-budget	Usage, цена и бюджет	Python Check	content/ai-stage-03/ai03-usage-and-cost-budget/lesson.md
+AI Engineering	ai-stage-03	AI3.7	published	ai-engineering.03.07.fastapi-chat-service	ai03-fastapi-chat-service	Chat API на FastAPI	Python Check	content/ai-stage-03/ai03-fastapi-chat-service/lesson.md
+AI Engineering	ai-stage-03	AI3.8	published	ai-engineering.03.08.chat-contract-tests	ai03-chat-contract-tests	Контрактные тесты Chat API	Python Check	content/ai-stage-03/ai03-chat-contract-tests/lesson.md
+AI Engineering	ai-stage-04	AI4.1	published	ai-engineering.04.01.prompt-contract	ai04-prompt-contract	Промпт как версионируемый контракт	Python Check	content/ai-stage-04/ai04-prompt-contract/lesson.md
+AI Engineering	ai-stage-04	AI4.2	published	ai-engineering.04.02.schema-and-domain-model	ai04-schema-and-domain-model	JSON Schema и правила поездки	Python Check	content/ai-stage-04/ai04-schema-and-domain-model/lesson.md
+AI Engineering	ai-stage-04	AI4.3	published	ai-engineering.04.03.structured-output-parser	ai04-structured-output-parser	Как разобрать ответ Structured Outputs	Python Check	content/ai-stage-04/ai04-structured-output-parser/lesson.md
+AI Engineering	ai-stage-04	AI4.4	published	ai-engineering.04.04.structured-output-failures	ai04-structured-output-failures	Отказ, обрыв и границы восстановления	Python Check	content/ai-stage-04/ai04-structured-output-failures/lesson.md
+AI Engineering	ai-stage-04	AI4.5	published	ai-engineering.04.05.extraction-evaluation	ai04-extraction-evaluation	Оценка извлечения по полям и исходам	Python Check	content/ai-stage-04/ai04-extraction-evaluation/lesson.md
+AI Engineering	ai-stage-04	AI4.6	published	ai-engineering.04.06.extraction-api	ai04-extraction-api	HTTP API поездки и происхождение результата	Python Check	content/ai-stage-04/ai04-extraction-api/lesson.md
+AI Engineering	ai-stage-04	AI4.7	published	ai-engineering.04.07.extraction-project-review	ai04-extraction-project-review	Воспроизводимая оценка и защита P2	guided	content/ai-stage-04/ai04-extraction-project-review/lesson.md
+AI Engineering	ai-stage-05	AI5.1	published	ai-engineering.05.01.tool-call-protocol	ai05-tool-call-protocol	Tool calling и связь вызовов с результатами	Python Check	content/ai-stage-05/ai05-tool-call-protocol/lesson.md
+AI Engineering	ai-stage-05	AI5.2	published	ai-engineering.05.02.validated-tool-registry	ai05-validated-tool-registry	Реестр инструментов и проверка аргументов	Python Check	content/ai-stage-05/ai05-validated-tool-registry/lesson.md
+AI Engineering	ai-stage-05	AI5.3	published	ai-engineering.05.03.tool-authorization	ai05-tool-authorization	Авторизация инструментов backend	Python Check	content/ai-stage-05/ai05-tool-authorization/lesson.md
+AI Engineering	ai-stage-05	AI5.4	published	ai-engineering.05.04.bounded-tool-loop	ai05-bounded-tool-loop	Ограниченный цикл инструментов	Python Check	content/ai-stage-05/ai05-bounded-tool-loop/lesson.md
+AI Engineering	ai-stage-05	AI5.5	published	ai-engineering.05.05.conversation-state	ai05-conversation-state	История беседы и бюджет контекста	Python Check	content/ai-stage-05/ai05-conversation-state/lesson.md
+AI Engineering	ai-stage-05	AI5.6	published	ai-engineering.05.06.tool-trust-boundaries	ai05-tool-trust-boundaries	Недоверенные данные и предложение отмены	Python Check	content/ai-stage-05/ai05-tool-trust-boundaries/lesson.md
+AI Engineering	ai-stage-05	AI5.7	published	ai-engineering.05.07.booking-assistant-project	ai05-booking-assistant-project	Read-only Booking Assistant	Python Check	content/ai-stage-05/ai05-booking-assistant-project/lesson.md
+AI Engineering	ai-stage-06	AI6.1	published	ai-engineering.06.01.cosine-similarity	ai06-cosine-similarity	Cosine similarity руками	Python Check	content/ai-stage-06/ai06-cosine-similarity/lesson.md
+AI Engineering	ai-stage-06	AI6.2	published	ai-engineering.06.02.embedding-pipeline	ai06-embedding-pipeline	Embedding pipeline и версии пространства	Python Check	content/ai-stage-06/ai06-embedding-pipeline/lesson.md
+AI Engineering	ai-stage-06	AI6.3	published	ai-engineering.06.03.chunking-and-provenance	ai06-chunking-and-provenance	Chunking и происхождение фрагмента	Python Check	content/ai-stage-06/ai06-chunking-and-provenance/lesson.md
+AI Engineering	ai-stage-06	AI6.4	published	ai-engineering.06.04.pgvector-exact-search	ai06-pgvector-exact-search	PostgreSQL и pgvector: точный поиск	Python Check	content/ai-stage-06/ai06-pgvector-exact-search/lesson.md
+AI Engineering	ai-stage-06	AI6.5	published	ai-engineering.06.05.ann-and-recall	ai06-ann-and-recall	HNSW и измерение recall	Python Check	content/ai-stage-06/ai06-ann-and-recall/lesson.md
+AI Engineering	ai-stage-06	AI6.6	published	ai-engineering.06.06.hybrid-and-rerank	ai06-hybrid-and-rerank	Лексический поиск, RRF и reranking	Python Check	content/ai-stage-06/ai06-hybrid-and-rerank/lesson.md
+AI Engineering	ai-stage-06	AI6.7	published	ai-engineering.06.07.plain-python-rag	ai06-plain-python-rag	RAG на Python: от поиска до ответа	Python Check	content/ai-stage-06/ai06-plain-python-rag/lesson.md
+AI Engineering	ai-stage-06	AI6.8	published	ai-engineering.06.08.citations-and-abstention	ai06-citations-and-abstention	Проверка цитат, поддержка и отказ	Python Check	content/ai-stage-06/ai06-citations-and-abstention/lesson.md
+AI Engineering	ai-stage-06	AI6.9	published	ai-engineering.06.09.rag-evaluation	ai06-rag-evaluation	Оценка retrieval и качества ответа RAG	Python Check	content/ai-stage-06/ai06-rag-evaluation/lesson.md
+AI Engineering	ai-stage-06	AI6.10	published	ai-engineering.06.10.document-rag-project	ai06-document-rag-project	Document Knowledge Assistant: жизненный цикл RAG	Python Check	content/ai-stage-06/ai06-document-rag-project/lesson.md
+AI Engineering	ai-stage-07	AI7.1	published	ai-engineering.07.01.langchain-version-map	ai07-langchain-version-map	Версии и карта абстракций LangChain	Python Check	content/ai-stage-07/ai07-langchain-version-map/lesson.md
+AI Engineering	ai-stage-07	AI7.2	published	ai-engineering.07.02.langchain-models-messages	ai07-langchain-models-messages	Models, messages и асинхронный stream	Python Check	content/ai-stage-07/ai07-langchain-models-messages/lesson.md
+AI Engineering	ai-stage-07	AI7.3	published	ai-engineering.07.03.langchain-tools-context	ai07-langchain-tools-context	Инструменты LangChain и доверенный контекст	Python Check	content/ai-stage-07/ai07-langchain-tools-context/lesson.md
+AI Engineering	ai-stage-07	AI7.4	published	ai-engineering.07.04.langchain-retrieval-adapter	ai07-langchain-retrieval-adapter	RAG через LangChain без ослабления прав	Python Check	content/ai-stage-07/ai07-langchain-retrieval-adapter/lesson.md
+AI Engineering	ai-stage-07	AI7.5	published	ai-engineering.07.05.langchain-middleware-debugging	ai07-langchain-middleware-debugging	LangChain middleware: пределы и отладка	Python Check	content/ai-stage-07/ai07-langchain-middleware-debugging/lesson.md
+AI Engineering	ai-stage-07	AI7.6	published	ai-engineering.07.06.framework-comparison-review	ai07-framework-comparison-review	Direct SDK или LangChain: проверяем контракт	Python Check	content/ai-stage-07/ai07-framework-comparison-review/lesson.md
+AI Engineering	ai-stage-08	AI8.1	published	ai-engineering.08.01.workflow-versus-agent	ai08-workflow-versus-agent	Детерминированный workflow и агент	Python Check	content/ai-stage-08/ai08-workflow-versus-agent/lesson.md
+AI Engineering	ai-stage-08	AI8.2	published	ai-engineering.08.02.agent-state-and-stop	ai08-agent-state-and-stop	Состояние агента и явная остановка	Python Check	content/ai-stage-08/ai08-agent-state-and-stop/lesson.md
+AI Engineering	ai-stage-08	AI8.3	published	ai-engineering.08.03.mcp-protocol-foundations	ai08-mcp-protocol-foundations	MCP: протокол, discovery и версии	Python Check	content/ai-stage-08/ai08-mcp-protocol-foundations/lesson.md
+AI Engineering	ai-stage-08	AI8.4	published	ai-engineering.08.04.mcp-server-client	ai08-mcp-server-client	Локальный MCP-сервер и клиент	Python Check	content/ai-stage-08/ai08-mcp-server-client/lesson.md
+AI Engineering	ai-stage-08	AI8.5	published	ai-engineering.08.05.agent-approval-and-recovery	ai08-agent-approval-and-recovery	Подтверждение действия и сверка результата	Python Check	content/ai-stage-08/ai08-agent-approval-and-recovery/lesson.md
+AI Engineering	ai-stage-08	AI8.6	published	ai-engineering.08.06.multi-tool-agent-project	ai08-multi-tool-agent-project	Оценка multi-tool workflow и проект P7	Python Check	content/ai-stage-08/ai08-multi-tool-agent-project/lesson.md
+AI Engineering	ai-stage-09	AI9.1	planned	ai-engineering.09.01.langgraph-state-model	ai09-langgraph-state-model	Граф: state, nodes, edges и reducers		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.2	planned	ai-engineering.09.02.checkpoint-persistence	ai09-checkpoint-persistence	Checkpoints, thread и длительное состояние		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.3	planned	ai-engineering.09.03.interrupt-and-resume	ai09-interrupt-and-resume	Interrupt и human-in-the-loop		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.4	planned	ai-engineering.09.04.replay-idempotency	ai09-replay-idempotency	Повтор узла, внешние эффекты и crash windows		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.5	planned	ai-engineering.09.05.agent-regression-evals	ai09-agent-regression-evals	Regression datasets и ограничения LLM-as-judge		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.6	planned	ai-engineering.09.06.ai-security-regressions	ai09-ai-security-regressions	Injection, утечки и границы доверия		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-09	AI9.7	planned	ai-engineering.09.07.stateful-workflow-project	ai09-stateful-workflow-project	Stateful workflow: trace, recovery и сдача		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.1	planned	ai-engineering.10.01.production-ai-contracts	ai10-production-ai-contracts	Production service: контракты, конфигурация и SLO		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.2	planned	ai-engineering.10.02.ai-background-jobs	ai10-ai-background-jobs	Фоновая индексация, Celery и idempotency		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.3	planned	ai-engineering.10.03.ai-cache-and-quota	ai10-ai-cache-and-quota	Cache, quota и стоимость под конкуренцией		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.4	planned	ai-engineering.10.04.ai-observability	ai10-ai-observability	Latency, logs, traces и диагностика		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.5	planned	ai-engineering.10.05.model-migration-ci	ai10-model-migration-ci	Model/provider migration и evals в CI		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.6	planned	ai-engineering.10.06.ai-deployment-recovery	ai10-ai-deployment-recovery	Deploy, приватность и disaster recovery		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.7	planned	ai-engineering.10.07.production-capstone-review	ai10-production-capstone-review	Capstone: проверка и техническая защита		docs/AI_CURRICULUM_PLAN.md
+Backend	concurrency		archived		async-generators	async generators		content/concurrency/async-generators/lesson.md
+Backend	concurrency		archived		asyncio-practice	Asyncio: практика и backpressure		content/concurrency/asyncio-practice/lesson.md
+Backend	concurrency		archived		locks	locks		content/concurrency/locks/lesson.md
+Backend	functions-api		archived		keyword-only	keyword-only arguments		content/functions-api/keyword-only/lesson.md
+Backend	memory-performance		archived		gc-module	gc		content/memory-performance/gc-module/lesson.md
+Backend	memory-performance		archived		memory-profiling	memory profiling		content/memory-performance/memory-profiling/lesson.md
+Backend	memory-performance		archived		profiling	profiling		content/memory-performance/profiling/lesson.md
+Backend	memory-performance		archived		reference-counting	Reference counting		content/memory-performance/reference-counting/lesson.md
+Backend	memory-performance		archived		references	References		content/memory-performance/references/lesson.md
+Backend	reliability		archived		contracts	Контракты, фейки и интеграционные тесты		content/reliability/contracts/lesson.md
+Backend	reliability		archived		raise-from	raise from		content/reliability/raise-from/lesson.md

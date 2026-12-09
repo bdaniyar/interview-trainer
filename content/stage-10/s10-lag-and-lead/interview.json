@@ -18,12 +18,14 @@
       "common_wrong_answers": [
         "Третий аргумент LEAD заменяет и NULL существующего соседа."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Что задаёт направление LAG/LEAD?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Подмена NULL соседней строки значением по умолчанию меняет наблюдаемое значение."
+      ],
+      "review_status": "reviewed"
     },
     "level": "junior",
     "priority": "P2",
@@ -53,12 +55,14 @@
       "common_wrong_answers": [
         "Третий аргумент LEAD заменяет и NULL существующего соседа."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Чем отсутствие соседа отличается от NULL у соседа?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Подмена NULL соседней строки значением по умолчанию меняет наблюдаемое значение."
+      ],
+      "review_status": "reviewed"
     },
     "level": "junior",
     "priority": "P2",

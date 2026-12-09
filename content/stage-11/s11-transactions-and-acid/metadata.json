@@ -46,5 +46,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

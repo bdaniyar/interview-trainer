@@ -17,7 +17,7 @@
     "grep/rg",
     "`tail -f`."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Найди ошибку конкретного запроса в журнале и напечатай несколько строк вокруг неё.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Reading/searching logs and files и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Журнал связывает наблюдаемый сбой с потоком событий приложения. Команды чтения и поиска сокращают его до подходящего места и дают контекст.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.23.2.file-operations"
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

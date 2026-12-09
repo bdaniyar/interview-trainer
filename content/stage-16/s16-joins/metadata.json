@@ -14,7 +14,7 @@
     "explicit conditions",
     "selecting entities/columns."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Службе нужны карточки из конкретной доски. Соединение связывает две таблицы для фильтра и определяет, какие строки останутся в результате.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -51,5 +51,8 @@
     "sqlalchemy-2",
     "join"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

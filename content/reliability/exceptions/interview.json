@@ -1,43 +1,37 @@
 [
   {
-    "question": "Что такое Exception hierarchy и как это работает?",
+    "question": "Что произойдёт, если except Exception стоит перед except ValueError?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "`BaseException`",
-      "`Exception`",
-      "common built-ins",
-      "why not catch bare `except`"
+      "Проверка идёт сверху вниз.",
+      "ValueError наследует Exception."
     ],
-    "short_answer": "Exceptions — объекты иерархии; прикладные ошибки обычно наследуют `Exception`, а `BaseException` также включает сигналы управления процессом вроде `KeyboardInterrupt`.",
-    "junior_answer": "Exceptions — объекты иерархии; прикладные ошибки обычно наследуют `Exception`, а `BaseException` также включает сигналы управления процессом вроде `KeyboardInterrupt`. Python проверяет except-блоки сверху вниз и раскручивает stack frames до подходящего обработчика; без обработчика traceback возвращается вызывающему коду. Важное ограничение: Перехватывай узкий тип ошибки, которую можешь обработать. Широкий catch обычно должен добавить контекст и повторно поднять исключение.",
-    "follow_up_question": "Какая типичная ошибка связана с Exception hierarchy?",
-    "follow_up_answer": "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки.",
+    "short_answer": "ValueError обработает первая общая ветка.",
+    "junior_answer": "ValueError является подклассом Exception. Python выбирает первый подходящий обработчик сверху. Поэтому обработчик ValueError ниже не выполнится для этой ошибки.",
+    "follow_up_question": "Почему KeyboardInterrupt обычно остаётся за пределами except Exception?",
+    "follow_up_answer": "Так завершение по сигналу можно отличить от обычной ошибки приложения. Общий except Exception его не обработает. Для освобождения ресурсов обычно подходит finally или with.",
     "expected_answer": {
       "must_mention": [
-        "`BaseException`",
-        "`Exception`",
-        "common built-ins",
-        "why not catch bare `except`"
+        "Проверка идёт сверху вниз.",
+        "ValueError наследует Exception."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Показать, как изменится ответ на неверный ID."
       ],
       "common_wrong_answers": [
-        "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки.",
-        "Ответ без механизма, примера и ограничения"
+        "Python всегда выбирает самый узкий класс независимо от порядка."
       ],
       "red_flags": [
-        "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки."
+        "Python всегда выбирает самый узкий класс независимо от порядка."
       ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Exception hierarchy?"
+        "Почему KeyboardInterrupt обычно остаётся за пределами except Exception?"
       ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Exception hierarchy?"
+      "Почему KeyboardInterrupt обычно остаётся за пределами except Exception?"
     ],
     "tags": [
       "stage-04",
@@ -50,37 +44,38 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Exception hierarchy?",
+    "question": "Почему KeyboardInterrupt обычно остаётся за пределами except Exception?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки."
+      "KeyboardInterrupt не входит в Exception.",
+      "Путь освобождения ресурсов описан отдельно."
     ],
-    "short_answer": "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки.",
-    "junior_answer": "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки.",
-    "follow_up_question": "Что такое Exception hierarchy и как это работает?",
-    "follow_up_answer": "Exceptions — объекты иерархии; прикладные ошибки обычно наследуют `Exception`, а `BaseException` также включает сигналы управления процессом вроде `KeyboardInterrupt`. Python проверяет except-блоки сверху вниз и раскручивает stack frames до подходящего обработчика; без обработчика traceback возвращается вызывающему коду. Важное ограничение: Перехватывай узкий тип ошибки, которую можешь обработать. Широкий catch обычно должен добавить контекст и повторно поднять исключение.",
+    "short_answer": "KeyboardInterrupt наследует BaseException напрямую.",
+    "junior_answer": "Так завершение по сигналу можно отличить от обычной ошибки приложения. Общий except Exception его не обработает. Для освобождения ресурсов обычно подходит finally или with.",
+    "follow_up_question": "Что произойдёт, если except Exception стоит перед except ValueError?",
+    "follow_up_answer": "ValueError является подклассом Exception. Python выбирает первый подходящий обработчик сверху. Поэтому обработчик ValueError ниже не выполнится для этой ошибки.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "KeyboardInterrupt не входит в Exception.",
+        "Путь освобождения ресурсов описан отдельно."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Упомянуть отдельный тип отмены asyncio."
       ],
       "common_wrong_answers": [
-        "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки."
+        "Обычное приложение должно поглощать KeyboardInterrupt в каждой функции."
       ],
       "red_flags": [
-        "Bare `except:` способен поглотить отмену, завершение процесса и программные ошибки."
+        "Обычное приложение должно поглощать KeyboardInterrupt в каждой функции."
       ],
       "follow_up_questions": [
-        "Что такое Exception hierarchy и как это работает?"
+        "Что произойдёт, если except Exception стоит перед except ValueError?"
       ]
     },
     "follow_ups": [
-      "Что такое Exception hierarchy и как это работает?"
+      "Что произойдёт, если except Exception стоит перед except ValueError?"
     ],
     "tags": [
       "stage-04",

@@ -16,7 +16,7 @@
     "responding to comments",
     "reviewing behavior, not personality."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Составь компактное описание PR и дай проверяемый комментарий о поведении изменённого кода.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Pull request and code review и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Pull request предлагает объединить изменения одной ветки с другой. Review помогает проверить изменения, их тесты, совместимость и риски перед слиянием.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.10.gitignore-and-secrets"
@@ -45,5 +45,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

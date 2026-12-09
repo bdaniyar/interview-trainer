@@ -6,7 +6,7 @@
 
 ## Воспроизведение
 
-На свежей базе P5 из корня repository:
+Создай свежую базу и окружение по [README P5](README.md), затем выполни команды из корня репозитория. `dev` записывает выбор метода, который читает `holdout`. Артефакты появятся в отдельном временном каталоге.
 
 ```sh
 python -m projects.document_rag.evaluate seed
@@ -16,7 +16,7 @@ cmp projects/document_rag/data/dev-report.json /tmp/p5-eval/dev-report.json
 cmp projects/document_rag/data/holdout-report.json /tmp/p5-eval/holdout-report.json
 ```
 
-Порядок выбора зафиксирован в `selection.json`: максимальный dev Recall@6, затем MRR, затем порядок FTS/dense/hybrid/rerank. Для ответа выбрана exact dense. Dense, hybrid и rerank получили одинаковый recall и MRR на dev, поэтому tie-break сохранил dense. Выбор закоммичен до прогона holdout. Данные, qrels, настройки и конфигурация не менялись на holdout.
+Две команды `cmp` без вывода подтверждают совпадение детерминированных отчётов. Порядок выбора зафиксирован в `selection.json`: максимальный dev Recall@6, затем MRR, затем порядок FTS/dense/hybrid/rerank. Для ответа выбрана exact dense. Dense, hybrid и rerank получили одинаковый recall и MRR на dev, поэтому tie-break сохранил dense. Выбор закоммичен до прогона holdout. Данные, qrels, настройки и конфигурация не менялись на holdout.
 
 Метрики имеют отдельные знаменатели. Recall и RR получают null при пустом qrels. Precision делится на фактически возвращённые уникальные document/version в пределах шести, при пустом результате null. Сводка указывает число определённых cases. Support, текущая цитата, abstention/conflict и task correctness считаются отдельно. Счётчики forbidden/stale и отрицательных support controls блокируют успешный результат независимо от средних метрик. Скрипт использует отдельный ACL-oracle по манифесту fixtures.
 

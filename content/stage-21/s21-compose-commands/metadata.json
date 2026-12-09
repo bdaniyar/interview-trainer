@@ -19,7 +19,7 @@
     "`down`",
     "volume removal warning."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери команду Compose по задаче: собрать, запустить, посмотреть состояние или зайти в работающий сервис.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -32,7 +32,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Compose commands и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Compose управляет несколькими сервисами по одному описанию. Команда может менять образы и экземпляры, либо только читать их состояние.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.14.compose-volumes-networks-env-file"
@@ -48,5 +48,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

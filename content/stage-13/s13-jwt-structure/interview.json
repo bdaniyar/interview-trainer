@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое JWT structure и как это работает?",
+    "question": "Что находится в подписанном JWT?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "header",
-      "payload",
-      "signature",
-      "encoded is not encrypted"
+      "Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы."
     ],
-    "short_answer": "JWT — формат подписанного token с header, payload claims и signature; обычно он закодирован, но не зашифрован.",
-    "junior_answer": "JWT — формат подписанного token с header, payload claims и signature; обычно он закодирован, но не зашифрован. Server проверяет signature, разрешённый algorithm, issuer, audience и time claims до доверия identity и permissions. Важное ограничение: Revocation и refresh lifecycle всё равно нужно проектировать; долгоживущий access JWT не становится безопасным автоматически.",
-    "follow_up_question": "Какая типичная ошибка связана с JWT structure?",
-    "follow_up_answer": "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity.",
+    "short_answer": "Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы.",
+    "junior_answer": "Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы. Сервис отдельно проверяет действие и право на конкретный ресурс.",
+    "follow_up_question": "Даёт ли проверенный JWT право на любую запись?",
+    "follow_up_answer": "Сервис отдельно проверяет действие и право на конкретный ресурс.",
     "expected_answer": {
       "must_mention": [
-        "header",
-        "payload",
-        "signature",
-        "encoded is not encrypted"
+        "Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с JWT structure?"
-      ],
-      "coding_mistakes": [
-        "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Даёт ли проверенный JWT право на любую запись?"
+      ]
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с JWT structure?"
+      "Даёт ли проверенный JWT право на любую запись?"
     ],
     "tags": [
       "stage-13",
@@ -52,40 +33,27 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с JWT structure?",
+    "question": "Даёт ли проверенный JWT право на любую запись?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "claims",
-      "verification",
-      "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity."
+      "Сервис отдельно проверяет действие и право на конкретный ресурс."
     ],
-    "short_answer": "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity.",
-    "junior_answer": "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity.",
-    "follow_up_question": "Что такое JWT structure и как это работает?",
-    "follow_up_answer": "JWT — формат подписанного token с header, payload claims и signature; обычно он закодирован, но не зашифрован. Server проверяет signature, разрешённый algorithm, issuer, audience и time claims до доверия identity и permissions. Важное ограничение: Revocation и refresh lifecycle всё равно нужно проектировать; долгоживущий access JWT не становится безопасным автоматически.",
+    "short_answer": "Сервис отдельно проверяет действие и право на конкретный ресурс.",
+    "junior_answer": "Сервис отдельно проверяет действие и право на конкретный ресурс. Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы.",
+    "follow_up_question": "Что находится в подписанном JWT?",
+    "follow_up_answer": "Метаданные, утверждения о субъекте и подпись. Утверждения подписанного представления читаемы.",
     "expected_answer": {
       "must_mention": [
-        "claims",
-        "verification"
+        "Сервис отдельно проверяет действие и право на конкретный ресурс."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое JWT structure и как это работает?"
-      ],
-      "coding_mistakes": [
-        "Декодирование payload без проверки signature и claims позволяет attacker подставить произвольную identity."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Что находится в подписанном JWT?"
+      ]
     },
     "follow_ups": [
-      "Что такое JWT structure и как это работает?"
+      "Что находится в подписанном JWT?"
     ],
     "tags": [
       "stage-13",

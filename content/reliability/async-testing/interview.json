@@ -1,45 +1,36 @@
 [
   {
-    "question": "Что такое Async tests и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем заменить sleep в тесте фоновой задачи?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "event loop plugin/config",
-      "AsyncClient",
-      "deterministic timeouts",
-      "no sleep-heavy tests"
+      "Дождаться конкретного сигнала, например asyncio.Event, с ограниченным временем."
     ],
-    "short_answer": "Async tests: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.",
-    "junior_answer": "Async tests — тема, в которой я сначала фиксирую `event loop plugin/config`, затем объясняю `AsyncClient` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Async tests?",
-    "follow_up_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Дождаться конкретного сигнала, например asyncio.Event, с ограниченным временем.",
+    "junior_answer": "Дождаться конкретного сигнала, например asyncio.Event, с ограниченным временем. Тайм-аут остаётся защитой от зависания и не определяет штатный порядок сигналов.",
+    "follow_up_question": "Что делать с незавершившейся задачей после падения?",
+    "follow_up_answer": "Отменить задачу и дождаться, пока она завершится.",
     "expected_answer": {
       "must_mention": [
-        "event loop plugin/config",
-        "AsyncClient",
-        "deterministic timeouts",
-        "no sleep-heavy tests"
+        "Дождаться конкретного сигнала, например asyncio.Event, с ограниченным временем."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Тайм-аут остаётся защитой от зависания и не определяет штатный порядок сигналов."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Фиксированная пауза гарантирует завершение задачи на любой машине."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Async tests?"
+        "Что делать с незавершившейся задачей после падения?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Синхронизировать шаги теста одним заранее выбранным sleep."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Async tests?"
+      "Что делать с незавершившейся задачей после падения?"
     ],
     "tags": [
       "stage-18",
@@ -52,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Async tests?",
+    "question": "Что делать с незавершившейся задачей после падения?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Async tests с коротким рабочим примером",
-      "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
+      "Отменить задачу и дождаться, пока она завершится."
     ],
-    "short_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "junior_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Что такое Async tests и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Async tests — тема, в которой я сначала фиксирую `event loop plugin/config`, затем объясняю `AsyncClient` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Отменить задачу и дождаться, пока она завершится.",
+    "junior_answer": "Отменить задачу и дождаться, пока она завершится. При ожидаемой отмене обработай CancelledError на границе очистки.",
+    "follow_up_question": "Чем заменить sleep в тесте фоновой задачи?",
+    "follow_up_answer": "Дождаться конкретного сигнала, например asyncio.Event, с ограниченным временем.",
     "expected_answer": {
       "must_mention": [
-        "связать Async tests с коротким рабочим примером"
+        "Отменить задачу и дождаться, пока она завершится."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "При ожидаемой отмене обработай CancelledError на границе очистки."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Вызвать cancel и сразу покинуть тест всегда достаточно."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Async tests и какой механизм здесь важно понимать Junior-разработчику?"
+        "Чем заменить sleep в тесте фоновой задачи?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Оставить фоновую задачу в цикле без контроля."
+      ]
     },
     "follow_ups": [
-      "Что такое Async tests и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем заменить sleep в тесте фоновой задачи?"
     ],
     "tags": [
       "stage-18",

@@ -16,7 +16,7 @@
     "aliases",
     "Field."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Задай допустимый формат поля, включённую границу количества и точную положительную цену.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Field constraints и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Контракт отдельных полей позволяет серверу объяснять ошибки входа до применения бизнес-правил.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.15.2.parsing-vs-validation-mental-model"
@@ -53,5 +53,8 @@
     "pydantic-v2",
     "field-constraints"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -42,7 +42,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.14.3.path-parameters.practice",
   "task_title": "Validated path parameter",
@@ -51,5 +51,8 @@
     "fastapi",
     "path-parameter"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

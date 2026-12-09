@@ -10,32 +10,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Почему одного lease_until недостаточно для stale protection?",
+    "question": "Почему одного lease_until недостаточно после смены владельца?",
     "answer": [
-      "После истечения lease появляется новый owner; старый процесс может вернуться. Generation и guarded UPDATE отличают эпохи владения и отклоняют stale finish."
+      "Старый процесс может вернуться одновременно с новой эпохой. Generation различает права этих запусков."
     ],
-    "short_answer": "После истечения lease появляется новый owner; старый процесс может вернуться. Generation и guarded UPDATE отличают эпохи владения и отклоняют stale finish.",
-    "junior_answer": "После истечения lease появляется новый owner; старый процесс может вернуться. Generation и guarded UPDATE отличают эпохи владения и отклоняют stale finish.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "At-least-once execution допускает несколько вычислений, но один защищённый локальный effect. Exactly-once нужно всегда уточнять по границе: наша транзакция не охватывает arbitrary external service.",
+    "short_answer": "Старый процесс может вернуться одновременно с новой эпохой. Generation различает права этих запусков.",
+    "junior_answer": "Старый процесс может вернуться одновременно с новой эпохой. Generation различает права этих запусков.",
+    "follow_up_question": "Где проверять generation?",
+    "follow_up_answer": "В той же операции БД, которая фиксирует результат и неизменность защищённого эффекта.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Где проверять generation?"
     ],
     "expected_answer": {
       "must_mention": [
-        "После истечения lease появляется новый owner; старый процесс может вернуться. Generation и guarded UPDATE отличают эпохи владения и отклоняют stale finish."
+        "Старый процесс может вернуться одновременно с новой эпохой. Generation различает права этих запусков."
       ],
       "good_additions": [
-        "At-least-once execution допускает несколько вычислений, но один защищённый локальный effect. Exactly-once нужно всегда уточнять по границе: наша транзакция не охватывает arbitrary external service."
+        "В той же операции БД, которая фиксирует результат и неизменность защищённого эффекта."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "К истечению lease старый процесс всегда прекращён физически."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Сравнивать поколения до записи, но пропускать их в самом UPDATE."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Где проверять generation?"
       ]
     }
   },
@@ -50,32 +51,33 @@
       "stage-20",
       "full-junior-backend"
     ],
-    "question": "Может ли lease предотвратить любой внешний дубль?",
+    "question": "Предотвращает ли lease внешний дубль?",
     "answer": [
-      "Нет. Он защищает только ресурсы, проверяющие ownership/fencing. Внешний сервис должен поддерживать свой idempotency/fencing contract."
+      "Lease защищает ресурс, который проверяет права владения. Другой сервис должен защищать собственный эффект."
     ],
-    "short_answer": "Нет. Он защищает только ресурсы, проверяющие ownership/fencing. Внешний сервис должен поддерживать свой idempotency/fencing contract.",
-    "junior_answer": "Нет. Он защищает только ресурсы, проверяющие ownership/fencing. Внешний сервис должен поддерживать свой idempotency/fencing contract.",
-    "follow_up_question": "Как это проверяется в проекте Durable Training Job Queue?",
-    "follow_up_answer": "At-least-once execution допускает несколько вычислений, но один защищённый локальный effect. Exactly-once нужно всегда уточнять по границе: наша транзакция не охватывает arbitrary external service.",
+    "short_answer": "Lease защищает ресурс, который проверяет права владения. Другой сервис должен защищать собственный эффект.",
+    "junior_answer": "Lease защищает ресурс, который проверяет права владения. Другой сервис должен защищать собственный эффект.",
+    "follow_up_question": "Какая проверка там возможна?",
+    "follow_up_answer": "Получатель может фиксировать устойчивый ключ сообщения вместе с эффектом.",
     "follow_ups": [
-      "Как это проверяется в проекте Durable Training Job Queue?"
+      "Какая проверка там возможна?"
     ],
     "expected_answer": {
       "must_mention": [
-        "Нет. Он защищает только ресурсы, проверяющие ownership/fencing. Внешний сервис должен поддерживать свой idempotency/fencing contract."
+        "Lease защищает ресурс, который проверяет права владения. Другой сервис должен защищать собственный эффект."
       ],
       "good_additions": [
-        "At-least-once execution допускает несколько вычислений, но один защищённый локальный effect. Exactly-once нужно всегда уточнять по границе: наша транзакция не охватывает arbitrary external service."
+        "Получатель может фиксировать устойчивый ключ сообщения вместе с эффектом."
       ],
       "common_wrong_answers": [
-        "Наличие broker автоматически делает внешний business effect exactly-once."
+        "Локальный lease автоматически защищает любое внешнее API."
       ],
-      "red_flags": [
-        "Выдаёт process-local callback за durable выполнение."
+      "red_flags": [],
+      "coding_mistakes": [
+        "Посылать повторный HTTP с новым идентификатором после неизвестного исхода."
       ],
       "follow_up_questions": [
-        "Как это проверяется в проекте Durable Training Job Queue?"
+        "Какая проверка там возможна?"
       ]
     }
   }

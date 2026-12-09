@@ -1,45 +1,36 @@
 [
   {
-    "question": "Что такое pytest fundamentals и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что нужно сделать, чтобы pytest нашёл тест?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "discovery",
-      "assert",
-      "exception assertions",
-      "readable tests"
+      "Назвать файл `test_price.py`, а функцию, например, `test_two_units_cost_240`."
     ],
-    "short_answer": "pytest fundamentals: Это инструмент проверки observable contract с контролируемым setup, failure и cleanup.",
-    "junior_answer": "pytest fundamentals — тема, в которой я сначала фиксирую `discovery`, затем объясняю `assert` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме pytest fundamentals?",
-    "follow_up_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Назвать файл `test_price.py`, а функцию, например, `test_two_units_cost_240`.",
+    "junior_answer": "Назвать файл `test_price.py`, а функцию, например, `test_two_units_cost_240`. Точный набор обнаруженных тестов можно посмотреть командой `pytest --collect-only`.",
+    "follow_up_question": "Как проверить, что функция отклоняет нулевое количество?",
+    "follow_up_answer": "Вызвать функцию внутри `pytest.raises(ValueError)`.",
     "expected_answer": {
       "must_mention": [
-        "discovery",
-        "assert",
-        "exception assertions",
-        "readable tests"
+        "Назвать файл `test_price.py`, а функцию, например, `test_two_units_cost_240`."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Точный набор обнаруженных тестов можно посмотреть командой `pytest --collect-only`."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Любая функция с assert автоматически запускается."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме pytest fundamentals?"
+        "Как проверить, что функция отклоняет нулевое количество?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Называть функцию `check_price` при стандартной конфигурации."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме pytest fundamentals?"
+      "Как проверить, что функция отклоняет нулевое количество?"
     ],
     "tags": [
       "stage-18",
@@ -52,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме pytest fundamentals?",
+    "question": "Как проверить, что функция отклоняет нулевое количество?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "связать pytest fundamentals с коротким рабочим примером",
-      "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
+      "Вызвать функцию внутри `pytest.raises(ValueError)`."
     ],
-    "short_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "junior_answer": "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
-    "follow_up_question": "Что такое pytest fundamentals и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "pytest fundamentals — тема, в которой я сначала фиксирую `discovery`, затем объясняю `assert` на коротком примере. Ключевой механизм: Сформулируй observable behavior, выбери isolation boundary и добавь case, который падает при реальном regression. Главная практическая ошибка — Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior.",
+    "short_answer": "Вызвать функцию внутри `pytest.raises(ValueError)`.",
+    "junior_answer": "Вызвать функцию внутри `pytest.raises(ValueError)`. Если сообщение входит в контракт, добавь проверку `match`.",
+    "follow_up_question": "Что нужно сделать, чтобы pytest нашёл тест?",
+    "follow_up_answer": "Назвать файл `test_price.py`, а функцию, например, `test_two_units_cost_240`.",
     "expected_answer": {
       "must_mention": [
-        "связать pytest fundamentals с коротким рабочим примером"
+        "Вызвать функцию внутри `pytest.raises(ValueError)`."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Если сообщение входит в контракт, добавь проверку `match`."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Достаточно перехватить любое исключение и ничего не проверять."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое pytest fundamentals и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что нужно сделать, чтобы pytest нашёл тест?"
       ],
       "coding_mistakes": [
-        "Mock-нуть реализацию вместо внешней границы и получить тест, не проверяющий observable behavior."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Включить подготовку данных в блок ожидаемого исключения."
+      ]
     },
     "follow_ups": [
-      "Что такое pytest fundamentals и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что нужно сделать, чтобы pytest нашёл тест?"
     ],
     "tags": [
       "stage-18",

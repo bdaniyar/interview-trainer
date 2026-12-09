@@ -15,7 +15,7 @@
     "scalar relationships",
     "result uniqueness when relevant."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Каждой карточке в списке нужно имя одной доски. ORM может загрузить это отношение тем же SQL. Для обратной связи к коллекции приходится учитывать повторяющиеся строки.",
   "has_task": true,
   "has_solution": true,
   "priority": "P1",
@@ -52,5 +52,8 @@
     "sqlalchemy-2",
     "joinedload"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

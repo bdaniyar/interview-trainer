@@ -1,43 +1,36 @@
 [
   {
-    "question": "Что такое Networks and service discovery и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Почему localhost из API не приводит в Redis?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "very_high",
     "answer": [
-      "service name",
-      "`localhost` means current container",
-      "common DB connection bug"
+      "Loopback относится к сетевому пространству API. Redis в другом контейнере доступен по имени в общей сети."
     ],
-    "short_answer": "Networks and service discovery: это отдельный технический контракт",
-    "junior_answer": "Networks and service discovery — тема, в которой я сначала фиксирую `service name`, затем объясняю ``localhost` means current container` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Networks and service discovery?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Loopback относится к сетевому пространству API. Redis в другом контейнере доступен по имени в общей сети.",
+    "junior_answer": "Loopback относится к сетевому пространству API. Redis в другом контейнере доступен по имени в общей сети. Используй имя cache и внутренний порт 6379.",
+    "follow_up_question": "Что произойдёт при смене IP контейнера cache?",
+    "follow_up_answer": "Новый экземпляр остаётся доступен по имени сервиса в своей сети.",
     "expected_answer": {
       "must_mention": [
-        "service name",
-        "`localhost` means current container",
-        "common DB connection bug"
+        "Loopback относится к сетевому пространству API. Redis в другом контейнере доступен по имени в общей сети."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Используй имя cache и внутренний порт 6379."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "localhost всегда означает хост Docker."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Networks and service discovery?"
+        "Что произойдёт при смене IP контейнера cache?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Подставлять порт хоста вместо адреса соседнего сервиса."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Networks and service discovery?"
+      "Что произойдёт при смене IP контейнера cache?"
     ],
     "tags": [
       "stage-21",
@@ -50,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Networks and service discovery?",
+    "question": "Что произойдёт при смене IP контейнера cache?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "very_high",
     "answer": [
-      "связать Networks and service discovery с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Новый экземпляр остаётся доступен по имени сервиса в своей сети."
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое Networks and service discovery и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Networks and service discovery — тема, в которой я сначала фиксирую `service name`, затем объясняю ``localhost` means current container` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Новый экземпляр остаётся доступен по имени сервиса в своей сети.",
+    "junior_answer": "Новый экземпляр остаётся доступен по имени сервиса в своей сети. Клиент должен переподключиться и снова разрешить имя, если старое соединение закрыто.",
+    "follow_up_question": "Почему localhost из API не приводит в Redis?",
+    "follow_up_answer": "Loopback относится к сетевому пространству API. Redis в другом контейнере доступен по имени в общей сети.",
     "expected_answer": {
       "must_mention": [
-        "связать Networks and service discovery с коротким рабочим примером"
+        "Новый экземпляр остаётся доступен по имени сервиса в своей сети."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Клиент должен переподключиться и снова разрешить имя, если старое соединение закрыто."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Docker гарантирует один IP после любого пересоздания."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Networks and service discovery и какой механизм здесь важно понимать Junior-разработчику?"
+        "Почему localhost из API не приводит в Redis?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Хранить IP контейнера в конфигурации как постоянную точку доступа."
+      ]
     },
     "follow_ups": [
-      "Что такое Networks and service discovery и какой механизм здесь важно понимать Junior-разработчику?"
+      "Почему localhost из API не приводит в Redis?"
     ],
     "tags": [
       "stage-21",

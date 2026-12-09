@@ -15,7 +15,7 @@
     "retries",
     "idempotency."
   ],
-  "description": "Фоновая работа отделяет принятие business operation от её дальнейшего исполнения. Архитектура должна назвать устойчивый intent, владельца работы, retry budget и наблюдаемое terminal state.",
+  "description": "Фоновая работа после коммита, аренда попытки, восстановление и видимый лимит retry.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Background jobs и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Быстрый HTTP-ответ полезен, если намерение и результат работы остаются наблюдаемыми после падения.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.3.cache-placement"
@@ -43,7 +43,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
-  "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

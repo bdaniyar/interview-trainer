@@ -1,43 +1,40 @@
 [
   {
-    "question": "Что такое Collection and callable types и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Почему функция с одним циклом может принимать `Iterable[int]` и что означает `Callable[[int], str]`?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "`list[str]`",
-      "`dict[str, int]`",
-      "`Sequence`",
-      "`Iterable`"
+      "контракт перебора",
+      "тип аргумента и результата",
+      "аннотация не проверяет данные в рантайме"
     ],
-    "short_answer": "Collection and callable types: Это статический контракт для checker и IDE; runtime-поведение Python и validation остаются отдельными слоями.",
-    "junior_answer": "Collection and callable types — тема, в которой я сначала фиксирую ``list[str]``, затем объясняю ``dict[str, int]`` на коротком примере. Ключевой механизм: Покажи, что проверит static analyzer, что произойдёт runtime и где boundary должна добавить validation. Главная практическая ошибка — Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Collection and callable types?",
-    "follow_up_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
+    "short_answer": "Аннотация описывает допустимый вход и результат для анализатора типов.",
+    "junior_answer": "Для одного обхода достаточно `Iterable[T]`. Для индекса и длины подходит `Sequence[T]`. `Callable[[int], str]` выражает ожидаемый вызов с целым аргументом и строковым результатом. Внешние данные требуют отдельной проверки.",
+    "follow_up_question": "В каком случае нужно выбрать `Sequence` или конкретный список?",
+    "follow_up_answer": "Используй наиболее общий тип, который обещает все нужные операции. Если функция меняет список, контракт `Sequence` слишком широк.",
     "expected_answer": {
       "must_mention": [
-        "`list[str]`",
-        "`dict[str, int]`",
-        "`Sequence`",
-        "`Iterable`"
+        "контракт перебора",
+        "тип аргумента и результата",
+        "аннотация не проверяет данные в рантайме"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-        "Ответ без механизма, примера и ограничения"
+        "«`Iterable` позволяет прочитать любой элемент по индексу».",
+        "«`dict[str, int]` автоматически отклоняет некорректные данные во время работы Python»."
       ],
       "red_flags": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«`Iterable` позволяет прочитать любой элемент по индексу»."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Collection and callable types?"
+        "В каком случае нужно выбрать `Sequence` или конкретный список?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Collection and callable types?"
+      "В каком случае нужно выбрать `Sequence` или конкретный список?"
     ],
     "tags": [
       "stage-06",
@@ -50,37 +47,39 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Collection and callable types?",
+    "question": "В каком случае нужно выбрать `Sequence` или конкретный список?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "`Callable`",
-      "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+      "индекс и длина у последовательности",
+      "конкретный список для мутации"
     ],
-    "short_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "junior_answer": "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
-    "follow_up_question": "Что такое Collection and callable types и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Collection and callable types — тема, в которой я сначала фиксирую ``list[str]``, затем объясняю ``dict[str, int]`` на коротком примере. Ключевой механизм: Покажи, что проверит static analyzer, что произойдёт runtime и где boundary должна добавить validation. Главная практическая ошибка — Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract.",
+    "short_answer": "Используй наиболее общий тип, который обещает все нужные операции. Если функция меняет список, контракт `Sequence` слишком широк.",
+    "junior_answer": "Используй наиболее общий тип, который обещает все нужные операции. Если функция меняет список, контракт `Sequence` слишком широк.",
+    "follow_up_question": "Почему функция с одним циклом может принимать `Iterable[int]` и что означает `Callable[[int], str]`?",
+    "follow_up_answer": "Для одного обхода достаточно `Iterable[T]`. Для индекса и длины подходит `Sequence[T]`. `Callable[[int], str]` выражает ожидаемый вызов с целым аргументом и строковым результатом. Внешние данные требуют отдельной проверки.",
     "expected_answer": {
       "must_mention": [
-        "`Callable`"
+        "индекс и длина у последовательности",
+        "конкретный список для мутации"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«`dict[str, int]` автоматически отклоняет некорректные данные во время работы Python».",
+        "«`Iterable` позволяет прочитать любой элемент по индексу»."
       ],
       "red_flags": [
-        "Считать type hint runtime validation или использовать `Any`, скрывая ошибку contract."
+        "«`dict[str, int]` автоматически отклоняет некорректные данные во время работы Python»."
       ],
       "follow_up_questions": [
-        "Что такое Collection and callable types и какой механизм здесь важно понимать Junior-разработчику?"
+        "Почему функция с одним циклом может принимать `Iterable[int]` и что означает `Callable[[int], str]`?"
       ]
     },
     "follow_ups": [
-      "Что такое Collection and callable types и какой механизм здесь важно понимать Junior-разработчику?"
+      "Почему функция с одним циклом может принимать `Iterable[int]` и что означает `Callable[[int], str]`?"
     ],
     "tags": [
       "stage-06",

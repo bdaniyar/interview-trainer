@@ -16,7 +16,7 @@
     "field errors",
     "no internal traces."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Спроектировать машинно-читаемую ошибку с понятной HTTP-семантикой.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Error contracts и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Сопоставляй известные доменные ошибки с публичными типами на уровне API. Непредвиденную ошибку можно связать с журналом через безопасный идентификатор экземпляра запроса.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.19.api-pagination-filtering-sorting"
@@ -44,6 +44,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

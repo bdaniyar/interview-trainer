@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Lifespan и как это работает?",
+    "question": "Когда исполняется код до и после `yield` в lifespan?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "startup/shutdown",
-      "инициализация общего клиента или пула",
-      "cleanup",
-      "современный lifespan предпочтительнее разрозненных устаревших обработчиков"
+      "инициализация перед запросами",
+      "общий ресурс",
+      "очистка при завершении"
     ],
-    "short_answer": "FastAPI lifespan управляет ресурсами уровня application process: connection pools и общими HTTP clients.",
-    "junior_answer": "FastAPI lifespan управляет ресурсами уровня application process: connection pools и общими HTTP clients. Async Контекстный менеджер выполняет setup до `yield` и cleanup после него при shutdown; tests тоже должны входить в lifespan. Важное ограничение: Application resources могут быть общими, но request-specific Session и user state хранить в них нельзя.",
-    "follow_up_question": "Какая типичная ошибка связана с Lifespan?",
-    "follow_up_answer": "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown.",
+    "short_answer": "Lifespan открывает и закрывает общие ресурсы приложения.",
+    "junior_answer": "Клиент создаётся до `yield`, используется обработчиками и закрывается при выходе из контекста. Ресурс конкретного запроса создаёт отдельная зависимость.",
+    "follow_up_question": "Сколько общих клиентов будет у двух рабочих процессов?",
+    "follow_up_answer": "Рабочие процессы имеют разные экземпляры приложения и собственных клиентов.",
     "expected_answer": {
       "must_mention": [
-        "startup/shutdown",
-        "инициализация общего клиента или пула",
-        "cleanup",
-        "современный lifespan предпочтительнее разрозненных устаревших обработчиков"
+        "инициализация перед запросами",
+        "общий ресурс",
+        "очистка при завершении"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Раздели время на три фазы: подготовка, обработка запросов, завершение. Код обработчика видит ресурс только между входом и выходом."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Простой `TestClient(app)` всегда запускает lifespan».",
+        "«Объект клиента разделяется между процессами»."
+      ],
+      "red_flags": [
+        "«Простой `TestClient(app)` всегда запускает lifespan»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Lifespan?"
+        "Сколько общих клиентов будет у двух рабочих процессов?"
       ],
-      "coding_mistakes": [
-        "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Lifespan?"
+      "Сколько общих клиентов будет у двух рабочих процессов?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Lifespan?",
+    "question": "Сколько общих клиентов будет у двух рабочих процессов?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown."
+      "ресурс на экземпляр приложения",
+      "отдельная память процесса"
     ],
-    "short_answer": "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown.",
-    "junior_answer": "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown.",
-    "follow_up_question": "Что такое Lifespan и как это работает?",
-    "follow_up_answer": "FastAPI lifespan управляет ресурсами уровня application process: connection pools и общими HTTP clients. Async Контекстный менеджер выполняет setup до `yield` и cleanup после него при shutdown; tests тоже должны входить в lifespan. Важное ограничение: Application resources могут быть общими, но request-specific Session и user state хранить в них нельзя.",
+    "short_answer": "Рабочие процессы имеют разные экземпляры приложения и собственных клиентов.",
+    "junior_answer": "Рабочие процессы имеют разные экземпляры приложения и собственных клиентов.",
+    "follow_up_question": "Когда исполняется код до и после `yield` в lifespan?",
+    "follow_up_answer": "Клиент создаётся до `yield`, используется обработчиками и закрывается при выходе из контекста. Ресурс конкретного запроса создаёт отдельная зависимость.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "ресурс на экземпляр приложения",
+        "отдельная память процесса"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Раздели время на три фазы: подготовка, обработка запросов, завершение. Код обработчика видит ресурс только между входом и выходом."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Объект клиента разделяется между процессами».",
+        "«Простой `TestClient(app)` всегда запускает lifespan»."
+      ],
+      "red_flags": [
+        "«Объект клиента разделяется между процессами»."
+      ],
       "follow_up_questions": [
-        "Что такое Lifespan и как это работает?"
+        "Когда исполняется код до и после `yield` в lifespan?"
       ],
-      "coding_mistakes": [
-        "Новый дорогой client на каждый request разрушает pooling, а незакрытый общий client оставляет ресурсы при shutdown."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Lifespan и как это работает?"
+      "Когда исполняется код до и после `yield` в lifespan?"
     ],
     "tags": [
       "stage-14",

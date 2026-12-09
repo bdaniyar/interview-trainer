@@ -1,45 +1,26 @@
 [
   {
-    "question": "Что такое Access and refresh tokens и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Чем различаются access и refresh token?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "short-lived access",
-      "longer refresh",
-      "rotation",
-      "revocation"
+      "Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа."
     ],
-    "short_answer": "Access and refresh tokens: Это security boundary: сервер проверяет утверждение и безопасно отказывает, не доверяя клиентскому UI.",
-    "junior_answer": "Access and refresh tokens — тема, в которой я сначала фиксирую `short-lived access`, затем объясняю `longer refresh` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Access and refresh tokens?",
-    "follow_up_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа.",
+    "junior_answer": "Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа. Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания.",
+    "follow_up_question": "Что прекращает отзыв refresh?",
+    "follow_up_answer": "Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания.",
     "expected_answer": {
       "must_mention": [
-        "short-lived access",
-        "longer refresh",
-        "rotation",
-        "revocation"
+        "Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Access and refresh tokens?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Что прекращает отзыв refresh?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Access and refresh tokens?"
+      "Что прекращает отзыв refresh?"
     ],
     "tags": [
       "stage-13",
@@ -52,40 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Access and refresh tokens?",
+    "question": "Что прекращает отзыв refresh?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "reuse detection",
-      "на стороне сервера refresh session",
-      "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
+      "Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания."
     ],
-    "short_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "junior_answer": "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
-    "follow_up_question": "Что такое Access and refresh tokens и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Access and refresh tokens — тема, в которой я сначала фиксирую `short-lived access`, затем объясняю `longer refresh` на коротком примере. Ключевой механизм: Назови asset, threat, trust boundary, на стороне сервера verification и безопасный failure result. Главная практическая ошибка — Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией.",
+    "short_answer": "Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания.",
+    "junior_answer": "Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания. Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа.",
+    "follow_up_question": "Чем различаются access и refresh token?",
+    "follow_up_answer": "Access предъявляют API ресурса, refresh — серверу авторизации для обновления доступа.",
     "expected_answer": {
       "must_mention": [
-        "reuse detection",
-        "на стороне сервера refresh session"
+        "Новые выдачи токенов этой сессии. Уже выданный access требует собственного механизма окончания."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое Access and refresh tokens и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Перенести security check в UI либо считать CORS/JWT самостоятельной авторизацией."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Чем различаются access и refresh token?"
+      ]
     },
     "follow_ups": [
-      "Что такое Access and refresh tokens и какой механизм здесь важно понимать Junior-разработчику?"
+      "Чем различаются access и refresh token?"
     ],
     "tags": [
       "stage-13",

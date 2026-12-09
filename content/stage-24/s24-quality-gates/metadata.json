@@ -17,7 +17,7 @@
     "build",
     "gates do not guarantee correctness."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери обязательную проверку для каждого риска и объясни, что именно означает зелёный результат.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Quality gates и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Quality gate — требование, результат которого влияет на слияние или выпуск. Команда должна давать понятный результат, чтобы разработчик мог воспроизвести его локально.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.24.3.github-actions-or-existing-ci"
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

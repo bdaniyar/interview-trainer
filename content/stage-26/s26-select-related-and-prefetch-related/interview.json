@@ -1,41 +1,44 @@
 [
   {
-    "question": "Что такое `select_related` and `prefetch_related` и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как устранить N+1 у книг с автором и коллекцией отзывов?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "N+1",
-      "FK/one-to-one vs collections"
+      "Одиночная и множественная связь",
+      "JOIN и пакетное чтение",
+      "Измерение на нескольких строках"
     ],
-    "short_answer": "`select_related` and `prefetch_related`: это отдельный технический контракт",
-    "junior_answer": "`select_related` and `prefetch_related` — тема, в которой я сначала фиксирую `N+1`, затем объясняю `FK/one-to-one vs collections` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Автора получить JOIN через select_related, отзывы отдельно через prefetch_related.",
+    "junior_answer": "Сначала измеряю запросы на нескольких книгах. Для author использую select_related, для reviews — prefetch_related. Django получает книги и авторов одним запросом и сопоставляет отзывы из второго запроса в Python.",
+    "follow_up_question": "Почему фильтрация book.reviews после prefetch может вернуть N+1?",
+    "follow_up_answer": "Обычный prefetch помогает related manager получить все заранее загруженные отзывы. filter создаёт новый QuerySet. Если представлению нужны только одобренные отзывы, загружу их через Prefetch с нужным фильтром и использую to_attr.",
     "expected_answer": {
       "must_mention": [
-        "N+1",
-        "FK/one-to-one vs collections"
+        "Одиночная и множественная связь",
+        "JOIN и пакетное чтение",
+        "Измерение на нескольких строках"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проверить, что данные ответа совпали"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "select_related подходит и для обратной коллекции"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?"
+        "Почему фильтрация book.reviews после prefetch может вернуть N+1?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Лениво читать отзывы в каждом цикле"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Допускается иной план, если он сохраняет результат и измерен."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?"
+      "Почему фильтрация book.reviews после prefetch может вернуть N+1?"
     ],
     "tags": [
       "stage-26",
@@ -48,38 +51,45 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме `select_related` and `prefetch_related`?",
+    "question": "Почему фильтрация book.reviews после prefetch может вернуть N+1?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать `select_related` and `prefetch_related` с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Кэш загруженного набора",
+      "filter меняет запрос",
+      "Prefetch с QuerySet"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое `select_related` and `prefetch_related` и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "`select_related` and `prefetch_related` — тема, в которой я сначала фиксирую `N+1`, затем объясняю `FK/one-to-one vs collections` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Встроенный кэш соответствует уже загруженной выборке, а filter создаёт отдельную.",
+    "junior_answer": "Обычный prefetch помогает related manager получить все заранее загруженные отзывы. filter создаёт новый QuerySet. Если представлению нужны только одобренные отзывы, загружу их через Prefetch с нужным фильтром и использую to_attr.",
+    "follow_up_question": "Как устранить N+1 у книг с автором и коллекцией отзывов?",
+    "follow_up_answer": "Сначала измеряю запросы на нескольких книгах. Для author использую select_related, для reviews — prefetch_related. Django получает книги и авторов одним запросом и сопоставляет отзывы из второго запроса в Python.",
     "expected_answer": {
       "must_mention": [
-        "связать `select_related` and `prefetch_related` с коротким рабочим примером"
+        "Кэш загруженного набора",
+        "filter меняет запрос",
+        "Prefetch с QuerySet"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Лимит размера страницы"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Любой запрос к related manager использует тот же кэш"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое `select_related` and `prefetch_related` и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как устранить N+1 у книг с автором и коллекцией отзывов?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Фильтровать коллекцию в цикле без измерения числа запросов"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Нужно отличать наличие кэша и соответствие его фильтру."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое `select_related` and `prefetch_related` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как устранить N+1 у книг с автором и коллекцией отзывов?"
     ],
     "tags": [
       "stage-26",

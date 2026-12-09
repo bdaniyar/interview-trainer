@@ -19,7 +19,7 @@
     "simple LRU mental model",
     "pagination cursor"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Набор задач по структурам данных для backend с исполняемым топом причин и конкретными границами.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -32,7 +32,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Backend-oriented coding set и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Интервью и рабочая проверка ищут ясный контракт, корректные edge cases и соразмерную реализацию.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.28.7.sorting-basics"
@@ -47,6 +47,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

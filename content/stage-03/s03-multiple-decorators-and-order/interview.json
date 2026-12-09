@@ -1,41 +1,40 @@
 [
   {
-    "question": "Что такое Multiple decorators and order и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как прочитать `@top` над `@bottom` как композицию вызовов?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "application bottom-up",
-      "execution nesting",
-      "предсказание результата tasks"
+      "композиция `top(bottom(function))`",
+      "применение снизу вверх",
+      "вызов внешней обёртки первым"
     ],
-    "short_answer": "Multiple decorators and order: Это часть контракта Python function: важно различать definition time, call time, signature и разрешение имён.",
-    "junior_answer": "Multiple decorators and order — тема, в которой я сначала фиксирую `application bottom-up`, затем объясняю `execution nesting` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Multiple decorators and order?",
-    "follow_up_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Декораторы применяются снизу вверх. Внешняя обёртка вызывается первой.",
+    "junior_answer": "При `@top` над `@bottom` Python связывает имя с `top(bottom(function))`. При вызове первой работает обёртка `top`. Внутренняя функция запускается, только если обёртки передадут ей управление.",
+    "follow_up_question": "В каком порядке выполняются фабрики декораторов, а в каком применяются полученные декораторы?",
+    "follow_up_answer": "Фабрики декораторов вычисляются в порядке строк, а затем созданные декораторы применяются в обратном порядке.",
     "expected_answer": {
       "must_mention": [
-        "application bottom-up",
-        "execution nesting",
-        "предсказание результата tasks"
+        "композиция `top(bottom(function))`",
+        "применение снизу вверх",
+        "вызов внешней обёртки первым"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-        "Ответ без механизма, примера и ограничения"
+        "«Верхний декоратор первым получает исходную функцию».",
+        "«Порядок декораторов не влияет на наблюдаемые побочные эффекты»."
       ],
       "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "«Верхний декоратор первым получает исходную функцию»."
       ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Multiple decorators and order?"
+        "В каком порядке выполняются фабрики декораторов, а в каком применяются полученные декораторы?"
       ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Multiple decorators and order?"
+      "В каком порядке выполняются фабрики декораторов, а в каком применяются полученные декораторы?"
     ],
     "tags": [
       "stage-03",
@@ -48,37 +47,39 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Multiple decorators and order?",
+    "question": "В каком порядке выполняются фабрики декораторов, а в каком применяются полученные декораторы?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Multiple decorators and order с коротким рабочим примером",
-      "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+      "вычисление выражений сверху вниз",
+      "применение снизу вверх"
     ],
-    "short_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "junior_answer": "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
-    "follow_up_question": "Что такое Multiple decorators and order и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Multiple decorators and order — тема, в которой я сначала фиксирую `application bottom-up`, затем объясняю `execution nesting` на коротком примере. Ключевой механизм: Отдели выполнение `def`, связывание arguments при вызове и разрешение names по LEGB. Главная практическая ошибка — Смешать definition time и call time либо скрыть неясную signature за `**kwargs`.",
+    "short_answer": "Фабрики декораторов вычисляются в порядке строк, а затем созданные декораторы применяются в обратном порядке.",
+    "junior_answer": "Фабрики декораторов вычисляются в порядке строк, а затем созданные декораторы применяются в обратном порядке.",
+    "follow_up_question": "Как прочитать `@top` над `@bottom` как композицию вызовов?",
+    "follow_up_answer": "При `@top` над `@bottom` Python связывает имя с `top(bottom(function))`. При вызове первой работает обёртка `top`. Внутренняя функция запускается, только если обёртки передадут ей управление.",
     "expected_answer": {
       "must_mention": [
-        "связать Multiple decorators and order с коротким рабочим примером"
+        "вычисление выражений сверху вниз",
+        "применение снизу вверх"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Проследить указанный сценарий по шагам."
       ],
       "common_wrong_answers": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "«Порядок декораторов не влияет на наблюдаемые побочные эффекты».",
+        "«Верхний декоратор первым получает исходную функцию»."
       ],
       "red_flags": [
-        "Смешать definition time и call time либо скрыть неясную signature за `**kwargs`."
+        "«Порядок декораторов не влияет на наблюдаемые побочные эффекты»."
       ],
       "follow_up_questions": [
-        "Что такое Multiple decorators and order и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как прочитать `@top` над `@bottom` как композицию вызовов?"
       ]
     },
     "follow_ups": [
-      "Что такое Multiple decorators and order и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как прочитать `@top` над `@bottom` как композицию вызовов?"
     ],
     "tags": [
       "stage-03",

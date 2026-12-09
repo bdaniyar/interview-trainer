@@ -14,7 +14,7 @@
     "output encoding",
     "relevance to API-returned user content."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "В заметке пользователь написал «3 < 5». Текст должен остаться текстом на странице, включая знак угловой скобки. Разберём, кто отвечает за отображение данных из API.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

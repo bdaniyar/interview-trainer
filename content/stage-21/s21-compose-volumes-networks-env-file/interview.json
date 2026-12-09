@@ -1,39 +1,36 @@
 [
   {
-    "question": "Что такое Compose volumes/networks/env_file и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Откуда контейнер получает переменную при наличии env_file и environment?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Compose volumes/networks/env_file"
+      "Явное значение из environment имеет приоритет над одноимённой переменной из env_file."
     ],
-    "short_answer": "Compose volumes/networks/env_file: это отдельный технический контракт",
-    "junior_answer": "Compose volumes/networks/env_file — тема, в которой я сначала фиксирую `Compose volumes/networks/env_file`, затем объясняю `Compose volumes/networks/env_file` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Compose volumes/networks/env_file?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Явное значение из environment имеет приоритет над одноимённой переменной из env_file.",
+    "junior_answer": "Явное значение из environment имеет приоритет над одноимённой переменной из env_file. Конфигурация применяется к экземпляру при его создании.",
+    "follow_up_question": "Почему файл в /tmp не пережил пересоздание?",
+    "follow_up_answer": "Том подключён другим путём, поэтому процесс записал в свой изменяемый слой.",
     "expected_answer": {
       "must_mention": [
-        "Compose volumes/networks/env_file"
+        "Явное значение из environment имеет приоритет над одноимённой переменной из env_file."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Конфигурация применяется к экземпляру при его создании."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Env_file всегда переопределяет environment."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Compose volumes/networks/env_file?"
+        "Почему файл в /tmp не пережил пересоздание?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Проверять очередность значений только по содержимому файла."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Compose volumes/networks/env_file?"
+      "Почему файл в /tmp не пережил пересоздание?"
     ],
     "tags": [
       "stage-21",
@@ -46,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Compose volumes/networks/env_file?",
+    "question": "Почему файл в /tmp не пережил пересоздание?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Compose volumes/networks/env_file с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Том подключён другим путём, поэтому процесс записал в свой изменяемый слой."
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое Compose volumes/networks/env_file и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Compose volumes/networks/env_file — тема, в которой я сначала фиксирую `Compose volumes/networks/env_file`, затем объясняю `Compose volumes/networks/env_file` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Том подключён другим путём, поэтому процесс записал в свой изменяемый слой.",
+    "junior_answer": "Том подключён другим путём, поэтому процесс записал в свой изменяемый слой. Проверь путь, с которым приложение открывает файл.",
+    "follow_up_question": "Откуда контейнер получает переменную при наличии env_file и environment?",
+    "follow_up_answer": "Явное значение из environment имеет приоритет над одноимённой переменной из env_file.",
     "expected_answer": {
       "must_mention": [
-        "связать Compose volumes/networks/env_file с коротким рабочим примером"
+        "Том подключён другим путём, поэтому процесс записал в свой изменяемый слой."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Проверь путь, с которым приложение открывает файл."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Любой подключённый том сохраняет все каталоги контейнера."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Compose volumes/networks/env_file и какой механизм здесь важно понимать Junior-разработчику?"
+        "Откуда контейнер получает переменную при наличии env_file и environment?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Путать источник монтирования и используемый путь внутри."
+      ]
     },
     "follow_ups": [
-      "Что такое Compose volumes/networks/env_file и какой механизм здесь важно понимать Junior-разработчику?"
+      "Откуда контейнер получает переменную при наличии env_file и environment?"
     ],
     "tags": [
       "stage-21",

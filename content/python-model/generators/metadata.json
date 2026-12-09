@@ -16,7 +16,7 @@
     "generator state",
     "memory use."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи приостановку на yield и реализуй ленивое чтение неполной последней группы.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",

@@ -1,45 +1,42 @@
 [
   {
-    "question": "Что такое HTTP/HTTPS and TLS basics и как это работает?",
+    "question": "Что добавляет TLS к HTTP и почему при ошибке имени нет HTTP-статуса?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "шифрование",
-      "аутентификацию",
-      "сертификату",
-      "TLS termination"
+      "конфиденциальность, целостность и проверка сервера",
+      "имя проверяется до обычного HTTP-обмена",
+      "отдельный внутренний участок"
     ],
-    "short_answer": "HTTPS — HTTP поверх TLS, который даёт шифрование в пути, целостность и аутентификацию сервера по сертификату.",
-    "junior_answer": "HTTPS — HTTP поверх TLS, который даёт шифрование в пути, целостность и аутентификацию сервера по сертификату. TLS handshake согласует keys и проверяет сертификату chain; reverse proxy может завершить TLS и передать request приложению по доверенной сети. Важное ограничение: HTTPS не проверяет business permissions и не шифрует данные at rest.",
-    "follow_up_question": "Какая типичная ошибка связана с HTTP/HTTPS and TLS basics?",
-    "follow_up_answer": "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS.",
+    "short_answer": "TLS обеспечивает конфиденциальность и целостность в пути, а клиент проверяет идентичность сервера. Ошибка имени на обычном handshake возникает раньше HTTP.",
+    "junior_answer": "TLS обеспечивает конфиденциальность и целостность в пути, а клиент проверяет идентичность сервера. Ошибка имени на обычном handshake возникает раньше HTTP.",
+    "follow_up_question": "Что меняется, если TLS завершается на reverse proxy?",
+    "follow_up_answer": "Внешний TLS действует до прокси. Дальнейшее соединение с приложением настраивается отдельно.",
     "expected_answer": {
       "must_mention": [
-        "шифрование",
-        "аутентификацию",
-        "сертификату",
-        "TLS termination"
+        "конфиденциальность, целостность и проверка сервера",
+        "имя проверяется до обычного HTTP-обмена",
+        "отдельный внутренний участок"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "После завершения обычного handshake клиент может послать HTTP-запрос по защищённому соединению."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "«Клиент получил 403 из-за несовпадения имени сертификата на TLS handshake»."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с HTTP/HTTPS and TLS basics?"
+        "Что меняется, если TLS завершается на reverse proxy?"
       ],
       "coding_mistakes": [
-        "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS."
+        "Разработчик отключает проверку сертификата вместо исправления имени или доверенной цепочки. Тогда клиент теряет проверку идентичности сервера."
       ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с HTTP/HTTPS and TLS basics?"
+      "Что меняется, если TLS завершается на reverse proxy?"
     ],
     "tags": [
       "stage-12",
@@ -52,38 +49,37 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с HTTP/HTTPS and TLS basics?",
+    "question": "Что меняется, если TLS завершается на reverse proxy?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "no cryptography deep dive",
-      "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS."
+      "Внешний TLS действует до прокси. Дальнейшее соединение с приложением настраивается отдельно."
     ],
-    "short_answer": "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS.",
-    "junior_answer": "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS.",
-    "follow_up_question": "Что такое HTTP/HTTPS and TLS basics и как это работает?",
-    "follow_up_answer": "HTTPS — HTTP поверх TLS, который даёт шифрование в пути, целостность и аутентификацию сервера по сертификату. TLS handshake согласует keys и проверяет сертификату chain; reverse proxy может завершить TLS и передать request приложению по доверенной сети. Важное ограничение: HTTPS не проверяет business permissions и не шифрует данные at rest.",
+    "short_answer": "Внешний TLS действует до прокси. Дальнейшее соединение с приложением настраивается отдельно.",
+    "junior_answer": "Внешний TLS действует до прокси. Дальнейшее соединение с приложением настраивается отдельно.",
+    "follow_up_question": "Что добавляет TLS к HTTP и почему при ошибке имени нет HTTP-статуса?",
+    "follow_up_answer": "TLS обеспечивает конфиденциальность и целостность в пути, а клиент проверяет идентичность сервера. Ошибка имени на обычном handshake возникает раньше HTTP.",
     "expected_answer": {
       "must_mention": [
-        "no cryptography deep dive"
+        "Внешний TLS действует до прокси. Дальнейшее соединение с приложением настраивается отдельно."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "TLS защищает соединение до точки, которая его завершает. Если TLS завершился на прокси, следующий участок имеет собственные настройки. Прикладные права и проверка HTTP-данных остаются обязанностями приложения."
       ],
       "common_wrong_answers": [],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое HTTP/HTTPS and TLS basics и как это работает?"
+        "Что добавляет TLS к HTTP и почему при ошибке имени нет HTTP-статуса?"
       ],
       "coding_mistakes": [
-        "Безусловное доверие forwarded headers позволяет внешнему client выдать insecure request за HTTPS."
+        "Разработчик отключает проверку сертификата вместо исправления имени или доверенной цепочки. Тогда клиент теряет проверку идентичности сервера."
       ],
       "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое HTTP/HTTPS and TLS basics и как это работает?"
+      "Что добавляет TLS к HTTP и почему при ошибке имени нет HTTP-статуса?"
     ],
     "tags": [
       "stage-12",

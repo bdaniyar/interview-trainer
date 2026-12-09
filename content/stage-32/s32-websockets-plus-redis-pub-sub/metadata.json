@@ -14,7 +14,7 @@
     "Pub/Sub distributes live events between instances",
     "API instances fan out to local clients."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Привязка WebSocket к реплике, межрепличный fan-out и проверяемое раздельное подключение.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить WebSockets + Redis Pub/Sub и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Локальный broadcast даёт неверную доставку, когда клиенты подключены к разным процессам.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.32.5.why-postgresql-and-redis-together"
@@ -42,6 +42,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

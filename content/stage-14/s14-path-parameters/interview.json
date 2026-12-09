@@ -1,43 +1,41 @@
 [
   {
-    "question": "Что такое Path parameters и как это работает?",
+    "question": "Когда FastAPI проверяет аннотацию параметра пути?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "type conversion",
-      "validation",
-      "routing order pitfalls"
+      "сначала выбор маршрута",
+      "затем тип и ограничения",
+      "при ошибке 422"
     ],
-    "short_answer": "Path parameter идентифицирует часть resource path и преобразуется из текста по annotation endpoint.",
-    "junior_answer": "Path parameter идентифицирует часть resource path и преобразуется из текста по annotation endpoint. `/users/{user_id}` связывает segment с параметром; constraints отклоняют значение до handler. Static routes не должны случайно затеняться широким dynamic route. Важное ограничение: Path parameter обязателен для совпавшего route; необязательные filters относятся к query parameters.",
-    "follow_up_question": "Какая типичная ошибка связана с Path parameters?",
-    "follow_up_answer": "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler.",
+    "short_answer": "После выбора шаблона FastAPI преобразует и проверяет сегменты.",
+    "junior_answer": "Объявление `article_id: int` применяется после совпадения шаблона. Если тип или диапазон неверен, обработчик не выполняется и клиент получает 422.",
+    "follow_up_question": "Зачем статический путь объявляют раньше динамического?",
+    "follow_up_answer": "Обычный динамический сегмент может совпасть со словом `latest` раньше отдельного статического правила. Тип аргумента проверяется уже после совпадения.",
     "expected_answer": {
       "must_mention": [
-        "type conversion",
-        "validation",
-        "routing order pitfalls"
+        "сначала выбор маршрута",
+        "затем тип и ограничения",
+        "при ошибке 422"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Раздели три шага: совпадение формы URL, преобразование значения и поиск записи в хранилище. Они могут дать разные причины для кода 404 или 422."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Аннотация `int` сама исключает буквы на этапе поиска маршрута».",
+        "«Валидный ID доказывает, что ресурс существует»."
+      ],
+      "red_flags": [
+        "«Аннотация `int` сама исключает буквы на этапе поиска маршрута»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Path parameters?"
+        "Зачем статический путь объявляют раньше динамического?"
       ],
-      "coding_mistakes": [
-        "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Path parameters?"
+      "Зачем статический путь объявляют раньше динамического?"
     ],
     "tags": [
       "stage-14",
@@ -50,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Path parameters?",
+    "question": "Зачем статический путь объявляют раньше динамического?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler."
+      "первое совпадение",
+      "тип проверяется после маршрутизации"
     ],
-    "short_answer": "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler.",
-    "junior_answer": "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler.",
-    "follow_up_question": "Что такое Path parameters и как это работает?",
-    "follow_up_answer": "Path parameter идентифицирует часть resource path и преобразуется из текста по annotation endpoint. `/users/{user_id}` связывает segment с параметром; constraints отклоняют значение до handler. Static routes не должны случайно затеняться широким dynamic route. Важное ограничение: Path parameter обязателен для совпавшего route; необязательные filters относятся к query parameters.",
+    "short_answer": "Обычный динамический сегмент может совпасть со словом `latest` раньше отдельного статического правила. Тип аргумента проверяется уже после совпадения.",
+    "junior_answer": "Обычный динамический сегмент может совпасть со словом `latest` раньше отдельного статического правила. Тип аргумента проверяется уже после совпадения.",
+    "follow_up_question": "Когда FastAPI проверяет аннотацию параметра пути?",
+    "follow_up_answer": "Объявление `article_id: int` применяется после совпадения шаблона. Если тип или диапазон неверен, обработчик не выполняется и клиент получает 422.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "первое совпадение",
+        "тип проверяется после маршрутизации"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Раздели три шага: совпадение формы URL, преобразование значения и поиск записи в хранилище. Они могут дать разные причины для кода 404 или 422."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Валидный ID доказывает, что ресурс существует».",
+        "«Аннотация `int` сама исключает буквы на этапе поиска маршрута»."
+      ],
+      "red_flags": [
+        "«Валидный ID доказывает, что ресурс существует»."
+      ],
       "follow_up_questions": [
-        "Что такое Path parameters и как это работает?"
+        "Когда FastAPI проверяет аннотацию параметра пути?"
       ],
-      "coding_mistakes": [
-        "Конфликт `/users/{user_id}` и `/users/me` может отправить `me` в int validation вместо нужного handler."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Path parameters и как это работает?"
+      "Когда FastAPI проверяет аннотацию параметра пути?"
     ],
     "tags": [
       "stage-14",

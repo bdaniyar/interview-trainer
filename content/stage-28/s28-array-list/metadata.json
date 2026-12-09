@@ -12,7 +12,7 @@
   "topics": [
     "Array/list"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Стоимость операций списка CPython и различие ссылки и поверхностной копии.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Array/list и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Частое удаление первого элемента и общая изменяемость создают неожиданные задержки и изменения в API.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.28.1.big-o"
@@ -40,6 +40,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

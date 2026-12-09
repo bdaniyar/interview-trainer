@@ -17,7 +17,7 @@
     "request-scoped session",
     "never share one session globally."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Обработчик прочитал заявку, изменил статус, а при сериализации ответа возникло исключение. Отметим, где заканчиваются операции обращения и кто принимает решение о фиксации.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

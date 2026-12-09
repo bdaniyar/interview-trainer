@@ -17,7 +17,7 @@
     "idempotent consumer",
     "dual-write problem."
   ],
-  "description": "После COMMIT заказа нужно отправить событие. Если процесс умрёт между COMMIT и publish, событие потеряется. Если publish сделать раньше COMMIT, consumer может увидеть событие заказа, который затем откатился.",
+  "description": "Проследи, что остаётся после сбоя до COMMIT, после COMMIT и после эффекта у получателя до подтверждения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Outbox pattern и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Если процесс остановится сразу после commit, отложенный вызов в памяти исчезнет. Если отправить событие раньше, потребитель может увидеть заказ, которого в базе пока нет.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.20.6.periodic-tasks"
@@ -47,5 +47,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

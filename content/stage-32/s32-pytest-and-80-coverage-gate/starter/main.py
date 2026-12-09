@@ -1,3 +1,9 @@
-"""Практическая заметка к уроку: pytest and 80% coverage gate."""
+def can_book(available: int) -> bool:
+    return available > 0
 
-# Автоматическая coding-задача для этого урока не требуется.
+cases = [(1, True), (0, False), (-1, False)]
+for available, expected in cases:
+    assert can_book(available) is expected
+incorrect = lambda available: available >= 0
+assert incorrect(0) != dict(cases)[0]
+print("Граница нуля отличает корректную проверку от мутации")

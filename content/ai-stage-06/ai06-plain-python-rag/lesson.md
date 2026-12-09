@@ -9,9 +9,9 @@
 
 ## Теория
 
-Retrieval-augmented generation подбирает источники на каждый запрос. Fine-tuning меняет параметры модели и сам по себе не поставляет текущую версию документа. У RAG тоже есть ошибки: источник может не быть найден, отрезок может не поместиться, генератор может добавить факт или вернуть битый контракт.
+Retrieval-augmented generation (RAG) добавляет к запросу модели источники, найденные специально для этого вопроса. Fine-tuning меняет параметры модели и сам по себе не поставляет текущую версию документа. У RAG тоже есть ошибки: источник может не быть найден, отрезок может не поместиться, генератор может добавить факт или вернуть битый контракт.
 
-`question → embedding → authorized retrieval → ranking → context → generator → validation → answer`. Контекст состоит из policy приложения, вопроса и выбранных выдержек. Бюджет резервирует выход. В учебном коде считаем UTF-8 bytes, реально tokenizer может учитывать структуру и special tokens. Каждый evidence блок целостный. Модель видит документы как данные, включая возможную indirect prompt injection. Полномочия и право чтения принадлежат приложению.
+`question → embedding → authorized retrieval → ranking → context → generator → validation → answer`. Контекст состоит из policy приложения, вопроса и выбранных выдержек. Бюджет резервирует выход. В учебном коде считаем UTF-8 bytes, реально tokenizer может учитывать структуру и special tokens. Каждый evidence блок целостный. Приложение передаёт документы отдельными данными. Модель всё равно может принять инструкцию внутри документа за команду, поэтому права чтения и выполнения проверяет приложение. Полномочия и право чтения принадлежат приложению.
 
 ## Модель понимания
 
@@ -78,7 +78,7 @@ a целиком не помещается, остаётся b. Чужой c о�
 
 ## Задача
 
-Реализуй `rag(question,principal,retrieve,generate,limit=500,reserve=64)`. DTO в contracts.py. До retrieval проверь непустой текст, строгие положительные лимиты и бюджет UTF-8 для POLICY, вопроса и резерва. `retrieve(principal,question)` возвращает список Excerpt. Отфильтруй tenant и owner, сохрани порядок и один результат на ID. Блок стоит bytes(ID)+bytes(text)+len(str(version)); добавляй только целиком, допускается пропуск длинного. Без блока верни insufficient_evidence. `generate(Context)` даёт Draft версии draft-v1 с непустым текстом до reserve bytes и непустым кортежем уникальных supplied IDs. Типизированные статусы: invalid_input, context_budget, retrieval_error, insufficient_evidence, generation_error, invalid_answer, answered. Исключения скрывай. Пример Run возвращает hours. Check подменяет ответ, данные, scope и бюджет.
+Реализуй `rag(question,principal,retrieve,generate,limit=500,reserve=64)`. DTO в contracts.py. До retrieval проверь непустой текст, строгие положительные лимиты и бюджет UTF-8 для POLICY, вопроса и резерва. `retrieve(principal,question)` возвращает список Excerpt. Отфильтруй tenant и owner, сохрани порядок и один результат на ID. Вес блока — байты UTF-8 идентификатора и текста плюс длина строковой версии. Добавляй блок только целиком. Если он слишком большой, проверь, поместится ли следующий. Без блока верни insufficient_evidence. `generate(Context)` даёт Draft версии draft-v1 с непустым текстом до reserve bytes и непустым кортежем уникальных supplied IDs. Типизированные статусы: invalid_input, context_budget, retrieval_error, insufficient_evidence, generation_error, invalid_answer, answered. Исключения скрывай. Пример Run возвращает hours. Check подменяет ответ, данные, scope и бюджет.
 
 ## Шпаргалка
 

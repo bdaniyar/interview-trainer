@@ -15,7 +15,7 @@
     "exception assertions",
     "readable tests."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Напиши читаемый тест в pytest и проверь значение, исключение и сообщение об ошибке.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить pytest fundamentals и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "pytest находит тестовые функции по имени, запускает их и показывает контекст упавшего `assert`. Тестовый файл обычно называется `test_*.py`.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.18.1.test-pyramid-and-test-types"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

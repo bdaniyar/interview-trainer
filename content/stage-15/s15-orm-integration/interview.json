@@ -1,43 +1,41 @@
 [
   {
-    "question": "Что такое ORM integration и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что делает from_attributes при построении ответа из ORM?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "схемы ответа отделены от ORM-моделей",
-      "relationship loading",
-      "serialization does not solve N+1"
+      "атрибуты ORM",
+      "отдельная публичная модель",
+      "незагруженное отношение может обратиться к базе"
     ],
-    "short_answer": "ORM integration: Это часть Pydantic v2 boundary между недоверенным input, validated model и serialized output.",
-    "junior_answer": "ORM integration — тема, в которой я сначала фиксирую `response schemas separate from ORM models`, затем объясняю `relationship loading` на коротком примере. Ключевой механизм: Проверь четыре состояния: missing, явное значение null, invalid type/value и сериализованный результат. Главная практическая ошибка — Смешать missing и явное значение null либо считать coercion бизнес-валидацией.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме ORM integration?",
-    "follow_up_answer": "Смешать missing и явное значение null либо считать coercion бизнес-валидацией.",
+    "short_answer": "Pydantic читает ORM-атрибуты, объявленные в выходной модели.",
+    "junior_answer": "Я заранее определяю нужные поля ответа и загружаю связи в запросе. Иначе чтение свойств при построении схемы способно вызвать отдельный SQL для каждой записи.",
+    "follow_up_question": "Как обнаружить и уменьшить N+1 при вложенной схеме?",
+    "follow_up_answer": "Измеряю запросы в новой сессии. Для подходящих отношений использую `selectinload` и проверяю число запросов и сам JSON.",
     "expected_answer": {
       "must_mention": [
-        "схемы ответа отделены от ORM-моделей",
-        "relationship loading",
-        "serialization does not solve N+1"
+        "атрибуты ORM",
+        "отдельная публичная модель",
+        "незагруженное отношение может обратиться к базе"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "В первом проходе есть запрос участников и по одному запросу команды для каждого участника. Во втором — запрос участников и пакетная загрузка команд. Пример считает SELECT на SQLite в памяти."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«model_dump автоматически оптимизирует обращения к БД».",
+        "«Загрузка ORM-связи никогда не зависит от срока жизни сессии»."
+      ],
+      "red_flags": [
+        "«model_dump автоматически оптимизирует обращения к БД»."
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме ORM integration?"
+        "Как обнаружить и уменьшить N+1 при вложенной схеме?"
       ],
-      "coding_mistakes": [
-        "Смешать missing и явное значение null либо считать coercion бизнес-валидацией."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме ORM integration?"
+      "Как обнаружить и уменьшить N+1 при вложенной схеме?"
     ],
     "tags": [
       "stage-15",
@@ -50,38 +48,42 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме ORM integration?",
+    "question": "Как обнаружить и уменьшить N+1 при вложенной схеме?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "связать ORM integration с коротким рабочим примером",
-      "Смешать missing и явное значение null либо считать coercion бизнес-валидацией."
+      "измерить число SELECT",
+      "заранее загрузить нужное отношение",
+      "проверить одинаковый результат"
     ],
-    "short_answer": "Смешать missing и явное значение null либо считать coercion бизнес-валидацией.",
-    "junior_answer": "Смешать missing и явное значение null либо считать coercion бизнес-валидацией.",
-    "follow_up_question": "Что такое ORM integration и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "ORM integration — тема, в которой я сначала фиксирую `response schemas separate from ORM models`, затем объясняю `relationship loading` на коротком примере. Ключевой механизм: Проверь четыре состояния: missing, явное значение null, invalid type/value и сериализованный результат. Главная практическая ошибка — Смешать missing и явное значение null либо считать coercion бизнес-валидацией.",
+    "short_answer": "Измеряю запросы в новой сессии. Для подходящих отношений использую `selectinload` и проверяю число запросов и сам JSON.",
+    "junior_answer": "Измеряю запросы в новой сессии. Для подходящих отношений использую `selectinload` и проверяю число запросов и сам JSON.",
+    "follow_up_question": "Что делает from_attributes при построении ответа из ORM?",
+    "follow_up_answer": "Я заранее определяю нужные поля ответа и загружаю связи в запросе. Иначе чтение свойств при построении схемы способно вызвать отдельный SQL для каждой записи.",
     "expected_answer": {
       "must_mention": [
-        "связать ORM integration с коротким рабочим примером"
+        "измерить число SELECT",
+        "заранее загрузить нужное отношение",
+        "проверить одинаковый результат"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "В первом проходе есть запрос участников и по одному запросу команды для каждого участника. Во втором — запрос участников и пакетная загрузка команд. Пример считает SELECT на SQLite в памяти."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Загрузка ORM-связи никогда не зависит от срока жизни сессии».",
+        "«model_dump автоматически оптимизирует обращения к БД»."
+      ],
+      "red_flags": [
+        "«Загрузка ORM-связи никогда не зависит от срока жизни сессии»."
+      ],
       "follow_up_questions": [
-        "Что такое ORM integration и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что делает from_attributes при построении ответа из ORM?"
       ],
-      "coding_mistakes": [
-        "Смешать missing и явное значение null либо считать coercion бизнес-валидацией."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое ORM integration и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что делает from_attributes при построении ответа из ORM?"
     ],
     "tags": [
       "stage-15",

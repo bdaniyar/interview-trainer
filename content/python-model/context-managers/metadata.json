@@ -16,7 +16,7 @@
     "resource cleanup",
     "exception suppression."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи вход и выход из with и реализуй разные действия при успешном завершении и исключении.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",

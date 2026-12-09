@@ -15,7 +15,7 @@
     "storage/write cost",
     "index is not magic."
   ],
-  "description": "Сравните варианты чтения заказов клиента и оцените, сколько стоит индекс при записи.",
+  "description": "Выбери путь чтения ленты и объясни стоимость обслуживания индекса.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -43,7 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-18",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

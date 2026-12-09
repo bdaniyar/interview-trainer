@@ -16,7 +16,7 @@
     "validation/finalize",
     "orphan cleanup."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Предподписанная загрузка, staging, серверный finalize, привязка версии и очистка временных объектов.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить File upload design и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Большие файлы не должны перегружать API, а прямой доступ к хранилищу требует явной проверки состояния.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.29.8.chat-websocket-design"
@@ -44,6 +44,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,41 +1,26 @@
 [
   {
-    "question": "Что такое `Session.get` и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Когда Session.get может избежать SQL?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "primary-key lookup",
-      "identity map behavior"
+      "Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии."
     ],
-    "short_answer": "`Session.get`: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.",
-    "junior_answer": "`Session.get` — тема, в которой я сначала фиксирую `primary-key lookup`, затем объясняю `identity map behavior` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме `Session.get`?",
-    "follow_up_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии.",
+    "junior_answer": "Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии. Условиями select.where; Session.get предназначен для первичного ключа.",
+    "follow_up_question": "Чем искать по адресу или tenant?",
+    "follow_up_answer": "Условиями select.where; Session.get предназначен для первичного ключа.",
     "expected_answer": {
       "must_mention": [
-        "primary-key lookup",
-        "identity map behavior"
+        "Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии."
       ],
-      "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме `Session.get`?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Чем искать по адресу или tenant?"
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме `Session.get`?"
+      "Чем искать по адресу или tenant?"
     ],
     "tags": [
       "stage-16",
@@ -48,38 +33,27 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме `Session.get`?",
+    "question": "Чем искать по адресу или tenant?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать `Session.get` с коротким рабочим примером",
-      "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
+      "Условиями select.where; Session.get предназначен для первичного ключа."
     ],
-    "short_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "junior_answer": "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
-    "follow_up_question": "Что такое `Session.get` и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "`Session.get` — тема, в которой я сначала фиксирую `primary-key lookup`, затем объясняю `identity map behavior` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.",
+    "short_answer": "Условиями select.where; Session.get предназначен для первичного ключа.",
+    "junior_answer": "Условиями select.where; Session.get предназначен для первичного ключа. Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии.",
+    "follow_up_question": "Когда Session.get может избежать SQL?",
+    "follow_up_answer": "Когда объект с этим первичным ключом уже загружен и сохраняет пригодное состояние в карте идентичности сессии.",
     "expected_answer": {
       "must_mention": [
-        "связать `Session.get` с коротким рабочим примером"
+        "Условиями select.where; Session.get предназначен для первичного ключа."
       ],
-      "good_additions": [
-        "короткий пример именно этой темы"
-      ],
-      "common_wrong_answers": [],
-      "red_flags": [],
       "follow_up_questions": [
-        "Что такое `Session.get` и какой механизм здесь важно понимать Junior-разработчику?"
-      ],
-      "coding_mistakes": [
-        "Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Когда Session.get может избежать SQL?"
+      ]
     },
     "follow_ups": [
-      "Что такое `Session.get` и какой механизм здесь важно понимать Junior-разработчику?"
+      "Когда Session.get может избежать SQL?"
     ],
     "tags": [
       "stage-16",

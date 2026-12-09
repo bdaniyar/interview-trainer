@@ -1,45 +1,46 @@
 [
   {
-    "question": "Что такое Application and ASGI модель понимания и как это работает?",
+    "question": "Что происходит между GET /products/42 и вызовом функции FastAPI с аргументом 42?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "application object",
-      "жизненный цикл запроса",
-      "ASGI awareness",
-      "no server internals deep dive"
+      "сервер принимает HTTP",
+      "ASGI связывает сервер и приложение",
+      "FastAPI выбирает маршрут и проверяет параметр"
     ],
-    "short_answer": "FastAPI application — ASGI callable, участвующий в асинхронном жизненный цикл запроса.",
-    "junior_answer": "FastAPI application — ASGI callable, участвующий в асинхронном жизненный цикл запроса. ASGI server принимает события соединения, FastAPI выбирает route, валидирует input, разрешает dependencies, вызывает endpoint и сериализует response. Важное ограничение: Endpoint лучше оставлять adapter-ом, а business rules и transaction boundary тестировать без framework request objects.",
-    "follow_up_question": "Какая типичная ошибка связана с Application and ASGI модель понимания?",
-    "follow_up_answer": "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling.",
+    "short_answer": "ASGI-сервер принимает запрос и вызывает приложение. FastAPI находит маршрут, проверяет параметр пути и вызывает обработчик.",
+    "junior_answer": "Uvicorn принимает HTTP-запрос и передаёт приложению FastAPI контекст и функции ASGI. FastAPI выбирает маршрут по методу и пути, преобразует параметр product_id в int и вызывает функцию. В примере словарь результата становится JSON-ответом.",
+    "follow_up_question": "Открывает ли app = FastAPI() сетевой порт?",
+    "follow_up_answer": "Нет. Этот вызов создаёт объект приложения. Порт открывает ASGI-сервер, когда его запускают с приложением.",
     "expected_answer": {
       "must_mention": [
-        "application object",
-        "жизненный цикл запроса",
-        "ASGI awareness",
-        "no server internals deep dive"
+        "сервер принимает HTTP",
+        "ASGI связывает сервер и приложение",
+        "FastAPI выбирает маршрут и проверяет параметр"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "структура scope, receive и send",
+        "преобразование словаря в JSON"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "FastAPI() сразу запускает Uvicorn.",
+        "Обработчик первым разбирает сетевые байты."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Application and ASGI модель понимания?"
+        "Открывает ли app = FastAPI() сетевой порт?"
       ],
       "coding_mistakes": [
-        "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling."
+        "Создать объект приложения и ожидать, что он сам начнёт слушать порт."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Проверить, различает ли кандидат приложение, сервер и функцию маршрута."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Application and ASGI модель понимания?"
+      "Открывает ли app = FastAPI() сетевой порт?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +53,47 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Application and ASGI модель понимания?",
+    "question": "Что вернёт FastAPI при GET /products/tea, если product_id объявлен как int?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling."
+      "путь соответствует маршруту",
+      "валидация не проходит",
+      "обработчик не выполняется"
     ],
-    "short_answer": "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling.",
-    "junior_answer": "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling.",
-    "follow_up_question": "Что такое Application and ASGI модель понимания и как это работает?",
-    "follow_up_answer": "FastAPI application — ASGI callable, участвующий в асинхронном жизненный цикл запроса. ASGI server принимает события соединения, FastAPI выбирает route, валидирует input, разрешает dependencies, вызывает endpoint и сериализует response. Важное ограничение: Endpoint лучше оставлять adapter-ом, а business rules и transaction boundary тестировать без framework request objects.",
+    "short_answer": "FastAPI найдёт маршрут, но вернёт 422 при проверке параметра. Обработчик не вызывается.",
+    "junior_answer": "Шаблон пути /products/{product_id} подходит, поэтому это не ошибка поиска маршрута. FastAPI пытается разобрать tea как целое число и останавливает запрос до вызова функции. В примере для GET /products правильнее ожидать 404, поскольку обязательный сегмент отсутствует.",
+    "follow_up_question": "Чем запрос через TestClient полезнее прямого вызова read_product(42) для этой проверки?",
+    "follow_up_answer": "Он проверяет, как FastAPI выбирает маршрут, преобразует вход и строит ответ. Прямой вызов проверяет только Python-функцию.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "путь соответствует маршруту",
+        "валидация не проходит",
+        "обработчик не выполняется"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "сравнение 404 и 422 в примере",
+        "назначение TestClient"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "FastAPI передаёт tea функции как str.",
+        "Прямой вызов проверяет HTTP-маршрут и валидацию."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Application and ASGI модель понимания и как это работает?"
+        "Чем запрос через TestClient полезнее прямого вызова read_product(42) для этой проверки?"
       ],
       "coding_mistakes": [
-        "Создание DB session и domain logic прямо в каждом route дублирует lifecycle и error handling."
+        "Проверить неверный ID только прямым вызовом функции."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Попросить назвать этап, на котором запрос останавливается."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Application and ASGI модель понимания и как это работает?"
+      "Чем запрос через TestClient полезнее прямого вызова read_product(42) для этой проверки?"
     ],
     "tags": [
       "stage-14",

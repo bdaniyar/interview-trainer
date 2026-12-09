@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Middleware и как это работает?",
+    "question": "Как работает middleware FastAPI вокруг обработчика?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "request/response wrapper",
-      "timing/request ID",
-      "ordering",
-      "not for domain logic"
+      "код до call_next",
+      "внутреннее приложение",
+      "код после получения ответа"
     ],
-    "short_answer": "Middleware оборачивает request/response flow для cross-cutting задач: request ID, timing или security headers.",
-    "junior_answer": "Middleware оборачивает request/response flow для cross-cutting задач: request ID, timing или security headers. Каждый middleware выполняется до внутреннего app и после его response; порядок влияет на наблюдение и обработку ошибок. Важное ограничение: Domain authorization обычно требует resolved user/resource и относится к dependencies или services, а не к общему middleware.",
-    "follow_up_question": "Какая типичная ошибка связана с Middleware?",
-    "follow_up_answer": "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body.",
+    "short_answer": "Middleware пропускает запрос внутрь и получает результат на выходе.",
+    "junior_answer": "Код до `call_next` читает или добавляет контекст запроса. После получения ответа middleware может добавить заголовки. Общие правила подходят для многих маршрутов.",
+    "follow_up_question": "В каком порядке выполняются два пользовательских слоя?",
+    "follow_up_answer": "При вложенных слоях входы идут снаружи внутрь, выходы — изнутри наружу. Последний добавленный слой оказывается наружным.",
     "expected_answer": {
       "must_mention": [
-        "request/response wrapper",
-        "timing/request ID",
-        "ordering",
-        "not for domain logic"
+        "код до call_next",
+        "внутреннее приложение",
+        "код после получения ответа"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Читай стек как вложенные функции. Вход идёт снаружи внутрь. Готовый ответ возвращается через те же уровни в обратном порядке."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«После call_next можно изменить, какой маршрут уже выполнился».",
+        "«Middleware применяется только к 200-ответам»."
+      ],
+      "red_flags": [
+        "«После call_next можно изменить, какой маршрут уже выполнился»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Middleware?"
+        "В каком порядке выполняются два пользовательских слоя?"
       ],
-      "coding_mistakes": [
-        "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Middleware?"
+      "В каком порядке выполняются два пользовательских слоя?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Middleware?",
+    "question": "В каком порядке выполняются два пользовательских слоя?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body."
+      "наружный слой первым видит запрос",
+      "последним получает обычный ответ"
     ],
-    "short_answer": "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body.",
-    "junior_answer": "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body.",
-    "follow_up_question": "Что такое Middleware и как это работает?",
-    "follow_up_answer": "Middleware оборачивает request/response flow для cross-cutting задач: request ID, timing или security headers. Каждый middleware выполняется до внутреннего app и после его response; порядок влияет на наблюдение и обработку ошибок. Важное ограничение: Domain authorization обычно требует resolved user/resource и относится к dependencies или services, а не к общему middleware.",
+    "short_answer": "При вложенных слоях входы идут снаружи внутрь, выходы — изнутри наружу. Последний добавленный слой оказывается наружным.",
+    "junior_answer": "При вложенных слоях входы идут снаружи внутрь, выходы — изнутри наружу. Последний добавленный слой оказывается наружным.",
+    "follow_up_question": "Как работает middleware FastAPI вокруг обработчика?",
+    "follow_up_answer": "Код до `call_next` читает или добавляет контекст запроса. После получения ответа middleware может добавить заголовки. Общие правила подходят для многих маршрутов.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "наружный слой первым видит запрос",
+        "последним получает обычный ответ"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Читай стек как вложенные функции. Вход идёт снаружи внутрь. Готовый ответ возвращается через те же уровни в обратном порядке."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Middleware применяется только к 200-ответам».",
+        "«После call_next можно изменить, какой маршрут уже выполнился»."
+      ],
+      "red_flags": [
+        "«Middleware применяется только к 200-ответам»."
+      ],
       "follow_up_questions": [
-        "Что такое Middleware и как это работает?"
+        "Как работает middleware FastAPI вокруг обработчика?"
       ],
-      "coding_mistakes": [
-        "Чтение streaming request body в middleware без восстановления потока может оставить endpoint без body."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Middleware и как это работает?"
+      "Как работает middleware FastAPI вокруг обработчика?"
     ],
     "tags": [
       "stage-14",

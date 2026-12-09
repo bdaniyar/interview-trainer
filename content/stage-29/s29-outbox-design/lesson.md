@@ -10,7 +10,7 @@
 
 ## Зачем это нужно backend-разработчику
 
-Запустите `scripts/test_architecture_lab.sh -k timeout`. Receiver успевает COMMIT, sender получает timeout, затем повторяет прежний event_id. Проверьте одну inbox/notification строку и delivered outbox после удачного ack.
+Сервис-получатель сохранил уведомление, но отправитель не получил ответ. Чтобы восстановиться, отправитель должен повторить ту же логическую доставку, а получатель безопасно определить уже применённый эффект.
 
 ## Теория
 
@@ -34,7 +34,7 @@ Outbox даёт durable intent и обычно at-least-once delivery. Один 
 
 ## Модель понимания
 
-Проследите один booking от HTTP до durable state. Подпишите владельца данных и каждый COMMIT. На сетевой границе отдельно отметьте timeout, возможный повтор и наблюдаемое состояние receiver.
+Три состояния наблюдаются независимо: бизнес-транзакция producer, отметка relay и эффект consumer. Один event ID соединяет повторы на границах.
 
 ## Что нужно знать на Junior
 
@@ -50,7 +50,7 @@ Outbox даёт durable intent и обычно at-least-once delivery. Один 
 scripts/test_architecture_lab.sh -k 'timeout'
 ```
 
-Полный workflow, endpoints и сравнение двух вариантов описаны в `projects/architecture_lab/README.md`. Test project использует собственный tmpfs и не читает SQLite Pythoria. Ожидаемые состояния заданы ниже и в соответствующем pytest; число реально запущенных tests отображается в выводе.
+Полный workflow, endpoints и сравнение двух вариантов описаны в `projects/architecture_lab/README.md`. Test project использует собственный tmpfs и не читает SQLite Pythoria. Соответствующий тест проверяет состояние базы и выводит фактическое число запущенных сценариев.
 
 ## Типичные ошибки
 
@@ -58,21 +58,28 @@ scripts/test_architecture_lab.sh -k 'timeout'
 
 ## Практика
 
-Запустите `scripts/test_architecture_lab.sh -k timeout`. Receiver успевает COMMIT, sender получает timeout, затем повторяет прежний event_id. Проверьте одну inbox/notification строку и delivered outbox после удачного ack.
+Получатель зафиксировал событие `booking.created:42`, но его HTTP-ответ потерялся. Назовите, в каких хранилищах уже есть запись, можно ли отметить delivered и какой ID должен использовать следующий вызов.
+
+<details>
+<summary>Сверка рассуждения</summary>
+
+У producer уже есть booking и outbox, у consumer inbox и уведомление. Пока успешный ответ не получен, relay не может доказать delivered. Повторяет прежний event ID, consumer проверяет его и payload и не создаёт второе уведомление.
+
+</details>
 
 ## Вопросы с собеседований
 
-1. Почему нельзя отмечать delivered перед HTTP?
-2. Какой предел гарантии важно назвать в этой теме?
+1. Почему outbox нельзя отметить delivered до отправки?
+2. Что произойдёт при том же event ID, но другом payload?
 
 ## Хорошие ответы
 
 <details>
 <summary>Раскрыть ответы</summary>
 
-Падение после отметки до отправки потеряет событие. Отметка после отправки допускает повтор, который должен безопасно обработать receiver.
+Ставлю delivered после подтверждённого результата. Если ответ потерялся, тот же ID повторяется. Получатель атомарно сохраняет inbox и эффект, чтобы причина повторной попытки не создала ещё одну notification.
 
-Outbox даёт durable intent и обычно at-least-once delivery. Один защищённый business effect требует receiver transaction и дедупликации на его стороне.
+В inbox сохраняется ID и hash сериализованного контракта. При совпадении ID сверяю payload. Идентичный повтор остаётся одним эффектом; разный payload конфликтует и требует диагностики.
 
 </details>
 
@@ -81,15 +88,19 @@ Outbox даёт durable intent и обычно at-least-once delivery. Один 
 <details>
 <summary>Раскрыть критерии</summary>
 
-Назовите владельца данных, transaction boundary, поведение при partial failure и способ восстановления. Покажите конкретное доказательство в project test. Отличайте локальную атомарность, durable intent, доставку и внешний эффект.
+- Окно потери при раннем ack
+- Возможность повтора при позднем ack
+- Стабильный ID и устойчивый inbox
+- ID и проверка содержимого
+- Идентичный повтор против конфликта
 
 </details>
 
 ## Задача
 
-Запустите `scripts/test_architecture_lab.sh -k timeout`. Receiver успевает COMMIT, sender получает timeout, затем повторяет прежний event_id. Проверьте одну inbox/notification строку и delivered outbox после удачного ack.
+Запустите `scripts/test_architecture_lab.sh -k "unknown_timeout or duplicate_message or consumer_process_restart"`. Выпишите состояние inbox/outbox до и после повтора. Покажите, какой случай возвращает конфликт, даже если id совпал.
 
-Сохраните working code своей копии и объяснение двух transaction boundaries. Соответствующий test должен проходить на корректном варианте и обнаруживать намеренно внесённую ошибку. Это локальный project exercise; обычный Python Runner не получает Docker/сеть, а текстовый ответ автоматически не оценивается.
+Это локальное проектное упражнение с отдельной тестовой базой. Обычный Python Runner не запускает Docker и не оценивает текстовый ответ.
 
 ## Шпаргалка
 

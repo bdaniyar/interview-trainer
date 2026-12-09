@@ -15,7 +15,7 @@
     "logs/query count",
     "eager loading."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "API открывает список досок одним запросом. Когда формируется JSON с карточками, журнал показывает дополнительный SELECT на каждую доску. Измерим, какой шаг создаёт лишние обращения.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -53,5 +53,8 @@
     "n-plus-one",
     "selectinload"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

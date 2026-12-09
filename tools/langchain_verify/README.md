@@ -48,7 +48,6 @@ LangChain в P5 заменяет только генератор. Передаё
 Для проверки на PostgreSQL подними **свежую отдельную** лабораторию из
 [README P5](../../projects/document_rag/README.md), примени оригинальные миграции,
 но не подсевай данные заранее: тест сам загружает замороженный набор.
-Укажи `LANGCHAIN_TEST_PG_DSN` для этой одноразовой базы и запусти pytest как выше.
-При отсутствии DSN проверки PostgreSQL пропускаются, а не симулируются.
+Укажи `LANGCHAIN_TEST_PG_DSN` для этой одноразовой базы и запусти pytest как выше. Без DSN итог покажет пропущенные проверки PostgreSQL. Для совместной проверки с [P6](../../projects/langchain_comparison/README.md) добавь путь `projects/langchain_comparison/tests` к той же команде. Запускай тесты трассировки с `OTEL_TRACES_SAMPLER=always_on`, если окружение переопределяет выборку.
 Документация: [Tools](https://docs.langchain.com/oss/python/langchain/tools),
 разделы Advanced schema definition, Context, Tool execution.

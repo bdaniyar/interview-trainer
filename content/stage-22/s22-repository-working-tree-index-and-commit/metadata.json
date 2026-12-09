@@ -12,7 +12,7 @@
   "topics": [
     "Repository, working tree, index and commit"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Покажи отдельные версии одного файла в рабочей папке, индексе и коммите.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Repository, working tree, index and commit и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Репозиторий хранит снимки проекта и ссылки на них. Рабочее дерево — открытые для редактирования файлы. Индекс Git (staging area) хранит подготовленное содержимое будущего коммита.",
   "difficulty": "junior",
   "prerequisites": [],
   "modes": [
@@ -39,5 +39,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

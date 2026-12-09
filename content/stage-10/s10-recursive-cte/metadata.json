@@ -14,7 +14,7 @@
     "termination",
     "not a Junior core requirement."
   ],
-  "description": "SELF JOIN показывает только один шаг связи.",
+  "description": "Начни с выбранного узла и проследи рабочие порции рекурсивного CTE.",
   "has_task": false,
   "has_solution": false,
   "priority": "P2",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Recursive CTE и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Рекурсивный запрос помогает обойти иерархию, когда её глубина меняется.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.10.17.cte"
@@ -42,5 +42,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-16",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

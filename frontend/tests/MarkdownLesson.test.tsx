@@ -32,7 +32,7 @@ it.each([
   ['s10-left-join', 'Показать решение для самопроверки', 'WHERE o.id IS NULL'],
   ['s10-right-and-full-outer-join', 'Показать решение для самопроверки', 'RIGHT JOIN products'],
   ['s10-self-join', 'Показать решение для самопроверки', 'm.email AS manager_email'],
-  ['s10-data-modification', 'Показать решение для самопроверки', "UPDATE orders SET status='paid' WHERE id=10"],
+  ['s10-data-modification', 'Показать решение для самопроверки', "UPDATE orders SET status = 'paid' WHERE id = 10 RETURNING id, status;"],
   ['s11-booking-concurrency', 'Показать решение для самопроверки', 'WITH claimed AS'],
   ['s10-subqueries', 'Показать решение для самопроверки', 'SELECT id,total FROM orders WHERE t'],
   ['s10-correlated-subquery', 'Показать решение для самопроверки', 'SELECT o.id,o.user_id FROM orders o'],

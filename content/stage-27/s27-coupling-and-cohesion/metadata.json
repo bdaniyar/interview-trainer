@@ -12,7 +12,7 @@
   "topics": [
     "Coupling and cohesion"
   ],
-  "description": "Coupling описывает, сколько чужих деталей нужно знать для изменения компонента. Cohesion описывает, насколько его части работают на одну ответственность. Цель — не максимальное число абстракций, а понятная область изменения.",
+  "description": "Найди сильную связь между модулями и выбери более цельный интерфейс по необходимости изменения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Coupling and cohesion и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Связанность (coupling) показывает, сколько деталей соседнего модуля знает код. Цельность (cohesion) показывает, насколько части модуля поддерживают одну понятную ответственность.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.3.microservices"
@@ -42,5 +42,7 @@
   "content_status": "complete",
   "last_verified": "2026-11-17",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

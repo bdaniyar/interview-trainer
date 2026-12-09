@@ -15,7 +15,7 @@
     "optional persistence modes",
     "not a relational source of truth by default."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Объясни, что два процесса приложения могут хранить в одном Redis и какие данные переживут его перезапуск.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Redis mental model и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Redis — сетевой сервер структур данных. Он держит рабочий набор в памяти и принимает команды от нескольких процессов. За хранение после перезапуска отвечает отдельно настроенная запись на диск.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.11.9.transactions-and-acid"
@@ -46,6 +46,6 @@
   "last_verified": "2026-11-08",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-11-08"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

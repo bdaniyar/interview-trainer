@@ -18,12 +18,14 @@
       "common_wrong_answers": [
         "Внешний ключ manager_id гарантирует отсутствие циклов."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Почему UNION не всегда защищает от цикла?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Указать направление связи вниз, когда требуется найти предков."
+      ],
+      "review_status": "reviewed"
     },
     "level": "junior",
     "priority": "P2",
@@ -53,12 +55,14 @@
       "common_wrong_answers": [
         "Внешний ключ manager_id гарантирует отсутствие циклов."
       ],
-      "red_flags": [
-        "Подмена контракта результата без объяснения."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
         "Из чего состоит recursive CTE?"
-      ]
+      ],
+      "coding_mistakes": [
+        "Указать направление связи вниз, когда требуется найти предков."
+      ],
+      "review_status": "reviewed"
     },
     "level": "junior",
     "priority": "P2",

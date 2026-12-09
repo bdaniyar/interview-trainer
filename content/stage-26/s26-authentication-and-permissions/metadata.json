@@ -13,7 +13,7 @@
     "global vs per-view",
     "object-level permission."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Аутентификация и разрешения DRF, объектные проверки, область списка и владелец при записи.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -26,7 +26,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Authentication and permissions и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Владение данными защищается на всех операциях, а проверка только detail-ручки оставляет пробелы.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.26.8.apiview-generic-views-and-viewset"
@@ -41,6 +41,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

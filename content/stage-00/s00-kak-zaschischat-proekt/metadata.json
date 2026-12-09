@@ -10,9 +10,11 @@
   "estimated_minutes": 12,
   "xp": 5,
   "topics": [
-    "Как защищать проект"
+    "Защита проекта",
+    "Собственный вклад",
+    "Проверка инварианта"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Подготовь рассказ о своём решении, его проверке и оставшемся сценарии.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Как защищать проект и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Учит показывать собственный вклад и подтверждать результат конкретным тестом.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.0.2.kak-otvechat-na-tehnicheskii-vopros"
@@ -40,6 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

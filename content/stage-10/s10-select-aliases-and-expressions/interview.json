@@ -1,45 +1,46 @@
 [
   {
-    "question": "Что такое SELECT, aliases and expressions и как это работает?",
+    "question": "Что определяют FROM, список SELECT и AS в запросе SELECT name AS product_name, price FROM products?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "selecting columns",
-      "computed fields",
-      "aliases",
-      "readable formatting"
+      "FROM определяет источник",
+      "список SELECT задаёт порядок столбцов",
+      "AS задаёт имя столбца результата"
     ],
-    "short_answer": "`SELECT` выбирает result columns и expressions; aliases задают имена результата, не меняя stored schema.",
-    "junior_answer": "`SELECT` выбирает result columns и expressions; aliases задают имена результата, не меняя stored schema. Expressions вычисляются для rows после FROM/JOIN/filter/group. `SELECT *` связывает caller с изменениями schema и передаёт ненужные данные. Важное ограничение: Порядок SQL-результата не определён без `ORDER BY`, даже если локальный тест кажется стабильным.",
-    "follow_up_question": "Какая типичная ошибка связана с SELECT, aliases and expressions?",
-    "follow_up_answer": "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными.",
+    "short_answer": "FROM определяет источник строк. SELECT задаёт поля результата. AS называет первый столбец результата product_name.",
+    "junior_answer": "Из таблицы products беру по одной строке результата для каждого товара. В каждом результате сначала идёт имя под заголовком product_name, затем цена. Схема products сохраняется. Порядок товаров гарантирован только при явной сортировке.",
+    "follow_up_question": "Как добавить расчёт удвоенной цены с именем double_price?",
+    "follow_up_answer": "Добавь в список SELECT выражение price * 2 AS double_price. База вычислит значение для каждой строки.",
     "expected_answer": {
       "must_mention": [
-        "selecting columns",
-        "computed fields",
-        "aliases",
-        "readable formatting"
+        "FROM определяет источник",
+        "список SELECT задаёт порядок столбцов",
+        "AS задаёт имя столбца результата"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "исходная схема сохраняет имя name",
+        "ORDER BY задаёт порядок строк"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "AS переименовывает колонку в таблице.",
+        "FROM выбирает список столбцов для результата."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с SELECT, aliases and expressions?"
+        "Как добавить расчёт удвоенной цены с именем double_price?"
       ],
       "coding_mistakes": [
-        "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными."
+        "Поменять порядок полей или забыть обязательный псевдоним."
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Проверить, различает ли кандидат имя исходного поля и заголовок результата."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с SELECT, aliases and expressions?"
+      "Как добавить расчёт удвоенной цены с именем double_price?"
     ],
     "tags": [
       "stage-10",
@@ -52,38 +53,46 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с SELECT, aliases and expressions?",
+    "question": "В карточке товара нужны только имя и цена. Чем SELECT name, price отличается от SELECT *?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными."
+      "явный список возвращает только запрошенные поля",
+      "SELECT * включает все столбцы",
+      "без ORDER BY порядок строк не гарантирован"
     ],
-    "short_answer": "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными.",
-    "junior_answer": "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными.",
-    "follow_up_question": "Что такое SELECT, aliases and expressions и как это работает?",
-    "follow_up_answer": "`SELECT` выбирает result columns и expressions; aliases задают имена результата, не меняя stored schema. Expressions вычисляются для rows после FROM/JOIN/filter/group. `SELECT *` связывает caller с изменениями schema и передаёт ненужные данные. Важное ограничение: Порядок SQL-результата не определён без `ORDER BY`, даже если локальный тест кажется стабильным.",
+    "short_answer": "Явный список возвращает ровно два поля. SELECT * возвращает все столбцы источника.",
+    "junior_answer": "При явном списке порядок полей следует запросу. Добавление поля закупочной цены в products не меняет два выбранных поля. SELECT * автоматически включит новый столбец. Это особенно важно, если API использует результат для карточки.",
+    "follow_up_question": "Упорядочит ли SELECT name, price товары по имени?",
+    "follow_up_answer": "Нет. SELECT задаёт порядок столбцов. Для сортировки товаров по имени нужен ORDER BY name.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "явный список возвращает только запрошенные поля",
+        "SELECT * включает все столбцы",
+        "без ORDER BY порядок строк не гарантирован"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "добавление нового поля не меняет явно выбранный набор"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "SELECT сортирует строки по первому выбранному столбцу.",
+        "SELECT * всегда возвращает неизменный набор полей."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое SELECT, aliases and expressions и как это работает?"
+        "Упорядочит ли SELECT name, price товары по имени?"
       ],
       "coding_mistakes": [
-        "Неявный порядок или одинаковые имена columns делают pagination и mapping нестабильными."
+        "Ожидать порядок товаров по порядку выражений в SELECT."
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Попросить назвать заголовки результата после добавления нового поля в таблицу."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое SELECT, aliases and expressions и как это работает?"
+      "Упорядочит ли SELECT name, price товары по имени?"
     ],
     "tags": [
       "stage-10",

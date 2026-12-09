@@ -1,6 +1,6 @@
 # MCP: протокол, discovery и версии
 
-Разбираем проверенные поля обмена и не путаем обнаружение с авторизацией.
+Локальный сервер объявил инструмент чтения брони. Клиенту ещё нужно убедиться, что версия протокола совпадает, ответ относится к его запросу, а сервис разрешает чтение выбранной записи.
 
 ## Кто с кем разговаривает
 
@@ -21,7 +21,7 @@
 
 ## Теория
 
-MCP — протокол между клиентом и сервером, а не модель и не цикл агента. Host владеет UI и контекстом модели, client обслуживает соединение, server описывает инструменты, ресурсы и шаблоны prompt. Инструмент — операция, ресурс — данные, prompt — переиспользуемый шаблон. Discovery сообщает возможности. Наличие инструмента в списке не означает, что он разрешён вызывающему.
+MCP (Model Context Protocol) описывает обмен между клиентом приложения и сервером, который предоставляет функции и данные. Host владеет UI и контекстом модели, client обслуживает соединение, server описывает инструменты, ресурсы и шаблоны prompt. Инструмент — операция, ресурс — данные, prompt — переиспользуемый шаблон. Discovery сообщает возможности. Наличие инструмента в списке не означает, что он разрешён вызывающему.
 
 JSON-RPC связывает request и response по ID. Request содержит method и params, response — либо result, либо error. В MCP 2026-07-28 версия записывается в `params._meta["io.modelcontextprotocol/protocolVersion"]`. Реальный SDK 2.3.0 требует и envelope clientCapabilities, который может быть пустым. `server/discover` сообщает supportedVersions и capabilities и не устанавливает сессию. В 2025-11-25 и более ранних версиях существует отдельный handshake с initialize.
 
@@ -89,7 +89,7 @@ print(request["id"], request["method"])
 
 Напиши `check_exchange(request, response, tools_enabled)`: учебный валидатор только трёх методов modern, не полная реализация MCP. Request — dict с jsonrpc 2.0, ID строгий int или str, params._meta dict с clientCapabilities dict (полные namespaced ключи из примера). Ошибка формы — invalid_request. Неверная версия — unsupported_version. Неизвестный метод — unknown_method. Для tools/list и tools/call без tools_enabled — missing_capability. Для tools/call обязательны непустой name и arguments dict. Response — dict с jsonrpc 2.0, точным ID и одним из result/error. Result должен быть dict. Error — dict со строгим int code и строкой message. Валидный результат даёт ok; валидная ошибка rpc_error; неправильный ответ invalid_response.
 
-Пример: строковый ID "1" в response для запроса с целочисленным ID 1 выдаёт invalid_response.
+Например, если на запрос с целочисленным ID `1` пришёл ответ со строковым ID `"1"`, верни `invalid_response`. Для самопроверки оставь ID верным и верни словарь `error` вместо `result`: ожидается `rpc_error`.
 
 ## Шпаргалка
 

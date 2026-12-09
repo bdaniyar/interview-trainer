@@ -1,35 +1,44 @@
 [
   {
-    "question": "Когда добавление workers ухудшает систему?",
+    "question": "Когда добавление worker ухудшает систему?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "medium",
     "answer": [
-      "Когда они перегружают общую БД, connection pool или downstream, усиливают retries и конкуренцию. Нужны измерения, concurrency limits и backpressure."
+      "Общий bottleneck",
+      "Измерение backlog и ошибок",
+      "Конкурентный бюджет"
     ],
-    "short_answer": "Когда они перегружают общую БД, connection pool или downstream, усиливают retries и конкуренцию. Нужны измерения, concurrency limits и backpressure.",
-    "junior_answer": "Когда они перегружают общую БД, connection pool или downstream, усиливают retries и конкуренцию. Нужны измерения, concurrency limits и backpressure.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k stateless`, затем разберите backlog при недоступном receiver. Предложите три метрики: oldest-ready age, retry/failed count, DB pool wait. Не используйте UUID каждого события как metric label.",
+    "short_answer": "Когда они давят на общую БД или нестабильный downstream и усиливают retries.",
+    "junior_answer": "Смотрю backlog age, скорость вычитки, ошибки получателя и ожидание соединений. Ввожу общий concurrency budget, ограниченные retries и backpressure. Только после этого сравниваю масштабирование в контролируемом эксперименте.",
+    "follow_up_question": "Что доказывает stateless тест, а что требует нагрузочного эксперимента?",
+    "follow_up_answer": "Два независимых процесса используют общую запись и дают один UUID для одной операции. Для capacity нужен отдельный тест с числом пользователей, длительностью, профилем запросов и процентилями. После изменения сохраняю проверки инварианта.",
     "expected_answer": {
       "must_mention": [
-        "Когда они перегружают общую БД, connection pool или downstream, усиливают retries и конкуренцию. Нужны измерения, concurrency limits и backpressure."
+        "Общий bottleneck",
+        "Измерение backlog и ошибок",
+        "Конкурентный бюджет"
       ],
       "good_additions": [
-        "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения."
+        "Лимит retry и отказ получателя"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Ещё один worker гарантирует пропорциональный рост обработанных заданий"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Что доказывает stateless тест, а что требует нагрузочного эксперимента?"
+      ],
+      "coding_mistakes": [
+        "Увеличивать пул при уже исчерпанных соединениях"
+      ],
+      "assessment_notes": [
+        "Мера должна соответствовать наблюдаемому ограничению."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Что доказывает stateless тест, а что требует нагрузочного эксперимента?"
     ],
     "tags": [
       "stage-29",
@@ -42,36 +51,43 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Что доказывает stateless тест, а что требует нагрузочного эксперимента?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "medium",
     "answer": [
-      "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения."
+      "Конкурентная корректность",
+      "Отдельная измерительная методика"
     ],
-    "short_answer": "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения.",
-    "junior_answer": "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "Запустите `scripts/test_architecture_lab.sh -k stateless`, затем разберите backlog при недоступном receiver. Предложите три метрики: oldest-ready age, retry/failed count, DB pool wait. Не используйте UUID каждого события как metric label.",
+    "short_answer": "Тест доказывает общее корректное состояние, не throughput или p95.",
+    "junior_answer": "Два независимых процесса используют общую запись и дают один UUID для одной операции. Для capacity нужен отдельный тест с числом пользователей, длительностью, профилем запросов и процентилями. После изменения сохраняю проверки инварианта.",
+    "follow_up_question": "Когда добавление worker ухудшает систему?",
+    "follow_up_answer": "Смотрю backlog age, скорость вычитки, ошибки получателя и ожидание соединений. Ввожу общий concurrency budget, ограниченные retries и backpressure. Только после этого сравниваю масштабирование в контролируемом эксперименте.",
     "expected_answer": {
       "must_mention": [
-        "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения."
+        "Конкурентная корректность",
+        "Отдельная измерительная методика"
       ],
       "good_additions": [
-        "Нельзя обещать линейный рост capacity или точную latency без измерений. Выбирайте шаг по данным и проверяйте сохранность invariants после изменения."
+        "Сопоставимые условия пула и downstream"
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Два процесса в тесте подтверждают двукратную производительность"
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
-      ]
+        "Когда добавление worker ухудшает систему?"
+      ],
+      "coding_mistakes": [
+        "Сравнить latency при несопоставимой нагрузке"
+      ],
+      "assessment_notes": [
+        "Параметры нагрузки зависят от цели."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Когда добавление worker ухудшает систему?"
     ],
     "tags": [
       "stage-29",

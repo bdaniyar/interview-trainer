@@ -1,45 +1,36 @@
 [
   {
-    "question": "Что такое Ports and network diagnostics и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что означает HTTP 503 в сравнении с Connection refused?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "curl",
-      "listening port",
-      "localhost",
-      "DNS"
+      "503 получен по рабочему HTTP-соединению, а Connection refused означает отказ установить TCP-соединение."
     ],
-    "short_answer": "Ports and network diagnostics: это отдельный технический контракт",
-    "junior_answer": "Ports and network diagnostics — тема, в которой я сначала фиксирую `curl`, затем объясняю `listening port` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Ports and network diagnostics?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "503 получен по рабочему HTTP-соединению, а Connection refused означает отказ установить TCP-соединение.",
+    "junior_answer": "503 получен по рабочему HTTP-соединению, а Connection refused означает отказ установить TCP-соединение. Для 503 исследуй готовность маршрута, а для отказа — адрес и listener.",
+    "follow_up_question": "Почему localhost не находит соседний контейнер?",
+    "follow_up_answer": "Loopback относится к сетевому пространству вызывающего контейнера.",
     "expected_answer": {
       "must_mention": [
-        "curl",
-        "listening port",
-        "localhost",
-        "DNS"
+        "503 получен по рабочему HTTP-соединению, а Connection refused означает отказ установить TCP-соединение."
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Для 503 исследуй готовность маршрута, а для отказа — адрес и listener."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Обе ошибки всегда означают отсутствие процесса."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Ports and network diagnostics?"
+        "Почему localhost не находит соседний контейнер?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+        "Диагностировать HTTP-ответ, не установив, был ли HTTP вообще."
+      ]
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Ports and network diagnostics?"
+      "Почему localhost не находит соседний контейнер?"
     ],
     "tags": [
       "stage-23",
@@ -52,38 +43,37 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Ports and network diagnostics?",
+    "question": "Почему localhost не находит соседний контейнер?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "service unavailable",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Loopback относится к сетевому пространству вызывающего контейнера."
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое Ports and network diagnostics и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Ports and network diagnostics — тема, в которой я сначала фиксирую `curl`, затем объясняю `listening port` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "Loopback относится к сетевому пространству вызывающего контейнера.",
+    "junior_answer": "Loopback относится к сетевому пространству вызывающего контейнера. Для службы в общей сети используй её Compose-имя и внутренний порт.",
+    "follow_up_question": "Что означает HTTP 503 в сравнении с Connection refused?",
+    "follow_up_answer": "503 получен по рабочему HTTP-соединению, а Connection refused означает отказ установить TCP-соединение.",
     "expected_answer": {
       "must_mention": [
-        "service unavailable"
+        "Loopback относится к сетевому пространству вызывающего контейнера."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Для службы в общей сети используй её Compose-имя и внутренний порт."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "У всех контейнеров один общий localhost."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Ports and network diagnostics и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что означает HTTP 503 в сравнении с Connection refused?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+        "Заменять внутренний адрес на localhost без проверки сети."
+      ]
     },
     "follow_ups": [
-      "Что такое Ports and network diagnostics и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что означает HTTP 503 в сравнении с Connection refused?"
     ],
     "tags": [
       "stage-23",

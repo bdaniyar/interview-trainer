@@ -17,7 +17,7 @@
     "sorted sets",
     "streams awareness."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выбери тип Redis по операции: прочитать целое значение, обновить поле, проверить членство, сохранить порядок или прочитать историю.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Data structures и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Ключ Redis указывает на значение конкретного типа. Тип определяет, что сервер может сделать с данными одной командой. Например, множество умеет проверять членство, а строка хранит значение целиком.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.19.1.redis-mental-model"
@@ -46,5 +46,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

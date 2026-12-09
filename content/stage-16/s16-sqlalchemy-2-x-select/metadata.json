@@ -17,7 +17,7 @@
     "`.first`",
     "multiple rows."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "В списке активных заявок сначала нужно построить условие, затем получить из результата Python-объекты или конкретный столбец. Сравним формы результата до работы с API.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -54,5 +54,8 @@
     "sqlalchemy-2",
     "select"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

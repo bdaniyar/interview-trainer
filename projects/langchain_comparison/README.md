@@ -1,7 +1,6 @@
 # P6: LangChain Refactoring Comparison
 
-This local project compares the same typed application contracts with and without
-LangChain. No provider keys, server deployment, writing tools, or GPU.
+After [AI7](../../docs/AI_TRACK.md), run the direct and LangChain adapters on the same fixtures. The comparison covers typed generation and streaming events from [P1](../chat_api/README.md), authorized reads from [P3](../booking_assistant/README.md), and source validation from [P5](../document_rag/README.md). The local adapters use scripted models and synthetic data.
 
 ```sh
 # From the root of interview-trainer:
@@ -11,9 +10,7 @@ uv pip sync --python .venv-langchain/bin/python --require-hashes tools/langchain
 .venv-langchain/bin/python -m projects.langchain_comparison.benchmark
 ```
 
-For real P5 integration, set up the disposable PostgreSQL instance per
-[Profile G/V](../../tools/langchain_verify/README.md) and supply
-`LANGCHAIN_TEST_PG_DSN`; without it the PostgreSQL cases skip explicitly.
+The commands report contract-test results and a separate local timing report. For the P5 cases, follow [Profile G/V](../../tools/langchain_verify/README.md) to start a fresh disposable PostgreSQL database. Set `LANGCHAIN_TEST_PG_DSN`, then rerun pytest. The output shows PostgreSQL cases as skipped when that variable is absent.
 
 | Layer | Plain path | LangChain path | Shared invariant |
 | --- | --- | --- | --- |

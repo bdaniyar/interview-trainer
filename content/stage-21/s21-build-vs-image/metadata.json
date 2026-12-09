@@ -12,7 +12,7 @@
   "topics": [
     "`build` vs `image`"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Отличи сервис, который собирается из папки с Dockerfile, от сервиса, который запускает готовый образ.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `build` vs `image` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "В Compose поле build описывает, откуда строить образ. Поле image называет образ для запуска. У сервиса может быть одно поле или оба, если результат локальной сборки должен получить конкретное имя.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.11.docker-compose-services"
@@ -41,5 +41,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

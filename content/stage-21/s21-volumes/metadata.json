@@ -15,7 +15,7 @@
     "persistence",
     "source mount pitfalls."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Сохрани файл в томе, пересоздай контейнер и объясни, где находятся данные между запусками.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Volumes и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Том — данные с отдельным жизненным циклом. Именованным томом управляет Docker. Bind mount показывает в контейнере конкретный путь из окружения, где работает Docker daemon.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.21.5.port-mapping"
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

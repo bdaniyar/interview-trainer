@@ -15,7 +15,7 @@
   "module_order": 107,
   "module_title": "LangChain",
   "order": 1706,
-  "description": "Сравниваем одинаковые сценарии, а не скорость двух разных задач.",
+  "description": "Сравни прямой адаптер и LangChain на одинаковых входах. Проверь ответы, вызовы и эффекты.",
   "duration": 150,
   "xp": 25,
   "tracks": [

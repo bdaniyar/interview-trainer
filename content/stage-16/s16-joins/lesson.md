@@ -1,161 +1,133 @@
 # Joins
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: high · 12 минут.** ORM/SQLAlchemy явно встречались в 4/18, но Session/transaction знание фундаментально для FastAPI backend.
+Службе нужны карточки из конкретной доски. Соединение связывает две таблицы для фильтра и определяет, какие строки останутся в результате.
 
 ## Учебные цели
 
-После урока ты сможешь:
-
-- восстановить mental model темы **Joins**, а не только запомнить термин;
-- прочитать и изменить короткий пример для `ORM joins`;
-- распознать характерную ошибку и объяснить причину;
-- дать реалистичный ответ уровня Junior и выдержать follow-up.
+- Проверь на примере свой ответ на вопрос «Когда ORM выводит условие JOIN?».
+- Примени механизм к задаче из практики и объясни ограничение.
 
 ## Теория
 
 ### Что это
 
-Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+`select(Card).join(Board)` строит SQL JOIN, а `select(Card.id, Board.name)` явно задаёт значения, которые нужно выбрать из соединённых строк.
 
 ### Как работает
 
-Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback.
-
-**ORM joins.** JOIN соединяет строки по условию и может изменить cardinality; перед SELECT полезно оценить связь one-to-one/one-to-many.
-
-**explicit conditions.** `explicit conditions` влияет на SQLAlchemy Session/transaction state, момент фактического SQL I/O и поведение rollback или relationship loading.
-
-**selecting entities/columns.** `SELECT` формирует result columns после FROM/JOIN/WHERE/GROUP/HAVING; порядок строк существует только при явном `ORDER BY`.
-
+SQLAlchemy может вывести условие соединения по одному однозначному внешнему ключу. Чтобы показать вариант явно, передай `Card.board` в `join()` либо опиши условие ON. Обычный внутренний JOIN исключает строки без пары. LEFT OUTER JOIN сохраняет строки левой стороны.
 
 ### Важный нюанс / ограничение
 
-Граница Junior: уверенно объясняй `ORM joins` и `explicit conditions` на одном проверяемом примере; редкие внутренние детали сначала ищи в официальной документации.
-
-### Где используется в backend
-
-В backend эта тема важна в том месте, где применяется `ORM joins`; проверяй именно наблюдаемый contract, а не название инструмента.
+При связи «один ко многим» один родитель может повториться в нескольких SQL-строках. Обычный JOIN сам по себе не означает, что ORM считает коллекцию загруженной. Для загрузки связи выбери отдельную стратегию.
 
 ## Модель понимания
 
-Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-
-Используй эту модель как короткую опору, затем проверяй её конкретным примером из теории.
+Сначала проследи пары строк и обязательность левой строки, затем тип выбранного результата.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- ORM joins
-- explicit conditions
-- selecting entities/columns
+Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON.
 
 ### Полезно
 
-- связать Joins с коротким рабочим примером
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно.
 
 ## Примеры кода
 
-### Joins: отдельный пример
-
 ```python
-def orders_for_email(User, Order, email):
-    raise NotImplementedError
+from sqlalchemy import ForeignKey, String, create_engine, event, inspect, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, joinedload, mapped_column, relationship, selectinload
+
+class Base(DeclarativeBase):
+    pass
+
+class Board(Base):
+    __tablename__ = "boards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(30))
+    cards: Mapped[list["Card"]] = relationship(back_populates="board")
+
+class Card(Base):
+    __tablename__ = "cards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    board_id: Mapped[int] = mapped_column(ForeignKey("boards.id"))
+    board: Mapped[Board] = relationship(back_populates="cards")
+
+engine = create_engine("sqlite://")
+Base.metadata.create_all(engine)
+with Session(engine) as session, session.begin():
+    session.add_all([Board(name="ready", cards=[Card(), Card()]), Board(name="empty")])
+
+
+with Session(engine) as session:
+    inner = select(Board.name, Card.id).join(Board.cards).order_by(Board.id, Card.id)
+    outer = select(Board.name, Card.id).outerjoin(Board.cards).order_by(Board.id, Card.id)
+    print(session.execute(inner).all())
+    print(session.execute(outer).all())
 ```
 
-Это публичный starter contract практики «ORM join». Реализация и hidden assertions в lesson Markdown не раскрываются.
+Во внутреннем соединении две строки с доской `ready`. Во внешнем появляется третья строка `('empty', None)`: у доски нет карточек, но строка слева сохранена.
 
 ## Типичные ошибки
 
-### Ошибка 1
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+Читать один объект на родителя после JOIN с коллекцией, не проверив кратность строк.
 
 ## Практика
 
-**A · Предсказание результата/reasoning.** Предскажи результат минимального примера для `ORM joins` до запуска.
+Как получить все доски и количество их карточек, включая доски с нулём? Какие строки должен сохранить JOIN?
 
-**B · Найди ошибку.** Найди нарушение `explicit conditions` и объясни конкретное последствие.
+<details>
+<summary>Подсказка</summary>
 
-**E · Ответ на собеседовании.** Дай ответ про Joins за 60 секунд: определение, механизм, пример, ограничение.
+Подумай, что будет с пустой доской при JOIN и что считается при COUNT столбца.
+
+</details>
+
+<details>
+<summary>Сверить результат</summary>
+
+Используй LEFT OUTER JOIN и `count(Card.id)` с группировкой по доске. COUNT столбца пропускает NULL, поэтому пустая доска получает 0.
+
+</details>
 
 ## Вопросы с собеседований
 
-### Основной вопрос
-
-Что такое Joins и какой механизм здесь важно понимать Junior-разработчику?
-
-### Дополнительный вопрос
-
-Какое ограничение или типичная ошибка относится именно к теме Joins?
-
-Сначала ответь вслух или запиши 3–5 предложений. Готовый ответ находится в следующем раскрывающемся разделе.
+1. Когда ORM выводит условие JOIN?
+2. Чем JOIN отличается от загрузки отношения?
 
 ## Хорошие ответы
 
-### Короткий ответ
+<details>
+<summary>Сверить формулировки</summary>
 
-Joins: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
+**Когда ORM выводит условие JOIN?**
 
-### Нормальный ответ уровня Junior
+Когда связь однозначна по внешнему ключу или передана через relationship. При неоднозначности задают нужный путь или ON.
 
-> Joins — тема, в которой я сначала фиксирую `ORM joins`, затем объясняю `explicit conditions` на коротком примере. Ключевой механизм: Укажи владельца Session/transaction, момент SQL I/O и state entity до и после flush/commit/rollback. Главная практическая ошибка — Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+**Чем JOIN отличается от загрузки отношения?**
 
-### Углубление / дополнительный вопрос
+JOIN задаёт строки результата и условия. Способ заполнения ORM-атрибута выбирается отдельно.
 
-**Какое ограничение или типичная ошибка относится именно к теме Joins?**
-
-Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
+</details>
 
 ## Критерии хорошего ответа
 
-### Что обязательно упомянуть
-
-- ORM joins
-- explicit conditions
-- selecting entities/columns
-
-### Что улучшит ответ
-
-- один короткий пример с результатом;
-- одно ограничение или характерная ошибка именно этой темы;
-- пример из backend-разработки только при естественной связи.
-
-### Частые неправильные ответы
-
-- Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- пересказ одного определения без механизма или примера.
-
-### Дополнительный вопрос
-
-- Какое ограничение или типичная ошибка относится именно к теме Joins?
+Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
 
 ## Задача
 
-### ORM join
+В `main.py` реализуй `orders_for_email(User, Order, email)`. Верни выражение `select(Order)` с JOIN к User, фильтром по `User.email` и сортировкой по `Order.id`; выполнять запрос не нужно. Например, при заказах 7 и 2 выбранного пользователя и заказе 3 другого результат содержит заказы 2 и 7 в таком порядке.
 
-orders_for_email(User,Order,email): select Order join User, filter email, order id.
-
-Работай в main.py. Не меняй публичные имена и сигнатуры: скрытые тесты импортируют их напрямую. Проверь основной сценарий, граничные значения, повторные вызовы и распространение ошибок.
 ## Шпаргалка
 
-Перед собеседованием запомни:
+### Краткий конспект
 
-- **Что это:** Joins: Это часть SQLAlchemy 2.x процесс доступа к данным: statement, Session, identity map и жизненный цикл транзакции.
-- **Механизм:** Один request/use case обычно владеет одной Session и явно завершает commit или rollback.
-- **Ограничение:** Скрыть commit внутри repository, допустить N+1 или продолжить Session без rollback после ошибки.
-- **Глубина для Junior:** знать обязательные пункты выше; внутренние детали реализации можно уточнить по документации.
+- Сначала проследи пары строк и обязательность левой строки, затем тип выбранного результата.
+- Порядок совпавших строк задавай явным ORDER BY.
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [SQLAlchemy 2.0 Session](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
-- [ORM Querying Guide](https://docs.sqlalchemy.org/en/20/orm/queryguide/index.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [SQLAlchemy 2.0 — Joins](https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html#joins)

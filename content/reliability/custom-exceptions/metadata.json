@@ -15,7 +15,7 @@
     "mapping to HTTP errors",
     "avoiding exception-driven normal flow."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Назови нарушение правила отдельным типом исключения и преобразуй его на границе API.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -44,5 +44,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

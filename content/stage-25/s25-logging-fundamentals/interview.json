@@ -1,43 +1,47 @@
 [
   {
-    "question": "Что такое Logging fundamentals и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Как ты залогируешь отказ внешней зависимости после неудачного повтора?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "уровни `debug`, `info`, `warning`, `error` и `exception`",
-      "не оставлять отладку через print как окончательное решение",
-      "no секретов/PII"
+      "Итоговый отказ на уровне ERROR",
+      "Идентификатор запроса и безопасные поля",
+      "Различие между повтором и финальным отказом"
     ],
-    "short_answer": "Logging fundamentals: это отдельный технический контракт",
-    "junior_answer": "Logging fundamentals — тема, в которой я сначала фиксирую `debug/info/warning/error/exception`, затем объясняю `no print-debugging as final solution` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме Logging fundamentals?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "Запишу одно событие ERROR с request_id, именем зависимости и категорией отказа.",
+    "junior_answer": "При промежуточном повторе могу записать WARNING и номер попытки. Окончательный отказ пишу как ERROR на границе с известным результатом. Добавляю request_id и безопасный контекст, внутри except при необходимости записываю traceback через logger.exception().",
+    "follow_up_question": "Чем logger.exception() отличается от logger.error()?",
+    "follow_up_answer": "Внутри except logger.exception() добавляет traceback к событию ERROR. logger.error() по умолчанию выводит сообщение без стека. Для эквивалентного результата передаю exc_info=True внутри обработчика исключения.",
     "expected_answer": {
       "must_mention": [
-        "уровни `debug`, `info`, `warning`, `error` и `exception`",
-        "не оставлять отладку через print как окончательное решение",
-        "no секретов/PII"
+        "Итоговый отказ на уровне ERROR",
+        "Идентификатор запроса и безопасные поля",
+        "Различие между повтором и финальным отказом"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Единое место записи итоговой ошибки",
+        "Тест форматтера без реальных токенов"
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "Весь набор заголовков запроса нужен для диагностики"
+      ],
+      "red_flags": [
+        "Разрешить запись токенов и паролей"
+      ],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме Logging fundamentals?"
+        "Чем logger.exception() отличается от logger.error()?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Логировать одну и ту же ошибку на каждом уровне вызова"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Можно обосновать иной уровень для промежуточного события."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме Logging fundamentals?"
+      "Чем logger.exception() отличается от logger.error()?"
     ],
     "tags": [
       "stage-25",
@@ -50,38 +54,45 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме Logging fundamentals?",
+    "question": "Чем logger.exception() отличается от logger.error()?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать Logging fundamentals с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Уровень ERROR",
+      "Активное исключение и traceback",
+      "exc_info для обычного error"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое Logging fundamentals и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "Logging fundamentals — тема, в которой я сначала фиксирую `debug/info/warning/error/exception`, затем объясняю `no print-debugging as final solution` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "logger.exception() пишет на уровне ERROR и добавляет сведения об активном исключении.",
+    "junior_answer": "Внутри except logger.exception() добавляет traceback к событию ERROR. logger.error() по умолчанию выводит сообщение без стека. Для эквивалентного результата передаю exc_info=True внутри обработчика исключения.",
+    "follow_up_question": "Как ты залогируешь отказ внешней зависимости после неудачного повтора?",
+    "follow_up_answer": "При промежуточном повторе могу записать WARNING и номер попытки. Окончательный отказ пишу как ERROR на границе с известным результатом. Добавляю request_id и безопасный контекст, внутри except при необходимости записываю traceback через logger.exception().",
     "expected_answer": {
       "must_mention": [
-        "связать Logging fundamentals с коротким рабочим примером"
+        "Уровень ERROR",
+        "Активное исключение и traceback",
+        "exc_info для обычного error"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Вызов в одном обработчике, чтобы не дублировать событие"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "exception — отдельный уровень выше ERROR"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Logging fundamentals и какой механизм здесь важно понимать Junior-разработчику?"
+        "Как ты залогируешь отказ внешней зависимости после неудачного повтора?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Вызвать exception после выхода из except"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Различает текст события и контекст исключения."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Logging fundamentals и какой механизм здесь важно понимать Junior-разработчику?"
+      "Как ты залогируешь отказ внешней зависимости после неудачного повтора?"
     ],
     "tags": [
       "stage-25",

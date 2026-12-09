@@ -13,7 +13,7 @@
     "DB migration still required",
     "model declaration is not production schema migration."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Сервис фильтрует заявки по клиенту и статусу, а номер заявки клиента должен быть уникален. Первую задачу решает индекс доступа, вторую — ограничение уникальности.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -42,5 +42,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

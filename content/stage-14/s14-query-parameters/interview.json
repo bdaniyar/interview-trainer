@@ -1,45 +1,41 @@
 [
   {
-    "question": "Что такое Query parameters и как это работает?",
+    "question": "Чем тип, умолчание и ограничения отличаются у query-параметра?",
     "level": "normal",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "optional/required",
-      "aliases",
-      "constraints",
-      "pagination"
+      "преобразование типа",
+      "умолчание при пропуске",
+      "проверка границ"
     ],
-    "short_answer": "Query parameters описывают обязательные или необязательные modifiers после `?`: pagination, filtering и sorting.",
-    "junior_answer": "Query parameters описывают обязательные или необязательные modifiers после `?`: pagination, filtering и sorting. FastAPI читает annotations и defaults, применяет `Query` constraints и отражает contract в OpenAPI. Важное ограничение: Ограничивай максимальный page size и разрешённые sort fields вместо подстановки произвольного input в SQL.",
-    "follow_up_question": "Какая типичная ошибка связана с Query parameters?",
-    "follow_up_answer": "`limit: int | None` без default всё равно остаётся обязательным параметром.",
+    "short_answer": "Query-параметр читается из URL, затем преобразуется и проверяется.",
+    "junior_answer": "Тип определяет форму значения, умолчание помогает при пропуске, а `Query` добавляет ограничения и метаданные OpenAPI. Вне диапазона клиент получает 422.",
+    "follow_up_question": "Что меняет `Query(alias=\"size\")`?",
+    "follow_up_answer": "Клиент передаёт `size`. Аргумент внутри обработчика может по-прежнему называться `limit`.",
     "expected_answer": {
       "must_mention": [
-        "optional/required",
-        "aliases",
-        "constraints",
-        "pagination"
+        "преобразование типа",
+        "умолчание при пропуске",
+        "проверка границ"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Выпиши внешнее имя, тип, умолчание и границы. В примере внешний параметр называется `size`, а внутри функции доступен как `limit`."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«Необязательный тип автоматически делает допустимым пропуск аргумента».",
+        "«При переданном недопустимом значении FastAPI подставляет умолчание»."
+      ],
+      "red_flags": [
+        "«Необязательный тип автоматически делает допустимым пропуск аргумента»."
+      ],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Query parameters?"
+        "Что меняет `Query(alias=\"size\")`?"
       ],
-      "coding_mistakes": [
-        "`limit: int | None` без default всё равно остаётся обязательным параметром."
-      ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Query parameters?"
+      "Что меняет `Query(alias=\"size\")`?"
     ],
     "tags": [
       "stage-14",
@@ -52,38 +48,40 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Query parameters?",
+    "question": "Что меняет `Query(alias=\"size\")`?",
     "level": "follow_up",
     "priority": "P0",
     "interview_probability": "very_high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "`limit: int | None` без default всё равно остаётся обязательным параметром."
+      "внешнее имя в URL",
+      "имя в функции сохраняется"
     ],
-    "short_answer": "`limit: int | None` без default всё равно остаётся обязательным параметром.",
-    "junior_answer": "`limit: int | None` без default всё равно остаётся обязательным параметром.",
-    "follow_up_question": "Что такое Query parameters и как это работает?",
-    "follow_up_answer": "Query parameters описывают обязательные или необязательные modifiers после `?`: pagination, filtering и sorting. FastAPI читает annotations и defaults, применяет `Query` constraints и отражает contract в OpenAPI. Важное ограничение: Ограничивай максимальный page size и разрешённые sort fields вместо подстановки произвольного input в SQL.",
+    "short_answer": "Клиент передаёт `size`. Аргумент внутри обработчика может по-прежнему называться `limit`.",
+    "junior_answer": "Клиент передаёт `size`. Аргумент внутри обработчика может по-прежнему называться `limit`.",
+    "follow_up_question": "Чем тип, умолчание и ограничения отличаются у query-параметра?",
+    "follow_up_answer": "Тип определяет форму значения, умолчание помогает при пропуске, а `Query` добавляет ограничения и метаданные OpenAPI. Вне диапазона клиент получает 422.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "внешнее имя в URL",
+        "имя в функции сохраняется"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Выпиши внешнее имя, тип, умолчание и границы. В примере внешний параметр называется `size`, а внутри функции доступен как `limit`."
       ],
-      "common_wrong_answers": [],
-      "red_flags": [],
+      "common_wrong_answers": [
+        "«При переданном недопустимом значении FastAPI подставляет умолчание».",
+        "«Необязательный тип автоматически делает допустимым пропуск аргумента»."
+      ],
+      "red_flags": [
+        "«При переданном недопустимом значении FastAPI подставляет умолчание»."
+      ],
       "follow_up_questions": [
-        "Что такое Query parameters и как это работает?"
+        "Чем тип, умолчание и ограничения отличаются у query-параметра?"
       ],
-      "coding_mistakes": [
-        "`limit: int | None` без default всё равно остаётся обязательным параметром."
-      ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Query parameters и как это работает?"
+      "Чем тип, умолчание и ограничения отличаются у query-параметра?"
     ],
     "tags": [
       "stage-14",

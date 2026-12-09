@@ -1,41 +1,44 @@
 [
   {
-    "question": "Что такое APIView, generic views and ViewSet и какой механизм здесь важно понимать Junior-разработчику?",
+    "question": "Что выбрать для read-only каталога и отдельной команды запуска импорта?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "trade-offs",
-      "routers"
+      "Различие операций ресурса и команды",
+      "Явный read-only набор",
+      "Router связывает actions с методами"
     ],
-    "short_answer": "APIView, generic views and ViewSet: это отдельный технический контракт",
-    "junior_answer": "APIView, generic views and ViewSet — тема, в которой я сначала фиксирую `trade-offs`, затем объясняю `routers` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
-    "follow_up_question": "Какое ограничение или типичная ошибка относится именно к теме APIView, generic views and ViewSet?",
-    "follow_up_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
+    "short_answer": "ReadOnlyModelViewSet или generic views для каталога, APIView для команды.",
+    "junior_answer": "Каталог имеет стандартные list и retrieve. Использую read-only ViewSet с router или две generic views, если их настройки сильно различаются. Импорт — явный POST с собственной семантикой, для него подходит APIView.",
+    "follow_up_question": "Чем list в ViewSet отличается от get в APIView?",
+    "follow_up_answer": "APIView вызывает метод с именем HTTP-глагола. У ViewSet router или as_view связывает GET коллекции с list, а GET карточки с retrieve. Один ViewSet обслуживает оба пути.",
     "expected_answer": {
       "must_mention": [
-        "trade-offs",
-        "routers"
+        "Различие операций ресурса и команды",
+        "Явный read-only набор",
+        "Router связывает actions с методами"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Проверить 405 для лишнего метода"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "Любая ручка требует ModelViewSet"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какое ограничение или типичная ошибка относится именно к теме APIView, generic views and ViewSet?"
+        "Чем list в ViewSet отличается от get в APIView?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Открыть ModelViewSet без проверки операций записи"
       ],
       "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
+        "Сравниваются trade-offs, возможен эквивалентный другой дизайн."
       ],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какое ограничение или типичная ошибка относится именно к теме APIView, generic views and ViewSet?"
+      "Чем list в ViewSet отличается от get в APIView?"
     ],
     "tags": [
       "stage-26",
@@ -48,38 +51,43 @@
     ]
   },
   {
-    "question": "Какое ограничение или типичная ошибка относится именно к теме APIView, generic views and ViewSet?",
+    "question": "Чем list в ViewSet отличается от get в APIView?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "связать APIView, generic views and ViewSet с коротким рабочим примером",
-      "Нужно назвать конкретный сценарий ошибки и способ его проверить."
+      "Действие и HTTP-глагол",
+      "Разные маршруты list и retrieve"
     ],
-    "short_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "junior_answer": "Нужно назвать конкретный сценарий ошибки и способ его проверить.",
-    "follow_up_question": "Что такое APIView, generic views and ViewSet и какой механизм здесь важно понимать Junior-разработчику?",
-    "follow_up_answer": "APIView, generic views and ViewSet — тема, в которой я сначала фиксирую `trade-offs`, затем объясняю `routers` на коротком примере. Ключевой механизм: вход преобразуется в наблюдаемый результат по явному контракту Главная практическая ошибка — игнорировать ограничение механизма",
+    "short_answer": "list — действие, get — HTTP-обработчик.",
+    "junior_answer": "APIView вызывает метод с именем HTTP-глагола. У ViewSet router или as_view связывает GET коллекции с list, а GET карточки с retrieve. Один ViewSet обслуживает оба пути.",
+    "follow_up_question": "Что выбрать для read-only каталога и отдельной команды запуска импорта?",
+    "follow_up_answer": "Каталог имеет стандартные list и retrieve. Использую read-only ViewSet с router или две generic views, если их настройки сильно различаются. Импорт — явный POST с собственной семантикой, для него подходит APIView.",
     "expected_answer": {
       "must_mention": [
-        "связать APIView, generic views and ViewSet с коротким рабочим примером"
+        "Действие и HTTP-глагол",
+        "Разные маршруты list и retrieve"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Явная карта as_view"
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "router ожидает get() вместо list() в классе ViewSet"
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое APIView, generic views and ViewSet и какой механизм здесь важно понимать Junior-разработчику?"
+        "Что выбрать для read-only каталога и отдельной команды запуска импорта?"
       ],
       "coding_mistakes": [
-        "Игнорировать ограничение механизма и проверять только основной сценарий."
+        "Включить router, забыв basename у ViewSet без queryset"
       ],
-      "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [
+        "Можно перечислить соответствия действий и методов."
+      ],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое APIView, generic views and ViewSet и какой механизм здесь важно понимать Junior-разработчику?"
+      "Что выбрать для read-only каталога и отдельной команды запуска импорта?"
     ],
     "tags": [
       "stage-26",

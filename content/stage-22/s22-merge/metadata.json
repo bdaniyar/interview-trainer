@@ -14,7 +14,7 @@
     "merge commit",
     "conflicts."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "По схеме коммитов предскажи, когда merge только передвинет ссылку, а когда добавит коммит объединения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить merge и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Merge объединяет линии разработки. Если текущая вершина уже входит в историю другой ветки, можно выполнить fast-forward: сдвинуть текущую ссылку вперёд без нового коммита.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.22.4.fetch-pull-and-push"
@@ -43,5 +43,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

@@ -1,35 +1,36 @@
 [
   {
-    "question": "Нужен ли container для Dependency Injection?",
+    "question": "Нужен ли для DI специальный контейнер?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "Нет. Передача зависимости в конструктор уже является DI. Container лишь автоматизирует сборку и lifetime, которые всё равно нужно определить."
+      "Нет. Явная передача зависимости через конструктор уже реализует принцип."
     ],
-    "short_answer": "Нет. Передача зависимости в конструктор уже является DI. Container лишь автоматизирует сборку и lifetime, которые всё равно нужно определить.",
-    "junior_answer": "Нет. Передача зависимости в конструктор уже является DI. Container лишь автоматизирует сборку и lifetime, которые всё равно нужно определить.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "В composition root передайте adapter, который намеренно бросает RuntimeError после record. Проверьте rollback. Затем верните LocalNotificationAdapter/OutboxAdapter и сравните expected consistency в `scripts/test_architecture_lab.sh -k rollback`.",
+    "short_answer": "Нет. Явная передача зависимости через конструктор уже реализует принцип.",
+    "junior_answer": "Нет. Явная передача зависимости через конструктор уже реализует принцип. Фреймворк может автоматизировать сборку и освобождение ресурсов, если это полезно.",
+    "follow_up_question": "Почему подмена record в памяти не проверяет rollback?",
+    "follow_up_answer": "Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL.",
     "expected_answer": {
       "must_mention": [
-        "Нет. Передача зависимости в конструктор уже является DI. Container лишь автоматизирует сборку и lifetime, которые всё равно нужно определить."
+        "Нет. Явная передача зависимости через конструктор уже реализует принцип."
       ],
       "good_additions": [
-        "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом."
+        "Фреймворк может автоматизировать сборку и освобождение ресурсов, если это полезно."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Без глобального DI-контейнера зависимости нельзя внедрять."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Почему подмена record в памяти не проверяет rollback?"
+      ],
+      "coding_mistakes": [
+        "Скрывать обязательную зависимость за глобальным словарём."
       ]
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Почему подмена record в памяти не проверяет rollback?"
     ],
     "tags": [
       "stage-27",
@@ -42,36 +43,37 @@
     ]
   },
   {
-    "question": "Какой предел гарантии важно назвать в этой теме?",
+    "question": "Почему подмена record в памяти не проверяет rollback?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом."
+      "Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL."
     ],
-    "short_answer": "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом.",
-    "junior_answer": "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом.",
-    "follow_up_question": "Как это проверяется в booking architecture lab?",
-    "follow_up_answer": "В composition root передайте adapter, который намеренно бросает RuntimeError после record. Проверьте rollback. Затем верните LocalNotificationAdapter/OutboxAdapter и сравните expected consistency в `scripts/test_architecture_lab.sh -k rollback`.",
+    "short_answer": "Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL.",
+    "junior_answer": "Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL. Для атомарности нужен сценарий с обеими записями и управляемой ошибкой.",
+    "follow_up_question": "Нужен ли для DI специальный контейнер?",
+    "follow_up_answer": "Нет. Явная передача зависимости через конструктор уже реализует принцип.",
     "expected_answer": {
       "must_mention": [
-        "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом."
+        "Она подтверждает взаимодействие объектов, но не выполняет настоящую транзакцию PostgreSQL."
       ],
       "good_additions": [
-        "DI упрощает замену dependency, но не делает её эффекты одинаковыми. Local adapter участвует в текущем COMMIT, outbox adapter оставляет внешнюю доставку на потом."
+        "Для атомарности нужен сценарий с обеими записями и управляемой ошибкой."
       ],
       "common_wrong_answers": [
-        "COMMIT в booking service автоматически делает внешний notification атомарным."
+        "Любой fake гарантирует поведение производственной СУБД."
       ],
-      "red_flags": [
-        "Количество контейнеров само по себе доказывает микросервисную архитектуру."
-      ],
+      "red_flags": [],
       "follow_up_questions": [
-        "Как это проверяется в booking architecture lab?"
+        "Нужен ли для DI специальный контейнер?"
+      ],
+      "coding_mistakes": [
+        "Считать число вызовов доказательством изменения данных после COMMIT."
       ]
     },
     "follow_ups": [
-      "Как это проверяется в booking architecture lab?"
+      "Нужен ли для DI специальный контейнер?"
     ],
     "tags": [
       "stage-27",

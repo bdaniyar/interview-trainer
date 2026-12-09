@@ -12,7 +12,7 @@
   "topics": [
     "Authentication vs authorization"
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "На примере личной заметки отдели проверку личности от проверки разрешения.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Authentication vs authorization и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Даже после входа API должен проверить право пользователя на конкретное действие с конкретной записью.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.12.1.http-request-and-response"
@@ -41,5 +41,8 @@
   ],
   "content_status": "complete",
   "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

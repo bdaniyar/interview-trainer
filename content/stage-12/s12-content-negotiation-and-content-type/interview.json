@@ -1,43 +1,42 @@
 [
   {
-    "question": "Что такое Content negotiation and Content-Type и как это работает?",
+    "question": "Что определяют `Content-Type` и `Accept`?",
     "level": "normal",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "JSON",
-      "charset",
-      "Accept"
+      "фактический формат и предпочитаемый формат",
+      "415 и 406 относятся к разным этапам",
+      "варианты ответа и `Vary`"
     ],
-    "short_answer": "`Content-Type` описывает представление отправленного body, а `Accept` — форматы, которые client готов получить.",
-    "junior_answer": "`Content-Type` описывает представление отправленного body, а `Accept` — форматы, которые client готов получить. Для JSON API отправитель обычно указывает `application/json`; charset важен для текстовых форматов, а parser следует объявленному media type. Важное ограничение: Строка, похожая на JSON, с неверным Content-Type не является тем же protocol contract.",
-    "follow_up_question": "Какая типичная ошибка связана с Content negotiation and Content-Type?",
-    "follow_up_answer": "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing.",
+    "short_answer": "Content-Type сопровождает фактически отправленное представление. Accept сообщает допустимые типы ответа. В одном запросе их значения могут различаться.",
+    "junior_answer": "Content-Type сопровождает фактически отправленное представление. Accept сообщает допустимые типы ответа. В одном запросе их значения могут различаться.",
+    "follow_up_question": "Когда полезен `Vary: Accept`?",
+    "follow_up_answer": "Когда один URI отдаёт разные представления по значению Accept. Vary участвует в выборе подходящего кэшированного ответа.",
     "expected_answer": {
       "must_mention": [
-        "JSON",
-        "charset",
-        "Accept"
+        "фактический формат и предпочитаемый формат",
+        "415 и 406 относятся к разным этапам",
+        "варианты ответа и `Vary`"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Формат выбранного результата объявляется своим `Content-Type` в ответе."
       ],
-      "common_wrong_answers": [],
+      "common_wrong_answers": [
+        "«Для получения JSON достаточно поставить `Content-Type: application/json` в GET»."
+      ],
       "red_flags": [],
       "follow_up_questions": [
-        "Какая типичная ошибка связана с Content negotiation and Content-Type?"
+        "Когда полезен `Vary: Accept`?"
       ],
       "coding_mistakes": [
-        "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing."
+        "Клиент меняет `Accept`, пытаясь исправить 415. Сервер проверяет допустимость содержимого запроса по данным входного представления."
       ],
-      "assessment_notes": [
-        "Ответ без механизма, примера и ограничения"
-      ],
-      "review_status": "pending-substantive-review"
+      "assessment_notes": [],
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Какая типичная ошибка связана с Content negotiation and Content-Type?"
+      "Когда полезен `Vary: Accept`?"
     ],
     "tags": [
       "stage-12",
@@ -50,38 +49,37 @@
     ]
   },
   {
-    "question": "Какая типичная ошибка связана с Content negotiation and Content-Type?",
+    "question": "Когда полезен `Vary: Accept`?",
     "level": "follow_up",
     "priority": "P1",
     "interview_probability": "high",
     "answer": [
-      "один короткий пример кода с результатом",
-      "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing."
+      "Когда один URI отдаёт разные представления по значению Accept. Vary участвует в выборе подходящего кэшированного ответа."
     ],
-    "short_answer": "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing.",
-    "junior_answer": "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing.",
-    "follow_up_question": "Что такое Content negotiation and Content-Type и как это работает?",
-    "follow_up_answer": "`Content-Type` описывает представление отправленного body, а `Accept` — форматы, которые client готов получить. Для JSON API отправитель обычно указывает `application/json`; charset важен для текстовых форматов, а parser следует объявленному media type. Важное ограничение: Строка, похожая на JSON, с неверным Content-Type не является тем же protocol contract.",
+    "short_answer": "Когда один URI отдаёт разные представления по значению Accept. Vary участвует в выборе подходящего кэшированного ответа.",
+    "junior_answer": "Когда один URI отдаёт разные представления по значению Accept. Vary участвует в выборе подходящего кэшированного ответа.",
+    "follow_up_question": "Что определяют `Content-Type` и `Accept`?",
+    "follow_up_answer": "Content-Type сопровождает фактически отправленное представление. Accept сообщает допустимые типы ответа. В одном запросе их значения могут различаться.",
     "expected_answer": {
       "must_mention": [
-        "один короткий пример кода с результатом"
+        "Когда один URI отдаёт разные представления по значению Accept. Vary участвует в выборе подходящего кэшированного ответа."
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Сервер может проигнорировать предпочтение `Accept` в предусмотренных HTTP ситуациях. Если ответ варьируется по `Accept`, кэшу полезен `Vary: Accept`. Тип входного содержимого и список поддерживаемых представлений зависят от операции."
       ],
       "common_wrong_answers": [],
       "red_flags": [],
       "follow_up_questions": [
-        "Что такое Content negotiation and Content-Type и как это работает?"
+        "Что определяют `Content-Type` и `Accept`?"
       ],
       "coding_mistakes": [
-        "Смешение Accept и Content-Type приводит к ошибкам 415/406 или неверному parsing."
+        "Клиент меняет `Accept`, пытаясь исправить 415. Сервер проверяет допустимость содержимого запроса по данным входного представления."
       ],
       "assessment_notes": [],
-      "review_status": "pending-substantive-review"
+      "review_status": "reviewed"
     },
     "follow_ups": [
-      "Что такое Content negotiation and Content-Type и как это работает?"
+      "Что определяют `Content-Type` и `Accept`?"
     ],
     "tags": [
       "stage-12",

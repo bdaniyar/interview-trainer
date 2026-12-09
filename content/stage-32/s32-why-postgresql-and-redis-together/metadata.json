@@ -14,7 +14,7 @@
     "Redis ephemeral acceleration/coordination",
     "durable state survives Redis loss."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Совместная роль PostgreSQL и Redis, источник правды, сброс кеша и политика при потере ключа.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Why PostgreSQL and Redis together? и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Корректность приложения должна сохраняться при потере временного состояния, даже если скорость падает.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.32.4.why-async"
@@ -42,6 +42,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }

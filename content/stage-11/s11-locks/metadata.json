@@ -15,7 +15,7 @@
     "short transactions",
     "lock contention."
   ],
-  "description": "Блокировка согласует действия, которые нельзя безопасно выполнять одновременно.",
+  "description": "Предскажи ожидание, NOWAIT и SKIP LOCKED и определи границу владения строкой.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -43,7 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-16",
+  "last_verified": "2026-12-09",
   "generated_by": "populate_curriculum.py",
-  "content_source": "curated"
+  "content_source": "curated",
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-09"
 }

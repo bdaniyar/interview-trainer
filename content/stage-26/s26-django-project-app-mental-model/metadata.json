@@ -12,7 +12,7 @@
   "topics": [
     "Django project/app mental model"
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Роль Django project и app, подключение URLconf и передача параметра в view.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Django project/app mental model и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Отделение конфигурации от области продукта позволяет найти источник 404 и поддерживать понятные границы приложений.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.10.1.relational-model-and-tables"
@@ -40,6 +40,8 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-09",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-09"
 }
