@@ -51,6 +51,8 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI8.3": ('meta.get("io.modelcontextprotocol/protocolVersion") != "2026-07-28"', 'False'),
+    "AI8.4": ('caller != bound or ', ''),
     "AI8.1": (' or any(step not in required for step in completed)', ''),
     "AI8.2": (' and seen == {"note", "booking"}:', ':'),
     "AI7.5": ('if steps == 0:', 'if steps < 0:'),

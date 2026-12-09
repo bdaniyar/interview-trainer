@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R4",
   "release_status": "in_progress",
-  "release_lesson_count": 54,
+  "release_lesson_count": 56,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -788,6 +788,31 @@
             "ai-engineering.08.01.workflow-versus-agent",
             "ai-engineering.05.04.bounded-tool-loop",
             "ai-engineering.05.05.conversation-state"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.03.mcp-protocol-foundations",
+          "slug": "ai08-mcp-protocol-foundations",
+          "number": "AI8.3",
+          "title": "MCP: протокол, discovery и версии",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.02.agent-state-and-stop"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.08.04.mcp-server-client",
+          "slug": "ai08-mcp-server-client",
+          "number": "AI8.4",
+          "title": "Локальный MCP-сервер и клиент",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.03.mcp-protocol-foundations",
+            "ai-engineering.05.03.tool-authorization"
           ],
           "practice": "graded",
           "minutes": 150

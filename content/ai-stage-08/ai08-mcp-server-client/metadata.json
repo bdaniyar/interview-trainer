@@ -1,0 +1,53 @@
+{
+  "id": "ai-engineering.08.04.mcp-server-client",
+  "slug": "ai08-mcp-server-client",
+  "number": "AI8.4",
+  "title": "Локальный MCP-сервер и клиент",
+  "prerequisites": [
+    "ai-engineering.08.03.mcp-protocol-foundations",
+    "ai-engineering.05.03.tool-authorization"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-08",
+  "module_order": 108,
+  "module_title": "Agentic workflows и MCP",
+  "order": 1804,
+  "description": "Соединяем существующий сервис чтения с реальным MCP SDK без удалённого доступа.",
+  "duration": 150,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Локальный MCP-сервер и клиент",
+    "Соединяем существующий сервис чтения с реальным MCP SDK без удалённого доступа."
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Phase 11.5 и учебная программа AI8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-08",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "source_id": "LC",
+      "url": "https://py.sdk.modelcontextprotocol.io/client/",
+      "section": "Client: discovery, tools and transport lifecycle",
+      "applicability": "Документированный API LangChain v1; локальный запуск отделён от проверки в браузере.",
+      "verified_on": "2026-12-08",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.08.04.mcp-server-client.practice"
+}

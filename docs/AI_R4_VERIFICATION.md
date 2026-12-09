@@ -100,3 +100,22 @@ projects. P6 reuses the existing P1/P3/P5 contracts and isolated G/V lock.
   action, all four budget categories, cancellation and inert proposal were checked.
 - This phase does not implement MCP, durable approvals or any write capability.
   Browser, Docker isolation and independent editorial review remain unverified.
+
+## 14E: actual SDK and local MCP reads
+
+Catalog: 56/72 AI lessons, 47 graded AI labs. P7 remains in progress.
+
+| Lesson ID (task adds `.practice`) | Workspace | Hidden cases | Negative control |
+| --- | --- | ---: | --- |
+| `ai-engineering.08.03.mcp-protocol-foundations` | Python Run/Check + local G | 4 | Wrong protocol revision accepted |
+| `ai-engineering.08.04.mcp-server-client` | Python Run/Check + local G | 13 | Wrong bound caller invokes the transport |
+
+- Both API Run/Check exercises passed on the disposable local runner.
+- P7 suite: 26 passed with the pinned MCP 2.3.0 SDK (13 core workflow,
+  13 transport cases). Verified in-memory and subprocess stdio with
+  discovery, listing and calls; modern and legacy kept separate.
+  Covered invalid arguments before scope checks, unknown method/version,
+  absent scope, other owner, untrusted metadata, closed transport and
+  cancelled read cleanup. See [redacted wire projection](../projects/multi_tool_assistant/README.md).
+- No external MCP, HTTP server, payment, real account or booking writes.
+  Durable synthetic approval and final evaluation are deferred to 14F.
