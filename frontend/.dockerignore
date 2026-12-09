@@ -3,3 +3,5 @@ dist
 .next
 npm-debug.log
 *.tsbuildinfo
+
+public/monaco

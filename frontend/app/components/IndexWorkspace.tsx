@@ -7,7 +7,7 @@ import type { SqlCheckResult, SqlResult } from '../sqlTypes';
 import { SqlCheckFeedback } from './SqlCheckFeedback';
 import { SqlResultsTable } from './SqlResultsTable';
 
-const Editor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
+const Editor = dynamic(() => import('./MonacoEditor'), { ssr: false });
 
 type Manifest = {
   lesson_id: string; task_id: string; title: string; prompt: string; starter: string;

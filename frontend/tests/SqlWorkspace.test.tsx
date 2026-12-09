@@ -11,7 +11,7 @@ import { SqlWorkspace } from '../app/components/SqlWorkspace';
 import { SqlResultsTable } from '../app/components/SqlResultsTable';
 import { CourseApp } from '../app/components/CourseApp';
 
-vi.mock('@monaco-editor/react', () => ({ default: ({ value, onChange, language, theme }: {
+vi.mock('@monaco-editor/react', () => ({ loader: { config: vi.fn() }, default: ({ value, onChange, language, theme }: {
   value: string; onChange: (value: string) => void; language: string; theme: string;
 }) => <textarea aria-label="SQL запрос" data-language={language} data-theme={theme} value={value} onChange={e => onChange(e.target.value)} /> }));
 vi.mock('../app/components/CodeWorkspace', () => ({ CodeWorkspace: ({ onSaved }: { onSaved: () => Promise<void> }) =>
