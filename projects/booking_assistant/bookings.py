@@ -5,7 +5,10 @@ from uuid import uuid4
 
 from pydantic import Field, ValidationError
 
-from contracts import BookingSummary, Principal, Proposal, StrictModel, ToolResult
+if __package__:
+    from .contracts import BookingSummary, Principal, Proposal, StrictModel, ToolResult
+else:
+    from contracts import BookingSummary, Principal, Proposal, StrictModel, ToolResult
 
 
 @dataclass(frozen=True)
