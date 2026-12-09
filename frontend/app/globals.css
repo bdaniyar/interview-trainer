@@ -188,6 +188,13 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .terminal-panel > header > div:first-child { display: flex; align-items: center; gap: 6px; }
 .terminal-result-summary { display: flex; gap: 8px; letter-spacing: 0; }.passed { color: var(--green) !important; }.failed { color: var(--red) !important; }
 .test-strip { flex: none; display: flex; gap: 10px; padding: 5px 10px; overflow-x: auto; border-bottom: 1px solid var(--line-soft); background: var(--panel-2); font-size: 8.5px; white-space: nowrap; }.test-strip span { display: inline-flex; align-items: center; gap: 4px; }
+.terminal-command { display: flex; flex: none; gap: 6px; align-items: center; padding: 4px 8px; border-top: 1px solid var(--line-soft); font-size: 12px; }
+.terminal-command-label { color: var(--muted-2); }
+.terminal-command input { min-width: 0; flex: 1; padding: 4px; border: 1px solid var(--line); background: var(--editor-bg); color: inherit; font-family: var(--font-geist-mono), monospace; }
+.terminal-command button { padding: 4px 6px; border: 1px solid var(--line); white-space: nowrap; }
+.terminal-command button:disabled { opacity: .5; }
+.terminal-fallback { flex: 1; overflow: auto; margin: 4px 8px; white-space: pre-wrap; font-size: 12px; }
+.terminal-fallback + .xterm-host { flex: 0; padding: 0; }
 .xterm-host { min-height: 0; flex: 1; padding: 7px 9px 3px; overflow: hidden; background: var(--editor-bg); }.xterm-host .xterm { height: 100%; }.xterm-host .xterm-viewport { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .solution-popover { position: absolute; right: 12px; bottom: 12px; z-index: 24; width: min(590px, calc(100% - 24px)); max-height: calc(100% - 70px); overflow: auto; border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line)); background: var(--panel); border-radius: 10px; box-shadow: 0 24px 80px var(--shadow); padding: 11px; }
 .solution-popover > header { display: flex; align-items: center; justify-content: space-between; color: var(--accent-2); font-size: 11px; font-weight: 800; }.solution-popover > header > div { display: flex; gap: 7px; align-items: center; }.solution-popover header button { border: 0; background: transparent; color: var(--muted); }.solution-popover b { display: block; margin: 12px 0 5px; color: var(--text-2); font-size: 9px; }.solution-popover pre, .question-code { margin: 0; padding: 13px; overflow: auto; border: 1px solid var(--line); border-radius: 7px; background: var(--editor-bg); color: var(--text-2); font: 10.5px/1.55 var(--font-code); }

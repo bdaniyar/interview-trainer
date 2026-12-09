@@ -1,6 +1,6 @@
 'use client';
 
-import Editor, { type OnMount } from '@monaco-editor/react';
+import Editor, { type OnMount } from './MonacoEditor';
 import type { editor as MonacoEditor } from 'monaco-editor';
 import { CirclePlay, Database, FileCode2, RefreshCw, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';

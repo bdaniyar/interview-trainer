@@ -43,6 +43,13 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   };
   const navigate = (slug = '') => call('Page.navigate', {url: frontendOrigin + '/' + (slug ? '?lesson=' + slug : '')});
 
+  const terminalCommand = async (command, output, exitCode) => {
+    await type('.terminal-command input', command);
+    await click('.terminal-command button');
+    await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit ${exitCode}') &&
+      document.querySelector('.terminal-panel')?.innerText.includes(${JSON.stringify(output)})`);
+  };
+
   await navigate(backend);
   await waitLesson(backend);
   assert.equal(await currentTrack(), 'backend');
@@ -69,6 +76,12 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   await loadEditor();
   const solution = await readFile(new URL('../content/ai-stage-01/ai01-ai-roles-and-boundaries/solution/main.py', import.meta.url), 'utf8');
   await typePython(solution);
+  await terminalCommand('pwd', '/workspace', 0);
+  await terminalCommand('ls', 'main.py', 0);
+  await terminalCommand('python main.py', 'Черновик: llm', 0);
+  await terminalCommand('unsupported', 'Разрешены:', 1);
+  console.log(JSON.stringify({ terminalCommands: ['pwd', 'ls', 'python main.py'], terminalError: true }));
+
   await submit('run');
   await until(`document.querySelector('.terminal-panel')?.innerText.includes('Черновик: llm')`);
   await click('.theory-complete-card button');

@@ -7,7 +7,7 @@ import type { SqlCheckResult, SqlResult } from '../sqlTypes';
 import { SqlCheckFeedback } from './SqlCheckFeedback';
 import { SqlResultsTable } from './SqlResultsTable';
 
-const Editor = dynamic(() => import('@monaco-editor/react'), { ssr: false });
+const Editor = dynamic(() => import('./MonacoEditor'), { ssr: false });
 type Side = 'A' | 'B';
 type Rows = Pick<SqlResult, 'columns' | 'rows' | 'rows_returned' | 'has_more' | 'truncated' | 'duration_ms' | 'error'> & { command: string };
 type Session = { session_id: string; generation: number; remaining_ms: number };

@@ -1,6 +1,6 @@
 'use client';
 
-import Editor from '@monaco-editor/react';
+import Editor from './MonacoEditor';
 import {
   CheckCircle2,
   ChevronDown,
@@ -44,7 +44,10 @@ function storedTerminalHeight() {
 
 export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, onFilesChange, onSaved, onCheckComplete }: Props) {
   const [activeFile, setActiveFile] = useState('main.py');
-  const [running, setRunning] = useState<'run' | 'check' | null>(null);
+  const [running, setRunning] = useState<'run' | 'check' | 'terminal' | null>(null);
+  const [command, setCommand] = useState('');
+  const busyRef = useRef(false);
+  const terminalLogRef = useRef<string[]>([]);
   const [saved, setSaved] = useState(true);
   const [result, setResult] = useState<ExecutionResult | null>(null);
   const [solution, setSolution] = useState<Record<string, string> | null>(null);
@@ -55,7 +58,6 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
   const fitRef = useRef<import('@xterm/addon-fit').FitAddon | null>(null);
   const filesRef = useRef(files);
   const activeFileRef = useRef(activeFile);
-  const commandRef = useRef<(command: string) => void>(() => undefined);
 
   const fileNames = useMemo(() => Object.keys(files).sort((a, b) => a.localeCompare(b)), [files]);
 
@@ -70,12 +72,11 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
 
   useEffect(() => {
     let disposed = false;
-    let disposable: { dispose: () => void } | undefined;
     Promise.all([import('@xterm/xterm'), import('@xterm/addon-fit')]).then(([xterm, fitModule]) => {
       if (disposed || !terminalHostRef.current) return;
       const terminal = new xterm.Terminal({
         convertEol: true,
-        cursorBlink: true,
+        disableStdin: true,
         fontSize: 12,
         lineHeight: 1.35,
         fontFamily: 'var(--font-geist-mono), ui-monospace, monospace',
@@ -87,42 +88,16 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
       terminal.loadAddon(fit);
       terminal.open(terminalHostRef.current);
       fit.fit();
-      terminal.writeln('\x1b[38;2;156;136;255mPythoria workspace\x1b[0m  Python 3.12');
-      terminal.write('\r\n\x1b[38;2;156;136;255m$\x1b[0m ');
-      let line = '';
-      disposable = terminal.onData((data) => {
-        if (data === '\r') {
-          terminal.write('\r\n');
-          const command = line.trim();
-          line = '';
-          if (command === 'clear') {
-            terminal.clear();
-            terminal.write('\x1b[38;2;156;136;255m$\x1b[0m ');
-          } else if (command) {
-            commandRef.current(command);
-          } else {
-            terminal.write('\x1b[38;2;156;136;255m$\x1b[0m ');
-          }
-        } else if (data === '\u007F') {
-          if (line.length) {
-            line = line.slice(0, -1);
-            terminal.write('\b \b');
-          }
-        } else if (data === '\u000c') {
-          terminal.clear();
-          terminal.write('\x1b[38;2;156;136;255m$\x1b[0m ' + line);
-        } else if (data >= ' ' && data !== '\u007f') {
-          line += data;
-          terminal.write(data);
-        }
-      });
+      terminal.writeln('Pythoria workspace · Python 3.12');
+      terminal.write(terminalLogRef.current.join(''));
       terminalRef.current = terminal;
       fitRef.current = fit;
       setTerminalReady(true);
+    }).catch(() => {
+      if (!disposed) setTerminalReady(false);
     });
     return () => {
       disposed = true;
-      disposable?.dispose();
       terminalRef.current?.dispose();
       terminalRef.current = null;
       fitRef.current = null;
@@ -133,15 +108,16 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
     fitRef.current?.fit();
   }, [terminalHeight, terminalReady]);
 
-  const writeResult = useCallback((execution: ExecutionResult) => {
-    const terminal = terminalRef.current;
-    if (!terminal) return;
-    if (execution.stdout) terminal.write(execution.stdout.replace(/\n/g, '\r\n'));
-    if (execution.stderr) terminal.write(`\x1b[31m${execution.stderr.replace(/\n/g, '\r\n')}\x1b[0m`);
-    const color = execution.exit_code === 0 ? '\x1b[32m' : '\x1b[31m';
-    terminal.writeln(`${color}Process finished with exit code ${execution.exit_code}\x1b[0m  \x1b[90m${execution.duration_ms} ms\x1b[0m`);
-    terminal.write('\r\n\x1b[38;2;156;136;255m$\x1b[0m ');
+  const writeTerminal = useCallback((message: string) => {
+    terminalLogRef.current = [...terminalLogRef.current.slice(-39), message];
+    terminalRef.current?.write(message);
   }, []);
+
+  const writeResult = useCallback((execution: ExecutionResult) => {
+    const out = (execution.stdout + execution.stderr).replace(/\r?\n/g, '\r\n');
+    const lineEnd = out && !out.endsWith('\r\n') ? '\r\n' : '';
+    writeTerminal(out + lineEnd + `Код завершения: ${execution.exit_code} · ${execution.duration_ms} мс\r\n\r\n`);
+  }, [writeTerminal]);
 
   const save = useCallback(async () => {
     setSaved(false);
@@ -150,11 +126,12 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
   }, [onSaved]);
 
   const run = useCallback(async () => {
-    if (running) return;
+    if (busyRef.current) return;
+    busyRef.current = true;
     setRunning('run');
     setResult(null);
     const entrypoint = activeFileRef.current?.endsWith('.py') ? activeFileRef.current : 'main.py';
-    terminalRef.current?.writeln(`\x1b[90m$ python ${entrypoint}\x1b[0m`);
+    writeTerminal(`$ python ${entrypoint}\r\n`);
     try {
       await onSaved();
       const execution = await api.run(lessonSlug, filesRef.current, entrypoint);
@@ -166,15 +143,17 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
       setResult(execution);
       writeResult(execution);
     } finally {
+      busyRef.current = false;
       setRunning(null);
     }
-  }, [lessonSlug, onSaved, running, writeResult]);
+  }, [lessonSlug, onSaved, writeResult, writeTerminal]);
 
   const check = useCallback(async () => {
-    if (running || !hasTask) return;
+    if (busyRef.current || !hasTask) return;
+    busyRef.current = true;
     setRunning('check');
     setResult(null);
-    terminalRef.current?.writeln('\x1b[90m$ pytest hidden tests\x1b[0m');
+    writeTerminal('Проверка задания…\r\n');
     try {
       await onSaved();
       const execution = await api.check(lessonSlug, filesRef.current);
@@ -187,20 +166,39 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
       setResult(execution);
       writeResult(execution);
     } finally {
+      busyRef.current = false;
       setRunning(null);
     }
-  }, [hasTask, lessonSlug, onCheckComplete, onSaved, running, writeResult]);
+  }, [hasTask, lessonSlug, onCheckComplete, onSaved, writeResult, writeTerminal]);
 
-  const executeTerminal = useCallback(async (command: string) => {
+  const executeTerminal = useCallback(async (value: string) => {
+    if (busyRef.current) return;
+    const input = value.trim();
+    if (!input) return;
+    setCommand('');
+    setResult(null);
+    if (input === 'clear') {
+      terminalLogRef.current = [];
+      terminalRef.current?.reset();
+      return;
+    }
+    busyRef.current = true;
+    setRunning('terminal');
+    writeTerminal(`$ ${input}\r\n`);
     try {
-      const execution = await api.terminal(lessonSlug, filesRef.current, command);
+      const execution = await api.terminal(lessonSlug, filesRef.current, input);
+      setResult(execution);
       writeResult(execution);
     } catch (error) {
-      terminalRef.current?.writeln(`\x1b[31m${error instanceof Error ? error.message : 'Command failed'}\x1b[0m`);
-      terminalRef.current?.write('\r\n\x1b[38;2;156;136;255m$\x1b[0m ');
+      const message = error instanceof Error ? error.message : 'Не удалось выполнить команду';
+      const execution = { stdout: '', stderr: message + '\n', exit_code: 1, timed_out: false, duration_ms: 0 };
+      setResult(execution);
+      writeResult(execution);
+    } finally {
+      busyRef.current = false;
+      setRunning(null);
     }
-  }, [lessonSlug, writeResult]);
-  useEffect(() => { commandRef.current = executeTerminal; }, [executeTerminal]);
+  }, [lessonSlug, writeResult, writeTerminal]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -339,7 +337,22 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
             {result ? <span>exit {result.exit_code}</span> : null}
           </div></header>
           {result?.tests?.length ? <div className="test-strip">{result.tests.map((test) => <span key={test.name} className={test.passed ? 'passed' : 'failed'}>{test.passed ? <CheckCircle2 size={12} /> : <XCircle size={12} />}{test.name}</span>)}</div> : null}
+          {!terminalReady && result ? <pre className="terminal-fallback">{result.stdout}{result.stderr}</pre> : null}
           <div ref={terminalHostRef} className="xterm-host" />
+          <form className="terminal-command" onSubmit={event => {
+            event.preventDefault();
+            void executeTerminal(command);
+          }}>
+            <label className="terminal-command-label" htmlFor="python-terminal-command">$</label>
+            <input id="python-terminal-command" aria-label="Команда Python-терминала"
+              title="Команды: ls, pwd, python main.py, pytest, clear"
+              placeholder="Например: python main.py" value={command}
+              autoComplete="off" autoCapitalize="none" spellCheck={false}
+              maxLength={512} onChange={event => setCommand(event.target.value)} />
+            <button type="submit" disabled={Boolean(running) || !command.trim()}>
+              {running === 'terminal' ? 'Выполняется…' : 'Выполнить'}
+            </button>
+          </form>
         </section>
       </div>
 
