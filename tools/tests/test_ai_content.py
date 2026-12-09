@@ -87,10 +87,24 @@ def test_r2_snapshot_remains_valid_and_identical(tmp_path):
 
 def test_r3_completion_requires_ten_offline_components(tmp_path):
     path, manifest, bundles = copy_manifest(tmp_path)
-    manifest["release_status"] = "complete"
+    manifest.update(release="R3", release_status="complete")
     manifest["stages"][5]["lessons"].pop()
     manifest["stages"][5]["lessons"][0]["practice"] = "guided"
     path.write_text(json.dumps(manifest))
     errors = validate_ai(tmp_path, bundles, [])
     assert any("46 lessons" in error for error in errors)
     assert "AI6 requires offline graded components" in errors
+
+def test_r3_snapshot_remains_valid_and_identical(tmp_path):
+    path, current, bundles = copy_manifest(tmp_path)
+    baseline = json.loads((Path(__file__).parent / "fixtures/ai-r3-manifest.json").read_text())
+    assert current["stages"][:6] == baseline["stages"][:6]
+    path.write_text(json.dumps(baseline))
+    assert validate_ai(tmp_path, [(m, d) for m, d in bundles if m["module_order"] < 107], []) == []
+
+
+def test_partial_r4_cannot_be_claimed_complete(tmp_path):
+    path, manifest, bundles = copy_manifest(tmp_path)
+    manifest.update(release_status="complete")
+    path.write_text(json.dumps(manifest))
+    assert any("58 lessons" in error for error in validate_ai(tmp_path, bundles, []))

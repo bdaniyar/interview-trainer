@@ -2,9 +2,9 @@
   "track": "ai-engineering",
   "title": "AI Engineering",
   "lesson_count": 72,
-  "release": "R3",
-  "release_status": "complete",
-  "release_lesson_count": 46,
+  "release": "R4",
+  "release_status": "in_progress",
+  "release_lesson_count": 48,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -678,7 +678,33 @@
       "slug": "ai-stage-07",
       "title": "LangChain",
       "lesson_count": 6,
-      "lessons": []
+      "lessons": [
+        {
+          "id": "ai-engineering.07.01.langchain-version-map",
+          "slug": "ai07-langchain-version-map",
+          "number": "AI7.1",
+          "title": "Версии и карта абстракций LangChain",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.10.document-rag-project"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.07.02.langchain-models-messages",
+          "slug": "ai07-langchain-models-messages",
+          "number": "AI7.2",
+          "title": "Models, messages и асинхронный stream",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.01.langchain-version-map",
+            "ai-engineering.03.05.streaming-events"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        }
+      ]
     },
     {
       "slug": "ai-stage-08",
