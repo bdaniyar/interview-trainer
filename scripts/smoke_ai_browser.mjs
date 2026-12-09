@@ -42,6 +42,12 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     throw new Error(`Python sandbox timed out twice during ${action}`);
   };
   const navigate = (slug = '') => call('Page.navigate', {url: frontendOrigin + '/' + (slug ? '?lesson=' + slug : '')});
+  const reloadLesson = async (slug) => {
+    const previousDocument = await evaluate('performance.timeOrigin');
+    await call('Page.reload');
+    await until(`performance.timeOrigin !== ${previousDocument}`);
+    await waitLesson(slug);
+  };
 
   const terminalCommand = async (command, output, exitCode) => {
     await type('.terminal-command input', command);
@@ -108,8 +114,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   const nextTheme = await evaluate(`document.querySelector('.course-app').classList.contains('dark')`) ? 'light' : 'dark';
   await click('[aria-label="Сменить тему"]');
   await until(`document.querySelector('.course-app.${nextTheme}')`);
-  await call('Page.reload');
-  await waitLesson(concept);
+  await reloadLesson(concept);
   await until(`document.querySelector('.course-app.${nextTheme}')`);
 
   await changeTrack('backend');
@@ -143,8 +148,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await changeTrack('ai-engineering');
     await waitLesson(graded.slug);
     assert.equal((await api('/api/lessons/' + graded.slug)).files['main.py'], gradedSolution);
-    await call('Page.reload');
-    await waitLesson(graded.slug);
+    await reloadLesson(graded.slug);
     assert.equal((await api('/api/lessons/' + graded.slug)).progress.task_completed, true);
     console.log(JSON.stringify({aiGraded:true, failedCheck:true, passedCheck:11, xp:20, savedFiles:true, completionAfterReload:true}));
   }
@@ -187,8 +191,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     const notes = await evaluate('window.__exportedNotes');
     assert.ok(notes.includes('# ' + last.title));
     assert.ok(notes.includes('Краткий конспект') && notes.includes('Источники'));
-    await call('Page.reload');
-    await waitLesson(last.slug);
+    await reloadLesson(last.slug);
     assert.equal(await currentTrack(), 'ai-engineering');
     const apiLab = r2 ? last : allAi.find(item => item.slug === 'ai04-extraction-api');
     const totalChecks = r4 ? 9 : r3 ? 13 : r2 ? 22 : 14;
@@ -214,8 +217,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit 0')`);
     await submit('check');
     await until(`document.querySelector('.terminal-result-summary .passed')?.textContent==='${totalChecks} / ${totalChecks} tests'`);
-    await call('Page.reload');
-    await waitLesson(apiLab.slug);
+    await reloadLesson(apiLab.slug);
     const savedLab = await api('/api/lessons/' + apiLab.slug);
     assert.equal(savedLab.files['main.py'], apiSolution);
     assert.equal(savedLab.progress.task_completed, true);
