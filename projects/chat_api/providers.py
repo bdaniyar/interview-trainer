@@ -1,6 +1,9 @@
 import asyncio
 
-from contracts import Generation, ProviderEvent, Usage
+if __package__:
+    from .contracts import Generation, ProviderEvent, Usage
+else:
+    from contracts import Generation, ProviderEvent, Usage
 
 
 class ScriptedProvider:

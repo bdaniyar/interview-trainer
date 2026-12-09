@@ -51,6 +51,8 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI7.5": ('if steps == 0:', 'if steps < 0:'),
+    "AI7.6": ('if result[3] != 0', 'if False'),
     "AI7.3": ('policies.get(number) != (tenant, subject, False)', 'False'),
     "AI7.4": ('if any(source not in current for source in sources):', 'if False:'),
     "AI7.1": ('"app_checks": list(rules[name][1])', '"app_checks": []'),

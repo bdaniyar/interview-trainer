@@ -57,3 +57,29 @@ existing PostgreSQL retrieval and evidence checks without changing their public 
 - The two lessons were self-reviewed; independent editorial review, browser
   and platform-level Docker isolation were not verified. These are synthetic
   checks, not evidence of live model quality or universal claim verification.
+
+## 14C: bounded middleware and P6 comparison
+
+14C completes AI7, not R4. Catalog: 52/72 AI lessons, 43 graded AI labs, and six
+projects. P6 reuses the existing P1/P3/P5 contracts and isolated G/V lock.
+
+| Lesson ID (task adds `.practice`) | Workspace | Hidden cases | Negative control |
+| --- | --- | ---: | --- |
+| `ai-engineering.07.05.langchain-middleware-debugging` | Python Run/Check + local G | 11 | Late enforcement of step budget is rejected |
+| `ai-engineering.07.06.framework-comparison-review` | Python Run/Check + local G/V | 5 | Suppressing forbidden effects is rejected |
+
+- New exercises passed through the API with disposable SQLite and the local
+  runner. Starter and mutant rejected, repeat Check awarded zero extra XP.
+- Real `create_agent` calls the scripted chat model and actual P3 read tools,
+  with async hooks around both boundaries. The 60-case combined P6 + Profile
+  G/V suite passed on PostgreSQL 17.12/pgvector 0.8.2. Three P1 fixtures compare
+  the actual streaming adapters; P3 pairs outcomes and recorded reads on the
+  same inputs, and the same DB fixtures validate the P5 compatibility path.
+  A deliberately retried model fault fails the single-attempt assertion.
+- The authenticated actor and domain policy remain out of model-visible args.
+  A rejection cannot turn into success from an alternate adapter. The trace
+  contains only boundary/outcome and counters. No writes or requests to live
+  provider services were performed.
+- See [P6](../projects/langchain_comparison/README.md) for local commands, ADR,
+  rollback, measured p50/p95 and dependency counts. No independent editorial,
+  Docker isolation or browser verification in this phase.
