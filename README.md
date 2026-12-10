@@ -31,7 +31,7 @@ Browser
   │             ├── xterm.js
   │             └── React Markdown
   │
-  └── :8000  FastAPI
+  └── :8080  FastAPI (порт 8000 внутри контейнера)
                 ├── content/ lesson loader
                 ├── SQLAlchemy → SQLite volume
                 └── :8001 Runner API
@@ -49,7 +49,7 @@ FastAPI никогда не исполняет пользовательский 
 
 - Docker Desktop / Docker Engine с Compose v2;
 - не менее 3 GB свободного места для первых image builds;
-- свободные порты `3000`, `8000`, `8001`.
+- свободные порты `3000`, `8080`, `8001`.
 
 Для локальной разработки без Compose:
 
@@ -83,7 +83,7 @@ docker compose up --build
 После запуска:
 
 - UI: [http://localhost:3000](http://localhost:3000)
-- Backend API: [http://localhost:8000/docs](http://localhost:8000/docs)
+- Backend API: [http://localhost:8080/docs](http://localhost:8080/docs)
 - Runner health: [http://localhost:8001/health](http://localhost:8001/health)
 
 Остановка без удаления SQLite volume:
@@ -432,9 +432,13 @@ End-to-end smoke-test для уже запущенного стека:
 python scripts/smoke_test.py
 ```
 
+В ручном dev-режиме укажи `PYTHORIA_SMOKE_API_ORIGIN=http://localhost:8000` перед командой.
+
 Smoke-test проверяет frontend response, backend/runner health, 370 published lessons, 20 interview sets, сохранение файлов, stdout, SyntaxError, failed/passed hidden tests, terminal и persistent progress.
 
 Трек [AI Engineering](docs/AI_TRACK.md) открывается из верхней панели Pythoria. R4 включает 58 из 72 запланированных уроков (AI1–AI8) и семь локальных проектов. [P6 сравнение LangChain и прямого SDK](projects/langchain_comparison/README.md). [P7 локальный помощник и MCP](projects/multi_tool_assistant/README.md). [Проверки R4](docs/AI_R4_VERIFICATION.md). [P1 LLM Chat API](projects/chat_api/README.md) разбирает контракт чат-сервиса и streaming. [P2 Structured Trip Extraction](projects/trip_extraction/README.md) показывает, как проверить структурированный ответ и оценить регрессии на фиксированном наборе запросов. [P3 Controlled Booking Assistant](projects/booking_assistant/README.md) объединяет авторизованные tools, ограниченный async loop и изоляцию истории. [P4 PostgreSQL Vector Search](projects/vector_search/README.md) проверяет exact и HNSW на PG17. [P5 Document Knowledge Assistant](projects/document_rag/README.md) связывает гибридный поиск, актуальные цитаты и офлайн-оценку на русском, казахском и английском. [Проверки R3](docs/AI_R3_VERIFICATION.md).
+
+В первом срезе R5 опубликованы AI9.1 и AI9.2. Всего доступно 60 из 72 уроков AI Engineering. В локальной основе P8 один процесс сохраняет состояние графа в SQLite, следующий продолжает работу с того же шага. [P8 Durable LangGraph Workflow](projects/durable_langgraph_workflow/README.md) · [Проверки первого среза R5](docs/AI_R5_FOUNDATIONS_VERIFICATION.md)
 
 ## Лицензия
 

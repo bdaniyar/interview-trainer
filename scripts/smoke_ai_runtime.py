@@ -51,6 +51,9 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI9.1": ('next_state["events"] = merge_events(state["events"], update.get("events", []))',
+              'next_state["events"] = update.get("events", [])'),
+    "AI9.2": ('"status": "done" if next_node is None else "resume",', '"status": "resume",'),
     "AI8.5": ('now >= proposal["expires"]', 'False'),
     "AI8.6": ('expected["effects"] == observed["effects"]', 'True'),
     "AI8.3": ('meta.get("io.modelcontextprotocol/protocolVersion") != "2026-07-28"', 'False'),

@@ -104,9 +104,30 @@ def test_r3_snapshot_remains_valid_and_identical(tmp_path):
 
 
 def test_partial_r4_cannot_be_claimed_complete(tmp_path):
-    path, manifest, bundles = copy_manifest(tmp_path)
-    manifest.update(release_status="complete")
+    path, _, bundles = copy_manifest(tmp_path)
+    manifest = json.loads((Path(__file__).parent / "fixtures/ai-r4-manifest.json").read_text())
     manifest["stages"][7]["lessons"].pop()
     manifest["release_lesson_count"] -= 1
     path.write_text(json.dumps(manifest))
     assert any("58 lessons" in error for error in validate_ai(tmp_path, bundles, []))
+
+
+def test_r4_snapshot_remains_valid_and_identical(tmp_path):
+    path, current, bundles = copy_manifest(tmp_path)
+    baseline = json.loads((Path(__file__).parent / "fixtures/ai-r4-manifest.json").read_text())
+    assert current["stages"][:8] == baseline["stages"][:8]
+    path.write_text(json.dumps(baseline))
+    assert validate_ai(tmp_path, [(m, d) for m, d in bundles if m["module_order"] < 109], []) == []
+
+
+def test_partial_r5_cannot_be_claimed_complete_or_drop_r4_lessons(tmp_path):
+    path, manifest, bundles = copy_manifest(tmp_path)
+    manifest["release_status"] = "complete"
+    manifest["stages"][7]["lessons"].pop()
+    manifest["stages"][8]["lessons"][0]["practice"] = "guided"
+    manifest["release_lesson_count"] -= 1
+    path.write_text(json.dumps(manifest))
+    errors = validate_ai(tmp_path, bundles, [])
+    assert "AI R5 preserves AI1–AI8 and adds up to seven lessons per new stage" in errors
+    assert "AI7–AI10 require offline graded components" in errors
+    assert "Complete AI R5 requires all 72 lessons across AI1–AI10" in errors

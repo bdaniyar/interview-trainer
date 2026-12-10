@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
-API = "http://localhost:8000"
+API = os.environ.get("PYTHORIA_SMOKE_API_ORIGIN", "http://localhost:8080")
 
 
 def request(path: str, method: str = "GET", payload: dict | None = None):

@@ -1,12 +1,12 @@
 # Инвентарь обучения и среды
 
-Состав курса R4 проверен по манифестам и фактическим комплектам 9 декабря 2026 года. В [поурочном инвентаре TSV](content-quality/LESSON_INVENTORY.tsv) есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Редакторский аудит](content-quality/LEARNING_AUDIT.md)
+Состав курса включает первый срез R5. В поурочном инвентаре есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Инвентарь TSV](content-quality/LESSON_INVENTORY.tsv) · [Редакторский аудит R4](content-quality/LEARNING_AUDIT.md) · [Проверки первого среза R5](AI_R5_FOUNDATIONS_VERIFICATION.md)
 
 | Трек | Опубликовано | Запланировано | Архивные комплекты |
 | --- | ---: | ---: | ---: |
 | Backend | 370 | 36 | 11 |
-| AI Engineering | 58 | 14 | 0 |
-| Всего | 428 | 50 | 11 |
+| AI Engineering | 60 | 12 | 0 |
+| Всего | 430 | 48 | 11 |
 
 Реквизит практики в TSV берётся из манифеста AI и метаданных Python-задач. Привязки SQL и отдельные локальные лабораторные описаны в их реестрах и руководствах.
 
@@ -33,7 +33,8 @@
 | P5 Document Knowledge Assistant | [Retrieval, RAG и оценка](../projects/document_rag/README.md) |
 | P6 LangChain Refactoring Comparison | [Прямой SDK и вариант с LangChain](../projects/langchain_comparison/README.md) |
 | P7 Multi-tool Assistant with MCP | [Инструменты, transport и подтверждение](../projects/multi_tool_assistant/README.md) |
-| P8 Durable LangGraph Workflow и P9 Study Materials AI Backend | [Запланированные проекты R5](AI_CURRICULUM_PLAN.md) |
+| P8 Durable LangGraph Workflow | [Основа проекта с восстановлением из SQLite](../projects/durable_langgraph_workflow/README.md) |
+| P9 Study Materials AI Backend | [План проекта](AI_CURRICULUM_PLAN.md#p9--study-materials-ai-backend--после-ai10--2840-часов) |
 | Architecture Lab | [Модульный монолит и отдельные сервисы](../projects/architecture_lab/README.md) |
 | Durable Queue Lab | [Фоновые задачи и восстановление](../projects/durable_queue/README.md) |
 | Pool Lab | [Пул соединений PostgreSQL](../projects/pool_lab/README.md) |

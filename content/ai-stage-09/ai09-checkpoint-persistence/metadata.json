@@ -1,0 +1,77 @@
+{
+  "id": "ai-engineering.09.02.checkpoint-persistence",
+  "slug": "ai09-checkpoint-persistence",
+  "number": "AI9.2",
+  "title": "Checkpoints, thread и длительное состояние",
+  "prerequisites": [
+    "ai-engineering.09.01.langgraph-state-model"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "order": 1902,
+  "description": "Определи следующий шаг из сохранённого состояния и проверь, что доступ к снимку ограничен владельцем треда.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Контрольные точки, история чата и хранилище между тредами",
+    "Восстановление после выхода процесса",
+    "Доступ к треду и проверка версии состояния"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Учебная программа AI9 и локальный проект P8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "sources": [
+    {
+      "source_id": "L2",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "section": "Threads, Checkpoints, and Memory Store",
+      "applicability": "StateSnapshot.values, StateSnapshot.next и InMemorySaver сверены по исходникам LangGraph. Практика P8 использует LangGraph 1.2.25 и SQLite saver 3.1.3.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "L2-runtime",
+      "url": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_loop.py#L961-L966",
+      "section": "LangGraph 1.2.25 flow resumption",
+      "applicability": "Продолжение без нового входа проверено на двух независимых запусках P8.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "L2-sqlite",
+      "url": "https://github.com/langchain-ai/langgraph/blob/5bd231cbfd913e05ebc662f519eb9a655bc766df/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py#L49-L83",
+      "section": "SQLite saver 3.1.3",
+      "applicability": "Файловый SQLite saver используется в локальном P8 и сохраняет состояние между запусками.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "B1",
+      "url": "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#using-asyncsession-with-concurrent-tasks",
+      "section": "Using AsyncSession with Concurrent Tasks",
+      "applicability": "Отдельная сессия SQLAlchemy на конкурентную задачу описана для сервисов, которые используют SQLAlchemy 2.0.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.02.checkpoint-persistence.practice"
+}

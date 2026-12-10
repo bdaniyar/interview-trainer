@@ -75,6 +75,18 @@ def validate_ai(content: Path, bundles: list[tuple[dict, Path]], taxonomy: list[
             errors.append("AI7 and AI8 require offline graded components")
         if status == "complete" and stage_counts != r4_sizes:
             errors.append("Complete AI R4 requires all 58 lessons across AI1–AI8")
+    elif release == "R5":
+        r5_sizes = [4, 10, 8, 7, 7, 10, 6, 6, 7, 7]
+        if stage_counts[:8] != r5_sizes[:8] or any(
+            count > limit for count, limit in zip(stage_counts[8:], r5_sizes[8:])
+        ):
+            errors.append("AI R5 preserves AI1–AI8 and adds up to seven lessons per new stage")
+        if any(item["status"] != "published" for _, item in records):
+            errors.append("AI R5 release records must be published")
+        if any(item["practice"] != "graded" for stage in stages[6:] for item in stage["lessons"]):
+            errors.append("AI7–AI10 require offline graded components")
+        if status == "complete" and stage_counts != r5_sizes:
+            errors.append("Complete AI R5 requires all 72 lessons across AI1–AI10")
     else:
         errors.append(f"Unknown AI release {release}")
     for field in ("id", "slug", "number"):

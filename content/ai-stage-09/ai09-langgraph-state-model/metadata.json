@@ -1,0 +1,85 @@
+{
+  "id": "ai-engineering.09.01.langgraph-state-model",
+  "slug": "ai09-langgraph-state-model",
+  "number": "AI9.1",
+  "title": "Граф: state, nodes, edges и reducers",
+  "prerequisites": [
+    "ai-engineering.08.06.multi-tool-agent-project"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "order": 1901,
+  "description": "Проследи обновления состояния, выбери ветку по наличию источника и сохрани порядок событий.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Состояние графа и частичные обновления",
+    "Узлы и условные переходы",
+    "Редьюсер списка событий"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Локальный граф готовит к проекту P8 и проверке состояния между этапами workflow.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-10",
+  "reviewed_on": "2026-12-10",
+  "sources": [
+    {
+      "source_id": "L1",
+      "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "section": "State, reducers, nodes and conditional edges",
+      "applicability": "Справка описывает семантику StateGraph. Учебная задача моделирует последовательные переходы стандартной библиотекой Python.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "L1-concurrent",
+      "url": "https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE",
+      "section": "Concurrent node updates to one state field",
+      "applicability": "Уточняет поведение LangGraph при нескольких обновлениях одного поля за шаг. Учебная задача выполняет узлы последовательно.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "L1-pinned",
+      "url": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/graph/state.py#L132-L139",
+      "section": "Partial node updates and reducers in StateGraph",
+      "applicability": "Закреплённая ревизия подтверждает контракт обновления состояния и сигнатуру редьюсера.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "L1-pinned-last-value",
+      "url": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/channels/last_value.py#L57-L64",
+      "section": "LastValue update validation",
+      "applicability": "Закреплённая ревизия показывает сохранение последнего значения и отказ при нескольких обновлениях поля за шаг.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "PY",
+      "url": "https://docs.python.org/3.12/library/typing.html#typing.TypedDict",
+      "section": "TypedDict",
+      "applicability": "Объявляет форму словаря для анализа типов. Проверки входа выполняет код упражнения.",
+      "verified_on": "2026-12-10",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.01.langgraph-state-model.practice"
+}
