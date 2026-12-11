@@ -52,6 +52,31 @@ def test_lesson_exposes_learn_flow_and_answer_levels(client):
     assert question["follow_up_answer"]
 
 
+def test_workspace_ignores_generated_bytecode(client, monkeypatch, tmp_path):
+    lesson = tmp_path / "module" / "test-workspace"
+    lesson.mkdir(parents=True)
+    (lesson / "metadata.json").write_text(
+        json.dumps({"slug": "test-workspace", "order": 1, "module_slug": "module"}), encoding="utf-8"
+    )
+    (lesson / "lesson.md").write_text("# Test", encoding="utf-8")
+    for folder in ("starter", "solution"):
+        directory = lesson / folder
+        (directory / "__pycache__").mkdir(parents=True)
+        (directory / "__pycache__" / "main.cpython-312.pyc").write_bytes(b"\xff\x00")
+        (directory / "old.pyc").write_bytes(b"\xff\x00")
+        (directory / "nested").mkdir()
+        (directory / "main.py").write_text("print('example')\n", encoding="utf-8")
+        (directory / "nested" / "data.txt").write_text("example", encoding="utf-8")
+
+    repository = ContentRepository(tmp_path)
+    monkeypatch.setattr(main_module, "content_repo", repository)
+    expected = {"main.py": "print('example')\n", "nested/data.txt": "example"}
+    response = client.get("/api/lessons/test-workspace")
+    assert response.status_code == 200
+    assert response.json()["files"] == expected
+    assert repository.solution_files("test-workspace") == expected
+
+
 def test_user_files_survive_lesson_reload(client):
     files = {"main.py": "print('saved')\n", "service.py": "VALUE = 42\n"}
     saved = client.put("/api/lessons/is-vs-eq/files", json={"files": files})

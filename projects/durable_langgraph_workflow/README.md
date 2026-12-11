@@ -75,3 +75,7 @@ P8_THREAD=$("$P8_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["threa
 
 - [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) и [persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
 - [Durability modes](https://docs.langchain.com/oss/python/langgraph/durable-execution) и [SqliteSaver 3.1.3](https://pypi.org/project/langgraph-checkpoint-sqlite/3.1.3/).
+
+## Следующая практика
+
+[Пауза внутри узла и подтверждение](AI9_APPROVAL_PRACTICE.md): сначала предскажи трассу, затем запусти LangGraph с одобрением и отказом. Это отдельный пример в одном процессе.
