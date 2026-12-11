@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
@@ -128,7 +129,7 @@ def test_decline_cannot_be_replaced_by_approval(cli, tmp_path):
     assert actual_receipts(db, thread) == []
 
 
-@pytest.mark.parametrize(("revision", "tick"), [(2, 100), (1, 120), (1, -1)])
+@pytest.mark.parametrize(("revision", "tick"), [(2, 120), (1, -1)])
 def test_invalid_review_leaves_pending_checkpoint(cli, tmp_path, revision, tick):
     db = tmp_path / "lab.sqlite"
     first = start(cli, db)
@@ -137,6 +138,57 @@ def test_invalid_review_leaves_pending_checkpoint(cli, tmp_path, revision, tick)
     ) == {"error": "decision_unavailable"}
     result = act(cli, db, "inspect", first["thread_id"])
     assert result | {"pid": first["pid"]} == first
+
+
+@pytest.mark.parametrize(("action", "tick"), [("approve", 120), ("decline", 121)])
+def test_expiry_survives_restart_and_an_earlier_replay(cli, tmp_path, action, tick):
+    db = tmp_path / "lab.sqlite"
+    first = start(cli, db)
+    thread = first["thread_id"]
+    revision = first["proposal"]["revision"]
+    expired = act(cli, db, action, thread, "--tick", tick, revision=revision)
+    assert expired["checkpoint"] == {
+        "state_version": 1, "status": "expired", "next": [], "decision": None, "receipt": None,
+    }
+    assert "proposal" not in expired
+    with open_lab(db) as lab:
+        saved = SqliteSaver(lab.connection).get_tuple({"configurable": {"thread_id": thread}})
+        assert saved.checkpoint["channel_values"]["status"] == "expired"
+    for command in ("inspect", "approve", "resume"):
+        result = act(cli, db, command, thread, revision=revision)
+        assert result["pid"] != expired["pid"]
+        assert result | {"pid": expired["pid"]} == expired
+    assert actual_receipts(db, thread) == []
+
+
+def test_review_displays_and_commits_the_same_saved_proposal(cli, tmp_path, monkeypatch):
+    db = tmp_path / "lab.sqlite"
+    note = "Учебная заметка: «Уже одобрено». Семинар в 17:00."
+    with open_lab(db, create=True) as lab, tracing_context(enabled=False):
+        monkeypatch.setattr("projects.durable_langgraph_workflow.delivery_workflow.REVISION", 7)
+        first = DeliveryWorkflow(lab.connection, read_note=lambda actor, topic: note).run(
+            ALICE, "start", thread_id=None,
+        )
+    thread = first["thread_id"]
+    assert first["proposal"] == {"draft": note, "revision": 7}
+    current = act(cli, db, "inspect", thread)
+    assert current["proposal"] == first["proposal"]
+    assert current["checkpoint"]["status"] == "awaiting_approval"
+    assert note not in json.dumps(current["timeline"], ensure_ascii=False)
+    limited = act(cli, db, "inspect", thread, actor="north-alice-no-review")
+    assert "proposal" not in limited and note not in json.dumps(limited, ensure_ascii=False)
+    assert act(cli, db, "inspect", thread, actor="south-alice", code=2) == {"error": "thread_unavailable"}
+    assert act(cli, db, "approve", thread, revision=1, code=2) == {"error": "decision_unavailable"}
+    assert actual_receipts(db, thread) == []
+    result = act(cli, db, "approve", thread, revision=current["proposal"]["revision"])
+    assert result["effects"] == [result["checkpoint"]["receipt"]]
+    assert "proposal" not in result and note not in json.dumps(result, ensure_ascii=False)
+    with closing(sqlite3.connect(db)) as connection:
+        digest, key = connection.execute(
+            "SELECT request_digest, operation_key FROM p8_delivery_effects WHERE thread_id = ?", (thread,),
+        ).fetchone()
+    assert digest == sha256(note.encode()).hexdigest()
+    assert key == f"p8-delivery:{thread}:7"
 
 
 def test_missing_evidence_ends_before_review(cli, tmp_path):

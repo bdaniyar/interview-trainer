@@ -45,4 +45,15 @@ APPROVAL_DB=$(mktemp -d)/approval.sqlite
 
 Сверь разные `pid`: первый процесс записал контрольную точку и вышел. Попытка подтвердить версию 1 вернёт `not_applied` и пустую трассу. Версия 2 запустит только `review.enter` и `record`, без повторного `prepare`. Повтори последнюю команду: результат уже записан, новых шагов нет. Чтобы проверить отказ, создай отдельный новый файл базы и замени последнюю команду на `reject`.
 
+Что произойдёт, если часы при повторной проверке покажут более раннее время? Используй новый файл и сравни результаты двух процессов:
+
+```bash
+LATE_DB=$(mktemp -d)/late.sqlite
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart start "$LATE_DB"
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart approve "$LATE_DB" --thread seminar-approval --operator mina --version 2 --tick 120
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart approve "$LATE_DB" --thread seminar-approval --operator mina --version 2 --tick 100
+```
+
+При первом разрешённом обращении в момент 120 приложение продолжает `review` с сигналом `expired`. Граф сохраняет этот исход в SQLite и завершается до `record`. В последнем процессе получится `status: expired` и пустая трасса. Он читает конечный checkpoint, поэтому показание часов 100 уже ничего не меняет.
+
 Это последовательная лабораторная на одной фиксированной заявке: флаги оператора и учебного времени не являются аутентификацией, запись результата меняет только состояние графа, а параллельные решения и промышленный аудит здесь не моделируются. База отделена от упражнения AI9.2; формат его чекпоинтов не меняется.
