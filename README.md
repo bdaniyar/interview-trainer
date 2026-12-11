@@ -86,6 +86,8 @@ docker compose up --build
 - Backend API: [http://localhost:8080/docs](http://localhost:8080/docs)
 - Runner health: [http://localhost:8001/health](http://localhost:8001/health)
 
+Compose публикует эти порты только на IPv4 loopback (`127.0.0.1`). Это локальный учебный стенд. Не выставляй его в интернет и не проксируй Runner наружу: для запуска учебных контейнеров он имеет доступ к Docker socket.
+
 Остановка без удаления SQLite volume:
 
 ```bash
