@@ -55,7 +55,7 @@ assert before["receipt"] == after["receipt"]
 print({"same_receipt": True, "effects_after_restart": after["effects"]})
 ```
 
-Снимок графа изменился: работа дошла до конца. Число записей и квитанция остались теми же. Реальные процессы, SQLite и синтетический провайдер запускаются отдельно по [руководству P8](https://github.com/bdaniyar/interview-trainer/blob/a04dbed2a20591fd80e590303a529b68fdcc1315/projects/durable_langgraph_workflow/FINAL_INCIDENT.md).
+Снимок графа изменился: работа дошла до конца. Число записей и квитанция остались теми же. Реальные процессы, SQLite и синтетический провайдер запускаются отдельно по [руководству P8](https://github.com/bdaniyar/interview-trainer/blob/0fc8381a11b7409f8ff7b754c2b07046166419a9/projects/durable_langgraph_workflow/FINAL_INCIDENT.md).
 
 ## Типичные ошибки
 
@@ -81,7 +81,7 @@ print({"same_receipt": True, "effects_after_restart": after["effects"]})
 
 </details>
 
-В локальном проекте сохрани краткий отчёт по трём окнам сбоя. Для каждой строки укажи статус и следующий узел, наблюдаемое число эффектов, отношение квитанции к предыдущей и право нового процесса продолжить. Добавь отрицательный пример с отозванным доступом и сводку регрессионной проверки. Команды, шаблон защиты и схема переходов есть в [руководстве P8](https://github.com/bdaniyar/interview-trainer/blob/a04dbed2a20591fd80e590303a529b68fdcc1315/projects/durable_langgraph_workflow/FINAL_INCIDENT.md).
+В локальном проекте сохрани краткий отчёт по трём окнам сбоя. Для каждой строки укажи статус и следующий узел, наблюдаемое число эффектов, отношение квитанции к предыдущей и право нового процесса продолжить. Добавь отрицательный пример с отозванным доступом и сводку регрессионной проверки. Команды, шаблон защиты и схема переходов есть в [руководстве P8](https://github.com/bdaniyar/interview-trainer/blob/0fc8381a11b7409f8ff7b754c2b07046166419a9/projects/durable_langgraph_workflow/FINAL_INCIDENT.md).
 
 ## Вопросы с собеседований
 
