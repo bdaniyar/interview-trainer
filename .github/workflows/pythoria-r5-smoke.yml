@@ -2,6 +2,7 @@ name: Pythoria browser and Compose smoke
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, edited]
     paths:
       - 'content/**'
       - 'frontend/**'
@@ -10,6 +11,10 @@ on:
       - 'sql_runner/**'
       - 'transaction_lab/**'
       - 'index_lab/**'
+      - 'projects/durable_langgraph_workflow/**'
+      - 'projects/booking_assistant/**'
+      - 'projects/study_materials_ai_backend/**'
+      - '.github/workflows/pythoria-p9-offline.yml'
       - 'docker-compose*.yml'
       - 'scripts/smoke_*'
       - '.github/workflows/pythoria-r5-smoke.yml'
@@ -19,6 +24,26 @@ permissions:
   contents: read
 
 jobs:
+  p8:
+    name: P8 runtime and checkpoint upgrade
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0 # Historical writers for the SQLite upgrade test.
+      - name: Install the locked P8 runtime
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/p8"
+          "$RUNNER_TEMP/p8/bin/python" -m pip install --require-hashes -r projects/durable_langgraph_workflow/requirements.txt
+      - name: Test the real graph, evaluator and previous SQLite checkpoints
+        run: |
+          "$RUNNER_TEMP/p8/bin/python" -m pytest -o addopts='' -q projects/durable_langgraph_workflow/tests projects/durable_langgraph_workflow/evaluation/test_evaluation.py
+          "$RUNNER_TEMP/p8/bin/python" scripts/smoke_p8_upgrade.py
+
+  p9:
+    uses: ./.github/workflows/pythoria-p9-offline.yml
+
   browser:
     name: Browser smoke (${{ matrix.suite }})
     runs-on: ubuntu-24.04
