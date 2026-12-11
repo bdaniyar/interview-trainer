@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R5",
   "release_status": "in_progress",
-  "release_lesson_count": 64,
+  "release_lesson_count": 65,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -926,6 +926,23 @@
           ],
           "practice": "graded",
           "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.07.stateful-workflow-project",
+          "slug": "ai09-stateful-workflow-project",
+          "number": "AI9.7",
+          "title": "Восстановление stateful workflow: трасса и защита P8",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.01.langgraph-state-model",
+            "ai-engineering.09.02.checkpoint-persistence",
+            "ai-engineering.09.03.interrupt-and-resume",
+            "ai-engineering.09.04.replay-idempotency",
+            "ai-engineering.09.05.agent-regression-evals",
+            "ai-engineering.09.06.ai-security-regressions"
+          ],
+          "practice": "graded",
+          "minutes": 210
         }
       ]
     },
