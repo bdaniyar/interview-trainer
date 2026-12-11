@@ -1,6 +1,8 @@
 """Local, synthetic Study Materials AI Backend."""
 
+from contextlib import asynccontextmanager
 from hashlib import sha256
+import sqlite3
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -12,14 +14,22 @@ from psycopg import Error as DatabaseError
 from pydantic import BaseModel, ConfigDict, Field
 from redis.exceptions import RedisError
 
-from . import workflow
+from . import deletion_ledger, workflow
 from .service import answer_question, reserve
 from .settings import ACTORS, FAULTS, MODEL_VERSION, cache, db
 from .telemetry import span, task_headers
 from .worker import index_document
 
 
-app = FastAPI(title="P9 Study Materials AI Backend", version="1.0", docs_url=None, redoc_url=None)
+@asynccontextmanager
+async def lifespan(_app):
+    # Never serve an old snapshot or a half-finished delete until the trusted ledger is applied.
+    with db() as conn:
+        deletion_ledger.apply(conn)
+    yield
+
+
+app = FastAPI(lifespan=lifespan, title="P9 Study Materials AI Backend", version="1.0", docs_url=None, redoc_url=None)
 DocumentID = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,47}$")]
 Version = Annotated[int, Field(strict=True, ge=1, le=2_147_483_647)]
 
@@ -67,6 +77,8 @@ async def invalid_input(_request, _error):
     return JSONResponse({"detail": "invalid_input"}, status_code=422)
 
 
+@app.exception_handler(deletion_ledger.LedgerUnavailable)
+@app.exception_handler(sqlite3.Error)
 @app.exception_handler(RedisError)
 @app.exception_handler(DatabaseError)
 async def dependency_unavailable(_request, _error):
@@ -170,11 +182,13 @@ def read_document(document_id: DocumentID, owner: Owner):
 def delete_document(document_id: DocumentID, owner: Owner):
     with db() as conn:
         deleted = conn.execute(
-            "DELETE FROM p9_jobs WHERE owner = %s AND document_id = %s",
+            "DELETE FROM p9_jobs WHERE owner = %s AND document_id = %s RETURNING job_id",
             (owner, document_id),
         )
-        if not deleted.rowcount:
+        jobs = deleted.fetchall()
+        if not jobs:
             raise HTTPException(404, "document_unavailable")
+        deletion_ledger.record(conn, jobs)
     return Response(status_code=204)
 
 

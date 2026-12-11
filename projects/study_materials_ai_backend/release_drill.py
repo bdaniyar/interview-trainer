@@ -41,13 +41,22 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
         assert actual["citations"] == [{"document_id": document_id, "version": version}]
         assert actual["model_version"] == GOOD
 
-    def card_count(proposal_id, database="study"):
-        count = compose(
+    def sql(database, statement, **parameters):
+        flags = [flag for key, value in parameters.items() for flag in ("-v", f"{key}={value}")]
+        return compose(
             "exec", "-T", "db", "psql", "-XAt", "-U", "study", "-d", database,
-            "-v", "ON_ERROR_STOP=1", "-v", f"proposal={proposal_id}", capture=True,
-            data=b"SELECT count(*) FROM p9_cards WHERE proposal_id = :'proposal';\n",
-        ).stdout
-        return int(count)
+            "-v", "ON_ERROR_STOP=1", *flags, capture=True, data=statement.encode(),
+        ).stdout.decode().strip()
+
+    def card_count(proposal_id, database="study"):
+        return int(sql(database, "SELECT count(*) FROM p9_cards WHERE proposal_id = :'proposal';",
+                       proposal=proposal_id))
+
+    def assert_removed(client, doc_id, question):
+        client.call("/documents/" + doc_id, expected=404)
+        answer = client.answer(question)
+        assert answer["status"] == "insufficient_evidence"
+        assert answer["answer"] is None and answer["citations"] == []
 
     try:
         if reuse_project_build is None:
@@ -80,12 +89,10 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
         consumed = {event["trace_id"] for event in events if event.get("span") == "queue.consume"}
         assert published & consumed, f"no shared trace ID between {len(published)} publishes and {len(consumed)} consumes"
 
-        proposal = client.call("/proposals", "POST", {"title": "Synthetic study report"}, expected=201)
+        title = f"Synthetic review {suffix}"
+        proposal = client.call("/proposals", "POST", {"title": title}, expected=201)
         path = "/proposals/" + proposal["id"]
-        revision = {"revision": proposal["revision"]}
-        approved = client.call(path + "/decision", "POST", revision | {"decision": "approve"})
-        assert approved["status"] == "approved" and approved["receipt"] is None
-        assert card_count(proposal["id"]) == 0
+        assert title not in compose("logs", "--no-color", "api", "gateway", capture=True).stdout.decode()
 
         api_before = compose("ps", "-q", "api", capture=True).stdout.strip()
         compose("up", "-d", "--no-deps", "--force-recreate", "--wait", "api", model=REGRESSED)
@@ -116,6 +123,19 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
         assert api_rollback and api_rollback not in {api_before, api_candidate}
         assert_answer(client, term, document_id, original)
 
+        # The reviewer reads the saved payload on the recreated API before deciding.
+        client.call(path, actor="north-bob", expected=404)
+        inspected = client.call(path)
+        assert inspected["id"] == proposal["id"] and inspected["status"] == "awaiting_decision"
+        assert inspected["title"] == title and inspected["revision"] == proposal["revision"]
+        revision = {"revision": inspected["revision"]}
+        client.call(path + "/decision", "POST",
+                    {"decision": "approve", "revision": inspected["revision"] + 1}, expected=409)
+        approved = client.call(path + "/decision", "POST", revision | {"decision": "approve"})
+        assert approved["status"] == "approved" and approved["receipt"] is None
+        assert card_count(proposal["id"]) == 0
+        assert title not in compose("logs", "--no-color", "api", "gateway", capture=True).stdout.decode()
+
         client.call(path + "/resume", "POST", revision, actor="north-bob", expected=404)
         client.call(path + "/resume", "POST", revision | {"fail_after_commit": True}, expected=500)
         persisted = client.call(path)
@@ -123,11 +143,33 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
         assert client.call(path + "/resume", "POST", revision)["receipt"] == persisted["receipt"]
         assert card_count(proposal["id"]) == 1
 
+        deleted_id, deleted_term = "removed-" + suffix, "withdrawn" + suffix
+        deleted_body = deleted_term + " Удаляемая синтетическая заметка."
+        client.wait(client.index(deleted_id, deleted_body))
+        queued_id, queued_term = "pending-" + suffix, "pending" + suffix
+        queued_body = queued_term + " Версия для восстановления."
+        client.wait(client.index(queued_id, queued_term + " Первая версия."))
+        compose("stop", "worker")
+        pending_job = client.index(queued_id, queued_body, version=2)
+        pending = client.call("/jobs/" + pending_job)
+        assert pending == {"id": pending_job, "status": "queued", "attempts": 0}
+
         snapshot = compose(
             "exec", "-T", "db", "pg_dump", "-U", "study", "-d", "study", "-Fc", "--no-owner",
             "--no-privileges", capture=True,
         ).stdout
         assert snapshot.startswith(b"PGDMP")
+        assert_answer(client, deleted_term, deleted_id, deleted_body)
+        assert client.answer(deleted_term)["cache_hit"] is True
+        assert_answer(client, term, document_id, original)
+        assert client.answer(term)["cache_hit"] is True
+        client.call("/documents/" + deleted_id, "DELETE", expected=204)
+        assert_removed(client, deleted_id, deleted_term)
+
+        # Drain the original broker. Only the restored job row can rebuild this delivery.
+        compose("start", "worker")
+        assert client.wait(pending_job)["id"] == pending_job
+        assert_answer(client, queued_term, queued_id, queued_body, version=2)
         client.wait(client.index(document_id, changed, version=2))
         assert_answer(client, term, document_id, changed, version=2)
         assert client.answer(term)["cache_hit"] is True
@@ -138,10 +180,29 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
             "exec", "-T", "db", "pg_restore", "-U", "study", "-d", RESTORED_DB,
             "--no-owner", "--no-privileges", "--single-transaction", data=snapshot,
         )
-        # The disposable application's DB 0 contains cache and quota counters. The drained broker uses DB 1.
-        compose("exec", "-T", "redis", "redis-cli", "-n", "0", "FLUSHDB")
+        jobs_in_broker = compose("exec", "-T", "redis", "redis-cli", "-n", "1", "LLEN", "study-index", capture=True)
+        assert int(jobs_in_broker.stdout) == 0
+        # A missing external authority blocks recovery before any public request can reach this DB.
+        missing = compose(
+            "run", "--rm", "-T", "--no-deps", "-e", "P9_DELETION_LEDGER=/tmp/missing.sqlite3", "api",
+            "python", "-m", "projects.study_materials_ai_backend.recover",
+            database=RESTORED_DB, capture=True, check=False,
+        )
+        assert missing.returncode and b"P9 deletion ledger unavailable" in (missing.stdout + missing.stderr)
+        retained_rows = "SELECT count(*) FROM p9_jobs WHERE owner = :'owner' AND document_id = :'doc';"
+        assert sql(RESTORED_DB, retained_rows, owner=OWNER, doc=deleted_id) == "1"
+        assert sql(RESTORED_DB, "SELECT state FROM p9_jobs WHERE job_id = :'job';", job=pending_job) == "queued"
+        compose("run", "--rm", "-T", "--no-deps", "api",
+                "python", "-m", "projects.study_materials_ai_backend.recover", database=RESTORED_DB)
+        assert sql(RESTORED_DB, retained_rows, owner=OWNER, doc=deleted_id) == "0"
         compose("up", "-d", "--no-deps", "--force-recreate", "--wait", "api", "worker", database=RESTORED_DB)
+        assert_removed(client, deleted_id, deleted_term)
         assert_answer(client, term, document_id, original)
+        restored_job = client.wait(pending_job)
+        assert restored_job == {"id": pending_job, "status": "indexed", "attempts": 1}
+        assert sql(RESTORED_DB, "SELECT version FROM p9_heads WHERE owner = :'owner' AND document_id = :'doc';",
+                   owner=OWNER, doc=queued_id) == "2"
+        assert_answer(client, queued_term, queued_id, queued_body, version=2)
         client.call("/documents/" + document_id, actor="south-alice", expected=404)
         foreign = client.answer(term, actor="north-bob")
         assert foreign["status"] == "insufficient_evidence" and not foreign["citations"]
@@ -161,6 +222,11 @@ def drill(port: int, reuse_project_build: str | None = None) -> dict:
             "restored_database": RESTORED_DB,
             "restored_document_version": 1,
             "restored_owner_boundary": True,
+            "reviewed_persisted_title_and_revision": True,
+            "missing_ledger_blocked_restore": True,
+            "deleted_document_absent_after_restore": True,
+            "restored_pending_job_same_id": restored_job["id"] == pending_job,
+            "restored_pending_active_version": 2,
             "receipt_unchanged_after_restore": True,
             "cards_for_proposal_after_restore": 1,
         }
