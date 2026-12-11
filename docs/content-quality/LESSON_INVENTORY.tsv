@@ -473,10 +473,10 @@ AI Engineering	ai-stage-09	AI9.7	published	ai-engineering.09.07.stateful-workflo
 AI Engineering	ai-stage-10	AI10.1	published	ai-engineering.10.01.production-ai-contracts	ai10-production-ai-contracts	Production service: контракты, конфигурация и SLO	Python Check	content/ai-stage-10/ai10-production-ai-contracts/lesson.md
 AI Engineering	ai-stage-10	AI10.2	published	ai-engineering.10.02.ai-background-jobs	ai10-ai-background-jobs	Фоновая индексация, Celery и idempotency	Python Check	content/ai-stage-10/ai10-ai-background-jobs/lesson.md
 AI Engineering	ai-stage-10	AI10.3	published	ai-engineering.10.03.ai-cache-and-quota	ai10-ai-cache-and-quota	Cache, quota и стоимость под конкуренцией	Python Check	content/ai-stage-10/ai10-ai-cache-and-quota/lesson.md
-AI Engineering	ai-stage-10	AI10.4	planned	ai-engineering.10.04.ai-observability	ai10-ai-observability	Latency, logs, traces и диагностика		docs/AI_CURRICULUM_PLAN.md
-AI Engineering	ai-stage-10	AI10.5	planned	ai-engineering.10.05.model-migration-ci	ai10-model-migration-ci	Model/provider migration и evals в CI		docs/AI_CURRICULUM_PLAN.md
-AI Engineering	ai-stage-10	AI10.6	planned	ai-engineering.10.06.ai-deployment-recovery	ai10-ai-deployment-recovery	Deploy, приватность и disaster recovery		docs/AI_CURRICULUM_PLAN.md
-AI Engineering	ai-stage-10	AI10.7	planned	ai-engineering.10.07.production-capstone-review	ai10-production-capstone-review	Capstone: проверка и техническая защита		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.4	published	ai-engineering.10.04.ai-observability	ai10-ai-observability	Задержка, журналы и трассировка	Python Check	content/ai-stage-10/ai10-ai-observability/lesson.md
+AI Engineering	ai-stage-10	AI10.5	published	ai-engineering.10.05.model-migration-ci	ai10-model-migration-ci	Миграция модели и проверки в CI	Python Check	content/ai-stage-10/ai10-model-migration-ci/lesson.md
+AI Engineering	ai-stage-10	AI10.6	published	ai-engineering.10.06.ai-deployment-recovery	ai10-ai-deployment-recovery	Развёртывание, приватность и восстановление	Python Check	content/ai-stage-10/ai10-ai-deployment-recovery/lesson.md
+AI Engineering	ai-stage-10	AI10.7	published	ai-engineering.10.07.production-capstone-review	ai10-production-capstone-review	Проверка проекта P9 и техническая защита	Python Check	content/ai-stage-10/ai10-production-capstone-review/lesson.md
 Backend	concurrency		archived		async-generators	async generators		content/concurrency/async-generators/lesson.md
 Backend	concurrency		archived		asyncio-practice	Asyncio: практика и backpressure		content/concurrency/asyncio-practice/lesson.md
 Backend	concurrency		archived		locks	locks		content/concurrency/locks/lesson.md

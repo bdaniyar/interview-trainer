@@ -95,6 +95,38 @@ const r5Labs = [
     tests: 15,
     boundary: ["Практика", "Шпаргалка"],
   },
+  {
+    slug: "ai10-ai-observability",
+    command: "python main.py",
+    starterOutput: "Дополни summarize_observations",
+    solutionOutput: "\"warm_latency\": {\"n\": 2, \"p50\": 40, \"p95\": 90}",
+    tests: 17,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai10-model-migration-ci",
+    command: "python main.py",
+    starterOutput: "Дополни evaluate_migration",
+    solutionOutput: "\"regressions\": [\"no-access\"]",
+    tests: 13,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai10-ai-deployment-recovery",
+    command: "python main.py",
+    starterOutput: "Дополни audit_restore",
+    solutionOutput: "\"stale_layers\": {\"cache\": 1}",
+    tests: 15,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai10-production-capstone-review",
+    command: "python main.py",
+    starterOutput: "Дополни review_capstone",
+    solutionOutput: "\"failed_gates\": [\"agent\"]",
+    tests: 21,
+    boundary: ["Практика", "Шпаргалка"],
+  },
 ];
 
 const representativeLabs = [

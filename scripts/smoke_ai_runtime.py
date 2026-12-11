@@ -51,6 +51,11 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI10.4": ('return ordered[(percent * count + 99) // 100 - 1]', 'return ordered[-1]'),
+    "AI10.5": ('if before["outcome"] == outcome and after["outcome"] != outcome:', 'if False:'),
+    "AI10.6": ('overlaps = removed.intersection(documents)', 'overlaps = set()'),
+    "AI10.7": ('and type(report.get("policy_violations")) is int and report["policy_violations"] == 0',
+               'and True'),
     "AI10.1": ('return result("quota_exhausted", ready=True)', 'return result("quota_exhausted")'),
     "AI10.2": ('if event["attempt"] != attempt:', 'if event["attempt"] > attempt:'),
     "AI10.3": ('"tenant", "principal", "acl_revision", "model_version", "prompt_version",',
