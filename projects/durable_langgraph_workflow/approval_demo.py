@@ -17,7 +17,7 @@ class State(TypedDict, total=False):
     result: str
 
 
-def build_graph(trace: list[str]):
+def build_graph(trace: list[str], *, checkpointer=None):
     def prepare(state: State) -> State:
         trace.append("prepare")
         return {"draft": f"Учебное уведомление: {state['request']}"}
@@ -49,7 +49,7 @@ def build_graph(trace: list[str]):
                                   {"record": "record", "decline": "decline"})
     builder.add_edge("record", END)
     builder.add_edge("decline", END)
-    return builder.compile(checkpointer=InMemorySaver())
+    return builder.compile(checkpointer=InMemorySaver() if checkpointer is None else checkpointer)
 
 
 def run_demo(approved: bool) -> dict:

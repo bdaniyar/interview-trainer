@@ -1,0 +1,54 @@
+{
+  "id": "ai-engineering.09.03.interrupt-and-resume",
+  "slug": "ai09-interrupt-and-resume",
+  "number": "AI9.3",
+  "title": "Interrupt и подтверждение оператором",
+  "prerequisites": [
+    "ai-engineering.09.02.checkpoint-persistence",
+    "ai-engineering.08.05.agent-approval-and-recovery"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "order": 1903,
+  "description": "Сверь тред, версию, оператора и срок до возобновления графа.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Динамическая пауза",
+    "Проверка версии и полномочий",
+    "Терминальное решение"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Прикладная проверка согласия и восстановления входит в практику P8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "AI9.3-source-1",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "section": "Resuming interrupts",
+      "applicability": "Различает возобновление треда и повторный вход в узел. Права проверяет приложение.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.03.interrupt-and-resume.practice"
+}

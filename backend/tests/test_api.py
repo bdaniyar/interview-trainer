@@ -214,7 +214,7 @@ def frozen_ai_repository(destination, current, release):
         ("r1", "r2", 29, 36),
         ("r2", "r3", 36, 46),
         ("r3", "r4", 46, 58),
-        ("r4", None, 58, 60),
+        ("r4", None, 58, 62),
     ],
 )
 def test_expansion_preserves_synthetic_progress_and_files(
@@ -260,10 +260,11 @@ def test_expansion_preserves_synthetic_progress_and_files(
         assert ai9["slug"] == "ai-stage-09"
         assert [lesson["slug"] for lesson in ai9["lessons"]] == [
             "ai09-langgraph-state-model", "ai09-checkpoint-persistence",
+            "ai09-interrupt-and-resume", "ai09-replay-idempotency",
         ]
         assert all(lesson["practice"] == "graded" and lesson["has_task"] for lesson in ai9["lessons"])
-        assert [stage["planned"] for stage in after["ai"]["roadmap"]] == [0] * 8 + [5, 7]
-        assert client.get("/api/lessons/ai09-interrupt-and-resume").status_code == 404
+        assert [stage["planned"] for stage in after["ai"]["roadmap"]] == [0] * 8 + [3, 7]
+        assert client.get("/api/lessons/ai09-agent-regression-evals").status_code == 404
         assert client.get("/api/lessons/ai10-production-ai-contracts").status_code == 404
     if release in {"r1", "r2", "r3", "r4"}:
         for lesson in after["ai"]["modules"][-1]["lessons"]:

@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R5",
   "release_status": "in_progress",
-  "release_lesson_count": 60,
+  "release_lesson_count": 62,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -876,6 +876,31 @@
           ],
           "practice": "graded",
           "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.03.interrupt-and-resume",
+          "slug": "ai09-interrupt-and-resume",
+          "number": "AI9.3",
+          "title": "Interrupt и подтверждение оператором",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.02.checkpoint-persistence",
+            "ai-engineering.08.05.agent-approval-and-recovery"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.04.replay-idempotency",
+          "slug": "ai09-replay-idempotency",
+          "number": "AI9.4",
+          "title": "Повтор узла, внешние эффекты и окна сбоя",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.03.interrupt-and-resume"
+          ],
+          "practice": "graded",
+          "minutes": 210
         }
       ]
     },

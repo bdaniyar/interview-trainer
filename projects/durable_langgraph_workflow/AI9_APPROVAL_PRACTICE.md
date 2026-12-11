@@ -31,3 +31,18 @@
 **Самопроверка:** если вычисление перед паузой дорогое, куда перенести его, чтобы при возобновлении не повторять? Как это подтвердить по трассе?
 
 [Первичный источник: LangGraph Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+
+## Повторить с выходом процесса
+
+В той же оболочке, где задан `P8_PYTHON`, запусти пример в новом файле базы:
+
+```bash
+APPROVAL_DB=$(mktemp -d)/approval.sqlite
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart start "$APPROVAL_DB"
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart approve "$APPROVAL_DB" --thread seminar-approval --operator mina --version 1
+"$P8_PYTHON" -m projects.durable_langgraph_workflow.approval_restart approve "$APPROVAL_DB" --thread seminar-approval --operator mina --version 2
+```
+
+Сверь разные `pid`: первый процесс записал контрольную точку и вышел. Попытка подтвердить версию 1 вернёт `not_applied` и пустую трассу. Версия 2 запустит только `review.enter` и `record`, без повторного `prepare`. Повтори последнюю команду: результат уже записан, новых шагов нет. Чтобы проверить отказ, создай отдельный новый файл базы и замени последнюю команду на `reject`.
+
+Это последовательная лабораторная на одной фиксированной заявке: флаги оператора и учебного времени не являются аутентификацией, запись результата меняет только состояние графа, а параллельные решения и промышленный аудит здесь не моделируются. База отделена от упражнения AI9.2; формат его чекпоинтов не меняется.

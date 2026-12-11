@@ -24,6 +24,22 @@ const r5Labs = [
       'Перезапуск процесса проверяется в локальном проекте P8 с LangGraph и SQLite.',
     ],
   },
+  {
+    slug: 'ai09-interrupt-and-resume',
+    command: 'python main.py',
+    starterOutput: 'not_implemented',
+    solutionOutput: ['current: approved', 'stale: pending', 'wrong reviewer: pending'],
+    tests: 11,
+    boundary: ['Как работает', 'Реальный SDK отдельно'],
+  },
+  {
+    slug: 'ai09-replay-idempotency',
+    command: 'python main.py',
+    starterOutput: 'not_implemented',
+    solutionOutput: ['deduplicate=True', 'deduplicate=False', 'reconcile', 'effects=1'],
+    tests: 8,
+    boundary: ['Что знаем', 'Квитанция получена'],
+  },
 ];
 
 export async function aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only = false }) {
@@ -100,9 +116,9 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   };
 
   const checkR5Labs = async (course, allAi) => {
-    assert.equal(allAi.length, 60);
-    assert.deepEqual(course.ai.modules.map(module => module.lessons.length), [4, 10, 8, 7, 7, 10, 6, 6, 2]);
-    assert.equal(course.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 12);
+    assert.equal(allAi.length, 62);
+    assert.deepEqual(course.ai.modules.map(module => module.lessons.length), [4, 10, 8, 7, 7, 10, 6, 6, 4]);
+    assert.equal(course.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 10);
 
     for (const lab of r5Labs) {
       const item = allAi.find(candidate => candidate.slug === lab.slug);
@@ -272,8 +288,8 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     console.log(JSON.stringify({aiGraded:true, failedCheck:true, passedCheck:11, xp:20, savedFiles:true, completionAfterReload:true}));
   }
   const r5 = allAi.some(item => r5Labs.some(lab => lab.slug === item.slug));
-  if (r5) assert.equal(allAi.length, 60);
-  if ([29, 36, 46, 58, 60].includes(allAi.length)) {
+  if (r5) assert.equal(allAi.length, 62);
+  if ([29, 36, 46, 58, 62].includes(allAi.length)) {
     const r4 = allAi.length >= 58;
     const r3 = allAi.length >= 46;
     const r2 = allAi.length >= 36;
