@@ -51,6 +51,8 @@ def files(directory):
 
 # Deliberate behavior changes with varied inputs. Each must fail the real grader.
 NEGATIVE_CONTROLS = {
+    "AI9.5": ('"policy_ok": violations == 0,', '"policy_ok": True,'),
+    "AI9.6": ('if context["actor"] != context["owner"]:', 'if context["actor"][1] != context["owner"][1]:'),
     "AI9.3": ('or reviewer != pending["reviewer"]', 'or False'),
     "AI9.4": ('if not supports_key:', 'if False:'),
     "AI9.1": ('next_state["events"] = merge_events(state["events"], update.get("events", []))',
