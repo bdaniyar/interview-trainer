@@ -1,0 +1,62 @@
+{
+  "id": "ai-engineering.10.04.ai-observability",
+  "slug": "ai10-ai-observability",
+  "number": "AI10.4",
+  "title": "Задержка, журналы и трассировка",
+  "prerequisites": [
+    "ai-engineering.10.03.ai-cache-and-quota",
+    "ai-engineering.03.05.streaming-events"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2004,
+  "description": "Собери отчёт по задержке, времени до первого фрагмента и расходу, сохранив приватность запросов.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "TTFT и полная задержка",
+    "Процентили и OpenTelemetry",
+    "Безопасная диагностика расходов"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Практический навык для проекта P9 и технической защиты.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "OTEL-API",
+      "url": "https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/trace/api.md",
+      "section": "Tracer, Span, Attributes",
+      "applicability": "Контекст связывает длительность и разрешённые атрибуты со спаном.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "OTEL-PY",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/blob/main/opentelemetry-sdk/src/opentelemetry/sdk/trace/export/in_memory_span_exporter.py",
+      "section": "InMemorySpanExporter",
+      "applicability": "Тест проекта может читать завершённые спаны в памяти.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.04.ai-observability.practice"
+}

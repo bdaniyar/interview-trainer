@@ -1,0 +1,70 @@
+{
+  "id": "ai-engineering.10.05.model-migration-ci",
+  "slug": "ai10-model-migration-ci",
+  "number": "AI10.5",
+  "title": "Миграция модели и проверки в CI",
+  "prerequisites": [
+    "ai-engineering.10.04.ai-observability",
+    "ai-engineering.09.05.agent-regression-evals"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2005,
+  "description": "Сравни две модели по общей выборке и объясни, при каких условиях выпуск должен остановиться.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Возможности адаптера",
+    "Замороженная регрессионная выборка",
+    "Выпуск и откат"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Практический навык для проекта P9 и технической защиты.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "CI",
+      "url": "https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/workflow-syntax.md",
+      "section": "Workflow syntax",
+      "applicability": "В workflow фиксируются события запуска и шаги проверок.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "SDK",
+      "url": "https://github.com/openai/openai-python",
+      "section": "Usage, errors and timeouts",
+      "applicability": "Данные вызова и ошибки провайдера относятся к конкретной версии клиента.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "EVAL",
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+      "section": "Building an eval",
+      "applicability": "Набор входов и способ проверки входят в описание оценки.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.05.model-migration-ci.practice"
+}
