@@ -1,0 +1,69 @@
+{
+  "id": "ai-engineering.10.03.ai-cache-and-quota",
+  "slug": "ai10-ai-cache-and-quota",
+  "number": "AI10.3",
+  "title": "Cache, quota и стоимость под конкуренцией",
+  "prerequisites": [
+    "ai-engineering.10.02.ai-background-jobs"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2003,
+  "description": "Построй ключ ответа с учётом прав и версий. Зарезервируй бюджет атомарно и сохрани резерв при неизвестном расходе.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Ключ кэша с ревизией прав и версиями",
+    "Атомарный резерв квоты в конкурентном запросе",
+    "Сверка расхода, дедупликация и TTL"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Учебная программа AI10 и локальный проект P9.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "Redis-EVAL",
+      "url": "https://redis.io/docs/latest/commands/eval/",
+      "section": "Atomic execution of Lua scripts",
+      "applicability": "Атомарный переход в Redis нужен для независимых процессов. В браузере проверяется потокобезопасная Python-модель.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "Python-lock",
+      "url": "https://docs.python.org/3.12/library/threading.html#lock-objects",
+      "section": "Lock objects",
+      "applicability": "Блокировка защищает чтение и изменение остатка в одном процессе.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "A8",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "section": "Provider pricing",
+      "applicability": "Тарифы и единицы зависят от провайдера и модели. Тестовые единицы в уроке условные.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.03.ai-cache-and-quota.practice"
+}
