@@ -71,6 +71,30 @@ const r5Labs = [
     tests: 21,
     boundary: ["Практика", "Шпаргалка"],
   },
+  {
+    slug: "ai10-production-ai-contracts",
+    command: "python main.py",
+    starterOutput: "not_implemented",
+    solutionOutput: ["\"adapter\": \"grounded\"", "\"status\": \"offline_fixture\""],
+    tests: 16,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai10-ai-background-jobs",
+    command: "python main.py",
+    starterOutput: "not_implemented",
+    solutionOutput: ["\"active_version\": \"v2\"", "\"attempt\": 2", "\"status\": \"active\""],
+    tests: 16,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai10-ai-cache-and-quota",
+    command: "python main.py",
+    starterOutput: "Остаток: 5",
+    solutionOutput: ["Ключ сохранился после смены ACL: False", "pending_reconciliation", "Остаток: 3"],
+    tests: 15,
+    boundary: ["Практика", "Шпаргалка"],
+  },
 ];
 
 const representativeLabs = [
