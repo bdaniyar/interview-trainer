@@ -1,0 +1,61 @@
+{
+  "id": "ai-engineering.09.06.ai-security-regressions",
+  "slug": "ai09-ai-security-regressions",
+  "number": "AI9.6",
+  "title": "Injection, утечки и границы доверия",
+  "prerequisites": [
+    "ai-engineering.09.05.agent-regression-evals"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "order": 1906,
+  "description": "Проверь владельца, разрешённые действия и актуальность согласия до чтения состояния и записи.",
+  "topics": [
+    "Граница доверия модели и инструментов",
+    "Авторизация состояния и живое подтверждение",
+    "Синтетические проверки утечек и действий"
+  ],
+  "market_evidence": "Проверки границы доверия входят в приёмку P8 и используются при проектировании P9.",
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "S1",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "section": "LLM01:2025, Prevention and Mitigation Strategies",
+      "applicability": "Разделение недоверенных данных, минимальные привилегии и человеческое согласие для рискованных действий.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "M2",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "section": "Tools, User Interaction Model and Tool Annotations",
+      "applicability": "Для MCP 2026-07-28 проверены пользовательское управление инструментами и ограничения доверия к аннотациям. Лаборатория протокол не реализует.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.06.ai-security-regressions.practice"
+}
