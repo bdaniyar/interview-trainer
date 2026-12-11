@@ -30,19 +30,40 @@ const r5Labs = [
     starterOutput: 'not_implemented',
     solutionOutput: ['current: approved', 'stale: pending', 'wrong reviewer: pending'],
     tests: 11,
-    boundary: ['Как работает', 'Реальный SDK отдельно'],
+    boundary: ['используется стандартная библиотека Python 3.12', 'Реальный SDK отдельно', 'практика P8'],
   },
   {
     slug: 'ai09-replay-idempotency',
     command: 'python main.py',
     starterOutput: 'not_implemented',
-    solutionOutput: ['deduplicate=True', 'deduplicate=False', 'reconcile', 'effects=1'],
+    solutionOutput: [
+      "deduplicate=True: {'status': 'sent', 'receipt': 1}; effects=1",
+      "deduplicate=False: {'status': 'reconcile', 'receipt': None}; effects=1",
+    ],
     tests: 8,
-    boundary: ['Что знаем', 'Квитанция получена'],
+    boundary: [
+      'Квитанция получена',
+      'SQLite относится к учебному провайдеру',
+      'В браузерной лабораторной не используются настоящие платежи',
+    ],
   },
 ];
 
-export async function aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only = false }) {
+const representativeLabs = [
+  { slug: 'ai08-multi-tool-agent-project', tests: 9 },
+  { slug: 'ai06-document-rag-project', tests: 13 },
+  { slug: 'ai05-booking-assistant-project', tests: 22 },
+  { slug: 'ai04-extraction-api', tests: 14 },
+];
+
+export async function aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only = false, labSlug }) {
+  const curriculum = JSON.parse(await readFile(new URL('../content/ai_curriculum.json', import.meta.url), 'utf8'));
+  const stages = curriculum.stages.map(stage => {
+    const published = stage.lessons.filter(lesson => lesson.status === 'published').map(lesson => lesson.slug);
+    return { slug: stage.slug, published, planned: stage.lesson_count - published.length };
+  });
+  const publishedStages = stages.filter(stage => stage.published.length > 0);
+  const bundleStages = new Map(publishedStages.flatMap(stage => stage.published.map(slug => [slug, stage.slug])));
   const backend = 'is-vs-eq';
   const concept = 'ai01-ai-roles-and-boundaries';
   const selectLesson = async (item) => {
@@ -115,12 +136,8 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit 0') && ${terminalShows(output)}`);
   };
 
-  const checkR5Labs = async (course, allAi) => {
-    assert.equal(allAi.length, 62);
-    assert.deepEqual(course.ai.modules.map(module => module.lessons.length), [4, 10, 8, 7, 7, 10, 6, 6, 4]);
-    assert.equal(course.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 10);
-
-    for (const lab of r5Labs) {
+  const checkR5Labs = async (allAi, publishedLabs) => {
+    for (const lab of publishedLabs) {
       const item = allAi.find(candidate => candidate.slug === lab.slug);
       assert.ok(item, `Missing lesson ${lab.slug}`);
       await selectLesson(item);
@@ -154,7 +171,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
       assert.equal((await api(path)).progress.task_completed, false);
       assert.equal((await api('/api/course')).summary.xp, xpBefore);
 
-      const solution = await readFile(new URL(`../content/ai-stage-09/${lab.slug}/solution/main.py`, import.meta.url), 'utf8');
+      const solution = await readFile(new URL(`../content/${bundleStages.get(lab.slug)}/${lab.slug}/solution/main.py`, import.meta.url), 'utf8');
       await typePython(solution);
       await runWithOutput(lab.solutionOutput);
       await submit('check');
@@ -193,10 +210,22 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   const before = await api('/api/course');
   const backendFiles = (await api('/api/lessons/' + backend)).files;
   const allAi = before.ai.modules.flatMap(module => module.lessons);
+  assert.equal(allAi.length, curriculum.release_lesson_count);
+  assert.deepEqual(
+    before.ai.modules.map(module => [module.slug, module.lessons.map(lesson => lesson.slug)]),
+    publishedStages.map(stage => [stage.slug, stage.published]),
+  );
+  assert.deepEqual(
+    before.ai.roadmap.map(stage => [stage.slug, stage.planned]),
+    stages.map(stage => [stage.slug, stage.planned]),
+  );
+  const publishedLabs = r5Labs.filter(lab => bundleStages.has(lab.slug));
   await changeTrack('ai-engineering');
   await waitLesson(allAi[0].slug);
-  if (r5Only) {
-    await checkR5Labs(before, allAi);
+  if (r5Only || labSlug !== undefined) {
+    const selected = labSlug === undefined ? r5Labs : r5Labs.filter(lab => lab.slug === labSlug);
+    assert.ok(selected.length, `No browser lab configured for ${labSlug}`);
+    await checkR5Labs(allAi, selected);
     return;
   }
   if (allAi[0].slug !== concept) await selectLesson(allAi.find(item => item.slug === concept));
@@ -287,20 +316,13 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.equal((await api('/api/lessons/' + graded.slug)).progress.task_completed, true);
     console.log(JSON.stringify({aiGraded:true, failedCheck:true, passedCheck:11, xp:20, savedFiles:true, completionAfterReload:true}));
   }
-  const r5 = allAi.some(item => r5Labs.some(lab => lab.slug === item.slug));
-  if (r5) assert.equal(allAi.length, 62);
-  if ([29, 36, 46, 58, 62].includes(allAi.length)) {
-    const r4 = allAi.length >= 58;
-    const r3 = allAi.length >= 46;
-    const r2 = allAi.length >= 36;
-    const stageCounts = r4 ? [4, 10, 8, 7, 7, 10, 6, 6] : r3 ? [4, 10, 8, 7, 7, 10] : r2 ? [4, 10, 8, 7, 7] : [4, 10, 8, 7];
-    if (r5) stageCounts.push(2);
-    assert.deepEqual(before.ai.modules.map(module => module.lessons.length), stageCounts);
-    assert.equal(before.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 72 - allAi.length);
+  const representativeLab = representativeLabs.find(lab => bundleStages.has(lab.slug));
+  if (representativeLab) {
+    const stageCounts = publishedStages.map(stage => stage.published.length);
     for (const item of allAi) {
       await selectLesson(item);
       assert.equal(await hidden(), true);
-      if (r3 && item.slug === 'ai06-pgvector-exact-search') {
+      if (item.slug === 'ai06-pgvector-exact-search') {
         await until(`document.body.innerText.includes('Браузерный Check проверяет только Python oracle')`);
       }
       await click('.lesson-mode-switch button:nth-child(2)');
@@ -331,10 +353,10 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.ok(notes.includes('Краткий конспект') && notes.includes('Источники'));
     await reloadLesson(last.slug);
     assert.equal(await currentTrack(), 'ai-engineering');
-    const apiLab = r5 ? allAi.find(item => item.slug === 'ai08-multi-tool-agent-project')
-      : r2 ? last : allAi.find(item => item.slug === 'ai04-extraction-api');
-    const totalChecks = r4 ? 9 : r3 ? 13 : r2 ? 22 : 14;
-    if (r2) {
+    const apiLab = allAi.find(item => item.slug === representativeLab.slug);
+    const totalChecks = representativeLab.tests;
+    const stage = bundleStages.get(apiLab.slug);
+    if (stage !== 'ai-stage-04') {
       await navigate(backend);
       await waitLesson(backend);
       await navigate(apiLab.slug);
@@ -349,7 +371,6 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await submit('check');
     await until(`document.querySelector('.terminal-result-summary .failed')?.textContent.endsWith(' / ${totalChecks} tests')`);
     assert.equal((await api('/api/lessons/' + apiLab.slug)).progress.task_completed, false);
-    const stage = r4 ? 'ai-stage-08' : r3 ? 'ai-stage-06' : r2 ? 'ai-stage-05' : 'ai-stage-04';
     const apiSolution = await readFile(new URL(`../content/${stage}/${apiLab.slug}/solution/main.py`, import.meta.url), 'utf8');
     await typePython(apiSolution);
     await submit('run');
@@ -362,6 +383,6 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.equal(savedLab.progress.task_completed, true);
     console.log(JSON.stringify({aiLessons:allAi.length, stageCounts, markdownExport:true, notesAfterReload:true, failedCheck:true, passedCheck:totalChecks}));
   }
-  if (r5) await checkR5Labs(before, allAi);
+  if (publishedLabs.length) await checkR5Labs(allAi, publishedLabs);
   console.log(JSON.stringify({aiNavigation:true, trackProgress:true, learnReview:true, monacoRun:true, savedFiles:true, reload:true, mobile390:true, themes:true, deepLink:true}));
 }
