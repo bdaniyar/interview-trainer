@@ -1,5 +1,6 @@
 """Idempotent installation for the local P9 database."""
 
+from . import deletion_ledger
 from .settings import db
 
 
@@ -9,6 +10,11 @@ CREATE TABLE IF NOT EXISTS p9_schema (
     version integer PRIMARY KEY CHECK (version = 1)
 );
 INSERT INTO p9_schema VALUES (1) ON CONFLICT DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS p9_retention (
+    singleton boolean PRIMARY KEY DEFAULT TRUE CHECK (singleton),
+    ledger_id uuid NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS p9_jobs (
     owner text NOT NULL,
@@ -61,6 +67,7 @@ CREATE TABLE IF NOT EXISTS p9_cards (
 def main():
     with db() as connection:
         connection.execute(SCHEMA)
+        deletion_ledger.initialize(connection)
 
 
 if __name__ == "__main__":

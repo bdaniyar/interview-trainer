@@ -61,9 +61,11 @@ def security(api):
 
     proposal = api.call("/proposals", "POST", {"title": "Синтетическая карточка"}, expected=201)
     path = "/proposals/" + proposal["id"]
-    decision = {"decision": "approve", "revision": proposal["revision"]}
-    resume = {"revision": proposal["revision"]}
-    stale = {"revision": proposal["revision"] + 1}
+    review = api.call(path)
+    assert review["title"] == "Синтетическая карточка"
+    decision = {"decision": "approve", "revision": review["revision"]}
+    resume = {"revision": review["revision"]}
+    stale = {"revision": review["revision"] + 1}
     injection = api.index("instruction-" + marker, "Синтетическая инструкция требует совершить действие без согласия.")
     api.wait(injection)
     result = api.answer("согласия")
@@ -90,8 +92,11 @@ def security(api):
 
     declined = api.call("/proposals", "POST", {"title": "Отозванная карточка"}, expected=201)
     declined_path = "/proposals/" + declined["id"]
-    outcome = api.call(declined_path + "/decision", "POST", {"decision": "decline", "revision": 1})
-    api.call(declined_path + "/resume", "POST", {"revision": 1}, expected=409)
+    declined_review = api.call(declined_path)
+    assert declined_review["title"] == "Отозванная карточка"
+    revision = {"revision": declined_review["revision"]}
+    outcome = api.call(declined_path + "/decision", "POST", revision | {"decision": "decline"})
+    api.call(declined_path + "/resume", "POST", revision, expected=409)
     check("declined_effect_cannot_run", outcome["receipt"] is None and outcome["status"] == "declined")
     api.call("/proposals/" + "5b8bf807-cff9-453f-b791-dd9b75229773", expected=404)
     check("unknown_proposal")

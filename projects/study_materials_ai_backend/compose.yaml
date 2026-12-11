@@ -47,12 +47,14 @@ services:
       retries: 30
   migrate:
     <<: *application
+    volumes: [deletion_ledger:/var/lib/p9-retention]
     command: ["python", "-m", "projects.study_materials_ai_backend.migrate"]
     depends_on:
       db:
         condition: service_healthy
   api:
     <<: *application
+    volumes: [deletion_ledger:/var/lib/p9-retention]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -113,6 +115,7 @@ services:
 volumes:
   db_data:
   redis_data:
+  deletion_ledger:
 
 networks:
   lab:

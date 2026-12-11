@@ -48,15 +48,16 @@ def run(db: Path, action: str, *, thread: str, operator: str, version: int, tick
 
         snapshot = graph.get_state(config)
         values = snapshot.values
+        if not snapshot.next and values.get("expired"):
+            return {**observed, "status": "expired"}
         if not snapshot.next and "result" in values:
             return {**observed, "status": "already_decided", "result": values["result"]}
         if snapshot.next != ("review",):
             return {**observed, "status": "not_applied"}
-        if tick >= EXPIRES_AT:
-            # This CLI rejects late input, but does not model a background expiry worker.
+        decision = "expired" if tick >= EXPIRES_AT else action == "approve"
+        output = graph.invoke(Command(resume=decision), config, durability="sync", version="v2")
+        if output.value.get("expired"):
             return {**observed, "status": "expired"}
-
-        output = graph.invoke(Command(resume=action == "approve"), config, durability="sync", version="v2")
         return {**observed, "status": "approved" if output.value["approved"] else "rejected",
                 "result": output.value["result"]}
 

@@ -38,16 +38,27 @@ curl -fsS "$P9_API/answers" -H 'X-Lab-Actor: north-bob' -H 'Content-Type: applic
 
 Первый ответ содержит цитату `timeouts`, версия `1`. Второй возвращает `insufficient_evidence`. При повторе первого запроса поле `cache_hit` станет `true`, пока жива запись кэша.
 
+Теперь предложи создать карточку и перезапусти API до принятия решения. После запуска открой предложение по его идентификатору как владелец.
+
 ```sh
 P9_PROPOSAL=$(curl -fsS "$P9_API/proposals" -H "$P9_ACTOR" -H 'Content-Type: application/json' \
   -d '{"title":"Повторить тему таймаутов"}' | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
-curl -fsS "$P9_API/proposals/$P9_PROPOSAL/decision" -H "$P9_ACTOR" -H 'Content-Type: application/json' \
-  -d '{"revision":1,"decision":"approve"}'
-curl -fsS "$P9_API/proposals/$P9_PROPOSAL/resume" -H "$P9_ACTOR" -H 'Content-Type: application/json' \
-  -d '{"revision":1}'
+docker compose -f "$P9_FILE" -p "$P9_PROJECT" up -d --no-deps --force-recreate --wait api
+P9_REVIEW=$(curl --retry 3 -fsS "$P9_API/proposals/$P9_PROPOSAL" -H "$P9_ACTOR")
+printf '%s\n' "$P9_REVIEW" | python3 -m json.tool --no-ensure-ascii
 ```
 
-После решения статус — `approved`, квитанция пока пуста. После продолжения статус — `applied`, есть `receipt`. Повтори последнюю команду и сравни квитанции. Для свежего предложения проверь `decline` и увидишь `409` при попытке продолжить действие. Найди связанные этапы запроса в `docker compose -f "$P9_FILE" -p "$P9_PROJECT" logs api worker`; JSON-трассы связывает `trace_id`.
+Прочитай `title`, `revision` и `status`. Должны появиться заголовок «Повторить тему таймаутов» и статус `awaiting_decision`. Если согласен создать карточку с таким заголовком, передай в решение ревизию из просмотренного ответа.
+
+```sh
+P9_REVISION=$(printf '%s\n' "$P9_REVIEW" | python3 -c 'import json,sys; print(json.load(sys.stdin)["revision"])')
+curl -fsS "$P9_API/proposals/$P9_PROPOSAL/decision" -H "$P9_ACTOR" -H 'Content-Type: application/json' \
+  -d "{\"revision\":$P9_REVISION,\"decision\":\"approve\"}"
+curl -fsS "$P9_API/proposals/$P9_PROPOSAL/resume" -H "$P9_ACTOR" -H 'Content-Type: application/json' \
+  -d "{\"revision\":$P9_REVISION}"
+```
+
+Сервер под блокировкой строки сравнивает ревизию из решения с ревизией предложения в PostgreSQL. Заголовок карточки он тоже берёт из этой строки. Чужому владельцу чтение вернёт `404`, а устаревшая ревизия при подтверждении даст `409`. После решения статус — `approved`, квитанция пока пуста. После продолжения статус — `applied`, есть `receipt`. Повтори последнюю команду и сравни квитанции. Для свежего предложения проверь `decline` и увидишь `409` при попытке продолжить действие. Найди связанные этапы запроса в `docker compose -f "$P9_FILE" -p "$P9_PROJECT" logs api worker`. JSON-трассы связывает `trace_id`, заголовок карточки остаётся в PostgreSQL и в ответе владельцу.
 
 ## Оценка и сбой
 
@@ -67,6 +78,6 @@ python3 -m projects.study_materials_ai_backend.release_drill --reuse-project-bui
 
 Набор включает 6 dev, 30 отложенных вопросов и 21 проверку поведения и границ доступа. Скрипт ожидает точную ссылку на версию и правильный ответ в фиксированном наборе. Нагрузочный прогон делает 100 запросов с конкурентностью 4. Он показывает p50 и p95 отдельно для cache hit и cache miss. TTFT и токены отсутствуют, потому что fixture отвечает целиком и не токенизирует текст. Нулевая платная стоимость относится к этому прогону.
 
-`release_drill` проверяет повтор фоновой индексации после ошибки между записью фрагмента и его активацией. Затем он моделирует потерю ответа после сохранения учебной карточки, проверяет отказ новой версии модели, восстанавливает предыдущий снимок PostgreSQL и повторяет проверки доступа. В обычном запуске тестовые флаги выключены.
+`release_drill` проверяет повтор фоновой индексации после ошибки между записью фрагмента и его активацией. Затем он моделирует потерю ответа после сохранения учебной карточки, проверяет отказ новой версии модели и восстанавливает предыдущий снимок PostgreSQL. Проследи, когда к старой базе применяют актуальные удаления и как незавершённое задание возвращается в очередь с прежним ID. В обычном запуске тестовые флаги выключены. [Порядок восстановления](RUNBOOK.md)
 
 Остановить локальный стенд с сохранением данных можно командой `docker compose -f "$P9_FILE" -p "$P9_PROJECT" down`. [Архитектура и компромиссы](DESIGN.md) · [Диагностика и восстановление](RUNBOOK.md) · [Проверки P9](../../docs/AI_R5_P9_VERIFICATION.md)
