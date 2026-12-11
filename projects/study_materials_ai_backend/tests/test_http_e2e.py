@@ -53,13 +53,21 @@ def test_committed_versions_replace_scoped_cache_after_real_worker_retry(lab):
 
 
 def test_approval_scope_and_replay_keep_one_receipt(lab):
-    created = lab.call("/proposals", "POST", {"title": "Synthetic report"}, expected=201)
+    title = "Synthetic report " + uuid4().hex[:12]
+    created = lab.call("/proposals", "POST", {"title": title}, expected=201)
     assert created["status"] == "awaiting_decision"
     path = "/proposals/" + created["id"]
-    revision = {"revision": created["revision"]}
+    review = lab.call(path)
+    assert review == {**created, "receipt": None, "title": title}
+    for actor in ("north-bob", "south-alice"):
+        denied = lab.call(path, actor=actor, expected=404)
+        unknown = lab.call("/proposals/" + str(uuid4()), actor=actor, expected=404)
+        assert denied == unknown == {"detail": "proposal_unavailable"}
+    revision = {"revision": review["revision"]}
     lab.call(path + "/resume", "POST", revision, expected=409)
     lab.call(path + "/decision", "POST", revision | {"decision": "approve"}, actor="north-bob", expected=404)
-    lab.call(path + "/decision", "POST", {"revision": created["revision"] + 1, "decision": "approve"}, expected=409)
+    lab.call(path + "/decision", "POST", {"revision": review["revision"] + 1, "decision": "approve"}, expected=409)
+    assert lab.call(path) == review
     decided = lab.call(path + "/decision", "POST", revision | {"decision": "approve"})
     assert decided["status"] == "approved" and decided["receipt"] is None
 
@@ -75,10 +83,44 @@ def test_approval_scope_and_replay_keep_one_receipt(lab):
 
     declined = lab.call("/proposals", "POST", {"title": "Decline this synthetic report"}, expected=201)
     decline_path = "/proposals/" + declined["id"]
-    decline_revision = {"revision": declined["revision"]}
+    decline_review = lab.call(decline_path)
+    assert decline_review["title"] == "Decline this synthetic report"
+    decline_revision = {"revision": decline_review["revision"]}
     decision = lab.call(decline_path + "/decision", "POST", decline_revision | {"decision": "decline"})
     assert decision["status"] == "declined" and decision["receipt"] is None
     lab.call(decline_path + "/resume", "POST", decline_revision, expected=409)
+
+
+@pytest.mark.skipif(
+    os.environ.get("P9_EXPECT_INTERNAL") != "1", reason="requires the disposable Compose database"
+)
+def test_saved_proposal_revision_is_bound_to_approval(lab):
+    from projects.study_materials_ai_backend.integration_probe import OWNER
+    from projects.study_materials_ai_backend.settings import db
+
+    proposal_id = uuid4()
+    title = "Revised synthetic report"
+    with db() as conn:
+        conn.execute(
+            """INSERT INTO p9_proposals (id, owner, title, state, revision)
+               VALUES (%s, %s, %s, 'awaiting_decision', 7)""",
+            (proposal_id, OWNER, title),
+        )
+    path = f"/proposals/{proposal_id}"
+    review = lab.call(path)
+    assert (review["id"], review["title"], review["revision"]) == (str(proposal_id), title, 7)
+    lab.call(path + "/decision", "POST", {"decision": "approve", "revision": 1}, expected=409)
+    assert lab.call(path) == review
+    with db() as conn:
+        assert conn.execute("SELECT receipt FROM p9_cards WHERE proposal_id = %s", (proposal_id,)).fetchone() is None
+
+    revision = {"revision": review["revision"]}
+    approved = lab.call(path + "/decision", "POST", revision | {"decision": "approve"})
+    assert approved["status"] == "approved"
+    completed = lab.call(path + "/resume", "POST", revision)
+    with db() as conn:
+        card = conn.execute("SELECT title, receipt FROM p9_cards WHERE proposal_id = %s", (proposal_id,)).fetchone()
+    assert card["title"] == review["title"] and str(card["receipt"]) == completed["receipt"]
 
 
 @pytest.mark.skipif(

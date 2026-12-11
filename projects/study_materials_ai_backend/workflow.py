@@ -47,7 +47,8 @@ def _check_current(conn, proposal, revision):
 
 def inspect(owner, proposal_id):
     with db() as conn:
-        return _public(_owned(conn, owner, proposal_id))
+        proposal = _owned(conn, owner, proposal_id)
+        return _public(proposal) | {"title": proposal["title"]}
 
 
 def decide(owner, proposal_id, revision, decision):
