@@ -31,7 +31,7 @@ def test_calls_real_function_and_returns_its_output():
     '{"booking_id":"91"}', '{"booking_id":true}', '{"booking_id":0}',
     '{"booking_id":-7}', '{"booking_id":1,"tenant":"other"}', '{"booking_id":',
     '[]', '{"booking_id":1}' + ' ' * 512,
-])
+], ids=("string-id", "boolean-id", "zero-id", "negative-id", "extra-tenant", "invalid-json", "array", "oversize"))
 def test_bad_arguments_never_call_service(arguments):
     calls = []
 
