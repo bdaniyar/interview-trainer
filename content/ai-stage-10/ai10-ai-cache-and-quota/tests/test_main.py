@@ -20,6 +20,7 @@ SCOPE = {
         ("prompt_version", "p10"), ("index_version", "i6"), ("query", "Когда занятие? "),
         ("params", {"language": "ru", "filters": {"level": 3, "type": "notes"}}),
     ],
+    ids=("tenant", "principal", "acl-revision", "model", "prompt", "index", "query", "params"),
 )
 def test_cache_key_changes_with_scope(field, replacement):
     assert cache_key(SCOPE) != cache_key(SCOPE | {field: replacement})

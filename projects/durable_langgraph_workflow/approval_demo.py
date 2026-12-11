@@ -2,7 +2,7 @@
 
 import argparse
 import json
-from typing import TypedDict
+from typing import Literal, TypedDict
 
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
@@ -14,6 +14,7 @@ class State(TypedDict, total=False):
     request: str
     draft: str
     approved: bool
+    expired: bool
     result: str
 
 
@@ -26,9 +27,16 @@ def build_graph(trace: list[str], *, checkpointer=None):
         # This in-memory counter is for observation only, not a business action.
         trace.append("review.enter")
         decision = interrupt({"draft": state["draft"], "question": "Подтвердить?"})
+        if decision == "expired":
+            return {"expired": True}
         if type(decision) is not bool:
-            raise ValueError("decision must be a boolean")
+            raise ValueError("decision must be a boolean or the expiry signal")
         return {"approved": decision}
+
+    def after_review(state: State) -> Literal["record", "decline", "__end__"]:
+        if state.get("expired"):
+            return END
+        return "record" if state["approved"] else "decline"
 
     def record(state: State) -> State:
         trace.append("record")
@@ -45,8 +53,7 @@ def build_graph(trace: list[str], *, checkpointer=None):
     builder.add_node("decline", decline)
     builder.add_edge(START, "prepare")
     builder.add_edge("prepare", "review")
-    builder.add_conditional_edges("review", lambda state: "record" if state["approved"] else "decline",
-                                  {"record": "record", "decline": "decline"})
+    builder.add_conditional_edges("review", after_review)
     builder.add_edge("record", END)
     builder.add_edge("decline", END)
     return builder.compile(checkpointer=InMemorySaver() if checkpointer is None else checkpointer)

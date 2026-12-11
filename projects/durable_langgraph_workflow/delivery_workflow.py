@@ -30,7 +30,7 @@ REVISION = 1
 EXPIRES_AT = 120
 CRASH_CODES = {"before_effect": 73, "after_effect": 74, "after_checkpoint": 75}
 PROVIDERS = ("dedup", "no_dedup")
-Status = Literal["prepared", "awaiting_approval", "approved", "declined",
+Status = Literal["prepared", "awaiting_approval", "approved", "declined", "expired",
                  "delivered", "reconcile", "insufficient_evidence"]
 
 
@@ -54,6 +54,9 @@ class Snapshot:
     next: tuple[str, ...]
     decision: str | None
     receipt: str | None
+    draft: str | None
+    revision: int
+    expires_at: int
 
 
 class DecisionUnavailable(Exception):
@@ -65,8 +68,8 @@ def _crash_at(fault: str | None, boundary: str) -> None:
         os._exit(CRASH_CODES[boundary])
 
 
-def _operation_key(thread_id: str) -> str:
-    return f"p8-delivery:{thread_id}:{REVISION}"
+def _operation_key(thread_id: str, revision: int) -> str:
+    return f"p8-delivery:{thread_id}:{revision}"
 
 
 def _snapshot(graph, config, thread_id: str) -> Snapshot:
@@ -81,12 +84,12 @@ def _snapshot(graph, config, thread_id: str) -> Snapshot:
         or values["state_version"] != STATE_VERSION
         or values.get("thread_id") != thread_id
         or type(values.get("revision")) is not int
-        or values["revision"] != REVISION
+        or values["revision"] < 1
         or type(values.get("expires_at")) is not int
-        or values["expires_at"] != EXPIRES_AT
+        or values["expires_at"] < 0
         or values.get("provider") not in PROVIDERS
         or values.get("topic") not in TOPICS
-        or values.get("operation_key") != _operation_key(thread_id)
+        or values.get("operation_key") != _operation_key(thread_id, values["revision"])
     ):
         raise CheckpointUnavailable()
 
@@ -108,13 +111,14 @@ def _snapshot(graph, config, thread_id: str) -> Snapshot:
         ("awaiting_approval", ("review",), None),
         ("approved", ("deliver",), "approve"),
         ("declined", (), "decline"),
+        ("expired", (), None),
         ("delivered", (), "approve"),
         ("reconcile", (), "approve"),
         ("insufficient_evidence", (), None),
     )
     if (status, state.next, decision) not in valid_transitions:
         raise CheckpointUnavailable()
-    return Snapshot(status, state.next, decision, receipt)
+    return Snapshot(status, state.next, decision, receipt, draft, values["revision"], values["expires_at"])
 
 
 class DeliveryWorkflow:
@@ -140,6 +144,8 @@ class DeliveryWorkflow:
                 return {"decision": "approve", "status": "approved"}
             if decision == "decline":
                 return {"decision": "decline", "status": "declined"}
+            if decision == "expire":
+                return {"status": "expired"}
             raise DecisionUnavailable()
 
         def deliver(state: DeliveryState):
@@ -167,7 +173,7 @@ class DeliveryWorkflow:
             {"awaiting_approval": "review", "insufficient_evidence": END},
         )
         builder.add_conditional_edges(
-            "review", lambda state: state["decision"], {"approve": "deliver", "decline": END},
+            "review", lambda state: state["status"], {"approved": "deliver", "declined": END, "expired": END},
         )
         builder.add_edge("deliver", END)
         serializer = JsonPlusSerializer(allowed_json_modules=(), allowed_msgpack_modules=())
@@ -209,7 +215,7 @@ class DeliveryWorkflow:
                 "thread_id": thread_id,
                 "topic": topic,
                 "provider": provider,
-                "operation_key": _operation_key(thread_id),
+                "operation_key": _operation_key(thread_id, REVISION),
                 "revision": REVISION,
                 "expires_at": EXPIRES_AT,
                 "status": "prepared",
@@ -224,17 +230,21 @@ class DeliveryWorkflow:
             current = _snapshot(graph, config, thread_id)
             self.store.record(thread_id, "checkpoint", current.status, started)
             _crash_at(fault, "after_checkpoint")
-        return self._report(thread_id, current)
+        report = self._report(thread_id, current)
+        if current.status == "awaiting_approval" and "p8:review" in actor.scopes:
+            report["proposal"] = {"draft": current.draft, "revision": current.revision}
+        return report
 
     def _decide(self, action, revision, tick, current, graph, config, thread_id) -> Snapshot:
-        if type(revision) is not int or revision != REVISION:
+        if type(revision) is not int or revision != current.revision:
             raise DecisionUnavailable()
-        if current.decision == action:
+        if current.decision == action or current.status == "expired":
             return current
-        if current.status != "awaiting_approval" or type(tick) is not int or not 0 <= tick < EXPIRES_AT:
+        if current.status != "awaiting_approval" or type(tick) is not int or tick < 0:
             raise DecisionUnavailable()
         started = monotonic_ns()
-        graph.invoke(Command(resume=action), config, durability="sync")
+        decision = "expire" if tick >= current.expires_at else action
+        graph.invoke(Command(resume=decision), config, durability="sync")
         result = _snapshot(graph, config, thread_id)
         self.store.record(thread_id, "review", result.status, started)
         return result

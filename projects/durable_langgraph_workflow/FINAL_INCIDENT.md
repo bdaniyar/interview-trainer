@@ -14,11 +14,18 @@ p8_final() {
   "$P8_PYTHON" -m projects.durable_langgraph_workflow.delivery_demo "$@"
 }
 
-p8_final start "$P8_FINAL_DB" --new --actor north-alice > "$P8_INCIDENT/start.json"
-P8_FINAL_THREAD=$("$P8_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["thread_id"])' < "$P8_INCIDENT/start.json")
+P8_FINAL_THREAD=$(p8_final start "$P8_FINAL_DB" --new --actor north-alice | \
+  "$P8_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["thread_id"])')
+p8_final inspect "$P8_FINAL_DB" --actor north-alice --thread-id "$P8_FINAL_THREAD" > "$P8_INCIDENT/review.json"
+"$P8_PYTHON" -c 'import json, sys; p=json.load(sys.stdin)["proposal"]; print(p["draft"], "Ревизия", p["revision"])' < "$P8_INCIDENT/review.json"
+P8_FINAL_REVISION=$("$P8_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["proposal"]["revision"])' < "$P8_INCIDENT/review.json")
+```
 
+Прочитай текст предложения и его ревизию. Их вернул сервис из сохранённого состояния. Владелец с правом `p8:review` может прочитать их, пока граф ждёт решения. Для эксперимента со сбоем подтверди показанную ревизию.
+
+```sh
 p8_final approve "$P8_FINAL_DB" --actor north-alice --thread-id "$P8_FINAL_THREAD" \
-  --revision 1 --crash after_effect || test "$?" -eq 74
+  --revision "$P8_FINAL_REVISION" --crash after_effect || test "$?" -eq 74
 p8_final inspect "$P8_FINAL_DB" --actor north-alice --thread-id "$P8_FINAL_THREAD" \
   > "$P8_INCIDENT/before.json"
 p8_final resume "$P8_FINAL_DB" --actor north-alice --thread-id "$P8_FINAL_THREAD" \
@@ -37,7 +44,8 @@ p8_final resume "$P8_FINAL_DB" --actor north-alice --thread-id "$P8_FINAL_THREAD
 
 ## Отказ, отзыв права и неопределённый исход
 
-- На новом ожидающем thread выполни `decline` с `--revision 1`. Состояние `declined` завершено, эффектов нет. Последующее одобрение этого thread получит `decision_unavailable`. Просроченное новое решение (`--tick 120`) и другая версия сохраняют паузу.
+- На новом ожидающем thread прочитай предложение через `inspect`. Передай его `proposal.revision` в `decline --revision`. Состояние `declined` завершено, эффектов нет. Последующее одобрение этого thread получит `decision_unavailable`.
+- На другом ожидающем thread попробуй одобрить другую ревизию. Граф сохранит паузу. Затем передай показанную ревизию и `--tick 120`. Срок вышел, граф запишет `expired` в SQLite. Новый процесс при `inspect`, `resume` и даже при повторном решении с `--tick 100` увидит то же конечное состояние с нулём эффектов.
 - После сбоя попробуй `resume` с `--actor north-alice-revoked` или `--actor south-alice`. CLI вернёт `thread_unavailable` до чтения saver, даже если ID известен. Перед действием проверяются актуальные права `p8:review` и `p8:deliver`, назначенные учебной личности.
 - Начни новый thread с `--provider no_dedup`, повтори `after_effect`. Новый процесс сохранит `reconcile` и остановится. Внутренний аудит видит одну строку эффекта. Клиент рабочего провайдера мог бы узнать исход через независимый канал, например запрос статуса по бизнес-идентификатору. Если исход не удаётся подтвердить, решение остаётся у оператора.
 - Повтори `resume` после завершения. Снимок и список эффектов должны совпасть, а трасса не должна получить ещё один вызов.
@@ -49,6 +57,7 @@ flowchart TD
     prepare["prepare: сохранённая заявка"] -->|"есть данные"| review["review: interrupt"]
     prepare -->|"нет данных"| no_evidence["insufficient_evidence"]
     review -->|"решение отклонить"| declined["declined"]
+    review -->|"срок истёк"| expired["expired"]
     review -->|"решение одобрить"| approved["approved: сохранённый checkpoint"]
     approved -->|"первый вызов или тот же ключ"| deliver["deliver: отдельная транзакция"]
     approved -->|"итог неизвестен, без dedup"| reconcile["reconcile: требуется сверка"]

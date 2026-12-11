@@ -27,6 +27,8 @@ def public(config):
     [("mode", "preview"), ("model_version", " "), ("prompt_version", 2),
      ("index_version", None), ("capability", ""), ("budget_units", True),
      ("max_latency_ms", -1), ("provider_api_key", None)],
+    ids=("unknown-mode", "blank-model", "numeric-prompt", "missing-index",
+         "empty-capability", "boolean-budget", "negative-latency", "missing-provider-key"),
 )
 def test_invalid_configuration_fails_before_runtime_signals(field, value):
     assert decide_service(CONFIG | {field: value}, {}, []) == {
