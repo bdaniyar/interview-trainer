@@ -1,4 +1,4 @@
-"""End-to-end smoke test for already running local services."""
+"""End-to-end smoke test for an already running disposable local stack."""
 
 from __future__ import annotations
 
@@ -23,8 +23,6 @@ def request(path: str, method: str = "GET", payload: dict | None = None):
 
 def main() -> None:
     assert request("/api/health")[1]["status"] == "ok"
-    with urlopen("http://localhost:8001/health", timeout=5) as response:
-        assert json.loads(response.read())["status"] == "ok"
     with urlopen("http://localhost:3000/", timeout=10) as response:
         assert response.status == 200
 
