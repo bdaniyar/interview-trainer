@@ -291,13 +291,24 @@ try {
   await screenshot('/tmp/pythoria-phase8c-worker-mobile.png');
   await size(1720,1050);
   await until(`document.querySelector('.course-sidebar').getBoundingClientRect().left>=-0.5`);
-  for(const slug of ['s27-microservices','s27-repository-pattern','s27-adapter']){
+  const architectureLessons = [
+    ['s27-microservices', 'scripts/test_architecture_lab.sh'],
+    ['s27-repository-pattern', 'scripts/test_architecture_lab.sh'],
+    ['s27-adapter', 'OutboxAdapter'],
+  ];
+  const architectureAnswers = ['Показать хороший ответ', 'Критерии хорошего ответа'];
+  const disclosures = `Array.from(document.querySelectorAll('.lesson-reader details.lesson-disclosure'))
+    .filter(detail=>${JSON.stringify(architectureAnswers)}.includes(detail.querySelector('summary')?.textContent))`;
+  for(const [slug, evidence] of architectureLessons){
     const lesson=await api('/api/lessons/'+slug);
     await selectLesson(lesson.title,slug);
-    await until(`document.body.innerText.includes('architecture_lab') && Array.from(document.querySelectorAll('details')).some(d=>d.querySelector('summary')?.textContent==='Раскрыть ответы')`);
-    const closed=()=>evaluate(`Array.from(document.querySelectorAll('details')).filter(d=>['Раскрыть ответы','Раскрыть критерии'].includes(d.querySelector('summary')?.textContent)).map(d=>d.open)`);
+    await until(`document.querySelector('.lesson-title-row h1')?.textContent===${JSON.stringify(lesson.title)} &&
+      document.querySelector('.lesson-reader')?.innerText.includes(${JSON.stringify(evidence)}) &&
+      (${disclosures}).length===2`);
+    const closed=()=>evaluate(`(${disclosures}).map(detail=>detail.open)`);
     assert.deepEqual(await closed(),[false,false]);
     await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('Повторение')).click()`);
+    await until(`document.querySelector('.lesson-reader .review-intro') && (${disclosures}).length===2`);
     assert.deepEqual(await closed(),[false,false]);
     await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('Обучение')).click()`);
     if(slug==='s27-microservices'){
