@@ -1,0 +1,90 @@
+{
+  "id": "ai-engineering.09.07.stateful-workflow-project",
+  "slug": "ai09-stateful-workflow-project",
+  "number": "AI9.7",
+  "title": "Восстановление stateful workflow: трасса и защита P8",
+  "prerequisites": [
+    "ai-engineering.09.01.langgraph-state-model",
+    "ai-engineering.09.02.checkpoint-persistence",
+    "ai-engineering.09.03.interrupt-and-resume",
+    "ai-engineering.09.04.replay-idempotency",
+    "ai-engineering.09.05.agent-regression-evals",
+    "ai-engineering.09.06.ai-security-regressions"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "order": 1907,
+  "description": "Сверь сохранённый шаг, эффект и трассу в трёх окнах сбоя P8.",
+  "duration": 210,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Восстановление workflow",
+    "Трасса инцидента",
+    "Проверка эффекта и checkpoint"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Восстановление и проверка независимых инвариантов входят в итоговый проект P8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "AI9.7-source-1",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "section": "Checkpoints and threads",
+      "applicability": "Thread объединяет последовательность сохранённых состояний.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "AI9.7-source-2",
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "section": "Fault tolerance",
+      "applicability": "Продолжение производственного действия зависит от границы сохранённого шага.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "AI9.7-source-3",
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "section": "Resuming interrupts",
+      "applicability": "Решение возобновляет остановленный узел через Command.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "AI9.7-source-4",
+      "url": "https://www.sqlite.org/lang_transaction.html",
+      "section": "Transactions",
+      "applicability": "Провайдер и граф сохраняют разные транзакции.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "AI9.7-source-5",
+      "url": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+      "section": "Creating spans",
+      "applicability": "Интервал этапа и его безопасные атрибуты позволяют собрать трассу.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.07.stateful-workflow-project.practice"
+}
