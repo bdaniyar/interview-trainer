@@ -20,8 +20,13 @@ permissions:
 
 jobs:
   browser:
+    name: Browser smoke (${{ matrix.suite }})
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [backend, ai]
     env:
       COMPOSE_FILE: docker-compose.yml:docker-compose.sql-workspace-test.yml
       COMPOSE_PROJECT_NAME: pythoria-browser-ci
@@ -42,8 +47,10 @@ jobs:
           '
           docker compose up -d --build --wait --wait-timeout 180
       - name: Check Backend Python, PostgreSQL, transactions and indexes in Chromium
+        if: matrix.suite == 'backend'
         run: node scripts/smoke_sql_browser.mjs
       - name: Check the AI track and the R5 labs in Chromium
+        if: matrix.suite == 'ai'
         run: node scripts/smoke_sql_browser.mjs --ai-only
       - name: Display service status on failure
         if: failure()

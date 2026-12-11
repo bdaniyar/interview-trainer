@@ -337,5 +337,6 @@ try {
 } finally {
   ws?.close();chrome.kill('SIGTERM');
   if(chrome.pid && chrome.exitCode===null && chrome.signalCode===null)await new Promise(resolve=>chrome.once('exit',resolve));
-  await rm(profile,{recursive:true,force:true});
+  // Chrome helpers can still finish writing profile files after the parent exits.
+  await rm(profile,{recursive:true,force:true,maxRetries:8,retryDelay:100});
 }
