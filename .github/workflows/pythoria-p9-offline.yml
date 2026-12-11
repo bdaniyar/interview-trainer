@@ -1,0 +1,51 @@
+name: P9 offline acceptance
+
+on:
+  pull_request:
+    paths:
+      - 'projects/study_materials_ai_backend/**'
+      - '.github/workflows/pythoria-p9-offline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  study-materials:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      COMPOSE_FILE: projects/study_materials_ai_backend/compose.yaml
+      COMPOSE_PROJECT_NAME: pythoria-p9-ci
+      P9_FAULTS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Start PostgreSQL, Redis, Celery, and API
+        run: |
+          docker compose build api gateway
+          docker compose up -d --no-build --wait --wait-timeout 120
+          test "$(docker compose port gateway 8080)" = '127.0.0.1:18090'
+          curl --fail --silent --show-error http://127.0.0.1:18090/health
+      - name: Check HTTP, job recovery and the private runtime network
+        run: docker compose run --rm --no-deps verify
+      - name: Evaluate fixed retrieval and policy cases and run the local load sample
+        run: |
+          docker compose exec -T api python -m projects.study_materials_ai_backend.verify \
+            --origin http://127.0.0.1:8000 --load
+      - name: Reject the regression candidate and verify rollback and restore
+        run: python3 -m projects.study_materials_ai_backend.release_drill --reuse-project-build "$COMPOSE_PROJECT_NAME"
+      - name: Build and verify the release archive
+        run: |
+          python3 -m projects.study_materials_ai_backend.release_archive build "$RUNNER_TEMP/pythoria-p9.tar.gz"
+          python3 -m projects.study_materials_ai_backend.release_archive check "$RUNNER_TEMP/pythoria-p9.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pythoria-p9-verified-source
+          path: ${{ runner.temp }}/pythoria-p9.tar.gz
+          if-no-files-found: error
+      - name: Last service status on failure
+        if: failure()
+        run: docker compose ps -a
+      - name: Remove only the disposable CI stack
+        if: always()
+        run: docker compose down --volumes --remove-orphans
