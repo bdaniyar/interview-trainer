@@ -1,0 +1,53 @@
+name: Pythoria browser and Compose smoke
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'frontend/**'
+      - 'backend/**'
+      - 'runner/**'
+      - 'sql_runner/**'
+      - 'transaction_lab/**'
+      - 'index_lab/**'
+      - 'docker-compose*.yml'
+      - 'scripts/smoke_*'
+      - '.github/workflows/pythoria-r5-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      COMPOSE_FILE: docker-compose.yml:docker-compose.sql-workspace-test.yml
+      COMPOSE_PROJECT_NAME: pythoria-browser-ci
+      SQL_TEST_CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Start the disposable loopback-only stack
+        run: |
+          docker compose config --format json | python3 -c '
+          import json, sys
+          services = json.load(sys.stdin)["services"]
+          ports = {key: value.get("ports") for key, value in services.items() if value.get("ports")}
+          assert set(ports) == {"frontend", "backend"}, ports
+          assert all(len(bindings) == 1 and bindings[0]["host_ip"] == "127.0.0.1" for bindings in ports.values()), ports
+          '
+          docker compose up -d --build --wait --wait-timeout 180
+      - name: Check Backend Python, PostgreSQL, transactions and indexes in Chromium
+        run: node scripts/smoke_sql_browser.mjs
+      - name: Check the AI track and the R5 labs in Chromium
+        run: node scripts/smoke_sql_browser.mjs --ai-only
+      - name: Display service status on failure
+        if: failure()
+        run: docker compose ps -a
+      - name: Remove the disposable stack
+        if: always()
+        run: docker compose down --volumes --remove-orphans
