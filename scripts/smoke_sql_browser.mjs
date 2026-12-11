@@ -123,8 +123,9 @@ try {
     console.log(JSON.stringify({stage11Jsonb:true,learnReviewAnswersClosed:true,mobile390:true}));
   }
   await size(1720,1050);
-  if (process.argv.includes('--ai-only')) {
-    await aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin });
+  const r5Only = process.argv.includes('--r5-only');
+  if (r5Only || process.argv.includes('--ai-only')) {
+    await aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only });
     await call('Target.closeTarget', {targetId}, null);
   } else if (process.argv.includes('--stage11-only')) {
     await call('Page.navigate', {url: frontendOrigin + '/?lesson=s11-jsonb'});

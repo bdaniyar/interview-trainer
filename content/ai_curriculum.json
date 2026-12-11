@@ -2,9 +2,9 @@
   "track": "ai-engineering",
   "title": "AI Engineering",
   "lesson_count": 72,
-  "release": "R4",
-  "release_status": "complete",
-  "release_lesson_count": 58,
+  "release": "R5",
+  "release_status": "in_progress",
+  "release_lesson_count": 60,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -852,7 +852,32 @@
       "slug": "ai-stage-09",
       "title": "LangGraph, evaluation и безопасность",
       "lesson_count": 7,
-      "lessons": []
+      "lessons": [
+        {
+          "id": "ai-engineering.09.01.langgraph-state-model",
+          "slug": "ai09-langgraph-state-model",
+          "number": "AI9.1",
+          "title": "Граф: state, nodes, edges и reducers",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.06.multi-tool-agent-project"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.02.checkpoint-persistence",
+          "slug": "ai09-checkpoint-persistence",
+          "number": "AI9.2",
+          "title": "Checkpoints, thread и длительное состояние",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.01.langgraph-state-model"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        }
+      ]
     },
     {
       "slug": "ai-stage-10",

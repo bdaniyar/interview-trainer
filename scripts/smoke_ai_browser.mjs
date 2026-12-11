@@ -1,7 +1,32 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-export async function aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin }) {
+const r5Labs = [
+  {
+    slug: 'ai09-langgraph-state-model',
+    command: 'python trace_demo.py',
+    starterOutput: ['hotel-handbook#arrival', 'parking', 'abstain'],
+    solutionOutput: ['hotel-handbook#arrival', 'parking', 'abstain'],
+    tests: 10,
+    boundary: [
+      'синтетическими данными и стандартной библиотекой',
+      'относится к проекту P8',
+    ],
+  },
+  {
+    slug: 'ai09-checkpoint-persistence',
+    command: 'python main.py',
+    starterOutput: 'not_implemented',
+    solutionOutput: 'doc-41',
+    tests: 16,
+    boundary: [
+      'Браузерная задача моделирует чтение контрольной точки на стандартной библиотеке Python.',
+      'Перезапуск процесса проверяется в локальном проекте P8 с LangGraph и SQLite.',
+    ],
+  },
+];
+
+export async function aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only = false }) {
   const backend = 'is-vs-eq';
   const concept = 'ai01-ai-roles-and-boundaries';
   const selectLesson = async (item) => {
@@ -49,11 +74,101 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     await waitLesson(slug);
   };
 
+  const terminalShows = (output) => {
+    const parts = Array.isArray(output) ? output : [output];
+    const text = "document.querySelector('.terminal-panel')?.innerText";
+    return parts.map(part =>
+      `(${text})?.replaceAll(String.fromCharCode(10),'').includes(${JSON.stringify(part)})`).join(' && ');
+  };
+
   const terminalCommand = async (command, output, exitCode) => {
     await type('.terminal-command input', command);
     await click('.terminal-command button');
-    await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit ${exitCode}') &&
-      document.querySelector('.terminal-panel')?.innerText.includes(${JSON.stringify(output)})`);
+    await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit ${exitCode}') && ${terminalShows(output)}`);
+  };
+
+  const clearTerminal = async () => {
+    await type('.terminal-command input', 'clear');
+    await click('.terminal-command button');
+    await until(`document.querySelector('.terminal-result-summary')?.textContent===''`);
+  };
+
+  const runWithOutput = async (output) => {
+    await clearTerminal();
+    await submit('run');
+    await until(`document.querySelector('.terminal-result-summary')?.textContent.includes('exit 0') && ${terminalShows(output)}`);
+  };
+
+  const checkR5Labs = async (course, allAi) => {
+    assert.equal(allAi.length, 60);
+    assert.deepEqual(course.ai.modules.map(module => module.lessons.length), [4, 10, 8, 7, 7, 10, 6, 6, 2]);
+    assert.equal(course.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 12);
+
+    for (const lab of r5Labs) {
+      const item = allAi.find(candidate => candidate.slug === lab.slug);
+      assert.ok(item, `Missing lesson ${lab.slug}`);
+      await selectLesson(item);
+      assert.equal(await currentTrack(), 'ai-engineering');
+      assert.equal(await hidden(), true);
+      const reader = "document.querySelector('.lesson-reader')?.innerText";
+      for (const phrase of lab.boundary) {
+        await until(`(${reader})?.includes(${JSON.stringify(phrase)})`);
+      }
+      await loadEditor();
+      await evaluate(`(()=>{
+        const resizer = document.querySelector('.terminal-resizer');
+        const y = resizer.getBoundingClientRect().top;
+        resizer.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientY:y}));
+        window.dispatchEvent(new PointerEvent('pointermove',{clientY:y-250}));
+        window.dispatchEvent(new PointerEvent('pointerup'));
+      })()`);
+      await until(`document.querySelector('.terminal-panel')?.getBoundingClientRect().height>=350`);
+      const editor = "window.__phase8aMonaco.editor.getEditors().find(e=>e.getDomNode()?.closest('.editor-panel'))";
+      const modelText = `(${editor})?.getModel().getValue()`;
+      const path = '/api/lessons/' + lab.slug;
+      const initial = await api(path);
+      assert.equal(initial.workspace_kind, 'python');
+      assert.equal(initial.progress.task_completed, false);
+      assert.equal(await evaluate(modelText), initial.files['main.py']);
+      const xpBefore = (await api('/api/course')).summary.xp;
+      await terminalCommand(lab.command, lab.starterOutput, 0);
+      await runWithOutput(lab.starterOutput);
+      await submit('check');
+      await until(`document.querySelector('.terminal-result-summary .failed')?.textContent.endsWith(' / ${lab.tests} tests')`);
+      assert.equal((await api(path)).progress.task_completed, false);
+      assert.equal((await api('/api/course')).summary.xp, xpBefore);
+
+      const solution = await readFile(new URL(`../content/ai-stage-09/${lab.slug}/solution/main.py`, import.meta.url), 'utf8');
+      await typePython(solution);
+      await runWithOutput(lab.solutionOutput);
+      await submit('check');
+      await until(`document.querySelector('.terminal-result-summary .passed')?.textContent==='${lab.tests} / ${lab.tests} tests'`);
+      await until(`document.querySelector('.lesson-title-row .status-pill')?.textContent==='completed'`);
+      assert.equal((await api('/api/course')).summary.xp, xpBefore + 20);
+
+      const marker = '# R5 saved draft';
+      const suffix = (solution.endsWith('\n') ? '' : '\n') + marker;
+      const draft = solution + suffix;
+      await evaluate(`(()=>{const e=${editor};e.focus();e.setPosition(e.getModel().getFullModelRange().getEndPosition());return true;})()`);
+      await call('Input.insertText', {text:suffix});
+      await until(`(${modelText})===${JSON.stringify(draft)}`);
+      await evaluate(`Array.from(document.querySelectorAll('.workspace-actions button')).find(button=>button.textContent.trim()==='Save').click()`);
+      await until(`document.querySelector('.save-status')?.textContent==='Сохранено'`);
+      assert.equal((await api(path)).files['main.py'], draft);
+
+      await reloadLesson(lab.slug);
+      await loadEditor();
+      await until(`(${modelText})===${JSON.stringify(draft)}`);
+      await until(`document.querySelector('.lesson-title-row .status-pill')?.textContent==='completed'`);
+      const restored = await api(path);
+      assert.equal(restored.files['main.py'], draft);
+      assert.equal(restored.progress.task_completed, true);
+      assert.equal((await api('/api/course')).summary.xp, xpBefore + 20);
+      console.log(JSON.stringify({
+        r5Lesson:lab.slug, terminal:lab.command, run:true, negativeCheckXp:0, positiveCheck:lab.tests,
+        positiveCheckXp:20, draftAfterReload:true, completionAfterReload:true, modelAndP8Explained:true,
+      }));
+    }
   };
 
   await navigate(backend);
@@ -64,6 +179,10 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   const allAi = before.ai.modules.flatMap(module => module.lessons);
   await changeTrack('ai-engineering');
   await waitLesson(allAi[0].slug);
+  if (r5Only) {
+    await checkR5Labs(before, allAi);
+    return;
+  }
   if (allAi[0].slug !== concept) await selectLesson(allAi.find(item => item.slug === concept));
   assert.equal(await currentTrack(), 'ai-engineering');
   assert.equal(await evaluate(`document.querySelector('.course-progress b').textContent`), before.ai.summary.percent + '%');
@@ -152,11 +271,14 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.equal((await api('/api/lessons/' + graded.slug)).progress.task_completed, true);
     console.log(JSON.stringify({aiGraded:true, failedCheck:true, passedCheck:11, xp:20, savedFiles:true, completionAfterReload:true}));
   }
-  if ([29, 36, 46, 58].includes(allAi.length)) {
-    const r4 = allAi.length === 58;
+  const r5 = allAi.some(item => r5Labs.some(lab => lab.slug === item.slug));
+  if (r5) assert.equal(allAi.length, 60);
+  if ([29, 36, 46, 58, 60].includes(allAi.length)) {
+    const r4 = allAi.length >= 58;
     const r3 = allAi.length >= 46;
     const r2 = allAi.length >= 36;
     const stageCounts = r4 ? [4, 10, 8, 7, 7, 10, 6, 6] : r3 ? [4, 10, 8, 7, 7, 10] : r2 ? [4, 10, 8, 7, 7] : [4, 10, 8, 7];
+    if (r5) stageCounts.push(2);
     assert.deepEqual(before.ai.modules.map(module => module.lessons.length), stageCounts);
     assert.equal(before.ai.roadmap.reduce((total, stage) => total + stage.planned, 0), 72 - allAi.length);
     for (const item of allAi) {
@@ -193,7 +315,8 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.ok(notes.includes('Краткий конспект') && notes.includes('Источники'));
     await reloadLesson(last.slug);
     assert.equal(await currentTrack(), 'ai-engineering');
-    const apiLab = r2 ? last : allAi.find(item => item.slug === 'ai04-extraction-api');
+    const apiLab = r5 ? allAi.find(item => item.slug === 'ai08-multi-tool-agent-project')
+      : r2 ? last : allAi.find(item => item.slug === 'ai04-extraction-api');
     const totalChecks = r4 ? 9 : r3 ? 13 : r2 ? 22 : 14;
     if (r2) {
       await navigate(backend);
@@ -223,5 +346,6 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
     assert.equal(savedLab.progress.task_completed, true);
     console.log(JSON.stringify({aiLessons:allAi.length, stageCounts, markdownExport:true, notesAfterReload:true, failedCheck:true, passedCheck:totalChecks}));
   }
+  if (r5) await checkR5Labs(before, allAi);
   console.log(JSON.stringify({aiNavigation:true, trackProgress:true, learnReview:true, monacoRun:true, savedFiles:true, reload:true, mobile390:true, themes:true, deepLink:true}));
 }
