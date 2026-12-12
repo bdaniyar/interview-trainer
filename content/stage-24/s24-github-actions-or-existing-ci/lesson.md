@@ -1,5 +1,7 @@
 # GitHub Actions or existing CI
 
+В pull request (PR) изменили тест брони и задачу Celery. В журнале видно ошибку на PostgreSQL, а строк про Redis вообще нет. Как понять, проверили ли повтор задачи?
+
 ## Учебные цели
 
 Прочитай простой workflow GitHub Actions. Покажи, какое событие его запускает, где работает job и как передаются настройки.
@@ -22,37 +24,45 @@ Workflow — описание автоматической работы в YAML.
 
 ## Модель понимания
 
-Событие → запуск workflow → задания на runner → шаги. У каждого задания явно укажи права, необходимые настройки и зависимость от другого задания.
+В `.github/workflows/backend-reliability.yml` событие `pull_request` проходит фильтр `paths`, если изменён, например, `projects/durable_queue/tests/test_booking.py`. Одна правка корневого `README.md` под этот фильтр не подходит. При чтении результатов сначала проверь, что открыт запуск для нужной ревизии PR.
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
 - on определяет момент запуска.
-- runs-on и версия Python определяют окружение.
+- `runs-on` задаёт среду runner. У тестов в контейнере своя версия Python из Dockerfile.
 - Кэш ускоряет работу, артефакт переносит результат, секрет даёт доступ.
 
 ## Примеры кода
 
-Этот учебный workflow проверяет каталог Pythoria в pull request. Сохрани файл в отдельной тренировочной копии проекта как `.github/workflows/content.yml`.
+Открой workflow `Backend reliability` в Pythoria. Вот его блок `jobs`. Весь файл уже есть в проекте. Для получения кода достаточно права `contents: read`.
 
 ```yaml
-name: Check course content
-on: [pull_request]
-permissions:
-  contents: read
 jobs:
-  content:
+  reliability:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python tools/validate_content.py
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Bookings and durable queue on PostgreSQL
+        run: scripts/test_durable_queue.sh tests
+      - name: Cache race and Celery retry on Redis
+        run: scripts/test_queue_celery.sh
+      - name: Run the five Stage 18 starter demos and changed conditions
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/demos"
+          "$RUNNER_TEMP/demos/bin/python" -m pip install -r requirements-dev.txt
+          "$RUNNER_TEMP/demos/bin/python" -m pytest tools/tests/test_stage18_examples.py
 ```
 
-Checkout получает файлы коммита. Второй шаг подготавливает Python. Третий запускает валидатор в репозитории и завершается успешно, если каталог соответствует требованиям. Эту команду можно повторить локально. Полную проверку конфигурации подтверждает запуск workflow на runner GitHub.
+1. `checkout` получает файлы проверяемой ревизии. Длинная строка после `@` закрепляет версию самого действия.
+2. Первая команда `run` запускает тесты брони и очереди. Если pytest сообщает об ошибке, скрипт возвращает ненулевой код.
+3. У следующего обычного шага по умолчанию есть условие успешности предыдущих шагов. Поэтому при таком падении увидишь `skipped` для Redis. По пропущенному шагу нельзя судить об исправности Celery.
+
+4. Последний шаг создаёт временное окружение на runner и проверяет пять стартовых примеров этапа 18. Здесь используется локальный обработчик Python, поэтому тест ничего не говорит об изоляции Docker Runner.
+
+Первые два скрипта можно повторить из корня с Docker Compose. В успешном журнале первого ищи `test_booking_postgresql PASSED`, во втором — `retries=1 value=14`. Сам запуск по событию PR виден во вкладке Actions на GitHub. Встроенного Check здесь нет.
 
 ## Типичные ошибки
 
@@ -61,7 +71,7 @@ Checkout получает файлы коммита. Второй шаг под�
 
 ## Практика
 
-Добавь job `report`, который должен запуститься после успешного `content`. Какое поле объявит порядок? Как передать созданный файл?
+Представь, что `reliability` сохраняет отчёт в файл. Новое задание `report` должно открыть файл только после успешного прогона. Какое поле объявит порядок? Как передать созданный файл?
 
 <details>
 <summary>Подсказка 1</summary>
@@ -80,7 +90,7 @@ Checkout получает файлы коммита. Второй шаг под�
 <details>
 <summary>Сверить ход решения</summary>
 
-Укажи `needs: content`. Если нужен файл, явно загрузи его как артефакт в первом задании и скачай во втором.
+Укажи `needs: reliability` в задании `report`. Загрузи файл как артефакт в первом задании и скачай во втором. Одно поле `needs` упорядочит задания, но файл не перенесёт.
 
 </details>
 
@@ -104,14 +114,14 @@ Checkout получает файлы коммита. Второй шаг под�
 <details>
 <summary>Открыть критерии</summary>
 
-- Job получает runner и содержит шаги. Step выполняет команду или действие внутри этого задания. Не допускай ошибку: Смешивать рабочие каталоги независимых заданий.
-- Загрузить файл как артефакт в первом задании и скачать во втором. Не допускай ошибку: Передавать результат сборки через неявное состояние локального runner.
+- Объяснена граница между шагами задания и отдельными заданиями.
+- Показано, как объявить зависимость и передать результат.
 
 </details>
 
 ## Задача
 
-Выпиши аналогичные элементы из знакомой CI-системы: событие, среда, команды, управление секретами и перенос файлов.
+Для PR, где изменён только `scripts/test_queue_celery.sh`, предскажи запуск workflow и порядок трёх тестовых шагов. Сверь с фильтром и порядком `steps`. Какая первая ошибка оставит проверку Redis без результата?
 
 ## Шпаргалка
 
@@ -121,6 +131,7 @@ Checkout получает файлы коммита. Второй шаг под�
 
 ## Источники
 
-- [GitHub, синтаксис workflow](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions)
+- [GitHub, синтаксис workflow и фильтр paths](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub, условие success](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#success)
 - [GitHub, кэш зависимостей](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows)
 - [GitHub, секреты](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)

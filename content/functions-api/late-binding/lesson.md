@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **P0 · вероятность на интервью: very_high · 12 минут.** Python указан в 18/18; functions/scope/decorators регулярно проверяют на screening.
 
-Планировщик создаёт три callback для разных регионов. При запуске все три отправляют запрос последнему региону. Выясним, какую связь с переменной сохранила каждая функция.
+Планировщик создаёт три функции для разных регионов. При запуске все три отправляют запрос последнему региону. Такие функции, переданные для последующего вызова, называют callback. Выясним, в какой момент они читают название региона.
 
 ## Учебные цели
 
@@ -33,23 +33,11 @@
 
 ### Обязательно
 
-- closures inside loop
-- lambdas
-- lookup at call time
-- fix through default argument
-
-### Полезно
-
-- factory function
-- `functools.partial`
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Раздели создание функции и её выполнение. В выражении `lambda value=value: value` справа от `=` берётся текущее значение внешнего имени. После двоеточия стоит тело функции, оно выполняется позже.
 
 ## Примеры кода
 
-### Late binding: отдельный пример
+Создай `example.py` рядом с `main.py`. Предскажи, какие числа получишь после завершения цикла. Нажми **Run** в Python 3.12.
 
 ```python
 bad = [lambda: value for value in range(3)]
@@ -59,11 +47,16 @@ print([fn() for fn in bad])
 print([fn() for fn in good])
 ```
 
-Late binding разрешает free variable при вызове; default argument фиксирует значение при создании lambda.
+```text
+[2, 2, 2]
+[0, 1, 2]
+```
+
+При вызове функций из `bad` общее имя уже указывает на 2. У функций из `good` собственные параметры со значениями 0, 1 и 2.
 
 ## Типичные ошибки
 
-Тело lambda вычисляется при создании функции и захватывает снимок всех значений. Проверь это утверждение на коде из урока и объясни, где механизм даёт другой результат.
+Из вызова `fn()` прямо внутри цикла легко сделать неверный вывод. В этот момент имя ещё хранит значение текущей итерации. Для проверки планировщика нужны вызовы после завершения цикла.
 
 ## Практика
 
@@ -110,13 +103,44 @@ print([fn() for fn in funcs])
 
 ## Практика: Отладка
 
-### Late closure
+### Один регион для всех заданий
 
-**Сценарий:** Callbacks из цикла используют последнее id.
+Планировщик сохраняет `callbacks = [lambda: row["region"] for row in rows]`. В `rows` две записи с регионами `"west"` и `"south"`. Нужно, чтобы каждая функция вернула исходное название, даже если позднее у обеих записей изменили поле `region`. Достаточно ли добавить параметр `row=row`?
 
-**Критерии ответа:** Free name resolved at call time; bind default/factory.
+<details><summary>Первая подсказка</summary>
 
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Каким объектом владеет функция после такой замены — строкой или словарём?
+
+</details>
+
+<details><summary>Вторая подсказка</summary>
+
+Подумай, в какой момент нужно прочитать поле `region`.
+
+</details>
+
+<details><summary>Сверить на изменённых данных</summary>
+
+```python
+rows = [{"region": "west"}, {"region": "south"}]
+by_row = [lambda row=row: row["region"] for row in rows]
+by_name = [lambda name=row["region"]: name for row in rows]
+for row in rows:
+    row["region"] = "central"
+print([fn() for fn in by_row])
+print([fn() for fn in by_name])
+```
+
+```text
+['central', 'central']
+['west', 'south']
+```
+
+В первом случае функции хранят ссылки на словари и читают изменённые поля. Во втором названия извлечены ещё при создании функций.
+
+</details>
+
+Для задачи ниже вызови в `main.py` функции из `make_multipliers([2, 5])` с числом 3. Сначала посмотри вывод через **Run**, затем нажми **Проверить**.
 
 ## Вопросы с собеседований
 
@@ -156,9 +180,5 @@ print([fn() for fn in funcs])
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [Python function definitions](https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions)
-- [functools](https://docs.python.org/3.12/library/functools.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [Python 3.12 · Функции, созданные в цикле](https://docs.python.org/3.12/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result)
+- [Python 3.12 · functools.partial](https://docs.python.org/3.12/library/functools.html#functools.partial)

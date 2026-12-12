@@ -33,44 +33,41 @@
 
 ### Обязательно
 
-- preserving `__name__`
-- docstring
-- annotations
-- `__wrapped__`
-
-### Полезно
-
-- why frameworks/tools care
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Имя (`__name__`), описание (`__doc__`) и аннотации (`__annotations__`) помогают инструменту собрать документацию API. Отдельно проверь, как обёртка на самом деле вызывает обработчик.
 
 ## Примеры кода
 
-### `functools.wraps`: отдельный пример
+Создай `example.py` рядом с `main.py` и запусти через **Run** в Python 3.12. Предскажи, совпадут ли две сигнатуры — списки параметров и аннотации результата.
 
 ```python
 from functools import wraps
+from inspect import signature
 
-def traced(function):
-    @wraps(function)
-    def wrapper(*args, **kwargs):
-        return function(*args, **kwargs)
-    return wrapper
+def price(nights: int) -> int:
+    return nights * 30
 
-@traced
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+@wraps(price)
+def logged(*args, **kwargs):
+    return price(*args, **kwargs)
 
-print(health.__name__, health.__annotations__)
+print(logged.__name__, logged.__wrapped__ is price)
+print(signature(logged))
+print(signature(logged, follow_wrapped=False))
+print(logged(nights=2))
 ```
 
-`wraps` сохраняет metadata и `__wrapped__`, нужные introspection и framework-коду.
+```text
+price True
+(nights: int) -> int
+(*args, **kwargs) -> int
+60
+```
+
+Имя скопировано, а `__wrapped__` указывает на `price`. Первый вызов `signature` следует по ссылке. Второй выводит параметры `logged` и скопированную аннотацию результата. При реальном вызове `nights=2` попадает в `kwargs` и передаётся дальше.
 
 ## Типичные ошибки
 
-wraps автоматически вызывает оригинал и пересылает аргументы. Проверь это утверждение на коде из урока и объясни, где механизм даёт другой результат.
+Убери `return` перед `price(*args, **kwargs)`. Инструмент покажет те же сигнатуры, но вызов вернёт `None`, поскольку обёртка потеряла результат.
 
 ## Практика
 
@@ -124,13 +121,27 @@ print(answer())
 
 ## Практика: Отладка
 
-### Missing wraps
+### Метка появилась на исходном обработчике
 
-**Сценарий:** FastAPI/introspection видит wrapper signature.
+Для задания ниже создай в `main.py` функцию `health` без декоратора, возвращающую `{"status": "ok"}`, и сохрани `wrapped = traced(health)`. Один обработчик нужен сервису напрямую, другой — для трассировки. Как убедиться, что ты пометил только обёртку?
 
-**Критерии ответа:** functools.wraps сохраняет metadata и __wrapped__.
+<details><summary>Первая подсказка</summary>
 
-**Слабый ответ:** Сразу назвать инструмент без symptom, boundary и verification.
+Не перезаписывай имя `health`. Сравни два объекта отдельно.
+
+</details>
+
+<details><summary>Вторая подсказка</summary>
+
+Функция `hasattr` проверяет наличие атрибута. Сравни `health` до и после вызова `traced`.
+
+</details>
+
+<details><summary>Проверить результат</summary>
+
+`wrapped.traced` должно быть `True`, а `hasattr(health, "traced")` — `False`. Если метка появилась на исходном объекте, проверь, кому присваиваешь атрибут. Сравни результаты обоих вызовов в **Run**, затем нажми **Проверить**.
+
+</details>
 
 ## Вопросы с собеседований
 
@@ -170,9 +181,5 @@ print(answer())
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [Python function definitions](https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions)
-- [functools](https://docs.python.org/3.12/library/functools.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [Python 3.12 · functools.wraps](https://docs.python.org/3.12/library/functools.html#functools.wraps)
+- [Python 3.12 · inspect.signature](https://docs.python.org/3.12/library/inspect.html#inspect.signature)

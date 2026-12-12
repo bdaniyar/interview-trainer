@@ -4,8 +4,8 @@
 
 ## Учебные цели
 
-- Проверь на примере свой ответ на вопрос «Как selectinload загружает коллекцию?».
-- Примени механизм к задаче из практики и объясни ограничение.
+- Свяжи ключи из первого результата с условием IN второго запроса.
+- Различи выборку без досок и доску без карточек.
 
 ## Теория
 
@@ -23,7 +23,7 @@
 
 ## Модель понимания
 
-Прочитай родителей, собери их ключи, затем сопоставь дочерние строки по внешнему ключу.
+Сначала получим ключи досок `[1, 2]`. Второй запрос с условием `WHERE board_id IN (1, 2)` вернёт две карточки доски 1. ORM распределит их по ключам. У доски 2 останется пустой список. Та же схема загружает все брони для выбранной страницы гостей.
 
 ## Что нужно знать на Junior
 
@@ -37,9 +37,11 @@
 
 ## Примеры кода
 
+Выполни на Python 3.12 с SQLAlchemy 2.0.43 и SQLite в памяти. Как в 16.13, начинаем считать SELECT только после подготовки данных.
+
 ```python
-from sqlalchemy import ForeignKey, String, create_engine, event, inspect, select
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, joinedload, mapped_column, relationship, selectinload
+from sqlalchemy import ForeignKey, String, create_engine, event, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload
 
 class Base(DeclarativeBase):
     pass
@@ -67,9 +69,10 @@ def count_selects(conn, cursor, statement, parameters, context, executemany):
     if statement.startswith("SELECT"):
         statements.append(statement)
 with Session(engine) as session:
-    parents = session.scalars(select(Board).options(selectinload(Board.cards)).order_by(Board.id)).all()
+    query = select(Board).options(selectinload(Board.cards)).order_by(Board.id)
+    parents = session.scalars(query).all()
     print([len(board.cards) for board in parents], len(statements))
-    print(" IN " in statements[1])
+    print(any(" IN " in sql for sql in statements[1:]))
 ```
 
 Получаем `[2, 0] 2` и `True`. Два SELECT относятся к разным таблицам, второй содержит IN. Связь заполнена до чтения `board.cards`.
@@ -80,7 +83,7 @@ with Session(engine) as session:
 
 ## Практика
 
-Добавь к запросу досок условие `Board.name == "missing"`. Нужно ли читать карточки, если основной запрос не вернул ни одной доски? Что проверишь в журнале SQL?
+Перед строкой с `parents` добавь `query = query.where(Board.name == "missing")`. Затем замени имя на `"empty"`. Сравни число запросов и длины коллекций.
 
 <details>
 <summary>Подсказка</summary>
@@ -90,9 +93,16 @@ with Session(engine) as session:
 </details>
 
 <details>
+<summary>Вторая подсказка</summary>
+
+В одном случае список ключей пуст, во втором он содержит ключ 2.
+
+</details>
+
+<details>
 <summary>Сверить результат</summary>
 
-Ключей нет, поэтому выборка связей не нужна. Ожидается только основной запрос; для проверки измени фильтр на заведомо отсутствующее имя.
+Для `missing` получишь `[] 1` и `False` — нет ключей для второго SELECT. Для `empty` получишь `[0] 2` и `True`. Нашли одну доску, а затем выяснили, что у неё нет карточек.
 
 </details>
 
@@ -118,7 +128,7 @@ with Session(engine) as session:
 
 ## Критерии хорошего ответа
 
-Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
+Объясни своими словами, какие значения попадут в IN и почему второму запросу иногда нечего делать.
 
 ## Задача
 

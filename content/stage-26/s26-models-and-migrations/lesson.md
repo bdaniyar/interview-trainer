@@ -9,7 +9,13 @@
 
 ### Что это
 
-Каталог уже хранит книги, и теперь редактору нужен год издания. Поле в `models.py` описывает целевое состояние Python-модели. Миграция хранит последовательность операций, которая приводит существующую БД к этой схеме.
+Каталог уже хранит книги. Редактору понадобился год издания. Ты добавил поле в `models.py`, а при чтении база жалуется, что такого столбца нет. Модель описывает, как Python ожидает видеть данные. Миграция — набор шагов, который нужно применить к самой базе.
+
+| Шаг | Модель в коде | Столбец в базе |
+| --- | --- | --- |
+| Добавили `published_year` | Есть поле | Пока нет |
+| Сгенерировали файл миграции | Есть поле | По-прежнему нет |
+| Применили добавление поля с `null=True` | Есть поле | Есть, для старой книги значение пока `NULL` |
 
 ### Как работает
 
@@ -34,7 +40,9 @@
 
 ## Примеры кода
 
-Запусти файл локально в Python-окружении с Django 5.2 (`python -m pip install "Django~=5.2.0"`). Учебный Python Runner не включает Django. Пример напрямую применяет операции `Migration` к SQLite в памяти. Обычный `migrate` дополнительно строит граф и ведёт журнал применённых миграций.
+Сохрани блок в `example.py` и запусти `python example.py` в окружении 26.1 (Python 3.12, `Django==5.2.20`). Встроенный Runner не содержит Django. `DATABASES` задаёт временную SQLite в памяти. База исчезнет при завершении процесса.
+
+Ни `manage.py`, ни файлы на диске здесь не нужны. `ProjectState` хранит описание моделей на конкретном шаге. `schema_editor` изменяет таблицы. Применяем две операции напрямую, без журнала обычной команды `migrate`.
 
 ```python
 from django.conf import settings
@@ -52,16 +60,20 @@ first.operations = [migrations.CreateModel(
 )]
 with connection.schema_editor() as editor:
     old_state = first.apply(ProjectState(), editor)
-old_state.apps.get_model("catalog", "Book").objects.create(title="Django Patterns")
+OldBook = old_state.apps.get_model("catalog", "Book")
+OldBook.objects.create(title="Django Patterns")
+print([field.name for field in OldBook._meta.fields])
 
 second = migrations.Migration("0002_year", "catalog")
 second.operations = [migrations.AddField("book", "published_year", models.PositiveIntegerField(null=True))]
 with connection.schema_editor() as editor:
     new_state = second.apply(old_state, editor)
-book = new_state.apps.get_model("catalog", "Book").objects.get()
+book = new_state.apps.get_model("catalog", "Book").objects.get(title="Django Patterns")
 assert (book.title, book.published_year) == ("Django Patterns", None)
 print(book.title, book.published_year)
 ```
+
+Сначала `OldBook._meta.fields` перечислит поля старой модели. Получится `['id', 'title']`. После `AddField` строка читается как `Django Patterns None`. Книга осталась в таблице. Год для неё не задали, поэтому Django представил SQL `NULL` как Python `None`.
 
 ## Типичные ошибки
 
@@ -72,6 +84,13 @@ print(book.title, book.published_year)
 ## Практика
 
 У `Book` уже есть 100 записей. Для нового `published_year` правильный год известен только для 80 книг. Можно ли проставить 2020 остальным ради `NOT NULL`? Какой порядок миграций сохранит факты и позволит продолжить работу приложения?
+
+<details>
+<summary>Подсказка</summary>
+
+Сможет ли читатель потом отличить реальный 2020 год от подставленного? Отдельно реши, как хранить неизвестное значение.
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -87,9 +106,9 @@ print(book.title, book.published_year)
 
 ## Хорошие ответы
 
-makemigrations сравнивает состояние моделей с графом миграций. Файл операций можно проверить и сохранить в Git. migrate выбирает неприменённые операции с учётом зависимостей и записывает применение.
+**Ответ Junior.** `makemigrations` сравнивает модели в коде с состоянием из файлов миграций. Новый файл можно проверить и сохранить в Git. `migrate` применяет операции с учётом зависимостей и записывает применение.
 
-Выбираю правило для существующих строк и безопасный rollout: nullable, backfill, проверка, ограничение. Для RunPython работаю с исторической моделью. В приложении учитываю промежуточные версии старого и нового кода.
+**Follow-up.** Если поле должно стать обязательным, сначала разрешу пропуски. Заполню старые строки по подтверждённым данным (это называют backfill). Проверю, что пропусков больше нет и новая запись всегда содержит год. Только тогда добавлю ограничение.
 
 ## Критерии хорошего ответа
 
@@ -102,7 +121,7 @@ makemigrations сравнивает состояние моделей с гра�
 
 ## Задача
 
-В учебной базе создай две старые книги с разными названиями. Добавь после миграции обновление года одной книги, проверь другую на NULL и опиши, где в настоящем проекте разместить backfill с `apps.get_model`.
+До второй миграции создай ещё одну книгу с названием `SQL`. После миграции обнови год только у неё до 2024. Прочитай обе строки заново. Должны остаться две книги, `Django Patterns` по-прежнему без года. Объясни, зачем в настоящей миграции получать модель через `apps.get_model`. В 26.4 разберём, почему повторное чтение важно.
 
 ## Шпаргалка
 

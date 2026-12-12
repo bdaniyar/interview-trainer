@@ -16,7 +16,7 @@
     "credentials",
     "CORS is not authentication."
   ],
-  "description": "Интерфейс и API работают на разных origin. Браузеру нужно разрешить JavaScript одного интерфейса читать ответы API. Настроим разрешение для конкретного адреса.",
+  "description": "Сравни два успешных GET в TestClient и выясни, ответ какого запроса сможет прочитать браузерный код.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CORS и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Различай доступность маршрута, разрешение браузера на чтение ответа и права конкретного пользователя.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.13.12.csrf"
@@ -44,9 +44,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

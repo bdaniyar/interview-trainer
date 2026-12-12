@@ -1,5 +1,7 @@
 # Django ORM query basics
 
+Пользователь дважды нажал «Подтвердить». Как обработать второй запрос, если первый уже сменил статус? Проверим это одной командой записи и посмотрим, почему старый список на экране может всё ещё показывать `pending`.
+
 ## Учебные цели
 
 - Различать ленивый QuerySet, выбор одной строки и исполняемые операции изменения.
@@ -16,7 +18,7 @@
 | Метод | Что происходит | Что получает вызывающий код |
 | --- | --- | --- |
 | `filter(status="pending")` | Добавляет `WHERE` к запросу | QuerySet, в котором может быть 0, 1 или много строк |
-| `get(pk=...)` | Выполняет запрос для одной записи | Объект, `DoesNotExist` или `MultipleObjectsReturned` |
+| `get(...)` | Требует ровно одну строку | Объект, `DoesNotExist` при отсутствии или `MultipleObjectsReturned` при нескольких совпадениях. Для уникального `pk` в этой таблице нескольких совпадений не будет |
 | `create(...)` | Добавляет запись | Сохранённый экземпляр модели |
 | `filter(...).update(...)` | Сразу выполняет SQL UPDATE | Число сопоставленных записей. `save()` модели не вызывается |
 | `filter(...).delete()` | Удаляет совпадения по правилам отношений | Число удалённых объектов и счётчики по типам |
@@ -39,7 +41,7 @@
 
 ## Примеры кода
 
-Запусти файл локально в Python-окружении с Django 5.2 (`python -m pip install "Django~=5.2.0"`). Учебный Python Runner не включает Django. SQLite в памяти, таблица создаётся для этого примера через schema editor.
+Запусти `python example.py` в локальном окружении 26.1 (Python 3.12, `Django==5.2.20`). Встроенный Runner не содержит Django. Как в 26.3, используем временную SQLite. `schema_editor` создаёт таблицу. `app_label` задаёт имя приложения для модели в отдельном файле, а `pk` обозначает её первичный ключ.
 
 ```python
 from django.conf import settings
@@ -59,13 +61,23 @@ with connection.schema_editor() as editor:
     editor.create_model(Order)
 order = Order.objects.create(status="pending")
 waiting = Order.objects.filter(status="pending")
-assert list(waiting.values_list("pk", flat=True)) == [order.pk]
-assert Order.objects.filter(pk=order.pk, status="pending").update(status="confirmed") == 1
-assert Order.objects.filter(pk=order.pk, status="pending").update(status="confirmed") == 0
-assert Order.objects.get(pk=order.pk).status == "confirmed"
-assert not waiting.exists()
-print("Повтор не изменил ни одной строки")
+assert list(waiting) == [order]
+
+def confirm(pk):
+    return Order.objects.filter(pk=pk, status="pending").update(status="confirmed")
+
+first, second = confirm(order.pk), confirm(order.pk)
+print(first, second, waiting[0].status, Order.objects.get(pk=order.pk).status)
+assert (first, second) == (1, 0)
+assert waiting[0].status == "pending"
+assert not waiting.all().exists()
 ```
+
+Вывод — `1 0 pending confirmed`.
+
+1. `filter` строит запрос, а `list(waiting)` загружает записи и заполняет кэш этого QuerySet.
+2. Первая запись эквивалентна `UPDATE … SET status='confirmed' WHERE id=? AND status='pending'`. Вторая уже не находит совпадений. Ноль сам по себе не говорит, был ли заказ подтверждён или такого ID вообще нет.
+3. Обе записи выполнялись через другие QuerySet. В кэше `waiting` остался прежний объект. Новый `get` читает из базы `confirmed`, а `waiting.all().exists()` заново проверяет, остались ли ожидающие.
 
 ## Типичные ошибки
 
@@ -76,6 +88,13 @@ print("Повтор не изменил ни одной строки")
 ## Практика
 
 Есть заказы 1 и 2 со статусом `pending`. Составь выборку ожидающих, выбор заказа 2 и одну команду, которая подтверждает только 2, пока он ожидает. Предскажи состояния и возвращаемые числа при двух последовательных подтверждениях.
+
+<details>
+<summary>Подсказка</summary>
+
+Проверь, какие строки подходят под оба условия перед первым и перед вторым вызовом. Какая строка не должна меняться ни разу?
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -91,9 +110,9 @@ print("Повтор не изменил ни одной строки")
 
 ## Хорошие ответы
 
-filter возвращает ленивый QuerySet. Итерация или list вычисляет набор, get выполняет выборку для одной строки и сообщает об отсутствии или неоднозначности. update отправляет UPDATE и возвращает число совпавших строк.
+**Ответ Junior.** `filter` строит ленивый QuerySet. Итерация загружает данные, `get` требует одну строку, `update` сразу выполняет запись и возвращает число совпадений.
 
-Строю фильтр по id и status=pending, затем update на confirmed. При первом совпадении вернётся 1. При повторе или иной исходной строке вернётся 0. Если рядом создаются связанные записи, границу транзакции определяю отдельно.
+**Follow-up.** Если убрать условие по прежнему статусу, повтор тоже найдёт строку. Получу 1, хотя статус уже был `confirmed`. Для перехода из `pending` проверяю и ID, и прежнее состояние.
 
 ## Критерии хорошего ответа
 
@@ -105,7 +124,7 @@ filter возвращает ленивый QuerySet. Итерация или lis
 
 ## Задача
 
-Добавь к примеру ещё два pending-заказа. Проверь `MultipleObjectsReturned` для `get(status="pending")`; затем удали только заказ по уникальному pk. Сверь число оставшихся строк и статус неподходящих.
+После исходных проверок создай ещё два заказа `pending`. Перехвати `Order.MultipleObjectsReturned` для `get(status="pending")`, затем удали только последний заказ по его `pk`. Свежая выборка должна содержать две строки, одну `confirmed` и одну `pending`. В 26.5 посмотрим, сколько запросов потребуется для списка со связанными записями.
 
 ## Шпаргалка
 
