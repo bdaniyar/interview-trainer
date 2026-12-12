@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import re
 import pytest
+from pglast import parse_sql
 from transaction_lab.control import attempt, outputs, DML_REFERENCE, BOOKING_REFERENCE
 
 pytestmark = pytest.mark.skipif(
@@ -19,16 +20,33 @@ def test_every_transaction_lesson_sql_block_has_typed_expected_output(slug, gold
     path = next(root.glob("*/" + slug + "/lesson.md"))
     source = path.read_text()
     blocks = re.findall(r"```sql\n(.*?)```", source, re.S)
-    assert len(blocks) == (
-        2 if slug in {"s10-data-modification", "s11-booking-concurrency"} else 1
-    )
+    assert len(blocks) == {"s10-data-modification": 3, "s11-booking-concurrency": 2}.get(slug, 1)
+    if slug == "s10-data-modification":
+        # The exercise continues in the same session as INSERT. The final
+        # graded answer below, by contrast, must work on a clean fixture.
+        continuation = blocks.pop(1)
+        assert parse_sql(continuation) == parse_sql(
+            "UPDATE orders SET status='review' WHERE id=11 RETURNING id,status;"
+            "DELETE FROM orders WHERE id=11 RETURNING id,status;"
+            "SELECT id,status FROM orders ORDER BY id;"
+        )
+        with attempt() as (backend, handle):
+            backend.install_case(handle, "dml", "public")
+            for sql, expected in (
+                (blocks[0], [golden["rows"]]),
+                (continuation, [[["11", "review"]], [["11", "review"]], [["10", "new"], ["20", "new"]]]),
+            ):
+                result = backend.execute(handle, "script", {"sql": sql})
+                assert not result.get("error"), result
+                actual = outputs(result["timeline"])
+                assert [item["rows"] for item in actual] == expected
+                for item in actual:
+                    assert [c["name"] for c in item["columns"]] == golden["names"]
+                    assert [c["pg_type"] for c in item["columns"]] == golden["types"]
     for i, block in enumerate(blocks):
-        if i == 0:
-            assert block.strip() == golden["query"]
-        else:
-            assert block.strip() == (
-                DML_REFERENCE if slug == "s10-data-modification" else BOOKING_REFERENCE
-            )
+        reference = DML_REFERENCE if slug == "s10-data-modification" else BOOKING_REFERENCE
+        # Compare the complete parsed statement, including constants and predicates.
+        assert parse_sql(block) == parse_sql(golden["query"] if i == 0 else reference)
         with attempt() as (backend, handle):
             backend.install_case(handle, "dml", "public")
             result = backend.execute(handle, "script", {"sql": block})

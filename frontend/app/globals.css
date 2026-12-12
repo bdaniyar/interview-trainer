@@ -252,6 +252,9 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .sql-toolbar .toolbar-button { display: inline-flex; }
 .sql-guidance { flex: none; padding: 10px 13px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
 .sql-guidance p { margin: 0 0 5px; color: var(--text-2); font-size: 11px; line-height: 1.5; }
+.sql-help { max-height: 18vh; overflow: auto; margin-bottom: 4px; font-size: 12px; }
+.sql-help summary { cursor: pointer; color: var(--accent-2); }
+.sql-help[open] summary { margin-bottom: 5px; }
 .sql-guidance small { color: var(--muted); font-size: 10px; }
 .sql-view-tabs { display: flex; flex: none; gap: 4px; padding: 0 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .sql-view-tabs button { display: flex; align-items: center; gap: 6px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); padding: 11px 9px; font-size: 11px; }

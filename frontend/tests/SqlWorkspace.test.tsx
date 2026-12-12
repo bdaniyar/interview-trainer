@@ -106,6 +106,12 @@ it('retains query through Reset, Refresh and a theme change; rotates generation 
 it('browses PK/composite PK and self FK using opaque handles and paged data', async () => {
   render(<SqlWorkspace lessonSlug={slug} theme="light" />);
   await ready();
+  const help = screen.getByText('Где таблицы и как проверить запрос?');
+  expect(help.closest('details')?.open).toBe(false);
+  fireEvent.click(help);
+  expect(help.closest('details')?.textContent).toContain('«База данных» → «Таблица» → orders');
+  expect(help.closest('details')?.textContent).toContain('Черновик остаётся в этом браузере');
+  fireEvent.click(help);
   fireEvent.click(screen.getByRole('tab', { name: 'База данных' }));
   expect(screen.getByText(/\(manager_id\)/)).toBeTruthy();
   expect(screen.getByRole('button', { name: 'users (id)' })).toBeTruthy();

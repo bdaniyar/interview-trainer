@@ -14,4 +14,6 @@ cleanup() {
 trap cleanup EXIT
 cp "$project"/{compose.yml,schema.sql,Dockerfile,requirements.txt,test_pool.py} "$scratch/"
 cp "$submission" "$scratch/submission.py"
+# With umask 077 the non-root container users cannot read the copies.
+chmod 0644 "$scratch"/{schema.sql,test_pool.py,submission.py}
 "${compose[@]}" up --build --abort-on-container-exit --exit-code-from exercise
