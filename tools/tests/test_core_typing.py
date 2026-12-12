@@ -7,14 +7,22 @@ from pathlib import Path
 import pytest
 
 from tools.content_quality import lesson_issues
-from tools.lesson_markdown import fenced_blocks, public_markdown, sections
+from tools.lesson_markdown import disclosures, fenced_blocks, public_markdown, sections
 
 CONTENT = Path(__file__).resolve().parents[2] / "content"
 
 
 @pytest.mark.parametrize("lesson", [
     "stage-01/s01-truthiness",
+    "memory-performance/copying",
+    "functions-api/mutable-default-arguments",
+    "functions-api/args-kwargs",
+    "functions-api/legb",
+    "functions-api/closures",
+    "functions-api/late-binding",
+    "functions-api/functools-wraps",
     "stage-04/s04-iterable-vs-iterator",
+    "functions-api/dataclasses",
     "functions-api/advanced-typing",
     "stage-06/s06-union-optional-and",
     "stage-06/s06-collection-and-callable-types",
@@ -32,15 +40,17 @@ def test_examples_and_hidden_answers(lesson, tmp_path):
     example = fenced_blocks(parts["Примеры кода"])
     assert [lang for lang, *_ in example] == ["python", "text"]
     if not meta["has_task"]:
-        # Typing has Run and self-check. New learners should see the actual example.
+        # For Run-only lessons, new learners should see the actual example.
         assert (bundle / "starter/main.py").read_text() == example[0][1]
 
-    for label in ("Примеры кода", "Практика", "Предсказание результата кода", "Задача"):
+    if "Практика: Отладка" in parts:
+        assert len(disclosures(parts["Практика: Отладка"])) >= 3  # Two hints and an explanation.
+    for label in ("Примеры кода", "Практика", "Практика: Отладка", "Предсказание результата кода", "Задача"):
         blocks = fenced_blocks(parts.get(label, ""))
         for i, (lang, source, _) in enumerate(blocks):
             if lang != "python":
                 continue
-            if label in {"Практика", "Задача"}:
+            if label in {"Практика", "Практика: Отладка", "Задача"}:
                 assert source not in public_markdown(parts[label])
             kind, expected, _ = blocks[i + 1]
             assert kind == "text"

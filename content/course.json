@@ -1216,7 +1216,7 @@
             "duplicate arguments",
             "wrapper functions."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проследи, как один запрос превращается в аргументы функции аудита и когда возникает TypeError.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1229,7 +1229,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить `*args`, `**kwargs` and unpacking и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Совпадение ключей при слиянии словарей и повторная передача параметра дают разные результаты.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.4.default-arguments"
@@ -1244,7 +1244,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.5.args-kwargs-and-unpacking.practice",
           "task_title": "Объединить options",
@@ -1253,7 +1253,10 @@
             "kwargs",
             "immutability"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.6.function-annotations",
@@ -1322,7 +1325,7 @@
             "name lookup",
             "shadowing."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Распутай UnboundLocalError в обработчике и проверь, как меняется счётчик запросов.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1335,7 +1338,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить LEGB и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Одно локальное присваивание меняет смысл предыдущего чтения имени.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.6.function-annotations"
@@ -1350,8 +1353,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.8.global-and-nonlocal",
@@ -1418,7 +1424,7 @@
             "retained state",
             "practical factory/callback examples."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Различи две ссылки на один счётчик и две функции с независимым состоянием.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1431,7 +1437,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Closures and free variables и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У независимых счётчиков просмотров и заявок должны быть разные переменные состояния.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.8.global-and-nonlocal"
@@ -1446,7 +1452,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.9.closures-and-free-variables.practice",
           "task_title": "Stateful closure",
@@ -1455,7 +1461,10 @@
             "closure",
             "nonlocal"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.10.late-binding",
@@ -2779,7 +2788,7 @@
             "frozen",
             "domain data vs ORM/Pydantic models."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проверь, у каких бронирований общий список гостей и когда можно отклонить неверный интервал.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -2792,7 +2801,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Dataclasses и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Начальные значения принадлежат экземпляру, а правила для нескольких полей проверяются после инициализации.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.5.9.abstract-base-classes"
@@ -2807,7 +2816,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.5.10.dataclasses.practice",
           "task_title": "Immutable BookingWindow",
@@ -2816,7 +2825,10 @@
             "dataclass",
             "value-object"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.5.11.new-vs-init",
