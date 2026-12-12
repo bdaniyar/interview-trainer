@@ -15575,10 +15575,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.2.settings-and-environment",
@@ -15622,10 +15622,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.3.models-and-migrations",
@@ -15669,10 +15669,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.4.django-orm-query-basics",
@@ -15721,10 +15721,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.5.select-related-and-prefetch-related",
@@ -15769,10 +15769,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.7.drf-serializers",
@@ -15807,7 +15807,7 @@
           "why_it_matters": "Явная граница между входом и ответом предотвращает ошибочную запись служебных полей.",
           "difficulty": "junior",
           "prerequisites": [
-            "backend-interview.26.6.admin"
+            "backend-interview.26.5.select-related-and-prefetch-related"
           ],
           "modes": [
             "learn",
@@ -15819,10 +15819,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.8.apiview-generic-views-and-viewset",
@@ -15867,10 +15867,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.9.authentication-and-permissions",
@@ -15915,10 +15915,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.10.pagination-filtering",
@@ -15962,10 +15962,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.11.drf-exception-response-flow",
@@ -16009,10 +16009,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.12.drf-testing",
@@ -16056,10 +16056,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.13.fastapi-vs-django-drf",
@@ -16105,10 +16105,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },

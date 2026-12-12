@@ -12854,7 +12854,7 @@
             "backend_work"
           ],
           "prerequisites": [
-            "backend-interview.26.6.admin"
+            "backend-interview.26.5.select-related-and-prefetch-related"
           ],
           "modes": [
             "learn",
