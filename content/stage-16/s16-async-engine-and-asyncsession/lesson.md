@@ -1,17 +1,17 @@
 # Async engine and AsyncSession
 
-Два асинхронных запроса одновременно читают статистику. Они могут использовать общий движок, но каждой операции нужна отдельная сессия и собственное состояние транзакции.
+Администратор одновременно запрашивает брони комнат 207 и 308. Если обработчик одной комнаты отменит свою транзакцию, второй должен спокойно закончить чтение. Что можно разделить между этими задачами?
 
 ## Учебные цели
 
-- Проверь на примере свой ответ на вопрос «Как связаны AsyncEngine и AsyncSession?».
-- Примени механизм к задаче из практики и объясни ограничение.
+- Найди границы двух задач `asyncio.gather` и двух сессий.
+- Сравни их с общей транзакцией из 16.10 и объясни, когда разделять работу опасно.
 
 ## Теория
 
 ### Что это
 
-`AsyncEngine` использует асинхронный драйвер и управляет подключениями. `async_sessionmaker(engine)` создаёт `AsyncSession` для отдельных операций.
+`AsyncEngine` управляет подключениями. Драйвер — библиотека, которая общается с базой данных. `async_sessionmaker(engine)` возвращает фабрику, то есть функцию-конструктор с настройками. Каждый вызов фабрики создаёт отдельную `AsyncSession` с её объектами и транзакцией.
 
 ### Как работает
 
@@ -23,7 +23,10 @@
 
 ## Модель понимания
 
-Выдели общие ресурсы приложения и отдельное транзакционное состояние запроса.
+1. Приложение создаёт один движок и фабрику.
+2. Задача A открывает сессию A и ожидает `SELECT` для комнаты 207. Пока драйвер занят, цикл событий может дать ход задаче B.
+3. Задача B открывает сессию B и читает комнату 308. Закрытие A не завершает транзакцию B.
+4. `gather` собирает значения в порядке аргументов, даже если B вернётся раньше A.
 
 ## Что нужно знать на Junior
 
@@ -37,51 +40,65 @@
 
 ## Примеры кода
 
-Запусти пример локально с SQLAlchemy 2.0.43 и драйвером `aiosqlite==0.21.0`. В стандартном Python Runner SQLite-драйвер для asyncio не установлен. Пример использует временную БД в памяти.
+Локально в отдельном окружении Python 3.12 выполни `python -m pip install SQLAlchemy==2.0.43 aiosqlite==0.21.0`. Сохрани пример в `rooms.py` и запусти `python rooms.py`. В стандартном Python Runner этого драйвера нет. SQLite здесь использует временный файл, доступный разным подключениям.
 
 ```python
 import asyncio
-from sqlalchemy import text
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from sqlalchemy import URL, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-async def main():
-    engine = create_async_engine("sqlite+aiosqlite://")
+async def main(path):
+    engine = create_async_engine(URL.create("sqlite+aiosqlite", database=str(path)))
     make_session = async_sessionmaker(engine)
-    try:
-        async with make_session() as session, session.begin():
-            await session.execute(text("CREATE TABLE metrics (value INTEGER)"))
-            await session.execute(text("INSERT INTO metrics VALUES (7)"))
 
+    async def count(room):
         async with make_session() as session:
-            result = await session.execute(text("SELECT value FROM metrics"))
-            print(result.scalar_one())
+            query = text("SELECT count(*) FROM bookings WHERE room = :room")
+            return await session.scalar(query, {"room": room})
+
+    try:
+        async with engine.begin() as connection:
+            await connection.execute(text("CREATE TABLE bookings (room INTEGER UNIQUE)"))
+        async with make_session.begin() as writer:
+            await writer.execute(text("INSERT INTO bookings VALUES (207)"))
+        print(await asyncio.gather(count(207), count(308)))
     finally:
         await engine.dispose()
 
-asyncio.run(main())
+with TemporaryDirectory() as directory:
+    asyncio.run(main(Path(directory) / "rooms.db"))
 ```
 
-Вывод `7`. Один движок переживает обе сессии. Первая транзакция фиксирует запись, вторая выполняет своё чтение.
+Вывод `[1, 0]`. `make_session.begin()` создала сессию записи и зафиксировала бронь при выходе без ошибки. Каждая из двух новых сессий получает одно число из `count(*)`. Для комнаты без записей SQL возвращает ноль. Этот результат ничего не говорит о выигрыше в скорости или параллельном исполнении SQL.
 
 ## Типичные ошибки
 
-Заменить Session на AsyncSession, но оставить общий объект сессии для конкурентных задач.
+Если открыть одну сессию перед `gather` и передать её обеим задачам, они смогут менять состояние одной транзакции. В зависимости от момента вызова SQLAlchemy может отклонить пересекающиеся операции. Передавай фабрику. Если обе записи обязаны сохраниться вместе, выполни их последовательно в общей транзакции.
 
 ## Практика
 
-Два обработчика отчёта запускаются через `asyncio.gather`. Какие объекты приложения можно разделить между ними, а какие нужны каждому отдельно?
+Добавь запись 308 в тот же блок `writer`. Запроси через `gather` комнаты 409, 308 и 207. Сколько будет сессий чтения? Как изменится результат, если внутри блока сразу после второй вставки вызвать `await writer.rollback()` и выйти?
 
 <details>
 <summary>Подсказка</summary>
 
-Определи, где хранится пул подключений, а где текущая транзакция.
+Посчитай вызовы `count` и сопоставь каждый со входом в `async with`.
+
+</details>
+
+<details>
+<summary>Вторая подсказка</summary>
+
+Обрати внимание на общую границу обеих вставок. Создание таблицы завершилось в отдельном блоке.
 
 </details>
 
 <details>
 <summary>Сверить результат</summary>
 
-Можно использовать один движок и фабрику. Каждый обработчик создаёт свою AsyncSession и сам ограничивает свою единицу работы.
+Три сессии чтения. При фиксации обеих строк получишь `[0, 1, 1]`. В варианте с rollback обе вставки отменены, поэтому `[0, 0, 0]`.
 
 </details>
 
@@ -107,11 +124,11 @@ asyncio.run(main())
 
 ## Критерии хорошего ответа
 
-Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
+Различи общие настройки и данные конкретной транзакции. Покажи, где драйвер может уступить управление.
 
 ## Задача
 
-Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
+Самопроверка без Check. Сопоставь результаты двух запусков и своими словами объясни, почему две записи о брони и оплате в одной БД опасно разносить по независимым сессиям с собственными commit.
 
 ## Шпаргалка
 
@@ -123,3 +140,4 @@ asyncio.run(main())
 ## Источники
 
 - [SQLAlchemy 2.0 — Asynchronous I/O](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
+- [SQLAlchemy 2.0 — Using AsyncSession with Concurrent Tasks](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#using-asyncsession-with-concurrent-tasks)

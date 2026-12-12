@@ -15,7 +15,7 @@
     "one session per task/request",
     "no concurrent use of one AsyncSession."
   ],
-  "description": "Два асинхронных запроса одновременно читают статистику. Они могут использовать общий движок, но каждой операции нужна отдельная сессия и собственное состояние транзакции.",
+  "description": "Две задачи одновременно читают брони разных комнат. Проследим, что каждая хранит в своей AsyncSession и какие ресурсы можно разделить.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Async engine and AsyncSession и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Одна сессия на конкурентные задачи смешивает их транзакционное состояние.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.16.16.cascade-and-delete-orphan"
@@ -43,9 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

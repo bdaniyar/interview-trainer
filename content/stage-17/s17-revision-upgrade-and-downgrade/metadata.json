@@ -12,7 +12,7 @@
   "topics": [
     "Revision, upgrade and downgrade"
   ],
-  "description": "Локальная БД уже создана, и новой версии приложения нужна таблица меток. Подключим изменение к известному состоянию схемы и проверим путь применения и отката.",
+  "description": "Добавим заметку к существующей брони. Проверим на временной БД, какие данные переживут откат схемы и повторное обновление.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -25,7 +25,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Revision, upgrade and downgrade и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Успешное переключение ревизии не гарантирует, что сохранились значения изменённого поля.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.17.1.why-migrations-exist"
@@ -40,9 +40,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }
