@@ -595,10 +595,10 @@ have identical logical schema/row fingerprints; the named data volume is retaine
    public-result rejection and HTTP/frontend regressions. Verify each reference
    is complete within budgets before enabling Check.
 
-This is still a trusted local single-user app with one backend worker/controller
-per namespace. Authentication, distributed admission/idempotency, rate limits,
-SQL XP, server drafts, DML, free playground and Stage 11 labs need separate work.
-Only the 23 listed exercises are enabled; adding bank records alone does not
-expose new capabilities. Phase 8A covers the remaining advanced SELECT lessons. Writable DML and actual
-multi-connection transaction labs require a separate execution profile in Phase 8B;
-server drafts and SQL XP remain separate work. No AI-track planning files are changed by these SQL implementation phases.
+This is a trusted local single-user app with one backend worker/controller
+per namespace. The 23 registrations above are read-only SELECT exercises.
+Adding bank records alone does not expose capabilities. DML and two-session
+work use [Transaction Lab](../transaction_lab/README.md). Plan analysis and
+index design use [Index Lab](../index_lab/README.md). These profiles have
+separate fixtures and task IDs. SQL drafts stay in the browser and SQL Check
+does not award XP.

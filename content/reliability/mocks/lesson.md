@@ -34,7 +34,7 @@ Mock также записывает вызовы. Проверяй их тол�
 
 ## Примеры кода
 
-Подмена делает тайм-аут воспроизводимым. Результат — статус для вызывающего кода.
+В Pythoria нажми Run или введи `python main.py`. Python 3.12 выполнит код с искусственным тайм-аутом в памяти. У этого примера нет Check.
 
 ```python
 from unittest.mock import Mock
@@ -49,9 +49,13 @@ def notify(send, address: str) -> str:
 
 
 gateway = Mock(side_effect=TimeoutError)
-assert notify(gateway, "learner@example.test") == "retry"
+status = notify(gateway, "learner@example.test")
+print(status, gateway.call_count)
+assert status == "retry"
 gateway.assert_called_once_with("learner@example.test")
 ```
+
+Увидишь `retry 1`. Подмена учитывает вызов до того, как выбрасывает исключение. `notify` ловит его и отдаёт статус вызывающему коду. Здесь никто ещё не выполнил повторную отправку.
 
 ## Типичные ошибки
 
@@ -60,7 +64,7 @@ gateway.assert_called_once_with("learner@example.test")
 
 ## Практика
 
-Вызови `notify` с `Mock(return_value="mail-12")`. Какой статус вернётся? Что здесь так и не проверено?
+Вызови `notify` с `Mock(return_value="mail-12")`. Какой статус вернётся? Перед запуском исправь ожидание в `assert`. Что здесь так и не проверено?
 
 <details>
 <summary>Подсказка 1</summary>
@@ -110,7 +114,14 @@ Mock(return_value=...) не отправляет уведомление нару
 
 ## Задача
 
-Добавь проверку, что при `TimeoutError` шлюз вызван ровно один раз, а повтор запустит вызывающий код, если так устроен его контракт.
+Смоделируй два вызова `notify` одним отправителем. На первом шлюз выбрасывает `TimeoutError`, на втором возвращает `"mail-23"`. Проверь последовательность статусов и число обращений к шлюзу. Используй список в `side_effect`.
+
+<details>
+<summary>Сверить повтор</summary>
+
+При `Mock(side_effect=[TimeoutError, "mail-23"])` первый вызов вернёт `"retry"`, второй — `"sent"`. У шлюза `call_count == 2`. Это два отдельных решения вызывающего кода. Функция `notify` по-прежнему вызывает шлюз один раз за обращение.
+
+</details>
 
 ## Шпаргалка
 

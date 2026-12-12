@@ -1,11 +1,11 @@
 # N+1
 
-API открывает список досок одним запросом. Когда формируется JSON с карточками, журнал показывает дополнительный SELECT на каждую доску. Измерим, какой шаг создаёт лишние обращения.
+Для одного гостя экран бронирований открывается быстро. При выводе списка гостей задержка растёт, хотя в обработчике виден только один `select`. Посчитаем, сколько обращений к БД добавляет сборка ответа.
 
 ## Учебные цели
 
-- Проверь на примере свой ответ на вопрос «Как доказать N+1?».
-- Примени механизм к задаче из практики и объясни ограничение.
+- Измерь число SQL-запросов от первой загрузки до последнего поля ответа.
+- Сохрани пустые коллекции и сравни результат двух способов чтения.
 
 ## Теория
 
@@ -23,7 +23,13 @@ N+1 — один запрос для списка родительских об�
 
 ## Модель понимания
 
-Считай полный путь данных до JSON, включая отложенные запросы.
+| Шаг | Ленивая загрузка | Заранее через `selectinload` |
+| --- | --- | --- |
+| Гости 1 и 2 | `SELECT ... FROM guests` | Тот же список |
+| Брони | Отдельные запросы с `guest_id = 1` и `guest_id = 2` | Один запрос с `guest_id IN (1, 2)` |
+| Длина каждого списка | `[2, 0]` | `[2, 0]` |
+
+Чтобы узнать об отсутствии броней у второго гостя, базе тоже нужно проверить его ключ. В 16.14 разберём, почему для больших списков второй запрос иногда разбивается на несколько.
 
 ## Что нужно знать на Junior
 
@@ -37,46 +43,48 @@ N+1 — один запрос для списка родительских об�
 
 ## Примеры кода
 
+Запусти локально в Python 3.12 с SQLAlchemy 2.0.43 и SQLite в памяти. Обработчик события `before_cursor_execute` отмечает команды перед отправкой в БД. Включим его после подготовки данных.
+
 ```python
-from sqlalchemy import ForeignKey, String, create_engine, event, inspect, select
-from sqlalchemy.orm import DeclarativeBase, Mapped, Session, joinedload, mapped_column, relationship, selectinload
+from sqlalchemy import ForeignKey, create_engine, event, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, relationship, selectinload
 
 class Base(DeclarativeBase):
     pass
 
-class Board(Base):
-    __tablename__ = "boards"
+class Guest(Base):
+    __tablename__ = "guests"
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(30))
-    cards: Mapped[list["Card"]] = relationship(back_populates="board")
+    bookings: Mapped[list["Booking"]] = relationship()
 
-class Card(Base):
-    __tablename__ = "cards"
+class Booking(Base):
+    __tablename__ = "bookings"
     id: Mapped[int] = mapped_column(primary_key=True)
-    board_id: Mapped[int] = mapped_column(ForeignKey("boards.id"))
-    board: Mapped[Board] = relationship(back_populates="cards")
+    guest_id: Mapped[int] = mapped_column(ForeignKey("guests.id"))
+    room: Mapped[int]
 
 engine = create_engine("sqlite://")
 Base.metadata.create_all(engine)
 with Session(engine) as session, session.begin():
-    session.add_all([Board(name="ready", cards=[Card(), Card()]), Board(name="empty")])
+    family = Guest(id=1, bookings=[Booking(room=207), Booking(room=308)])
+    session.add_all([family, Guest(id=2)])
 
 statements = []
 @event.listens_for(engine, "before_cursor_execute")
 def count_selects(conn, cursor, statement, parameters, context, executemany):
     if statement.startswith("SELECT"):
         statements.append(statement)
-with Session(engine) as session:
-    parents = session.scalars(select(Board).order_by(Board.id)).all()
-    print([len(board.cards) for board in parents], len(statements))
-statements.clear()
-with Session(engine) as session:
-    query = select(Board).options(selectinload(Board.cards)).order_by(Board.id)
-    parents = session.scalars(query).all()
-    print([len(board.cards) for board in parents], len(statements))
+
+query = select(Guest).order_by(Guest.id)
+for statement in [query, query.options(selectinload(Guest.bookings))]:
+    statements.clear()
+    with Session(engine) as session:
+        guests = session.scalars(statement).all()
+        counts = [len(guest.bookings) for guest in guests]
+        print(counts, len(statements))
 ```
 
-Коллекции в обоих случаях дают `[2, 0]`. Для двух досок исходный путь делает три SELECT, а загрузка по списку id — два.
+Вывод `[2, 0] 3` и `[2, 0] 2`. В первом проходе обе дополнительные команды запускает строка с `len(guest.bookings)`. Во втором к этому месту данные уже загружены. Свежая сессия в каждой итерации исключает повторное использование ранее прочитанной коллекции.
 
 ## Типичные ошибки
 
@@ -84,19 +92,26 @@ with Session(engine) as session:
 
 ## Практика
 
-Почему число запросов при `N=1` мало говорит о масштабировании? Какой размер выборки и какие поля ты добавишь в проверку?
+Добавь `Guest(id=3)` без броней. Предскажи обе строки вывода. Затем ограничь основной запрос вызовом `.limit(1)`. Почему тест с одним гостем может пропустить проблему?
 
 <details>
 <summary>Подсказка</summary>
 
-Сначала сравни формулы для одной и нескольких досок. Проверь именно обращение к коллекции.
+Сосчитай родительские строки, включая гостей без броней.
+
+</details>
+
+<details>
+<summary>Вторая подсказка</summary>
+
+Вычисли отдельно число запросов до и после строки с `counts`.
 
 </details>
 
 <details>
 <summary>Сверить результат</summary>
 
-При одном родителе обе стратегии могут сделать два запроса. Проверь несколько родительских строк в новой сессии и включи в измерение чтение всех коллекций.
+Три гостя дают `[2, 0, 0] 4` и `[2, 0, 0] 2`. С ограничением оба раза получится `[2] 2`. Для одной коллекции запрос по одному ключу и запрос по списку из одного ключа стоят по одному обращению.
 
 </details>
 
@@ -122,7 +137,7 @@ with Session(engine) as session:
 
 ## Критерии хорошего ответа
 
-Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
+Назови N, укажи вызывающую SQL строку и сравни число запросов на нескольких размерах списка при одинаковом содержимом ответа.
 
 ## Задача
 

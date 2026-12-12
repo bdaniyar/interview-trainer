@@ -269,6 +269,14 @@ function LessonSqlWorkspace({ lessonSlug, theme }: Props) {
       </div>
     </header>
     <div className="sql-guidance"><p>{lesson?.prompt ?? 'Готовим учебную базу…'}</p>
+      <details className="sql-help">
+        <summary>Где таблицы и как проверить запрос?</summary>
+        <p>Открой «База данных» → «Таблица» → orders. В Database Explorer видны столбцы и строки.
+          PK определяет строку. В разделе FK нажми users (id), чтобы перейти к покупателям.</p>
+        <p>Вернись в query.sql. Run показывает результат на shop-v1.
+          {lesson?.can_check ? ' Check проверяет запрос ещё и на других данных. Только успешный Check отмечает задачу решённой.' : null}</p>
+        <p>Reset восстанавливает учебные данные. Черновик остаётся в этом браузере, а отметка о решении хранится на сервере.</p>
+      </details>
       <small>Run: Ctrl/⌘ + Enter{lesson?.can_check ? ' · Check: Ctrl/⌘ + Shift + Enter' : ''}</small>
       {completed ? <strong className="sql-task-completed" role="status">Задача решена</strong> : null}</div>
     {error ? <div className="sql-connection-error" role="alert"><span>{error}</span><button disabled={!!busy} onClick={() => leaseRef.current && connect(leaseRef.current)}>Создать сессию</button></div> : null}
