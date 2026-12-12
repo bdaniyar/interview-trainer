@@ -1,0 +1,74 @@
+{
+  "id": "ai-engineering.10.07.production-capstone-review",
+  "slug": "ai10-production-capstone-review",
+  "number": "AI10.7",
+  "title": "Проверка проекта P9 и техническая защита",
+  "prerequisites": [
+    "ai-engineering.10.01.production-ai-contracts",
+    "ai-engineering.10.02.ai-background-jobs",
+    "ai-engineering.10.03.ai-cache-and-quota",
+    "ai-engineering.10.04.ai-observability",
+    "ai-engineering.10.05.model-migration-ci",
+    "ai-engineering.10.06.ai-deployment-recovery"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2007,
+  "description": "Сверь готовность одного релиза по контрактам, качеству, безопасности, восстановлению и доказательствам защиты.",
+  "duration": 240,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Проверка готовности P9",
+    "Воспроизводимые доказательства",
+    "Техническая защита"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Практический навык для проекта P9 и технической защиты.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "EVAL",
+      "url": "https://github.com/openai/evals/blob/main/docs/build-eval.md",
+      "section": "Building an eval",
+      "applicability": "Набор входов и способ проверки входят в описание оценки.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "CI",
+      "url": "https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/workflow-syntax.md",
+      "section": "Workflow syntax",
+      "applicability": "В workflow фиксируются события запуска и шаги проверок.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "DOCKER",
+      "url": "https://github.com/docker/docs/blob/main/content/manuals/engine/storage/volumes.md",
+      "section": "Volumes",
+      "applicability": "Тома, резервные копии и восстановление Docker.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.07.production-capstone-review.practice"
+}
