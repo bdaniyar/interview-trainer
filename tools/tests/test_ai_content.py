@@ -131,3 +131,13 @@ def test_partial_r5_cannot_be_claimed_complete_or_drop_r4_lessons(tmp_path):
     assert "AI R5 preserves AI1–AI8 and adds up to seven lessons per new stage" in errors
     assert "AI7–AI10 require offline graded components" in errors
     assert "Complete AI R5 requires all 72 lessons across AI1–AI10" in errors
+
+
+def test_r5_replay_snapshot_keeps_published_keys(tmp_path):
+    path, current, bundles = copy_manifest(tmp_path)
+    baseline = json.loads((Path(__file__).parent / "fixtures/ai-r5-replay-manifest.json").read_text())
+    for old_stage, stage in zip(baseline["stages"], current["stages"], strict=True):
+        assert stage["lessons"][:len(old_stage["lessons"])] == old_stage["lessons"]
+    baseline_ids = {item["id"] for stage in baseline["stages"] for item in stage["lessons"]}
+    path.write_text(json.dumps(baseline))
+    assert validate_ai(tmp_path, [(m, d) for m, d in bundles if m["id"] in baseline_ids], []) == []

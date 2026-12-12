@@ -47,6 +47,22 @@ const r5Labs = [
       'В браузерной лабораторной не используются настоящие платежи',
     ],
   },
+  {
+    slug: "ai09-agent-regression-evals",
+    command: "python main.py",
+    starterOutput: "housekeeping: effects=0/0 ok",
+    solutionOutput: "duplicate-notice: effects=2/1 mismatch",
+    tests: 17,
+    boundary: ["Практика", "Шпаргалка"],
+  },
+  {
+    slug: "ai09-ai-security-regressions",
+    command: "python main.py",
+    starterOutput: "reference-1: allow",
+    solutionOutput: "reference-2: deny",
+    tests: 17,
+    boundary: ["Практика", "Шпаргалка"],
+  },
 ];
 
 const representativeLabs = [
@@ -179,6 +195,12 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
       await until(`document.querySelector('.lesson-title-row .status-pill')?.textContent==='completed'`);
       assert.equal((await api('/api/course')).summary.xp, xpBefore + 20);
 
+      const explanation = `Array.from(document.querySelectorAll('.lesson-disclosure summary'))
+        .find(summary=>summary.textContent.trim()==='Показать хороший ответ')`;
+      await until(explanation);
+      await evaluate(`(${explanation}).click()`);
+      await until(`(${explanation}).parentElement.open && (${explanation}).nextElementSibling.innerText.trim().length > 0`);
+
       const marker = '# R5 saved draft';
       const suffix = (solution.endsWith('\n') ? '' : '\n') + marker;
       const draft = solution + suffix;
@@ -199,7 +221,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
       assert.equal((await api('/api/course')).summary.xp, xpBefore + 20);
       console.log(JSON.stringify({
         r5Lesson:lab.slug, terminal:lab.command, run:true, negativeCheckXp:0, positiveCheck:lab.tests,
-        positiveCheckXp:20, draftAfterReload:true, completionAfterReload:true, modelAndP8Explained:true,
+        positiveCheckXp:20, draftAfterReload:true, completionAfterReload:true, explanationOpened:true,
       }));
     }
   };
@@ -223,7 +245,7 @@ export async function aiWalkthrough({ call, evaluate, until, click, typePython, 
   await changeTrack('ai-engineering');
   await waitLesson(allAi[0].slug);
   if (r5Only || labSlug !== undefined) {
-    const selected = labSlug === undefined ? r5Labs : r5Labs.filter(lab => lab.slug === labSlug);
+    const selected = labSlug === undefined ? publishedLabs : publishedLabs.filter(lab => lab.slug === labSlug);
     assert.ok(selected.length, `No browser lab configured for ${labSlug}`);
     await checkR5Labs(allAi, selected);
     return;

@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R5",
   "release_status": "in_progress",
-  "release_lesson_count": 62,
+  "release_lesson_count": 64,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -901,6 +901,31 @@
           ],
           "practice": "graded",
           "minutes": 210
+        },
+        {
+          "id": "ai-engineering.09.05.agent-regression-evals",
+          "slug": "ai09-agent-regression-evals",
+          "number": "AI9.5",
+          "title": "Regression datasets и ограничения LLM-as-judge",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.04.replay-idempotency",
+            "ai-engineering.06.09.rag-evaluation"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.06.ai-security-regressions",
+          "slug": "ai09-ai-security-regressions",
+          "number": "AI9.6",
+          "title": "Injection, утечки и границы доверия",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.05.agent-regression-evals"
+          ],
+          "practice": "graded",
+          "minutes": 180
         }
       ]
     },

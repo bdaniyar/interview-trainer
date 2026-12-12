@@ -1,0 +1,54 @@
+{
+  "id": "ai-engineering.09.05.agent-regression-evals",
+  "slug": "ai09-agent-regression-evals",
+  "number": "AI9.5",
+  "title": "Regression datasets и ограничения LLM-as-judge",
+  "prerequisites": [
+    "ai-engineering.09.04.replay-idempotency",
+    "ai-engineering.06.09.rag-evaluation"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "order": 1905,
+  "description": "Раздельно проверь результат, вызовы, права и эффекты. Сверь ответы имитатора судьи с ручной разметкой.",
+  "topics": [
+    "Зафиксированный регрессионный набор",
+    "Проверка трассы и эффектов",
+    "Парная оценка ответов и влияние порядка"
+  ],
+  "market_evidence": "Отдельные контрактные и смысловые проверки применяются в приёмке P8.",
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "A5",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "section": "Evaluation best practices, Human evals and LLM-as-a-judge",
+      "applicability": "Ручная калибровка, парное сравнение и смещение по порядку. Лаборатория использует заранее заданный имитатор судьи.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.05.agent-regression-evals.practice"
+}

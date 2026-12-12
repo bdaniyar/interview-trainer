@@ -1,0 +1,914 @@
+{
+  "track": "ai-engineering",
+  "title": "AI Engineering",
+  "lesson_count": 72,
+  "release": "R5",
+  "release_status": "in_progress",
+  "release_lesson_count": 62,
+  "stages": [
+    {
+      "slug": "ai-stage-01",
+      "title": "Профессия, границы AI и диагностика",
+      "lesson_count": 4,
+      "lessons": [
+        {
+          "id": "ai-engineering.01.01.backend-diagnostic",
+          "slug": "ai01-backend-diagnostic",
+          "number": "AI1.1",
+          "title": "Диагностика backend-основ",
+          "status": "published",
+          "prerequisites": [],
+          "practice": "diagnostic",
+          "minutes": 90
+        },
+        {
+          "id": "ai-engineering.01.02.ai-roles-and-boundaries",
+          "slug": "ai01-ai-roles-and-boundaries",
+          "number": "AI1.2",
+          "title": "AI, ML, Deep Learning и работа AI Engineer",
+          "status": "published",
+          "prerequisites": [],
+          "practice": "concept",
+          "minutes": 60
+        },
+        {
+          "id": "ai-engineering.01.03.ai-backend-architecture",
+          "slug": "ai01-ai-backend-architecture",
+          "number": "AI1.3",
+          "title": "Архитектура AI-приложения",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.01.backend-diagnostic",
+            "ai-engineering.01.02.ai-roles-and-boundaries"
+          ],
+          "practice": "guided",
+          "minutes": 90
+        },
+        {
+          "id": "ai-engineering.01.04.ai-task-and-baseline",
+          "slug": "ai01-ai-task-and-baseline",
+          "number": "AI1.4",
+          "title": "Как поставить проверяемую AI-задачу",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.02.ai-roles-and-boundaries",
+            "ai-engineering.01.03.ai-backend-architecture"
+          ],
+          "practice": "concept",
+          "minutes": 90
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-02",
+      "title": "ML, нейросети и LLM с нуля",
+      "lesson_count": 10,
+      "lessons": [
+        {
+          "id": "ai-engineering.02.01.data-and-model-lifecycle",
+          "slug": "ai02-data-and-model-lifecycle",
+          "number": "AI2.1",
+          "title": "Данные, признаки и жизненный цикл модели",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.02.ai-roles-and-boundaries"
+          ],
+          "practice": "guided",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.02.02.vectors-and-matrices",
+          "slug": "ai02-vectors-and-matrices",
+          "number": "AI2.2",
+          "title": "Векторы, матрицы и их размеры",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.01.data-and-model-lifecycle"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.02.03.loss-and-gradient-step",
+          "slug": "ai02-loss-and-gradient-step",
+          "number": "AI2.3",
+          "title": "Ошибка модели и шаг градиентного спуска",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.01.data-and-model-lifecycle",
+            "ai-engineering.02.02.vectors-and-matrices"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.02.04.neural-network-forward",
+          "slug": "ai02-neural-network-forward",
+          "number": "AI2.4",
+          "title": "Два нейронных слоя и прямой проход",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.02.vectors-and-matrices",
+            "ai-engineering.02.03.loss-and-gradient-step"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.02.05.tokens-and-tokenization",
+          "slug": "ai02-tokens-and-tokenization",
+          "number": "AI2.5",
+          "title": "Токены и токенизация",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.01.data-and-model-lifecycle"
+          ],
+          "practice": "guided",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.02.06.transformer-attention",
+          "slug": "ai02-transformer-attention",
+          "number": "AI2.6",
+          "title": "Как Transformer вычисляет внимание",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.02.vectors-and-matrices",
+            "ai-engineering.02.04.neural-network-forward",
+            "ai-engineering.02.05.tokens-and-tokenization"
+          ],
+          "practice": "graded",
+          "minutes": 210
+        },
+        {
+          "id": "ai-engineering.02.07.pretraining-and-alignment",
+          "slug": "ai02-pretraining-and-alignment",
+          "number": "AI2.7",
+          "title": "Предобучение LLM и настройка поведения",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.01.data-and-model-lifecycle",
+            "ai-engineering.02.03.loss-and-gradient-step",
+            "ai-engineering.02.06.transformer-attention"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.02.08.context-window-and-token-budget",
+          "slug": "ai02-context-window-budget",
+          "number": "AI2.8",
+          "title": "Контекстное окно и бюджет токенов",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.05.tokens-and-tokenization"
+          ],
+          "practice": "guided",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.02.09.embedding-intuition",
+          "slug": "ai02-embedding-intuition",
+          "number": "AI2.9",
+          "title": "Embeddings, длина и смысловая близость",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.02.vectors-and-matrices",
+            "ai-engineering.02.04.neural-network-forward",
+            "ai-engineering.02.05.tokens-and-tokenization"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.02.10.sampling-and-limitations",
+          "slug": "ai02-sampling-and-limitations",
+          "number": "AI2.10",
+          "title": "Sampling и ограничения LLM",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.05.tokens-and-tokenization",
+            "ai-engineering.02.08.context-window-and-token-budget"
+          ],
+          "practice": "guided",
+          "minutes": 120
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-03",
+      "title": "Прямой LLM API",
+      "lesson_count": 8,
+      "lessons": [
+        {
+          "id": "ai-engineering.03.01.direct-provider-adapter",
+          "slug": "ai03-direct-provider-adapter",
+          "number": "AI3.1",
+          "title": "Прямой адаптер провайдера",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.01.backend-diagnostic",
+            "ai-engineering.01.02.ai-roles-and-boundaries",
+            "ai-engineering.01.03.ai-backend-architecture",
+            "ai-engineering.02.01.data-and-model-lifecycle",
+            "ai-engineering.02.05.tokens-and-tokenization",
+            "ai-engineering.02.08.context-window-and-token-budget",
+            "ai-engineering.02.10.sampling-and-limitations"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.03.02.messages-and-instructions",
+          "slug": "ai03-messages-and-instructions",
+          "number": "AI3.2",
+          "title": "Сообщения, инструкции и внешние данные",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.03.01.direct-provider-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 90
+        },
+        {
+          "id": "ai-engineering.03.03.async-provider-lifecycle",
+          "slug": "ai03-async-provider-lifecycle",
+          "number": "AI3.3",
+          "title": "Жизненный цикл async-клиента и отмена",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.01.backend-diagnostic",
+            "ai-engineering.03.01.direct-provider-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.03.04.retries-and-rate-limits",
+          "slug": "ai03-retries-and-rate-limits",
+          "number": "AI3.4",
+          "title": "Повторы и лимиты запросов",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.03.03.async-provider-lifecycle"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.03.05.streaming-events",
+          "slug": "ai03-streaming-events",
+          "number": "AI3.5",
+          "title": "Streaming и события потока",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.03.02.messages-and-instructions",
+            "ai-engineering.03.03.async-provider-lifecycle"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.03.06.usage-and-cost-budget",
+          "slug": "ai03-usage-and-cost-budget",
+          "number": "AI3.6",
+          "title": "Usage, цена и бюджет",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.08.context-window-and-token-budget",
+            "ai-engineering.03.01.direct-provider-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.03.07.fastapi-chat-service",
+          "slug": "ai03-fastapi-chat-service",
+          "number": "AI3.7",
+          "title": "Chat API на FastAPI",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.03.02.messages-and-instructions",
+            "ai-engineering.03.03.async-provider-lifecycle",
+            "ai-engineering.03.04.retries-and-rate-limits",
+            "ai-engineering.03.05.streaming-events",
+            "ai-engineering.03.06.usage-and-cost-budget"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.03.08.chat-contract-tests",
+          "slug": "ai03-chat-contract-tests",
+          "number": "AI3.8",
+          "title": "Контрактные тесты Chat API",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.03.07.fastapi-chat-service"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-04",
+      "title": "Prompts и structured output",
+      "lesson_count": 7,
+      "lessons": [
+        {
+          "id": "ai-engineering.04.01.prompt-contract",
+          "slug": "ai04-prompt-contract",
+          "number": "AI4.1",
+          "title": "Промпт как версионируемый контракт",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.01.04.ai-task-and-baseline",
+            "ai-engineering.03.08.chat-contract-tests"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.04.02.schema-and-domain-model",
+          "slug": "ai04-schema-and-domain-model",
+          "number": "AI4.2",
+          "title": "JSON Schema и правила поездки",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.01.prompt-contract"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.04.03.structured-output-parser",
+          "slug": "ai04-structured-output-parser",
+          "number": "AI4.3",
+          "title": "Как разобрать ответ Structured Outputs",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.02.schema-and-domain-model",
+            "ai-engineering.03.01.direct-provider-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.04.04.structured-output-failures",
+          "slug": "ai04-structured-output-failures",
+          "number": "AI4.4",
+          "title": "Отказ, обрыв и границы восстановления",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.03.structured-output-parser",
+            "ai-engineering.03.04.retries-and-rate-limits"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.04.05.extraction-evaluation",
+          "slug": "ai04-extraction-evaluation",
+          "number": "AI4.5",
+          "title": "Оценка извлечения по полям и исходам",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.02.schema-and-domain-model",
+            "ai-engineering.04.03.structured-output-parser",
+            "ai-engineering.04.04.structured-output-failures",
+            "ai-engineering.02.01.data-and-model-lifecycle"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.04.06.extraction-api",
+          "slug": "ai04-extraction-api",
+          "number": "AI4.6",
+          "title": "HTTP API поездки и происхождение результата",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.04.structured-output-failures",
+            "ai-engineering.04.05.extraction-evaluation",
+            "ai-engineering.03.07.fastapi-chat-service"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.04.07.extraction-project-review",
+          "slug": "ai04-extraction-project-review",
+          "number": "AI4.7",
+          "title": "Воспроизводимая оценка и защита P2",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.06.extraction-api"
+          ],
+          "practice": "guided",
+          "minutes": 150
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-05",
+      "title": "Tools и состояние диалога",
+      "lesson_count": 7,
+      "lessons": [
+        {
+          "id": "ai-engineering.05.01.tool-call-protocol",
+          "slug": "ai05-tool-call-protocol",
+          "number": "AI5.1",
+          "title": "Tool calling и связь вызовов с результатами",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.04.07.extraction-project-review"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.05.02.validated-tool-registry",
+          "slug": "ai05-validated-tool-registry",
+          "number": "AI5.2",
+          "title": "Реестр инструментов и проверка аргументов",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.01.tool-call-protocol",
+            "ai-engineering.04.02.schema-and-domain-model"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.05.03.tool-authorization",
+          "slug": "ai05-tool-authorization",
+          "number": "AI5.3",
+          "title": "Авторизация инструментов backend",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.02.validated-tool-registry",
+            "ai-engineering.01.01.backend-diagnostic"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.05.04.bounded-tool-loop",
+          "slug": "ai05-bounded-tool-loop",
+          "number": "AI5.4",
+          "title": "Ограниченный цикл инструментов",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.01.tool-call-protocol",
+            "ai-engineering.05.02.validated-tool-registry",
+            "ai-engineering.05.03.tool-authorization",
+            "ai-engineering.03.04.retries-and-rate-limits"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.05.05.conversation-state",
+          "slug": "ai05-conversation-state",
+          "number": "AI5.5",
+          "title": "История беседы и бюджет контекста",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.04.bounded-tool-loop",
+            "ai-engineering.02.08.context-window-and-token-budget"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.05.06.tool-trust-boundaries",
+          "slug": "ai05-tool-trust-boundaries",
+          "number": "AI5.6",
+          "title": "Недоверенные данные и предложение отмены",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.03.tool-authorization",
+            "ai-engineering.05.04.bounded-tool-loop",
+            "ai-engineering.05.05.conversation-state"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.05.07.booking-assistant-project",
+          "slug": "ai05-booking-assistant-project",
+          "number": "AI5.7",
+          "title": "Read-only Booking Assistant",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.05.01.tool-call-protocol",
+            "ai-engineering.05.02.validated-tool-registry",
+            "ai-engineering.05.03.tool-authorization",
+            "ai-engineering.05.04.bounded-tool-loop",
+            "ai-engineering.05.05.conversation-state",
+            "ai-engineering.05.06.tool-trust-boundaries"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-06",
+      "title": "Embeddings, поиск и RAG",
+      "lesson_count": 10,
+      "lessons": [
+        {
+          "id": "ai-engineering.06.01.cosine-similarity",
+          "slug": "ai06-cosine-similarity",
+          "number": "AI6.1",
+          "title": "Cosine similarity руками",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.02.01.data-and-model-lifecycle",
+            "ai-engineering.02.02.vectors-and-matrices",
+            "ai-engineering.02.03.loss-and-gradient-step",
+            "ai-engineering.02.04.neural-network-forward",
+            "ai-engineering.02.05.tokens-and-tokenization",
+            "ai-engineering.02.06.transformer-attention",
+            "ai-engineering.02.07.pretraining-and-alignment",
+            "ai-engineering.02.08.context-window-and-token-budget",
+            "ai-engineering.02.09.embedding-intuition",
+            "ai-engineering.02.10.sampling-and-limitations",
+            "ai-engineering.05.07.booking-assistant-project"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.06.02.embedding-pipeline",
+          "slug": "ai06-embedding-pipeline",
+          "number": "AI6.2",
+          "title": "Embedding pipeline и версии пространства",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.01.cosine-similarity",
+            "ai-engineering.03.04.retries-and-rate-limits"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.06.03.chunking-and-provenance",
+          "slug": "ai06-chunking-and-provenance",
+          "number": "AI6.3",
+          "title": "Chunking и происхождение фрагмента",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.02.embedding-pipeline",
+            "ai-engineering.02.08.context-window-and-token-budget"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.06.04.pgvector-exact-search",
+          "slug": "ai06-pgvector-exact-search",
+          "number": "AI6.4",
+          "title": "PostgreSQL и pgvector: точный поиск",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.01.cosine-similarity",
+            "ai-engineering.06.02.embedding-pipeline",
+            "ai-engineering.06.03.chunking-and-provenance"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.06.05.ann-and-recall",
+          "slug": "ai06-ann-and-recall",
+          "number": "AI6.5",
+          "title": "HNSW и измерение recall",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.04.pgvector-exact-search"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.06.06.hybrid-and-rerank",
+          "slug": "ai06-hybrid-and-rerank",
+          "number": "AI6.6",
+          "title": "Лексический поиск, RRF и reranking",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.04.pgvector-exact-search",
+            "ai-engineering.06.05.ann-and-recall"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.06.07.plain-python-rag",
+          "slug": "ai06-plain-python-rag",
+          "number": "AI6.7",
+          "title": "RAG на Python: от поиска до ответа",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.03.chunking-and-provenance",
+            "ai-engineering.06.04.pgvector-exact-search",
+            "ai-engineering.06.05.ann-and-recall",
+            "ai-engineering.06.06.hybrid-and-rerank",
+            "ai-engineering.04.07.extraction-project-review",
+            "ai-engineering.05.07.booking-assistant-project"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.06.08.citations-and-abstention",
+          "slug": "ai06-citations-and-abstention",
+          "number": "AI6.8",
+          "title": "Проверка цитат, поддержка и отказ",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.07.plain-python-rag",
+            "ai-engineering.04.03.structured-output-parser"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.06.09.rag-evaluation",
+          "slug": "ai06-rag-evaluation",
+          "number": "AI6.9",
+          "title": "Оценка retrieval и качества ответа RAG",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.05.ann-and-recall",
+            "ai-engineering.06.06.hybrid-and-rerank",
+            "ai-engineering.06.07.plain-python-rag",
+            "ai-engineering.06.08.citations-and-abstention",
+            "ai-engineering.04.05.extraction-evaluation"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.06.10.document-rag-project",
+          "slug": "ai06-document-rag-project",
+          "number": "AI6.10",
+          "title": "Document Knowledge Assistant: жизненный цикл RAG",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.01.cosine-similarity",
+            "ai-engineering.06.02.embedding-pipeline",
+            "ai-engineering.06.03.chunking-and-provenance",
+            "ai-engineering.06.04.pgvector-exact-search",
+            "ai-engineering.06.05.ann-and-recall",
+            "ai-engineering.06.06.hybrid-and-rerank",
+            "ai-engineering.06.07.plain-python-rag",
+            "ai-engineering.06.08.citations-and-abstention",
+            "ai-engineering.06.09.rag-evaluation"
+          ],
+          "practice": "graded",
+          "minutes": 210
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-07",
+      "title": "LangChain",
+      "lesson_count": 6,
+      "lessons": [
+        {
+          "id": "ai-engineering.07.01.langchain-version-map",
+          "slug": "ai07-langchain-version-map",
+          "number": "AI7.1",
+          "title": "Версии и карта абстракций LangChain",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.06.10.document-rag-project"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.07.02.langchain-models-messages",
+          "slug": "ai07-langchain-models-messages",
+          "number": "AI7.2",
+          "title": "Models, messages и асинхронный stream",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.01.langchain-version-map",
+            "ai-engineering.03.05.streaming-events"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.03.langchain-tools-context",
+          "slug": "ai07-langchain-tools-context",
+          "number": "AI7.3",
+          "title": "Инструменты LangChain и доверенный контекст",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.05.07.booking-assistant-project"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.04.langchain-retrieval-adapter",
+          "slug": "ai07-langchain-retrieval-adapter",
+          "number": "AI7.4",
+          "title": "RAG через LangChain без ослабления прав",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.07.03.langchain-tools-context"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.07.05.langchain-middleware-debugging",
+          "slug": "ai07-langchain-middleware-debugging",
+          "number": "AI7.5",
+          "title": "LangChain middleware: пределы и отладка",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.03.langchain-tools-context",
+            "ai-engineering.07.04.langchain-retrieval-adapter"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.07.06.framework-comparison-review",
+          "slug": "ai07-framework-comparison-review",
+          "number": "AI7.6",
+          "title": "Direct SDK или LangChain: проверяем контракт",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.01.langchain-version-map",
+            "ai-engineering.07.02.langchain-models-messages",
+            "ai-engineering.07.03.langchain-tools-context",
+            "ai-engineering.07.04.langchain-retrieval-adapter",
+            "ai-engineering.07.05.langchain-middleware-debugging"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-08",
+      "title": "Agentic workflows и MCP",
+      "lesson_count": 6,
+      "lessons": [
+        {
+          "id": "ai-engineering.08.01.workflow-versus-agent",
+          "slug": "ai08-workflow-versus-agent",
+          "number": "AI8.1",
+          "title": "Детерминированный workflow и агент",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.07.06.framework-comparison-review"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.08.02.agent-state-and-stop",
+          "slug": "ai08-agent-state-and-stop",
+          "number": "AI8.2",
+          "title": "Состояние агента и явная остановка",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.01.workflow-versus-agent",
+            "ai-engineering.05.04.bounded-tool-loop",
+            "ai-engineering.05.05.conversation-state"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.03.mcp-protocol-foundations",
+          "slug": "ai08-mcp-protocol-foundations",
+          "number": "AI8.3",
+          "title": "MCP: протокол, discovery и версии",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.02.agent-state-and-stop"
+          ],
+          "practice": "graded",
+          "minutes": 120
+        },
+        {
+          "id": "ai-engineering.08.04.mcp-server-client",
+          "slug": "ai08-mcp-server-client",
+          "number": "AI8.4",
+          "title": "Локальный MCP-сервер и клиент",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.03.mcp-protocol-foundations",
+            "ai-engineering.05.03.tool-authorization"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.05.agent-approval-and-recovery",
+          "slug": "ai08-agent-approval-and-recovery",
+          "number": "AI8.5",
+          "title": "Подтверждение действия и сверка результата",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.02.agent-state-and-stop",
+            "ai-engineering.08.04.mcp-server-client"
+          ],
+          "practice": "graded",
+          "minutes": 150
+        },
+        {
+          "id": "ai-engineering.08.06.multi-tool-agent-project",
+          "slug": "ai08-multi-tool-agent-project",
+          "number": "AI8.6",
+          "title": "Оценка multi-tool workflow и проект P7",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.01.workflow-versus-agent",
+            "ai-engineering.08.02.agent-state-and-stop",
+            "ai-engineering.08.03.mcp-protocol-foundations",
+            "ai-engineering.08.04.mcp-server-client",
+            "ai-engineering.08.05.agent-approval-and-recovery"
+          ],
+          "practice": "graded",
+          "minutes": 210
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-09",
+      "title": "LangGraph, evaluation и безопасность",
+      "lesson_count": 7,
+      "lessons": [
+        {
+          "id": "ai-engineering.09.01.langgraph-state-model",
+          "slug": "ai09-langgraph-state-model",
+          "number": "AI9.1",
+          "title": "Граф: state, nodes, edges и reducers",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.08.06.multi-tool-agent-project"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.02.checkpoint-persistence",
+          "slug": "ai09-checkpoint-persistence",
+          "number": "AI9.2",
+          "title": "Checkpoints, thread и длительное состояние",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.01.langgraph-state-model"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.03.interrupt-and-resume",
+          "slug": "ai09-interrupt-and-resume",
+          "number": "AI9.3",
+          "title": "Interrupt и подтверждение оператором",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.02.checkpoint-persistence",
+            "ai-engineering.08.05.agent-approval-and-recovery"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.09.04.replay-idempotency",
+          "slug": "ai09-replay-idempotency",
+          "number": "AI9.4",
+          "title": "Повтор узла, внешние эффекты и окна сбоя",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.03.interrupt-and-resume"
+          ],
+          "practice": "graded",
+          "minutes": 210
+        }
+      ]
+    },
+    {
+      "slug": "ai-stage-10",
+      "title": "Production AI Engineering",
+      "lesson_count": 7,
+      "lessons": []
+    }
+  ]
+}

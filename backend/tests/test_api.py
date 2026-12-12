@@ -214,7 +214,8 @@ def frozen_ai_repository(destination, current, release):
         ("r1", "r2", 29, 36),
         ("r2", "r3", 36, 46),
         ("r3", "r4", 46, 58),
-        ("r4", None, 58, 62),
+        ("r4", "r5-replay", 58, 62),
+        ("r5-replay", None, 62, None),
     ],
 )
 def test_expansion_preserves_synthetic_progress_and_files(
@@ -223,15 +224,21 @@ def test_expansion_preserves_synthetic_progress_and_files(
     current = main_module.content_repo
     previous = frozen_ai_repository(tmp_path / "previous", current, release)
     next_catalog = frozen_ai_repository(tmp_path / "next", current, successor) if successor else current
+    previous_ai_slugs = {lesson["slug"] for module in previous.modules(track="ai-engineering") for lesson in module["lessons"]}
+    if new_total is None:
+        manifest = json.loads((current.root / "ai_curriculum.json").read_text())
+        new_total = manifest["release_lesson_count"]
+        assert new_total > old_total
     monkeypatch.setattr(main_module, "content_repo", previous)
     ai_slug = "ai01-ai-roles-and-boundaries"
     backend_slug = "generators"
     saved_slugs = [ai_slug, backend_slug]
-    if release == "r4":
-        r4_slug = "ai08-multi-tool-agent-project"
-        saved_slugs.append(r4_slug)
-        client.post(f"/api/lessons/{r4_slug}/open").raise_for_status()
-        client.put(f"/api/lessons/{r4_slug}/files", json={"files": {"main.py": "# R4 draft"}}).raise_for_status()
+    latest_lessons = {"r4": "ai08-multi-tool-agent-project", "r5-replay": "ai09-replay-idempotency"}
+    if release in latest_lessons:
+        latest_slug = latest_lessons[release]
+        saved_slugs.append(latest_slug)
+        client.post(f"/api/lessons/{latest_slug}/open").raise_for_status()
+        client.put(f"/api/lessons/{latest_slug}/files", json={"files": {"main.py": "# existing draft"}}).raise_for_status()
     for slug in (ai_slug, backend_slug):
         client.post(f"/api/lessons/{slug}/open").raise_for_status()
         client.put(f"/api/lessons/{slug}/files", json={"files": {"main.py": f"# saved {slug}"}}).raise_for_status()
@@ -266,7 +273,8 @@ def test_expansion_preserves_synthetic_progress_and_files(
         assert [stage["planned"] for stage in after["ai"]["roadmap"]] == [0] * 8 + [3, 7]
         assert client.get("/api/lessons/ai09-agent-regression-evals").status_code == 404
         assert client.get("/api/lessons/ai10-production-ai-contracts").status_code == 404
-    if release in {"r1", "r2", "r3", "r4"}:
-        for lesson in after["ai"]["modules"][-1]["lessons"]:
-            progress = client.get(f"/api/lessons/{lesson['slug']}").json()["progress"]
-            assert not progress["task_completed"] and not progress["theory_completed"]
+    published_slugs = {lesson["slug"] for module in after["ai"]["modules"] for lesson in module["lessons"]}
+    assert previous_ai_slugs < published_slugs
+    for slug in published_slugs - previous_ai_slugs:
+        progress = client.get(f"/api/lessons/{slug}").json()["progress"]
+        assert not progress["task_completed"] and not progress["theory_completed"]
