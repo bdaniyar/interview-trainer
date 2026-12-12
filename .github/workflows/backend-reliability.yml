@@ -1,0 +1,36 @@
+name: Backend reliability
+
+on:
+  pull_request:
+    paths:
+      - 'projects/durable_queue/**'
+      - 'scripts/test_durable_queue.sh'
+      - 'scripts/test_queue_celery.sh'
+      - 'content/reliability/**'
+      - 'tools/tests/test_stage18_examples.py'
+      - 'content/stage-18/**'
+      - 'content/stage-19/**'
+      - 'content/stage-20/**'
+      - 'content/stage-24/**'
+      - 'content/stage-25/**'
+      - '.github/workflows/backend-reliability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reliability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Bookings and durable queue on PostgreSQL
+        run: scripts/test_durable_queue.sh tests
+      - name: Cache race and Celery retry on Redis
+        run: scripts/test_queue_celery.sh
+      - name: Run the five Stage 18 starter demos and changed conditions
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/demos"
+          "$RUNNER_TEMP/demos/bin/python" -m pip install -r requirements-dev.txt
+          "$RUNNER_TEMP/demos/bin/python" -m pytest tools/tests/test_stage18_examples.py

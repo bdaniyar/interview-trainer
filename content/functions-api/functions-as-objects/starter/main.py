@@ -1,5 +1,11 @@
-"""Заготовка для урока: Functions as objects."""
+# До Run предскажи, когда изменится список.
+events = []
 
+def notify(number):
+    events.append(number)
 
-def main():
-    raise NotImplementedError("Задача будет добавлена позже")
+handlers = {"created": notify}
+print(events)
+handler = handlers["created"]
+handler(17)
+print(events)

@@ -1,5 +1,7 @@
 # DRF exception/response flow
 
+Клиент получил 429, но перестал понимать, когда можно повторить запрос. Оказалось, при изменении формата ошибки API потерял заголовок `Retry-After`. Сохраним заголовок и статус, изменив только тело ответа.
+
 ## Учебные цели
 
 - Различать исключение, объект DRF Response и финальный HTTP-ответ.
@@ -33,7 +35,7 @@
 
 ## Примеры кода
 
-Запусти файл локально с Django 5.2 и DRF 3.16 (`python -m pip install "Django~=5.2.0" "djangorestframework~=3.16.0"`). Учебный Runner не включает Django и DRF. Пример вызывает APIView через APIRequestFactory и проверяет 400, 429 и Retry-After.
+Запусти файл командой `python example.py` в локальном окружении 26.7 (Django 5.2.20, DRF 3.16.1). Встроенный Runner не содержит этих библиотек. Строка `__main__.wrap_error` указывает на функцию этого файла. Вход проверяет сериализатор из знакомого по 26.7 набора полей. Флаг `wait` имитирует уже принятое решение ограничить частоту запросов. Счётчик запросов здесь не реализован.
 
 ```python
 from django.conf import settings
@@ -45,7 +47,9 @@ settings.configure(
 import django
 django.setup()
 
-from rest_framework.exceptions import Throttled, ValidationError
+from rest_framework import serializers
+from rest_framework.exceptions import Throttled
+from rest_framework.response import Response
 from rest_framework.test import APIRequestFactory
 from rest_framework.views import APIView, exception_handler
 
@@ -55,21 +59,31 @@ def wrap_error(exc, context):
         response.data = {"error": response.data}
     return response
 
+class TicketInput(serializers.Serializer):
+    priority = serializers.IntegerField(min_value=1, max_value=3)
+
 class TicketView(APIView):
     def post(self, request):
         if request.data.get("wait"):
             raise Throttled(wait=8)
-        raise ValidationError({"priority": ["Недопустимое значение"]})
+        ticket = TicketInput(data=request.data)
+        ticket.is_valid(raise_exception=True)
+        return Response(ticket.validated_data)
 
 caller = APIRequestFactory()
 view = TicketView.as_view()
+valid = view(caller.post("/tickets/", {"priority": 2}, format="json"))
 invalid = view(caller.post("/tickets/", {"priority": 0}, format="json"))
 throttled = view(caller.post("/tickets/", {"wait": True}, format="json"))
+assert valid.status_code == 200 and valid.data == {"priority": 2}
 assert invalid.status_code == 400 and "priority" in invalid.data["error"]
 assert throttled.status_code == 429 and throttled.headers["Retry-After"] == "8"
+assert "error" in throttled.data
 assert wrap_error(RuntimeError("internal"), {}) is None
-print(invalid.status_code, throttled.status_code, throttled.headers["Retry-After"])
+print(valid.status_code, invalid.status_code, throttled.status_code, throttled.headers["Retry-After"])
 ```
+
+Результат — `200 400 429 8`. В первом запросе ошибок нет. Во втором приоритет 0 приводит к `ValidationError`, а `wrap_error` помещает ошибку поля внутрь `error`. Третий запрос остановлен раньше проверки приоритета. Стандартный обработчик уже записал заголовок со значением 8 секунд. Наша функция сохранила тот же объект ответа.
 
 ## Типичные ошибки
 
@@ -80,6 +94,13 @@ print(invalid.status_code, throttled.status_code, throttled.headers["Retry-After
 ## Практика
 
 Одна ветка вызывает `raise ValidationError({"quantity": ["Минимум один"]})`, другая возвращает `Response({"message": "неверно"}, status=400)`. Какая пройдёт через `wrap_error` из примера? Что должно остаться у ответа 429?
+
+<details>
+<summary>Подсказка</summary>
+
+Проверь, где выполняется `raise`, а где `return`. В какой момент у DRF появляется повод вызвать обработчик исключений?
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -95,9 +116,9 @@ print(invalid.status_code, throttled.status_code, throttled.headers["Retry-After
 
 ## Хорошие ответы
 
-Штатный обработчик превращает известные исключения в Response со статусом и заголовками. Оборачиваю его data и возвращаю тот же объект. При неизвестном сбое штатный handler возвращает None, я сохраняю этот путь к 500.
+**Ответ Junior.** Штатный обработчик превращает известные исключения в `Response` со статусом и заголовками. Изменяю его `data` и возвращаю тот же объект. При неизвестном сбое сохраняю `None`, чтобы DRF передал исключение дальше.
 
-Обработчик нужен для exceptions, перехваченных в DRF view. Вручную возвращённый Response продолжит обычный pipeline. Согласованный контракт для этой ветки нужно обеспечить отдельно.
+**Follow-up.** Вручную возвращённый `Response` не попадёт в обработчик исключений. Формат для этой ветки проверяю отдельно.
 
 ## Критерии хорошего ответа
 
@@ -109,7 +130,7 @@ print(invalid.status_code, throttled.status_code, throttled.headers["Retry-After
 
 ## Задача
 
-Добавь тестовую ветку `raise NotFound` и проверь обёрнутое тело со статусом 404. Затем добавь возвращаемый вручную 400 и сравни формат. Объясни, как сохранить договорённый формат в обоих случаях.
+Импортируй `NotFound` из `rest_framework.exceptions`. Добавь тестовую ветку `raise NotFound()` и проверь обёрнутое тело со статусом 404. Затем добавь возвращаемый вручную 400 и сравни формат. Объясни, как сохранить договорённый формат в обоих случаях. В 26.12 проверим ещё и то, что после отказа не осталось новой записи.
 
 ## Шпаргалка
 

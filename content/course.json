@@ -387,7 +387,7 @@
             "`if value` vs `if value is None`",
             "backend bugs with `0`, `\"\"` and empty collections."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Разберись, куда исчезла первая страница выдачи, и научись отличать ноль от пропуска.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -400,7 +400,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Truthiness и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "В параметре запроса ноль часто имеет собственный смысл. Подстановка по истинности может изменить данные клиента.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.1.4.hashability"
@@ -415,7 +415,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.1.5.truthiness.practice",
           "task_title": "Не потерять нулевой limit",
@@ -424,7 +424,10 @@
             "truthiness",
             "validation"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.1.6.assignment-aliases-and-nested-mutation",
@@ -495,7 +498,7 @@
             "nested mutable data",
             "when deepcopy is inappropriate."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Выясни, как изменение вложенного списка в ответе API затронуло исходный профиль.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -508,7 +511,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Shallow and deep copy и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Поверхностной копии бывает недостаточно, чтобы безопасно изменить данные для второго запроса.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.1.6.assignment-aliases-and-nested-mutation"
@@ -523,7 +526,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.1.7.shallow-and-deep-copy.practice",
           "task_title": "Изолировать вложенный payload",
@@ -532,7 +535,10 @@
             "copy",
             "references"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.1.8.numbers-strings-bytes-and-encoding",
@@ -1004,7 +1010,7 @@
             "storing functions",
             "higher-order functions."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Различи регистрацию обработчика события и его вызов на примере журнала бронирований.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1017,7 +1023,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Function objects and first-class functions и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Случайный вызов функции при заполнении словаря запускает действие ещё до появления события.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.1.1.object-type-name-and-binding"
@@ -1032,8 +1038,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.2.parameters-vs-arguments",
@@ -1053,7 +1062,7 @@
             "keyword",
             "binding process."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проследи, какие параметры заполняет каждый аргумент и какой вызов прервётся до выполнения тела.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1066,7 +1075,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Parameters vs arguments и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "При повторной передаче параметра код создания пользователя даже не начнёт выполняться.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.1.function-objects-and-first-class-functions"
@@ -1081,8 +1090,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.3.positional-only-and-keyword-only-parameters",
@@ -1158,7 +1170,7 @@
             "sentinel pattern",
             "`None` pattern and its limitations."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Пойми, почему история одного запроса осталась в следующем, и проверь явный пустой список.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1171,7 +1183,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Default arguments и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Аргумент по умолчанию может связать несколько запросов через общий список.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.3.positional-only-and-keyword-only-parameters"
@@ -1186,8 +1198,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.5.args-kwargs-and-unpacking",
@@ -1207,7 +1222,7 @@
             "duplicate arguments",
             "wrapper functions."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проследи, как один запрос превращается в аргументы функции аудита и когда возникает TypeError.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1220,7 +1235,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить `*args`, `**kwargs` and unpacking и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Совпадение ключей при слиянии словарей и повторная передача параметра дают разные результаты.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.4.default-arguments"
@@ -1235,7 +1250,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.5.args-kwargs-and-unpacking.practice",
           "task_title": "Объединить options",
@@ -1244,7 +1259,10 @@
             "kwargs",
             "immutability"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.6.function-annotations",
@@ -1263,7 +1281,7 @@
             "relationship with FastAPI/Pydantic",
             "return annotations."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Сравни поиск по номеру 7 и по строке «7», затем проверь, что хранит аннотация функции.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1276,7 +1294,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Function annotations и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Ошибка в типе входного значения может выглядеть как отсутствие пользователя.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.5.args-kwargs-and-unpacking"
@@ -1291,8 +1309,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.7.legb",
@@ -1313,7 +1334,7 @@
             "name lookup",
             "shadowing."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Распутай UnboundLocalError в обработчике и проверь, как меняется счётчик запросов.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1326,7 +1347,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить LEGB и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Одно локальное присваивание меняет смысл предыдущего чтения имени.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.6.function-annotations"
@@ -1341,8 +1362,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.8.global-and-nonlocal",
@@ -1409,7 +1433,7 @@
             "retained state",
             "practical factory/callback examples."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Различи две ссылки на один счётчик и две функции с независимым состоянием.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1422,7 +1446,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Closures and free variables и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У независимых счётчиков просмотров и заявок должны быть разные переменные состояния.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.8.global-and-nonlocal"
@@ -1437,7 +1461,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.9.closures-and-free-variables.practice",
           "task_title": "Stateful closure",
@@ -1446,7 +1470,10 @@
             "closure",
             "nonlocal"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.10.late-binding",
@@ -1467,7 +1494,7 @@
             "factory function",
             "`functools.partial`."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отследи, какое имя читает функция при запуске задания после цикла.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1480,7 +1507,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Late binding и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Планировщик может направить все задания в последний регион, если функции читают одну общую переменную.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.9.closures-and-free-variables"
@@ -1495,7 +1522,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.10.late-binding.practice",
           "task_title": "Исправить late binding",
@@ -1504,7 +1531,10 @@
             "late-binding",
             "closure"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.11.basic-decorators",
@@ -1581,7 +1611,7 @@
             "`__wrapped__`",
             "why frameworks/tools care."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Сравни сигнатуру обработчика с реальным поведением его обёртки.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1594,7 +1624,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить `functools.wraps` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Обёртка может скрыть параметры от средств документирования API или потерять результат вызова.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.11.basic-decorators"
@@ -1609,7 +1639,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.12.functools-wraps.practice",
           "task_title": "Сохранить metadata wrapper",
@@ -1618,7 +1648,10 @@
             "functools.wraps",
             "introspection"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.13.decorator-factory-and-decorator-arguments",
@@ -1748,7 +1781,7 @@
             "single-pass state",
             "exhaustion."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Узнай, какие записи останутся обработчику после чтения первой строки журнала.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1761,7 +1794,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Iterable vs iterator и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Диагностика потока может прочитать весь источник. Выборочный просмотр должен оставлять остальные данные обработчику.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.2.parameters-vs-arguments"
@@ -1776,7 +1809,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.4.1.iterable-vs-iterator.practice",
           "task_title": "Лениво взять первый элемент",
@@ -1785,7 +1818,10 @@
             "iterable",
             "lazy"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.4.2.iterator-protocol",
@@ -2761,7 +2797,7 @@
             "frozen",
             "domain data vs ORM/Pydantic models."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проверь, у каких бронирований общий список гостей и когда можно отклонить неверный интервал.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -2774,7 +2810,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Dataclasses и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Начальные значения принадлежат экземпляру, а правила для нескольких полей проверяются после инициализации.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.5.9.abstract-base-classes"
@@ -2789,7 +2825,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.5.10.dataclasses.practice",
           "task_title": "Immutable BookingWindow",
@@ -2798,7 +2834,10 @@
             "dataclass",
             "value-object"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.5.11.new-vs-init",
@@ -3015,7 +3054,7 @@
             "Python remains dynamic",
             "FastAPI/Pydantic use hints at runtime."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отследи, почему «20» превращается в «2020», хотя функция ожидает число.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3028,7 +3067,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Static hints vs runtime behavior и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Статическая проверка вызова и проверка данных от клиента ловят разные классы ошибок.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.6.function-annotations"
@@ -3043,8 +3082,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.2.union-optional-and",
@@ -3062,7 +3104,7 @@
             "required nullable field distinction",
             "narrowing."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отличи пропуск аргумента от значения None и сохрани имя клиента при частичном обновлении.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3075,7 +3117,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Union, Optional and `|` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У запроса без поля и запроса с null могут быть разные последствия для профиля.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.1.static-hints-vs-runtime-behavior"
@@ -3090,8 +3132,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.3.collection-and-callable-types",
@@ -3111,7 +3156,7 @@
             "`Iterable`",
             "`Callable`."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Выбери тип для источника номеров чеков и функции, которая оформит каждую строку отчёта.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3124,7 +3169,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Collection and callable types и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Код, проверенный на списке, может потерять записи при повторном обходе генератора.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.2.union-optional-and"
@@ -3139,8 +3184,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.4.literal-and-typeddict",
@@ -3158,7 +3206,7 @@
             "typed dictionaries",
             "JSON-like structures."
           ],
-          "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Опиши роли пользователей и выясни, какие ошибки в словаре заметит статический анализатор.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -3171,7 +3219,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Literal and TypedDict и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У пропуска ключа и явного удаления примечания разные последствия для бронирования.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.3.collection-and-callable-types"
@@ -3186,8 +3234,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.6.protocol",
@@ -3205,7 +3256,7 @@
             "dependency contracts",
             "testing/fakes."
           ],
-          "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проверь поиск пользователя без подключения к базе и найди ограничение isinstance.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -3218,7 +3269,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Protocol и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Совместимая подмена позволяет отдельно тестировать выбор ответа и работу запроса к базе.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.5.typevar-and-generic"
@@ -3233,8 +3284,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -4118,11 +4172,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.9.2.multiprocessing",
@@ -4169,11 +4223,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.9.3.threadpoolexecutor",
@@ -4219,11 +4273,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -4280,8 +4334,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.2.select-aliases-and-expressions",
@@ -4331,8 +4385,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.3.where-and-boolean-logic",
@@ -4789,8 +4843,8 @@
           "last_verified": "2026-11-15",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.12.right-and-full-outer-join",
@@ -5288,8 +5342,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.22.row-number-rank-dense-rank",
@@ -5433,8 +5487,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.25.data-modification",
@@ -5486,8 +5540,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -5697,8 +5751,8 @@
           "last_verified": "2026-12-09",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.5.postgresql-b-tree",
@@ -5899,8 +5953,8 @@
           "last_verified": "2026-12-09",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.9.transactions-and-acid",
@@ -5951,8 +6005,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.10.isolation-levels",
@@ -6206,8 +6260,8 @@
           "last_verified": "2026-11-18",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.15.pagination",
@@ -7777,7 +7831,7 @@
             "object-level authorization",
             "UI is not security boundary."
           ],
-          "description": "У читателя и редактора разные действия. При этом даже редактор может менять только документы своей команды. Разложим решение на право совершать действие и право использовать конкретную запись.",
+          "description": "Разреши редактору менять документы своей команды и проверь, что при отказе запись не произошла.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -7790,7 +7844,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить RBAC and permissions и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Проверка области действия роли защищает заметки соседних команд, даже если кнопка «Изменить» видна всем.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.6.jwt-pitfalls"
@@ -7805,11 +7859,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.8.oauth2-basics",
@@ -8033,7 +8087,7 @@
             "CSRF token",
             "bearer header differences."
           ],
-          "description": "API сохраняет настройки после POST и распознаёт пользователя по cookie. Проверим, что одного автоматически приложенного удостоверения недостаточно для запуска изменения.",
+          "description": "Проверь запрос на смену темы с пропущенным токеном, токеном другой сессии и токеном своей формы.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -8046,7 +8100,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CSRF и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Действующая cookie сама по себе не объясняет, откуда пришёл запрос на изменение данных.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.11.xss"
@@ -8061,11 +8115,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.13.cors",
@@ -8085,7 +8139,7 @@
             "credentials",
             "CORS is not authentication."
           ],
-          "description": "Интерфейс и API работают на разных origin. Браузеру нужно разрешить JavaScript одного интерфейса читать ответы API. Настроим разрешение для конкретного адреса.",
+          "description": "Сравни два успешных GET в TestClient и выясни, ответ какого запроса сможет прочитать браузерный код.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -8098,7 +8152,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CORS и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Различай доступность маршрута, разрешение браузера на чтение ответа и права конкретного пользователя.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.12.csrf"
@@ -8113,11 +8167,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.14.secret-management",
@@ -8237,7 +8291,7 @@
           "topics": [
             "HTTPS and secure cookies"
           ],
-          "description": "После входа API выдаёт идентификатор сессии. Сетевое шифрование защищает передачу, а параметры cookie отдельно управляют тем, где браузер её использует.",
+          "description": "Разбери параметры Set-Cookie и проверь, что после выхода сервер больше не признаёт прежнюю сессию.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -8250,7 +8304,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить HTTPS and secure cookies и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Отзыв серверной сессии важен даже тогда, когда браузер не получил ответ на выход.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.15.rate-limiting"
@@ -8265,11 +8319,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.17.input-validation-and-file-upload-security",
@@ -8743,7 +8797,7 @@
             "auth/session/settings",
             "caching per request."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Подсчитай вызовы зависимости за два запроса, затем подключи проверку учебной роли к маршруту FastAPI.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -8756,7 +8810,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Dependency injection with `Depends` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Зависимости позволяют вынести общую проверку доступа и проверить её отдельно от обработчика.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.14.7.status-codes-headers-and-cookies"
@@ -8771,7 +8825,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.14.8.dependency-injection-with-depends.practice",
           "task_title": "Authorization dependency",
@@ -8783,8 +8837,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.14.9.annotated-dependencies",
@@ -9231,7 +9285,7 @@
             "credentials",
             "wildcards."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Разбери, почему после добавления заголовка интерфейс иногда отправляет только OPTIONS.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -9244,7 +9298,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CORS configuration и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Сопоставь настройки FastAPI с предварительным запросом браузера и отдельно проверь вызов маршрута.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.14.16.backgroundtasks"
@@ -9259,11 +9313,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.14.18.openapi-and-swagger",
@@ -10282,7 +10336,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.2.declarative-models.practice",
           "task_title": "Declarative User model",
@@ -10293,8 +10347,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.3.relationships",
@@ -10314,7 +10368,7 @@
             "`back_populates`",
             "ownership vs navigation."
           ],
-          "description": "В ответе об обращении нужно показать автора и его сообщения. Таблицы уже связаны внешним ключом. Добавим удобный доступ на уровне Python и объясним, когда чтение атрибута отправляет SQL.",
+          "description": "Как ORM получает список броней гостя, если в таблице guests такого столбца нет? Проследим связь Python-объектов и запись внешнего ключа.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -10327,7 +10381,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Relationships и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Позволяет отличить синхронизацию объектов от проверки ограничений базы.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.2.declarative-models"
@@ -10342,11 +10396,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.4.session-mental-model",
@@ -10426,7 +10480,7 @@
             "request-scoped session",
             "never share one session globally."
           ],
-          "description": "Обработчик прочитал заявку, изменил статус, а при сериализации ответа возникло исключение. Отметим, где заканчиваются операции обращения и кто принимает решение о фиксации.",
+          "description": "Гость получил 201, но комната свободна. Проследим запрос от проверки входных данных до записи брони и прочитаем результат из другой сессии.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -10439,7 +10493,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Session lifecycle и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Помогает выбрать место фиксации, чтобы API не подтверждал отменённую бронь.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.4.session-mental-model"
@@ -10454,11 +10508,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.6.sqlalchemy-2-x-select",
@@ -10507,7 +10561,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.6.sqlalchemy-2-x-select.practice",
           "task_title": "SQLAlchemy select",
@@ -10518,8 +10572,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.7.session-get",
@@ -10564,7 +10618,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.7.session-get.practice",
           "task_title": "Session.get repository",
@@ -10575,8 +10629,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.8.add-flush-commit-and-refresh",
@@ -10596,7 +10650,7 @@
             "`refresh` reloads",
             "generated ID may appear after flush."
           ],
-          "description": "Сервис создаёт счёт и строку счёта в одной транзакции. Для привязки строки уже нужен id счёта, но подтверждать весь сценарий ещё рано.",
+          "description": "Сервису нужен ключ брони до окончания расчёта. Посмотрим, как получить его и сохранить возможность отмены.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -10609,7 +10663,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Add, flush, commit and refresh и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Ранний commit ради получения ключа может оставить данные незавершённой операции.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.7.session-get"
@@ -10624,7 +10678,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.8.add-flush-commit-and-refresh.practice",
           "task_title": "Flush generated id",
@@ -10635,8 +10689,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.9.rollback",
@@ -10682,7 +10736,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.9.rollback.practice",
           "task_title": "Rollback failed unit of work",
@@ -10693,8 +10747,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.10.explicit-transactions",
@@ -10740,7 +10794,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.10.explicit-transactions.practice",
           "task_title": "Explicit transfer transaction",
@@ -10751,8 +10805,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.11.joins",
@@ -10798,7 +10852,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.11.joins.practice",
           "task_title": "ORM join",
@@ -10809,8 +10863,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.12.lazy-loading",
@@ -10856,11 +10910,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.13.n-plus-1",
@@ -10879,7 +10933,7 @@
             "logs/query count",
             "eager loading."
           ],
-          "description": "API открывает список досок одним запросом. Когда формируется JSON с карточками, журнал показывает дополнительный SELECT на каждую доску. Измерим, какой шаг создаёт лишние обращения.",
+          "description": "При загрузке гостей экран бронирований замедляется. Измерим, сколько SELECT добавляет сборка ответа и как загрузить связи по списку ключей.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -10892,7 +10946,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить N+1 и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Тест с одной строкой может пропустить рост числа запросов при выдаче страницы гостей.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.12.lazy-loading"
@@ -10907,7 +10961,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.13.n-plus-1.practice",
           "task_title": "Убрать N+1",
@@ -10919,8 +10973,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.14.selectinload",
@@ -10966,7 +11020,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.14.selectinload.practice",
           "task_title": "selectinload collection",
@@ -10977,8 +11031,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.15.joinedload",
@@ -11025,7 +11079,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.15.joinedload.practice",
           "task_title": "joinedload scalar",
@@ -11036,8 +11090,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.16.cascade-and-delete-orphan",
@@ -11083,11 +11137,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.17.async-engine-and-asyncsession",
@@ -11106,7 +11160,7 @@
             "one session per task/request",
             "no concurrent use of one AsyncSession."
           ],
-          "description": "Два асинхронных запроса одновременно читают статистику. Они могут использовать общий движок, но каждой операции нужна отдельная сессия и собственное состояние транзакции.",
+          "description": "Две задачи одновременно читают брони разных комнат. Проследим, что каждая хранит в своей AsyncSession и какие ресурсы можно разделить.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -11119,7 +11173,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Async engine and AsyncSession и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Одна сессия на конкурентные задачи смешивает их транзакционное состояние.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.16.cascade-and-delete-orphan"
@@ -11134,11 +11188,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.18.async-lazy-loading-pitfalls",
@@ -11184,11 +11238,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.19.constraints-and-indexes-in-models",
@@ -11233,11 +11287,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -11309,7 +11363,7 @@
           "topics": [
             "Revision, upgrade and downgrade"
           ],
-          "description": "Локальная БД уже создана, и новой версии приложения нужна таблица меток. Подключим изменение к известному состоянию схемы и проверим путь применения и отката.",
+          "description": "Добавим заметку к существующей брони. Проверим на временной БД, какие данные переживут откат схемы и повторное обновление.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -11322,7 +11376,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Revision, upgrade and downgrade и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Успешное переключение ревизии не гарантирует, что сохранились значения изменённого поля.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.17.1.why-migrations-exist"
@@ -11337,11 +11391,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.3.autogenerate",
@@ -11387,7 +11441,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.17.3.autogenerate.practice",
           "task_title": "Review autogenerate",
@@ -11398,8 +11452,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.4.data-migrations",
@@ -11445,11 +11499,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.5.safe-schema-changes",
@@ -11496,11 +11550,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.6.migration-history-conflicts",
@@ -11546,11 +11600,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -11603,11 +11657,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.2.pytest-fundamentals",
@@ -11654,11 +11708,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.3.fixtures",
@@ -11705,11 +11759,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.4.fixture-scope",
@@ -11754,11 +11808,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.5.parametrization",
@@ -11804,11 +11858,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.6.mocking",
@@ -11854,11 +11908,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.7.monkeypatch-mock-and-asyncmock",
@@ -11905,11 +11959,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.8.fastapi-tests",
@@ -11957,11 +12011,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.9.database-tests",
@@ -12009,11 +12063,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.10.redis-tests",
@@ -12110,11 +12164,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.12.what-to-test",
@@ -12165,11 +12219,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.13.coverage",
@@ -12215,11 +12269,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.18.14.test-isolation-and-determinism",
@@ -12267,11 +12321,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -12534,11 +12588,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.19.6.sessions-and-temporary-state",
@@ -12903,11 +12957,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.20.4.retry-and-backoff",
@@ -15259,11 +15313,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.24.4.quality-gates",
@@ -15419,10 +15473,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.25.3.logs-vs-metrics-vs-traces",
@@ -15575,10 +15629,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.2.settings-and-environment",
@@ -15622,10 +15676,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.3.models-and-migrations",
@@ -15669,10 +15723,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.4.django-orm-query-basics",
@@ -15721,10 +15775,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.5.select-related-and-prefetch-related",
@@ -15769,10 +15823,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.7.drf-serializers",
@@ -15807,7 +15861,7 @@
           "why_it_matters": "Явная граница между входом и ответом предотвращает ошибочную запись служебных полей.",
           "difficulty": "junior",
           "prerequisites": [
-            "backend-interview.26.6.admin"
+            "backend-interview.26.5.select-related-and-prefetch-related"
           ],
           "modes": [
             "learn",
@@ -15819,10 +15873,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.8.apiview-generic-views-and-viewset",
@@ -15867,10 +15921,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.9.authentication-and-permissions",
@@ -15915,10 +15969,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.10.pagination-filtering",
@@ -15962,10 +16016,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.11.drf-exception-response-flow",
@@ -16009,10 +16063,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.12.drf-testing",
@@ -16056,10 +16110,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.26.13.fastapi-vs-django-drf",
@@ -16105,10 +16159,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },

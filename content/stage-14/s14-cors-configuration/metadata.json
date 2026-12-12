@@ -14,7 +14,7 @@
     "credentials",
     "wildcards."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Разбери, почему после добавления заголовка интерфейс иногда отправляет только OPTIONS.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CORS configuration и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Сопоставь настройки FastAPI с предварительным запросом браузера и отдельно проверь вызов маршрута.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.14.16.backgroundtasks"
@@ -42,9 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-12-09",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

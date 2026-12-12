@@ -5,32 +5,27 @@
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "generated methods",
-      "equality/repr",
-      "mutable fields",
-      "`field(default_factory=...)`"
+      "Генерация методов по полям",
+      "Отдельное значение через default_factory",
+      "Правила в __post_init__"
     ],
-    "short_answer": "`@dataclass` генерирует `__init__`, `__repr__`, equality и другие методы по объявленным fields.",
-    "junior_answer": "`@dataclass` генерирует `__init__`, `__repr__`, equality и другие методы по объявленным fields. Fields обрабатываются по порядку; `field(default_factory=list)` создаёт новый mutable default для каждого instance. `frozen=True` запрещает обычное присваивание полям, но не даёт глубокой неизменяемости. Важное ограничение: Dataclass подходит для внутренних data/value objects; Pydantic валидирует недоверенный input, а ORM models отвечают за persistence.",
+    "short_answer": "`@dataclass` создаёт методы по полям класса.",
+    "junior_answer": "По аннотированным полям `@dataclass` по умолчанию создаёт инициализацию, представление и сравнение. Для отдельного списка у каждого экземпляра подойдёт `field(default_factory=list)`. Правило для нескольких полей проверю в `__post_init__`.",
     "follow_up_question": "Какая типичная ошибка связана с Dataclasses?",
-    "follow_up_answer": "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление.",
+    "follow_up_answer": "Ошибочно считать, что `frozen=True` заморозит вложенные объекты. Список внутри поля всё ещё можно изменить через `append`.",
     "expected_answer": {
       "must_mention": [
-        "generated methods",
-        "equality/repr",
-        "mutable fields",
-        "`field(default_factory=...)`"
+        "Методы по аннотированным полям",
+        "Назначение default_factory"
       ],
       "good_additions": [
-        "короткий рабочий пример",
-        "ограничение или типичная ошибка"
+        "Показать проверку интервала при создании объекта."
       ],
       "common_wrong_answers": [
-        "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление.",
-        "Ответ без механизма, примера и ограничения"
+        "«`@dataclass` автоматически проверяет типы всех полей»."
       ],
       "red_flags": [
-        "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление."
+        "«Обычный список по умолчанию `=[]` всегда допустим для поля dataclass»."
       ],
       "follow_up_questions": [
         "Какая типичная ошибка связана с Dataclasses?"
@@ -55,27 +50,25 @@
     "priority": "P0",
     "interview_probability": "high",
     "answer": [
-      "frozen",
-      "domain data vs ORM/Pydantic models",
-      "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление."
+      "Запрет обычного присваивания при frozen=True",
+      "Список в поле можно изменить."
     ],
-    "short_answer": "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление.",
-    "junior_answer": "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление.",
+    "short_answer": "`frozen=True` не делает вложенный список неизменяемым.",
+    "junior_answer": "Ошибочно считать, что `frozen=True` заморозит вложенные объекты. Список внутри поля всё ещё можно изменить через `append`.",
     "follow_up_question": "Что такое Dataclasses и как это работает?",
-    "follow_up_answer": "`@dataclass` генерирует `__init__`, `__repr__`, equality и другие методы по объявленным fields. Fields обрабатываются по порядку; `field(default_factory=list)` создаёт новый mutable default для каждого instance. `frozen=True` запрещает обычное присваивание полям, но не даёт глубокой неизменяемости. Важное ограничение: Dataclass подходит для внутренних data/value objects; Pydantic валидирует недоверенный input, а ORM models отвечают за persistence.",
+    "follow_up_answer": "По аннотированным полям `@dataclass` по умолчанию создаёт инициализацию, представление и сравнение. Для отдельного списка у каждого экземпляра подойдёт `field(default_factory=list)`. Правило для нескольких полей проверю в `__post_init__`.",
     "expected_answer": {
       "must_mention": [
-        "frozen",
-        "domain data vs ORM/Pydantic models"
+        "Разница между присваиванием и изменением списка"
       ],
       "good_additions": [
-        "короткий пример именно этой темы"
+        "Сравнить append и замену поля."
       ],
       "common_wrong_answers": [
-        "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление."
+        "«`frozen=True` блокирует изменение любого вложенного объекта»."
       ],
       "red_flags": [
-        "Mutable default нужно задавать через `default_factory`, иначе instances получат общее состояние или dataclass отклонит объявление."
+        "«Вызов append у списка внутри frozen-объекта всегда вызывает FrozenInstanceError»."
       ],
       "follow_up_questions": [
         "Что такое Dataclasses и как это работает?"

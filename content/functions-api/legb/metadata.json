@@ -17,7 +17,7 @@
     "name lookup",
     "shadowing."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Распутай UnboundLocalError в обработчике и проверь, как меняется счётчик запросов.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -30,7 +30,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить LEGB и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Одно локальное присваивание меняет смысл предыдущего чтения имени.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.3.6.function-annotations"
@@ -45,6 +45,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-13",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }
