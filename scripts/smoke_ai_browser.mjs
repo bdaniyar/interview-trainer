@@ -63,6 +63,14 @@ const r5Labs = [
     tests: 17,
     boundary: ["Практика", "Шпаргалка"],
   },
+  {
+    slug: "ai09-stateful-workflow-project",
+    command: "python main.py",
+    starterOutput: "not_implemented",
+    solutionOutput: ["delivery: recover_receipt", "delivery: reconcile", "completed: policy_failure"],
+    tests: 21,
+    boundary: ["Практика", "Шпаргалка"],
+  },
 ];
 
 const representativeLabs = [

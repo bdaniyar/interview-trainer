@@ -1,12 +1,12 @@
 # Инвентарь обучения и среды
 
-Состав курса включает AI9.1–AI9.6 из R5. В поурочном инвентаре есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Инвентарь TSV](content-quality/LESSON_INVENTORY.tsv) · [Редакторский аудит R4](content-quality/LEARNING_AUDIT.md) · [Проверки первого среза R5](AI_R5_FOUNDATIONS_VERIFICATION.md)
+Состав курса включает весь этап AI9 из R5. В поурочном инвентаре есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Инвентарь TSV](content-quality/LESSON_INVENTORY.tsv) · [Редакторский аудит R4](content-quality/LEARNING_AUDIT.md) · [Проверки первого среза R5](AI_R5_FOUNDATIONS_VERIFICATION.md)
 
 | Трек | Опубликовано | Запланировано | Архивные комплекты |
 | --- | ---: | ---: | ---: |
 | Backend | 370 | 36 | 11 |
-| AI Engineering | 64 | 8 | 0 |
-| Всего | 434 | 44 | 11 |
+| AI Engineering | 65 | 7 | 0 |
+| Всего | 435 | 43 | 11 |
 
 Реквизит практики в TSV берётся из манифеста AI и метаданных Python-задач. Привязки SQL и отдельные локальные лабораторные описаны в их реестрах и руководствах.
 
@@ -33,7 +33,7 @@
 | P5 Document Knowledge Assistant | [Retrieval, RAG и оценка](../projects/document_rag/README.md) |
 | P6 LangChain Refactoring Comparison | [Прямой SDK и вариант с LangChain](../projects/langchain_comparison/README.md) |
 | P7 Multi-tool Assistant with MCP | [Инструменты, transport и подтверждение](../projects/multi_tool_assistant/README.md) |
-| P8 Durable LangGraph Workflow | [Основа проекта с восстановлением из SQLite](../projects/durable_langgraph_workflow/README.md) |
+| P8 Durable LangGraph Workflow | [Подтверждение и восстановление после потери ответа](../projects/durable_langgraph_workflow/FINAL_INCIDENT.md) |
 | P9 Study Materials AI Backend | [План проекта](AI_CURRICULUM_PLAN.md#p9--study-materials-ai-backend--после-ai10--2840-часов) |
 | Architecture Lab | [Модульный монолит и отдельные сервисы](../projects/architecture_lab/README.md) |
 | Durable Queue Lab | [Фоновые задачи и восстановление](../projects/durable_queue/README.md) |
