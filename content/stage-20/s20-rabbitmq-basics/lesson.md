@@ -44,9 +44,10 @@ Ack до фиксации эффекта допускает потерю при 
 
 ## Примеры кода
 
-В Bash из корня репозитория запусти проверку на одноразовом стенде Docker Compose. Эта команда поднимает также Redis, Celery и Kafka. Встроенный Python Runner к брокерам не подключается.
+В Bash из корня репозитория сначала найди строки, на которых клиент получает и отклоняет доставку. Затем запусти проверку на одноразовом стенде Docker Compose. Скрипт поднимает также Redis, Celery и Kafka. Встроенный Python Runner к брокерам не подключается.
 
 ```sh
+grep -nE 'confirm_delivery|basic_get|basic_nack|x-death' projects/durable_queue/queue_app/brokers_smoke.py
 scripts/test_queue_brokers.sh
 ```
 
