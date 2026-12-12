@@ -24,3 +24,11 @@ def sum_squares(n):
     if isinstance(n, bool) or not isinstance(n, int) or not 0 <= n <= 100000:
         raise ValueError("n must be 0..100000")
     return sum(i * i for i in range(n + 1))
+
+
+@app.task(name="comparison.retry_once", bind=True, max_retries=1)
+def retry_once(self, n):
+    if self.request.retries == 0:
+        # Synthetic transient failure. Celery schedules the next attempt.
+        raise self.retry(exc=TimeoutError("temporary"), countdown=0)
+    return {"retries": self.request.retries, "value": sum_squares(n)}

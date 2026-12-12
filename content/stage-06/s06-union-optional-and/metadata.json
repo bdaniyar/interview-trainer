@@ -14,7 +14,7 @@
     "required nullable field distinction",
     "narrowing."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Отличи пропуск аргумента от значения None и сохрани имя клиента при частичном обновлении.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Union, Optional and `|` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "У запроса без поля и запроса с null могут быть разные последствия для профиля.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.6.1.static-hints-vs-runtime-behavior"
@@ -42,6 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-13",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }

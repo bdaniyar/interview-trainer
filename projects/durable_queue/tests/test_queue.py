@@ -545,3 +545,33 @@ def test_api_keys_cannot_collide_with_periodic_scheduler_namespace(api, env):
         ).status_code
         == 422
     )
+
+
+def test_outbox_redelivery_after_lost_ack_keeps_one_receiver_effect(api, env):
+    from queue_app.outbox import deliver_once
+
+    store, admin = env
+    store.submit("lost-ack", {"n": 3})
+    keys = []
+
+    def send(key, payload):
+        keys.append(key)
+        response = api.post(
+            "/demo-effects", json=payload, headers={"Idempotency-Key": key}
+        )
+        response.raise_for_status()
+        assert response.json() == payload
+        if len(keys) == 1:
+            # Model a lost response after the receiver's real COMMIT.
+            raise TimeoutError
+
+    assert not deliver_once(store, send)
+    assert count(admin, "external_effects") == 1
+    with admin.begin() as conn:
+        assert conn.execute(text("SELECT delivered FROM outbox")).scalar_one() is False
+        conn.execute(text("UPDATE outbox SET lease_until = clock_timestamp()"))
+    assert deliver_once(store, send)
+    assert len(keys) == 2 and keys[0] == keys[1]
+    with admin.connect() as conn:
+        assert conn.execute(text("SELECT delivered FROM outbox")).scalar_one() is True
+        assert conn.execute(text("SELECT key FROM external_effects")).scalar_one() == keys[0]

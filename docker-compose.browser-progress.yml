@@ -1,0 +1,8 @@
+# Last overlay for the disposable browser smoke only. Never mount the app's database.
+services:
+  backend:
+    tmpfs: !reset []
+    volumes:
+      - smoke_progress:/data
+volumes:
+  smoke_progress:
