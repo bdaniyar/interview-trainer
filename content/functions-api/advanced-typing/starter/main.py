@@ -1,5 +1,5 @@
-"""Заготовка для урока: advanced typing."""
+def double(value: int) -> int:
+    return value * 2
 
-
-def main():
-    raise NotImplementedError("Задача будет добавлена позже")
+print(double(20))
+print(double("20"))

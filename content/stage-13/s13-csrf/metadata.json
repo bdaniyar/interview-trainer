@@ -15,7 +15,7 @@
     "CSRF token",
     "bearer header differences."
   ],
-  "description": "API сохраняет настройки после POST и распознаёт пользователя по cookie. Проверим, что одного автоматически приложенного удостоверения недостаточно для запуска изменения.",
+  "description": "Проверь запрос на смену темы с пропущенным токеном, токеном другой сессии и токеном своей формы.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CSRF и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Действующая cookie сама по себе не объясняет, откуда пришёл запрос на изменение данных.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.13.11.xss"
@@ -43,9 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

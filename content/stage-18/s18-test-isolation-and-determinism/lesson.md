@@ -34,7 +34,7 @@
 
 ## Примеры кода
 
-Функция получает часы из вызывающего кода. Пограничное значение expiry сравнивается с фиксированным now.
+Представь, что срок брони истекает ровно в полдень UTC. Успеет ли запрос в 12:00:00? Передай время явно. Вставь блок в редактор Python 3.12 и нажми Run. Обе проверки открыты, отдельного Check нет.
 
 ```python
 from datetime import UTC, datetime, timedelta
@@ -45,11 +45,13 @@ def is_expired(expires_at: datetime, now: datetime) -> bool:
 
 
 deadline = datetime(2026, 1, 1, 12, tzinfo=UTC)
+before = deadline - timedelta(seconds=1)
+print(is_expired(deadline, before), is_expired(deadline, deadline))
 assert not is_expired(deadline, deadline - timedelta(seconds=1))
 assert is_expired(deadline, deadline)
 ```
 
-Тест повторяется одинаково днём и ночью и явно закрепляет правило для совпадения меток времени.
+Увидишь `False True`. В 11:59:59 бронь ещё действует. При равенстве двух меток `>=` уже возвращает истину. Если убрать знак равенства, упадёт вторая проверка. Результат не зависит от времени запуска.
 
 ## Типичные ошибки
 
@@ -118,6 +120,6 @@ assert is_expired(deadline, deadline)
 
 ## Источники
 
-- [Python, datetime](https://docs.python.org/3/library/datetime.html)
+- [Python 3.12, datetime](https://docs.python.org/3.12/library/datetime.html)
 - [pytest, нестабильные тесты](https://docs.pytest.org/en/stable/explanation/flaky.html)
 - [PostgreSQL, сортировка результата](https://www.postgresql.org/docs/current/queries-order.html)

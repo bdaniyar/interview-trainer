@@ -34,7 +34,7 @@
 
 ## Примеры кода
 
-Управляемый шлюз должен получить один заказ и вернуть его новый статус.
+Управляемый шлюз должен получить номер одного заказа и вернуть его новый статус. Вставь блок в редактор Python 3.12 и нажми Run. Проверки здесь написаны прямо в коде, отдельного Check нет.
 
 ```python
 import asyncio
@@ -47,9 +47,13 @@ async def status(fetch_order, order_id: int) -> str:
 
 
 fetch = AsyncMock(return_value={"status": "paid"})
-assert asyncio.run(status(fetch, 42)) == "paid"
+result = asyncio.run(status(fetch, 42))
+print(result, fetch.call_count, fetch.await_count)
+assert result == "paid"
 fetch.assert_awaited_once_with(42)
 ```
+
+Получится `paid 1 1`. Первый счётчик вырос при вызове `fetch_order(42)`. Второй — когда код дождался результата через `await`. Можно вызвать функцию и забыть об ожидании. Тогда проверка только первого счётчика пройдёт, но данных заказа код не получит.
 
 ## Типичные ошибки
 

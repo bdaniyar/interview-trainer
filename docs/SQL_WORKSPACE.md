@@ -1,20 +1,11 @@
 # SQL Workspace — Phases 2–8A
 
-Enabled for **10.2–10.24** (23 lessons). The first twelve stable lesson IDs are
-`backend-interview.10.2.select-aliases-and-expressions`,
-`backend-interview.10.3.where-and-boolean-logic`,
-`backend-interview.10.4.null-and-three-valued-logic`,
-`backend-interview.10.5.order-by-limit-and-offset`,
-`backend-interview.10.6.distinct`, `backend-interview.10.7.aggregates`,
-`backend-interview.10.8.group-by`, `backend-interview.10.9.having`,
-`backend-interview.10.10.inner-join`, `backend-interview.10.11.left-join`,
-`backend-interview.10.12.right-and-full-outer-join` and
-`backend-interview.10.13.self-join`. Phase 8A adds all eleven IDs at 10.14–10.24
-listed in [SQL_GRADING.md](SQL_GRADING.md), including newly published recursive
-CTE and LAG/LEAD. Other lessons keep their
-existing workspace. Lesson IDs and Python completion/XP rules are unchanged.
-Phase 3 added SQL-only attempt/progress tables; Phases 4–8A reuse them without a
-migration. Registry/task details are in [SQL_GRADING.md](SQL_GRADING.md).
+All **23 published lessons from 10.2 through 10.24** use SQL Lab with Check.
+The twelve lessons in Phase 7 were a historical subset. The full list of stable
+tasks and grading contracts is in [SQL_GRADING.md](SQL_GRADING.md).
+10.1 introduces the schema. Choose **Далее** to start 10.2. Open **База данных**
+→ **Таблица** → `orders` to inspect keys and rows, then follow **users (id)**
+under FK. Return to **query.sql** for Run and Check.
 
 ## Local use
 
@@ -75,7 +66,7 @@ modes. Guided-only capabilities do not render Check.
 Its public manifest projects task ID/revision, prompt, starter, expected column
 names, Check capability and persisted completion. It never returns reference SQL,
 hidden fixtures, expected rows or grader rules.
-Only these twelve published lessons get `workspace_kind=sql` in the lesson API.
+Only the 23 SELECT lessons get `workspace_kind=sql` in the lesson API.
 Each lesson has its own task, draft, result, completion and disposable session.
 Navigation waits for pending work/Close before provisioning the next lesson's
 session; stale results cannot populate another lesson's workspace.
@@ -257,7 +248,7 @@ real Python Run/Check. The user data volume is excluded from both stacks.
 
 ## Web Transaction Lab
 
-Lessons 10.25 and 11.17 use the dedicated
+Graded lessons 10.25, 11.11 and 11.17 use the dedicated
 [Transaction Lab](../transaction_lab/README.md). Two independent connections
 share one disposable PostgreSQL database during a live session. The
 timeline shows typed results, SQLSTATE and lock waiting reported by
@@ -267,3 +258,28 @@ attempts and task completion with UUID replay in the existing SQL tables.
 The same workspace exposes the controlled exercises for Stage 11. CLI
 commands remain available and emit local JSON. The SELECT workspace keeps
 its read-only profile and immutable bundles.
+
+In 11.4–11.8 and 11.15, [Index Lab](../index_lab/README.md) takes precedence
+even when a transaction scenario is registered (11.6, 11.8). Neither lab
+inherits the shop session. For 11.14 follow [Pool Lab](../projects/pool_lab/README.md)
+to run FastAPI against a real PostgreSQL pool.
+
+## Restart check on a fresh CI runner
+
+The browser workflow adds `docker-compose.browser-progress.yml` last. This
+replaces **only the test tmpfs** with a project-specific volume, so the same
+SQLite database can be read after recreating the backend. Reserve the following
+project name for disposable CI hosts with no pre-existing stack or volume.
+
+```sh
+export COMPOSE_PROJECT_NAME=pythoria-browser-ci
+export COMPOSE_FILE=docker-compose.yml:docker-compose.sql-workspace-test.yml:docker-compose.browser-progress.yml
+docker compose up -d --build --wait
+node scripts/smoke_sql_browser.mjs --recreate-backend
+docker compose down --volumes
+```
+
+The same Chromium profile retains SQL drafts. The backend persists Python
+files, XP and SQL completion. The script checks the container ID changes and
+the dedicated volume stays mounted. The ordinary two-file walkthrough above
+still uses tmpfs.

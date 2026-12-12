@@ -14,7 +14,7 @@
     "typed dictionaries",
     "JSON-like structures."
   ],
-  "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Опиши роли пользователей и выясни, какие ошибки в словаре заметит статический анализатор.",
   "has_task": false,
   "has_solution": false,
   "priority": "P1",
@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Literal and TypedDict и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "У пропуска ключа и явного удаления примечания разные последствия для бронирования.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.6.3.collection-and-callable-types"
@@ -42,6 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-13",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }

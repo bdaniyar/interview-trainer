@@ -146,12 +146,9 @@ def get_course(db: Session = Depends(get_db)):
     }
 
 
-@app.get("/api/lessons/{slug}")
-def get_lesson(slug: str, db: Session = Depends(get_db)):
-    lesson = content_repo.lesson(slug)
-    files = saved_files(db, slug) or content_repo.starter_files(slug)
-    progress = get_progress(db, slug)
-    db.commit()
+def lesson_workspace(lesson: dict) -> str:
+    """Resolve overlapping lab registrations in the same order for API and audit."""
+    slug = lesson["slug"]
     kind = workspace_kind(lesson)
     if slug in TRANSACTION_LESSONS:
         kind = "transaction"
@@ -161,9 +158,18 @@ def get_lesson(slug: str, db: Session = Depends(get_db)):
         kind = "index"
     if slug == "s11-connection-pooling":
         kind = "project"
+    return kind
+
+
+@app.get("/api/lessons/{slug}")
+def get_lesson(slug: str, db: Session = Depends(get_db)):
+    lesson = content_repo.lesson(slug)
+    files = saved_files(db, slug) or content_repo.starter_files(slug)
+    progress = get_progress(db, slug)
+    db.commit()
     return {
         **lesson,
-        "workspace_kind": kind,
+        "workspace_kind": lesson_workspace(lesson),
         "files": files,
         "progress": {
             "status": progress.status,

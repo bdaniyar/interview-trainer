@@ -16,7 +16,7 @@
     "duplicate arguments",
     "wrapper functions."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проследи, как один запрос превращается в аргументы функции аудита и когда возникает TypeError.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `*args`, `**kwargs` and unpacking и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Совпадение ключей при слиянии словарей и повторная передача параметра дают разные результаты.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.3.4.default-arguments"
@@ -44,7 +44,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.3.5.args-kwargs-and-unpacking.practice",
   "task_title": "Объединить options",
@@ -53,5 +53,8 @@
     "kwargs",
     "immutability"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }
