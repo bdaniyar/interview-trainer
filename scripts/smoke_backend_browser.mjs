@@ -211,6 +211,26 @@ export async function backendWalkthrough({
     loaded => {window.__phase8aMonaco = loaded.m || loaded; resolve(true)}, reject))`);
   assert.equal(await evaluate(read), draft);
   await verify();
+  // These lessons expose Run without Check. Test the actual starter in a new
+  // Python sandbox, including two spawned workers and the parent's empty list.
+  const xpAfterCheck = (await api('/api/course')).summary.xp;
+  for (const [demoSlug, expected] of [
+    ['threads', ['300']],
+    ['processes', ['[4, 9, 16]', '[]']],
+    ['thread-pool', ['[450, 120]']],
+  ]) {
+    const demoLesson = await api('/api/lessons/' + demoSlug);
+    assert.equal(demoLesson.has_task, false);
+    await selectLesson(demoLesson.title, demoSlug);
+    await until(`${editor}?.getModel()?.uri.toString().includes('${demoSlug}/main.py')`);
+    assert.equal(await evaluate(read), demoLesson.files['main.py']);
+    assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+    await run(expected[0]);
+    const output = await evaluate("document.querySelector('.terminal-panel').innerText");
+    for (const line of expected) assert.ok(output.includes(line), demoSlug + ' missing ' + line);
+    assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
+    console.log(JSON.stringify({demoSlug, run: true, expected, checkDisabled: true, xpUnchanged: true}));
+  }
   await selectLesson((await api('/api/lessons/' + sqlSlug)).title, sqlSlug);
   await until(`document.querySelector('.sql-task-completed') && document.querySelector('.sql-footer')?.textContent.includes('сессия активна')
     && ${sqlEditor}?.getModel()?.uri.toString().includes('${taskId}')`);
