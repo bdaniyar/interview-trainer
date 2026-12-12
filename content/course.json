@@ -3021,7 +3021,7 @@
             "Python remains dynamic",
             "FastAPI/Pydantic use hints at runtime."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отследи, почему «20» превращается в «2020», хотя функция ожидает число.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3034,7 +3034,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Static hints vs runtime behavior и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Статическая проверка вызова и проверка данных от клиента ловят разные классы ошибок.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.6.function-annotations"
@@ -3049,8 +3049,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.2.union-optional-and",
@@ -3068,7 +3071,7 @@
             "required nullable field distinction",
             "narrowing."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отличи пропуск аргумента от значения None и сохрани имя клиента при частичном обновлении.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3081,7 +3084,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Union, Optional and `|` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У запроса без поля и запроса с null могут быть разные последствия для профиля.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.1.static-hints-vs-runtime-behavior"
@@ -3096,8 +3099,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.3.collection-and-callable-types",
@@ -3117,7 +3123,7 @@
             "`Iterable`",
             "`Callable`."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Выбери тип для источника номеров чеков и функции, которая оформит каждую строку отчёта.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -3130,7 +3136,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Collection and callable types и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Код, проверенный на списке, может потерять записи при повторном обходе генератора.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.2.union-optional-and"
@@ -3145,8 +3151,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.4.literal-and-typeddict",
@@ -3164,7 +3173,7 @@
             "typed dictionaries",
             "JSON-like structures."
           ],
-          "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Опиши роли пользователей и выясни, какие ошибки в словаре заметит статический анализатор.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -3177,7 +3186,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Literal and TypedDict и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "У пропуска ключа и явного удаления примечания разные последствия для бронирования.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.3.collection-and-callable-types"
@@ -3192,8 +3201,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.6.6.protocol",
@@ -3211,7 +3223,7 @@
             "dependency contracts",
             "testing/fakes."
           ],
-          "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проверь поиск пользователя без подключения к базе и найди ограничение isinstance.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -3224,7 +3236,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Protocol и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Совместимая подмена позволяет отдельно тестировать выбор ответа и работу запроса к базе.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.6.5.typevar-and-generic"
@@ -3239,8 +3251,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },

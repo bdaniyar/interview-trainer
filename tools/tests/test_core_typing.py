@@ -15,6 +15,11 @@ CONTENT = Path(__file__).resolve().parents[2] / "content"
 @pytest.mark.parametrize("lesson", [
     "stage-01/s01-truthiness",
     "stage-04/s04-iterable-vs-iterator",
+    "functions-api/advanced-typing",
+    "stage-06/s06-union-optional-and",
+    "stage-06/s06-collection-and-callable-types",
+    "functions-api/typeddict",
+    "functions-api/protocol",
 ])
 def test_examples_and_hidden_answers(lesson, tmp_path):
     bundle = CONTENT / lesson
