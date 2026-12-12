@@ -1010,7 +1010,7 @@
             "storing functions",
             "higher-order functions."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Различи регистрацию обработчика события и его вызов на примере журнала бронирований.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1023,7 +1023,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Function objects and first-class functions и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Случайный вызов функции при заполнении словаря запускает действие ещё до появления события.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.1.1.object-type-name-and-binding"
@@ -1038,8 +1038,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.2.parameters-vs-arguments",
@@ -1059,7 +1062,7 @@
             "keyword",
             "binding process."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Проследи, какие параметры заполняет каждый аргумент и какой вызов прервётся до выполнения тела.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1072,7 +1075,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Parameters vs arguments и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "При повторной передаче параметра код создания пользователя даже не начнёт выполняться.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.1.function-objects-and-first-class-functions"
@@ -1087,8 +1090,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.3.positional-only-and-keyword-only-parameters",
@@ -1275,7 +1281,7 @@
             "relationship with FastAPI/Pydantic",
             "return annotations."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Сравни поиск по номеру 7 и по строке «7», затем проверь, что хранит аннотация функции.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -1288,7 +1294,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Function annotations и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Ошибка в типе входного значения может выглядеть как отсутствие пользователя.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.5.args-kwargs-and-unpacking"
@@ -1303,8 +1309,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.7.legb",

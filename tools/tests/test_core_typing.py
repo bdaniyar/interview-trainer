@@ -15,8 +15,11 @@ CONTENT = Path(__file__).resolve().parents[2] / "content"
 @pytest.mark.parametrize("lesson", [
     "stage-01/s01-truthiness",
     "memory-performance/copying",
+    "functions-api/functions-as-objects",
+    "functions-api/signatures",
     "functions-api/mutable-default-arguments",
     "functions-api/args-kwargs",
+    "functions-api/annotations",
     "functions-api/legb",
     "functions-api/closures",
     "functions-api/late-binding",
