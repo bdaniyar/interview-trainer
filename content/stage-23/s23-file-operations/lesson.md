@@ -1,5 +1,7 @@
 # File operations
 
+Нужно отправить отчёт в архив и оставить рабочий файл на месте. Что изменится, если вместо копии переместить оригинал?
+
 ## Учебные цели
 
 Создай, скопируй, переименуй и удали один учебный файл. Для каждой команды предскажи, какие пути останутся после неё.
@@ -34,19 +36,25 @@
 
 ## Примеры кода
 
-Используй отдельный каталог, который создаст mktemp. После копирования переименуй копию и убедись, что исходник остался.
+Запусти блок целиком в Bash с GNU Coreutils. `mktemp -d` создаст отдельную временную папку. В круглых скобках `set -e` остановит пример при сбое любой из этих команд. Это важно, если создать каталог не получилось. До запуска выпиши имена файлов после каждой операции.
 
-```sh
-demo_dir=$(mktemp -d)
-mkdir -- "$demo_dir/archive"
-printf 'hello\n' > "$demo_dir/report.txt"
-cp -- "$demo_dir/report.txt" "$demo_dir/report copy.txt"
-mv -- "$demo_dir/report copy.txt" "$demo_dir/archive/report.txt"
-ls -- "$demo_dir/report.txt" "$demo_dir/archive/report.txt"
-rm -- "$demo_dir/archive/report.txt"
+```bash
+(
+  set -eu
+  demo_dir=$(mktemp -d)
+  cd "$demo_dir"
+  mkdir -- archive
+  printf 'hello\n' > report.txt
+  cp -- report.txt "report copy.txt"
+  mv -- "report copy.txt" archive/report.txt
+  ls -- report.txt archive/report.txt
+  rm -- archive/report.txt
+  cat report.txt
+  test ! -e archive/report.txt && echo 'archive copy removed'
+)
 ```
 
-Перед удалением `ls` покажет два файла. Последняя команда удаляет именно копию в архиве, исходный `report.txt` останется.
+После `cp` в текущей папке два файла. После `mv` один остался, а второй оказался в `archive`. Команда `ls` покажет оба пути. После удаления архивной копии `cat` напечатает `hello`. Проверка `test ! -e` означает «пути больше нет», поэтому появится `archive copy removed`. Рабочая папка терминала не изменится.
 
 ## Типичные ошибки
 
@@ -98,14 +106,20 @@ rm -- "$demo_dir/archive/report.txt"
 <details>
 <summary>Открыть критерии</summary>
 
-- cp создаёт вторую копию и оставляет исходное имя. mv перемещает или переименовывает исходный путь. Не допускай ошибку: Применять mv, когда нужна независимая копия исходника.
-- Заключить аргумент в кавычки, например "$demo_dir/report copy.txt". Не допускай ошибку: Передать непроверенную подстановку без кавычек.
+- Покажи, какое имя останется после каждой операции и на каком шаге появляется второй файл.
+- Объясни, сколько аргументов получит команда, если убрать кавычки вокруг имени с пробелом.
 
 </details>
 
 ## Задача
 
-В собственной одноразовой папке повтори пример с именем `march report.txt`. Перед удалением выведи путь, затем проверь отдельно исходник и копию.
+В новом запуске назови исходник `march report.txt`. Вместо нового имени копии передай `cp` уже существующий каталог `archive/`. Какой путь появится в архиве? Убери лишний шаг `mv`, проверь оба имени и удали только копию.
+
+<details><summary>Сверить результат</summary>
+
+При назначении `archive/` команда `cp` сохраняет исходное имя. До удаления копии `ls -- "march report.txt" "archive/march report.txt"` должен показать оба пути. После удаления `cat "march report.txt"` по-прежнему выводит `hello`.
+
+</details>
 
 ## Шпаргалка
 
@@ -115,5 +129,6 @@ rm -- "$demo_dir/archive/report.txt"
 
 ## Источники
 
-- [GNU Coreutils, операции с файлами](https://www.gnu.org/software/coreutils/manual/html_node/File-utilities.html)
+- [GNU Coreutils, операции с файлами](https://www.gnu.org/software/coreutils/manual/html_node/Basic-operations.html)
+- [GNU Coreutils, создание временного каталога](https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html)
 - [GNU Bash, quoting](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)
