@@ -1,0 +1,69 @@
+{
+  "id": "ai-engineering.10.02.ai-background-jobs",
+  "slug": "ai10-ai-background-jobs",
+  "number": "AI10.2",
+  "title": "Фоновая индексация, Celery и idempotency",
+  "prerequisites": [
+    "ai-engineering.10.01.production-ai-contracts"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2002,
+  "description": "Переживи повторную доставку и сбои фоновой индексации. Переключай версию после проверки всех пакетов.",
+  "duration": 210,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Фоновая индексация и повторная доставка Celery",
+    "Идемпотентность пакетов, поколение попытки и отмена",
+    "Транзакционная публикация полной версии индекса"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Учебная программа AI10 и локальный проект P9.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "B2",
+      "url": "https://docs.celeryq.dev/en/v5.5.3/userguide/tasks.html",
+      "section": "Task.acks_late and retrying",
+      "applicability": "Подтверждение доставки и повторы Celery 5.5.3 сверены с версией Durable Queue Lab. Браузерная задача моделирует повторную доставку.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "B1",
+      "url": "https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html#using-asyncsession-with-concurrent-tasks",
+      "section": "Using AsyncSession with Concurrent Tasks",
+      "applicability": "Для отдельных конкурентных задач нужны независимые сессии. Транзакция переключения индекса короткая.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "PG-TX",
+      "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+      "section": "Transactions",
+      "applicability": "Целостность перехода указателя и статуса обеспечивается одной транзакцией базы данных.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.02.ai-background-jobs.practice"
+}

@@ -4,7 +4,7 @@
   "lesson_count": 72,
   "release": "R5",
   "release_status": "in_progress",
-  "release_lesson_count": 65,
+  "release_lesson_count": 68,
   "stages": [
     {
       "slug": "ai-stage-01",
@@ -950,7 +950,44 @@
       "slug": "ai-stage-10",
       "title": "Production AI Engineering",
       "lesson_count": 7,
-      "lessons": []
+      "lessons": [
+        {
+          "id": "ai-engineering.10.01.production-ai-contracts",
+          "slug": "ai10-production-ai-contracts",
+          "number": "AI10.1",
+          "title": "Production service: контракты, конфигурация и SLO",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.09.07.stateful-workflow-project"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        },
+        {
+          "id": "ai-engineering.10.02.ai-background-jobs",
+          "slug": "ai10-ai-background-jobs",
+          "number": "AI10.2",
+          "title": "Фоновая индексация, Celery и idempotency",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.10.01.production-ai-contracts"
+          ],
+          "practice": "graded",
+          "minutes": 210
+        },
+        {
+          "id": "ai-engineering.10.03.ai-cache-and-quota",
+          "slug": "ai10-ai-cache-and-quota",
+          "number": "AI10.3",
+          "title": "Cache, quota и стоимость под конкуренцией",
+          "status": "published",
+          "prerequisites": [
+            "ai-engineering.10.02.ai-background-jobs"
+          ],
+          "practice": "graded",
+          "minutes": 180
+        }
+      ]
     }
   ]
 }

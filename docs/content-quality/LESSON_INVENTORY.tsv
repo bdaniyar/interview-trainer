@@ -470,9 +470,9 @@ AI Engineering	ai-stage-09	AI9.4	published	ai-engineering.09.04.replay-idempoten
 AI Engineering	ai-stage-09	AI9.5	published	ai-engineering.09.05.agent-regression-evals	ai09-agent-regression-evals	Regression datasets и ограничения LLM-as-judge	Python Check	content/ai-stage-09/ai09-agent-regression-evals/lesson.md
 AI Engineering	ai-stage-09	AI9.6	published	ai-engineering.09.06.ai-security-regressions	ai09-ai-security-regressions	Injection, утечки и границы доверия	Python Check	content/ai-stage-09/ai09-ai-security-regressions/lesson.md
 AI Engineering	ai-stage-09	AI9.7	published	ai-engineering.09.07.stateful-workflow-project	ai09-stateful-workflow-project	Восстановление stateful workflow: трасса и защита P8	Python Check	content/ai-stage-09/ai09-stateful-workflow-project/lesson.md
-AI Engineering	ai-stage-10	AI10.1	planned	ai-engineering.10.01.production-ai-contracts	ai10-production-ai-contracts	Production service: контракты, конфигурация и SLO		docs/AI_CURRICULUM_PLAN.md
-AI Engineering	ai-stage-10	AI10.2	planned	ai-engineering.10.02.ai-background-jobs	ai10-ai-background-jobs	Фоновая индексация, Celery и idempotency		docs/AI_CURRICULUM_PLAN.md
-AI Engineering	ai-stage-10	AI10.3	planned	ai-engineering.10.03.ai-cache-and-quota	ai10-ai-cache-and-quota	Cache, quota и стоимость под конкуренцией		docs/AI_CURRICULUM_PLAN.md
+AI Engineering	ai-stage-10	AI10.1	published	ai-engineering.10.01.production-ai-contracts	ai10-production-ai-contracts	Production service: контракты, конфигурация и SLO	Python Check	content/ai-stage-10/ai10-production-ai-contracts/lesson.md
+AI Engineering	ai-stage-10	AI10.2	published	ai-engineering.10.02.ai-background-jobs	ai10-ai-background-jobs	Фоновая индексация, Celery и idempotency	Python Check	content/ai-stage-10/ai10-ai-background-jobs/lesson.md
+AI Engineering	ai-stage-10	AI10.3	published	ai-engineering.10.03.ai-cache-and-quota	ai10-ai-cache-and-quota	Cache, quota и стоимость под конкуренцией	Python Check	content/ai-stage-10/ai10-ai-cache-and-quota/lesson.md
 AI Engineering	ai-stage-10	AI10.4	planned	ai-engineering.10.04.ai-observability	ai10-ai-observability	Latency, logs, traces и диагностика		docs/AI_CURRICULUM_PLAN.md
 AI Engineering	ai-stage-10	AI10.5	planned	ai-engineering.10.05.model-migration-ci	ai10-model-migration-ci	Model/provider migration и evals в CI		docs/AI_CURRICULUM_PLAN.md
 AI Engineering	ai-stage-10	AI10.6	planned	ai-engineering.10.06.ai-deployment-recovery	ai10-ai-deployment-recovery	Deploy, приватность и disaster recovery		docs/AI_CURRICULUM_PLAN.md

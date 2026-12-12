@@ -1,0 +1,69 @@
+{
+  "id": "ai-engineering.10.01.production-ai-contracts",
+  "slug": "ai10-production-ai-contracts",
+  "number": "AI10.1",
+  "title": "Production service: контракты, конфигурация и SLO",
+  "prerequisites": [
+    "ai-engineering.09.07.stateful-workflow-project"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-10",
+  "module_order": 110,
+  "module_title": "Production AI Engineering",
+  "order": 2001,
+  "description": "Различай готовность сервиса и качество ответов. Проверь конфигурацию и выбери адаптер с нужной возможностью в пределах лимитов.",
+  "duration": 180,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "SLO сервиса, качество ответов и проверки безопасности",
+    "Readiness и режимы offline/live",
+    "Версии и выбор адаптера по возможностям и бюджету"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Учебная программа AI10 и локальный проект P9.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "K8S",
+      "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+      "section": "Readiness probe",
+      "applicability": "Готовность управляет подачей трафика. В задаче проверяется синтетическое решение о готовности.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "A5",
+      "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+      "section": "Evaluation best practices",
+      "applicability": "Качество ответа требует отдельной выборки и критериев.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "A7",
+      "url": "https://developers.openai.com/api/docs/guides/error-codes#python-library-error-types",
+      "section": "API and SDK errors",
+      "applicability": "Сетевые ошибки и ошибки конфигурации имеют разные причины. В задаче состояние провайдера передано флагом.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.10.01.production-ai-contracts.practice"
+}
