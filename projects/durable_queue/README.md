@@ -144,14 +144,37 @@ lease и проверки наблюдаемого условия с deadline; f
 | Producer crash после COMMIT | Outbox доступен другому relay, старый ack fenced |
 | Два scheduler | Один UTC bucket даёт один durable key/job |
 
+### Короткий опыт с повтором (19.5 и 20.3)
+
+Оба запуска из корня поднимают временные стенды в отдельных сетях без открытых портов.
+
+```sh
+scripts/test_queue_celery.sh
+scripts/test_durable_queue.sh tests/test_queue.py -k 'outbox_redelivery or recoverable_failures'
+```
+
+Первая команда поднимает только Redis и Celery, затем запускает клиент.
+`source=120 cache=100` воспроизводит позднюю запись через два Redis-клиента.
+Цена в источнике моделируется переменной. Затем отдельный worker считает
+`sum_squares(10)=385`. Для `retry_once(3)` сбой задан в коде, Celery выполняет
+настоящий retry, а клиент получает `retries=1 value=14`.
+
+Во второй команде работают PostgreSQL, тестовый HTTP API и pytest. Два теста
+различают попытки вычисления и доставки. В первом успешная третья попытка
+создаёт одну строку в `effects`. Во втором после успешного HTTP-запроса
+имитируется потеря ответа, а время следующей доставки сдвигается вручную.
+Два запроса с тем же ключом дают одну строку `external_effects`. Это проверка
+защиты конкретного получателя. Падение процесса Celery здесь не моделируется.
+
 Тестовый ADMIN_DATABASE_URL доступен только trusted fault-injection process.
 API/worker используют queueapp без superuser/DDL/TEMP. Student Python Runner не
 получает эти DSN, зависимости, сеть или Docker privileges.
 
 ## Брокеры: отдельный небольшой эксперимент
 
-Второй script запускает Redis, Celery worker, RabbitMQ и Kafka в другом internal
-network без host ports и с disposable storage. Он выполняет реальные операции:
+Полный скрипт `scripts/test_queue_brokers.sh` запускает Redis, Celery worker,
+RabbitMQ и Kafka в другой внутренней сети с временным хранилищем. Порты не
+публикуются. Какие операции выполняет стенд?
 
 - Redis Lists: RPUSH/BLPOP, порядок двух элементов и пустая очередь. BLPOP удаляет
   элемент до business effect: потеря consumer после pop требует другого протокола.
