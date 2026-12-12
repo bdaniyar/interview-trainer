@@ -1,0 +1,125 @@
+name: pythoria-p9
+
+x-application: &application
+  build: .
+  image: "${P9_APP_IMAGE:-${COMPOSE_PROJECT_NAME:-pythoria-p9}-app:local}"
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [lab]
+  environment: &settings
+    DATABASE_URL: "postgresql://study:local_p9_only@db:5432/${P9_DB_NAME:-study}"
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/1
+    P9_MODEL_REV: "${P9_MODEL_REV:-fixture-grounded-v1}"
+    P9_FAULTS: "${P9_FAULTS:-0}"
+    NO_PROXY: "api,db,redis,127.0.0.1,localhost"
+    no_proxy: "api,db,redis,127.0.0.1,localhost"
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17-bookworm@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+    networks: [lab]
+    environment:
+      POSTGRES_DB: study
+      POSTGRES_USER: study
+      POSTGRES_PASSWORD: local_p9_only
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "study", "-d", "study"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "96mb", "--maxmemory-policy", "noeviction"]
+    networks: [lab]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *application
+    volumes: [deletion_ledger:/var/lib/p9-retention]
+    command: ["python", "-m", "projects.study_materials_ai_backend.migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *application
+    volumes: [deletion_ledger:/var/lib/p9-retention]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway.Dockerfile
+    image: "${P9_GATEWAY_IMAGE:-${COMPOSE_PROJECT_NAME:-pythoria-p9}-gateway:local}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [lab, ingress]
+    ports: ["127.0.0.1:${P9_PORT:-18090}:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-T", "3", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+  worker:
+    <<: *application
+    command: ["python", "-m", "celery", "-A", "projects.study_materials_ai_backend.worker:celery_app", "worker", "--loglevel=WARNING", "--concurrency=2", "--queues=study-index", "--hostname=p9@%h"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -m celery -A projects.study_materials_ai_backend.worker:celery_app inspect ping --destination p9@$$HOSTNAME --timeout 3"]
+      interval: 5s
+      timeout: 7s
+      retries: 15
+  verify:
+    <<: *application
+    profiles: [verification]
+    environment:
+      <<: *settings
+      P9_INTEGRATION_ORIGIN: http://api:8000
+      P9_EXPECT_INTERNAL: '1'
+    command: ["python", "-m", "pytest", "-o", "addopts=", "-p", "no:cacheprovider", "-q", "projects/study_materials_ai_backend/tests"]
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  redis_data:
+  deletion_ledger:
+
+networks:
+  lab:
+    internal: true
+  ingress:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
