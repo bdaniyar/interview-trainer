@@ -20,3 +20,19 @@ def test_transfer_and_failure():
         with pytest.raises(ValueError): transfer(session, source, target, 20)
         session.refresh(source); session.refresh(target)
         assert (source.balance, target.balance) == (6, 4)
+
+
+def test_invalid_amounts_and_exact_balance():
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    with Session(engine) as session:
+        source, target = Account(id=1, balance=8), Account(id=2, balance=1)
+        session.add_all([source, target])
+        session.commit()
+        for amount in (0, -1, 9):
+            with pytest.raises(ValueError):
+                transfer(session, source, target, amount)
+            session.rollback()
+        transfer(session, source, target, 8)
+    with Session(engine) as reader:
+        assert (reader.get(Account, 1).balance, reader.get(Account, 2).balance) == (0, 9)
