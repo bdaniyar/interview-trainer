@@ -53,7 +53,7 @@ jobs:
       matrix:
         suite: [backend, ai]
     env:
-      COMPOSE_FILE: docker-compose.yml:docker-compose.sql-workspace-test.yml
+      COMPOSE_FILE: docker-compose.yml:docker-compose.sql-workspace-test.yml:docker-compose.browser-progress.yml
       COMPOSE_PROJECT_NAME: pythoria-browser-ci
       SQL_TEST_CHROME: /usr/bin/google-chrome
     steps:
@@ -66,6 +66,8 @@ jobs:
           docker compose config --format json | python3 -c '
           import json, sys
           services = json.load(sys.stdin)["services"]
+          data = [v for v in services["backend"]["volumes"] if v["target"] == "/data"]
+          assert len(data) == 1 and data[0]["source"] == "smoke_progress", data
           ports = {key: value.get("ports") for key, value in services.items() if value.get("ports")}
           assert set(ports) == {"frontend", "backend"}, ports
           assert all(len(bindings) == 1 and bindings[0]["host_ip"] == "127.0.0.1" for bindings in ports.values()), ports
@@ -73,7 +75,7 @@ jobs:
           docker compose up -d --build --wait --wait-timeout 180
       - name: Check Backend Python, PostgreSQL, transactions and indexes in Chromium
         if: matrix.suite == 'backend'
-        run: node scripts/smoke_sql_browser.mjs
+        run: node scripts/smoke_sql_browser.mjs --recreate-backend
       - name: Check the AI track and the R5 labs in Chromium
         if: matrix.suite == 'ai'
         run: node scripts/smoke_sql_browser.mjs --ai-only

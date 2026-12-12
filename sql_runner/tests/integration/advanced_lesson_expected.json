@@ -530,6 +530,41 @@
       "error": null
     },
     {
+      "names": [
+        "id",
+        "category",
+        "price",
+        "previous_price"
+      ],
+      "types": [
+        "int8",
+        "text",
+        "numeric",
+        "numeric"
+      ],
+      "rows": [
+        [
+          "100",
+          "books",
+          "30.00",
+          null
+        ],
+        [
+          "102",
+          "books",
+          "40.00",
+          "30.00"
+        ],
+        [
+          "101",
+          "hardware",
+          "90.00",
+          null
+        ]
+      ],
+      "error": null
+    },
+    {
       "reference_task": "sql.window.37"
     }
   ],
