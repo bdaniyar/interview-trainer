@@ -7777,7 +7777,7 @@
             "object-level authorization",
             "UI is not security boundary."
           ],
-          "description": "У читателя и редактора разные действия. При этом даже редактор может менять только документы своей команды. Разложим решение на право совершать действие и право использовать конкретную запись.",
+          "description": "Разреши редактору менять документы своей команды и проверь, что при отказе запись не произошла.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -7790,7 +7790,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить RBAC and permissions и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Проверка области действия роли защищает заметки соседних команд, даже если кнопка «Изменить» видна всем.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.6.jwt-pitfalls"
@@ -7805,11 +7805,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.8.oauth2-basics",
@@ -8033,7 +8033,7 @@
             "CSRF token",
             "bearer header differences."
           ],
-          "description": "API сохраняет настройки после POST и распознаёт пользователя по cookie. Проверим, что одного автоматически приложенного удостоверения недостаточно для запуска изменения.",
+          "description": "Проверь запрос на смену темы с пропущенным токеном, токеном другой сессии и токеном своей формы.",
           "has_task": false,
           "has_solution": false,
           "priority": "P1",
@@ -8046,7 +8046,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CSRF и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Действующая cookie сама по себе не объясняет, откуда пришёл запрос на изменение данных.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.11.xss"
@@ -8061,11 +8061,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.13.cors",
@@ -8085,7 +8085,7 @@
             "credentials",
             "CORS is not authentication."
           ],
-          "description": "Интерфейс и API работают на разных origin. Браузеру нужно разрешить JavaScript одного интерфейса читать ответы API. Настроим разрешение для конкретного адреса.",
+          "description": "Сравни два успешных GET в TestClient и выясни, ответ какого запроса сможет прочитать браузерный код.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -8098,7 +8098,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CORS и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Различай доступность маршрута, разрешение браузера на чтение ответа и права конкретного пользователя.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.12.csrf"
@@ -8113,11 +8113,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.14.secret-management",
@@ -8237,7 +8237,7 @@
           "topics": [
             "HTTPS and secure cookies"
           ],
-          "description": "После входа API выдаёт идентификатор сессии. Сетевое шифрование защищает передачу, а параметры cookie отдельно управляют тем, где браузер её использует.",
+          "description": "Разбери параметры Set-Cookie и проверь, что после выхода сервер больше не признаёт прежнюю сессию.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -8250,7 +8250,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить HTTPS and secure cookies и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Отзыв серверной сессии важен даже тогда, когда браузер не получил ответ на выход.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.13.15.rate-limiting"
@@ -8265,11 +8265,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.17.input-validation-and-file-upload-security",
@@ -8743,7 +8743,7 @@
             "auth/session/settings",
             "caching per request."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Подсчитай вызовы зависимости за два запроса, затем подключи проверку учебной роли к маршруту FastAPI.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -8756,7 +8756,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Dependency injection with `Depends` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Зависимости позволяют вынести общую проверку доступа и проверить её отдельно от обработчика.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.14.7.status-codes-headers-and-cookies"
@@ -8771,7 +8771,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.14.8.dependency-injection-with-depends.practice",
           "task_title": "Authorization dependency",
@@ -8783,8 +8783,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.14.9.annotated-dependencies",
@@ -9231,7 +9231,7 @@
             "credentials",
             "wildcards."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Разбери, почему после добавления заголовка интерфейс иногда отправляет только OPTIONS.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -9244,7 +9244,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить CORS configuration и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Сопоставь настройки FastAPI с предварительным запросом браузера и отдельно проверь вызов маршрута.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.14.16.backgroundtasks"
@@ -9259,11 +9259,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.14.18.openapi-and-swagger",
