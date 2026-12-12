@@ -34,7 +34,7 @@
 
 ## Примеры кода
 
-Пример запускается обычным Python. Когда задача установит флаг готовности, проверка подаст сигнал о завершении.
+Нажми Run или введи `python main.py` в терминале Pythoria. Здесь достаточно Python 3.12 и стандартной библиотеки. Плагин pytest-asyncio для этого примера не нужен, встроенного Check нет.
 
 ```python
 import asyncio
@@ -53,8 +53,11 @@ async def probe():
     task = asyncio.create_task(worker())
     try:
         await asyncio.wait_for(ready.wait(), timeout=1)
+        print("ready")
         stop.set()
-        assert await asyncio.wait_for(task, timeout=1) == "done"
+        result = await asyncio.wait_for(task, timeout=1)
+        print(result)
+        assert result == "done"
     finally:
         if not task.done():
             task.cancel()
@@ -65,7 +68,7 @@ async def probe():
 asyncio.run(probe())
 ```
 
-При падении до `stop.set()` блок `finally` отменит и дождётся задачи.
+Увидишь `ready`, затем `done`. Первая строка появляется, когда фоновая задача выставила сигнал готовности. Вторая — когда проверка подала сигнал `stop` и получила результат. При падении до `stop.set()` блок `finally` отменит ещё работающую задачу и дождётся её завершения.
 
 ## Типичные ошибки
 

@@ -16,7 +16,7 @@
     "retained state",
     "practical factory/callback examples."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Различи две ссылки на один счётчик и две функции с независимым состоянием.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Closures and free variables и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "У независимых счётчиков просмотров и заявок должны быть разные переменные состояния.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.3.8.global-and-nonlocal"
@@ -44,7 +44,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.3.9.closures-and-free-variables.practice",
   "task_title": "Stateful closure",
@@ -53,5 +53,8 @@
     "closure",
     "nonlocal"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }

@@ -20,3 +20,7 @@ def test_join():
         session.add_all([a, b, Order(id=2, user=a), Order(id=1, user=a), Order(id=3, user=b)])
         session.commit()
         assert [order.id for order in session.scalars(orders_for_email(User, Order, "a"))] == [1, 2]
+        assert [order.id for order in session.scalars(orders_for_email(User, Order, "b"))] == [3]
+        assert session.scalars(orders_for_email(User, Order, "unknown")).all() == []
+        session.connection().exec_driver_sql("PRAGMA reverse_unordered_selects = ON")
+        assert [order.id for order in session.scalars(orders_for_email(User, Order, "a"))] == [1, 2]

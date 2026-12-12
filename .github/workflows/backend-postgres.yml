@@ -1,0 +1,42 @@
+name: Backend PostgreSQL labs
+on:
+  pull_request:
+    paths:
+      - 'content/stage-10/**'
+      - 'content/stage-11/**'
+      - 'projects/pool_lab/**'
+      - 'scripts/verify_stage11*.py'
+      - 'scripts/test_stage11_examples.sh'
+      - '.github/workflows/backend-postgres.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [select, transactions-and-indexes, pooling]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install test tools
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/backend"
+          "$RUNNER_TEMP/backend/bin/python" -m pip install -r requirements-dev.txt
+          echo "$RUNNER_TEMP/backend/bin" >> "$GITHUB_PATH"
+      - name: Check SELECT examples and grading on PostgreSQL
+        if: matrix.suite == 'select'
+        run: scripts/test_sql_runner.sh
+      - name: Check both sessions, query plans and indexes
+        if: matrix.suite == 'transactions-and-indexes'
+        run: |
+          scripts/test_transaction_lab.sh
+          scripts/test_index_lab.sh
+      - name: Check the Stage 11 examples and the FastAPI connection pool
+        if: matrix.suite == 'pooling'
+        run: |
+          docker compose build sql-sandbox tx-sandbox
+          scripts/test_stage11_examples.sh
+          umask 077
+          projects/pool_lab/check.sh projects/pool_lab/solution.py

@@ -1,5 +1,14 @@
-"""Заготовка для урока: LEGB."""
+def process():
+    count = 0
 
+    def mark():
+        print(count)
+        count += 1
 
-def main():
-    raise NotImplementedError("Задача будет добавлена позже")
+    try:
+        mark()
+    except UnboundLocalError:
+        print("no local value")
+    print("total", count)
+
+process()

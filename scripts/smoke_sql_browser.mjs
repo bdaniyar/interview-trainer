@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { aiWalkthrough } from './smoke_ai_browser.mjs';
+import { backendWalkthrough, checkExplorer, checkSqlRows, resetProjection } from './smoke_backend_browser.mjs';
 import { indexWalkthrough } from './smoke_index_browser.mjs';
 import { transactionWalkthrough } from './smoke_transaction_browser.mjs';
 // Run against a disposable workspace only.
@@ -133,7 +134,14 @@ try {
     await stage11Walkthrough();
     await call('Target.closeTarget', {targetId}, null);
   } else {
-  await call('Page.navigate',{url:frontendOrigin + '/?lesson=s10-select-aliases-and-expressions'});
+  const fullBackend = !process.argv.includes('--index-only') && !process.argv.includes('--transactions-only');
+  const first = fullBackend ? 's10-relational-model-and-tables' : 's10-select-aliases-and-expressions';
+  await call('Page.navigate',{url: frontendOrigin + '/?lesson=' + first});
+  if (fullBackend) {
+    await until(`document.querySelector('.lesson-reader')?.innerText.includes('База данных') && document.querySelector('.lesson-navigation')`);
+    assert.equal(await evaluate(`Boolean(document.querySelector('.sql-workspace, .workspace-pane .check-button:enabled'))`), false);
+    await evaluate(`Array.from(document.querySelectorAll('.lesson-navigation button')).find(b=>b.textContent.trim()==='Далее').click()`);
+  }
   await until(`typeof window.require==='function' && document.querySelector('.sql-footer')?.textContent.includes('сессия активна')`);
   await evaluate(`new Promise((resolve,reject)=>window.require(['vs/editor/editor.main'],loaded=>{window.__phase8aMonaco=loaded.m||loaded;resolve(true)},reject))`);
   const pythonFiles={'main.py':"def compare_objects(a, b):\n    return {'same_identity': a is b, 'same_value': a == b}\n",'notes.py':"PRESERVED = 'phase8a-browser'\n"};
@@ -184,9 +192,11 @@ try {
     const [slug,task,query]=tasks[i];
     await until(`new URLSearchParams(location.search).get('lesson')===${JSON.stringify(slug)} && window.__phase8aMonaco.editor.getModels().some(m=>m.uri.toString().includes(${JSON.stringify(task)})) && document.querySelector('.sql-footer')?.textContent.includes('сессия активна')`);
     assert.equal((await api('/api/sql/lessons/'+slug)).completed,false);
+    if (i === 0) await checkExplorer({api, evaluate, until, click, type, submit}, slug);
     await type('.sql-editor textarea',query);
     await until(`window.__phase8aMonaco.editor.getModels().find(m=>m.uri.toString().includes(${JSON.stringify(task)})).getValue()===${JSON.stringify(query)}`);
     await submit(false, `document.querySelector('.sql-output table[aria-label="Результат PostgreSQL"]')!==null`);
+    await checkSqlRows(evaluate, slug);
     assert.equal((await api('/api/sql/lessons/'+slug)).completed,false);
     const draft=await evaluate(`localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('pythoria:sql:')&&k.endsWith(${JSON.stringify(task)})))`);
     assert.equal(draft,query);
@@ -201,6 +211,7 @@ try {
     }
     await submit(true, `document.querySelector('.sql-check-feedback.passed')?.textContent.includes('${counts[i]} / ${counts[i]}') && document.querySelector('.sql-task-completed')!==null`);
     assert.equal((await api('/api/sql/lessons/'+slug)).completed,true);
+    if (i === 0) await resetProjection({evaluate, until, click}, query);
     console.log(JSON.stringify({slug,task,actualMonacoTyping:true,run:true,check:`${counts[i]}/${counts[i]}`,draft:true,desktopEditorAndResults:true}));
     if(i<tasks.length-1)await evaluate(`Array.from(document.querySelectorAll('.lesson-navigation button')).find(b=>b.textContent.trim()==='Далее').click()`);
   }
@@ -330,6 +341,8 @@ try {
   await selectLesson((await api('/api/lessons/s11-jsonb')).title, 's11-jsonb');
   await stage11Walkthrough();
   await indexWalkthrough({api,evaluate,until,selectLesson,call,size,screenshot});
+  await backendWalkthrough({api, evaluate, until, selectLesson, call, click, typePython, type,
+    frontendOrigin, apiOrigin, recreate: process.argv.includes('--recreate-backend')}, tasks[0]);
   await call('Target.closeTarget',{targetId},null);
   console.log(JSON.stringify({browser:'Headless Chrome',allTwentyThree:true,totalChecks:23,newChecks:11,actualMonacoTyping:true,theme:true,monacoShortcuts:true,desktop1720:true,mobile390:true,mobileVisibleRows:2,explorerSelfFK:true,sqlPythonRoundTrip:true,pythonFilesPreserved:true,draftRestoration:true,sqlXpZero:true}));
   }
