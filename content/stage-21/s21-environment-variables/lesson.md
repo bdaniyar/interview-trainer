@@ -1,5 +1,7 @@
 # Environment variables
 
+В учебном файле указан город `almaty`, а приложение получило `local`. Где изменилось значение? Проверь, что Docker Compose прочитал перед созданием контейнера.
+
 ## Учебные цели
 
 Передай разные настройки одному образу и объясни роль .env, .env.example и окружения процесса.
@@ -34,7 +36,7 @@ Restart существующего контейнера сохраняет на�
 
 ## Примеры кода
 
-В отдельном учебном каталоге запиши `DEMO_SOURCE=almaty` в .env. Compose прочитает значение и передаст его процессу под другим именем.
+В пустом учебном каталоге запиши `DEMO_SOURCE=almaty` в файл `.env`. Рядом сохрани этот блок как `compose.yaml`. Подстановка `${DEMO_SOURCE:-local}` означает «возьми непустое значение или подставь запасное `local`».
 
 ```yaml
 services:
@@ -45,7 +47,21 @@ services:
     command: ["printenv", "DEMO_TARGET"]
 ```
 
-`docker compose run --rm demo` выведет `almaty`, если имя не переопределено в запускающей оболочке. Очисти или измени файл и повтори запуск, чтобы увидеть другой результат.
+Сначала проверь только конфигурацию. Из учебной папки в Bash с Compose v2 выполни три команды. В каждом выводе найди строку `DEMO_TARGET`. Здесь нет настоящих настроек приложения. В других проектах `config` может показать секреты.
+
+```bash
+(unset DEMO_SOURCE && docker compose config)
+DEMO_SOURCE=astana docker compose config
+DEMO_SOURCE='' docker compose config
+```
+
+| Значение в оболочке | Что передаст Compose в `DEMO_TARGET` | Почему |
+| --- | --- | --- |
+| Переменная отсутствует | `almaty` | Значение пришло из `.env` |
+| `astana` | `astana` | У переменной оболочки выше приоритет |
+| Пустая строка | `local` | Пустая строка перекрыла файл, затем сработало `:-` |
+
+`config` не запускает контейнер. Для отдельной проверки внутри процесса запусти `(unset DEMO_SOURCE && docker compose run --rm demo)`. Команда `printenv` выведет `almaty` по имени `DEMO_TARGET`. Передавать в приложение само имя `DEMO_SOURCE` мы не просили.
 
 ## Типичные ошибки
 
@@ -97,8 +113,8 @@ services:
 <details>
 <summary>Открыть критерии</summary>
 
-- .env обычно используется для подстановки в файл Compose, env_file передаёт значения процессу. Не допускай ошибку: Смешивать источники подстановки и окружение контейнера.
-- Restart повторно запускает существующий контейнер с прежними настройками. Не допускай ошибку: Проверять новые переменные в ещё не пересозданном контейнере.
+- Покажи на конкретной паре имён, откуда Compose взял значение и где оно окажется у приложения.
+- Объясни, почему после правки файла нужно проверить и итоговую конфигурацию, и окружение нового экземпляра.
 
 </details>
 
@@ -114,5 +130,6 @@ services:
 
 ## Источники
 
-- [Docker Compose, переменные окружения](https://docs.docker.com/compose/how-tos/environment-variables/)
+- [Docker Compose, подстановка значений и приоритет источников](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/)
+- [Docker Compose v2.40.3, что сохраняет restart](https://github.com/docker/compose/blob/v2.40.3/docs/reference/compose_restart.md)
 - [Docker Compose, secrets](https://docs.docker.com/compose/how-tos/use-secrets/)
