@@ -4280,8 +4280,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.2.select-aliases-and-expressions",
@@ -4331,8 +4331,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.3.where-and-boolean-logic",
@@ -4789,8 +4789,8 @@
           "last_verified": "2026-11-15",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.12.right-and-full-outer-join",
@@ -5288,8 +5288,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.22.row-number-rank-dense-rank",
@@ -5433,8 +5433,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.10.25.data-modification",
@@ -5486,8 +5486,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -5697,8 +5697,8 @@
           "last_verified": "2026-12-09",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.5.postgresql-b-tree",
@@ -5899,8 +5899,8 @@
           "last_verified": "2026-12-09",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.9.transactions-and-acid",
@@ -5951,8 +5951,8 @@
           "last_verified": "2026-11-16",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.10.isolation-levels",
@@ -6206,8 +6206,8 @@
           "last_verified": "2026-11-18",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.11.15.pagination",
