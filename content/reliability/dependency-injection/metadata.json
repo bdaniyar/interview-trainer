@@ -27,7 +27,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Внедрение зависимости (dependency injection) означает, что компонент получает нужного сотрудника снаружи. BookingService принимает способ записать событие и не выбирает его внутри сценария.",
+  "why_it_matters": "Явная передача зависимости позволяет менять способ записи событий без изменения сценария бронирования.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.6.layered-architecture"
@@ -42,9 +42,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }
