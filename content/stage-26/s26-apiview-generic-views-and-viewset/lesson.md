@@ -1,5 +1,7 @@
 # APIView, generic views and ViewSet
 
+Клиент запросил `/books/999/`. Маршрут подходит, но такой книги нет. Как отличить этот случай от опечатки в URL или попытки удалить книгу через API только для чтения?
+
 ## Учебные цели
 
 - Подобрать APIView, generic view или ViewSet по поведению конечной точки.
@@ -9,7 +11,7 @@
 
 ### Что это
 
-У каталога есть список и карточка товара, а у импорта — отдельная команда запуска. Все три варианта DRF работают поверх HTTP и общего конвейера проверки запроса, но различаются тем, сколько поведения приложение описывает самостоятельно.
+В 26.1 `URLconf` выбирал функцию. В DRF можно выбрать класс, у которого есть несколько обработчиков. Для списка и карточки пригодится общий набор действий (`ViewSet`). Маршрутизатор (`router`) связывает действия с URL и методами HTTP. Команду импорта удобно описать отдельно через `APIView`.
 
 ### Как работает
 
@@ -37,7 +39,7 @@
 
 ## Примеры кода
 
-Запусти файл локально с Django 5.2 и DRF 3.16 (`python -m pip install "Django~=5.2.0" "djangorestframework~=3.16.0"`). Учебный Runner не включает Django и DRF. Тестовый клиент вызывает маршруты, созданные router. Аутентификацию в примере отключили, чтобы сосредоточиться на карте действий.
+Запусти `python example.py` в локальном окружении 26.7 (Django 5.2.20, DRF 3.16.1). Встроенный Runner не содержит этих библиотек. Тестовый клиент `APIClient` пройдёт через URLconf без сетевого сервера. Вместо базы — каталог с одной книгой.
 
 ```python
 from django.conf import settings
@@ -47,25 +49,43 @@ import django
 django.setup()
 
 from rest_framework import routers, viewsets
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.test import APIClient
 
+books = {1: {"id": 1, "title": "Каталог"}}
+
 class BookViewSet(viewsets.ViewSet):
+    lookup_value_converter = "int"
+
     def list(self, request):
-        return Response([{"id": 1, "title": "Каталог"}])
+        return Response(list(books.values()))
 
     def retrieve(self, request, pk=None):
-        return Response({"id": int(pk)})
+        if pk not in books:
+            raise NotFound()
+        return Response(books[pk])
 
-router = routers.SimpleRouter()
+router = routers.SimpleRouter(use_regex_path=False)
 router.register("books", BookViewSet, basename="book")
 urlpatterns = router.urls
 client = APIClient()
-assert client.get("/books/").json() == [{"id": 1, "title": "Каталог"}]
-assert client.get("/books/1/").json() == {"id": 1}
-assert client.post("/books/", {"title": "новая"}, format="json").status_code == 405
-print("Список и карточка доступны, создание не объявлено")
+listing = client.get("/books/")
+detail = client.get("/books/1/")
+assert listing.json() == [books[1]] and detail.json() == books[1]
+codes = [listing.status_code, detail.status_code,
+         client.get("/books/abc/").status_code,
+         client.get("/books/999/").status_code,
+         client.post("/books/", {"title": "новая"}, format="json").status_code]
+print(codes)
+assert codes == [200, 200, 404, 404, 405]
 ```
+
+Ожидается `[200, 200, 404, 404, 405]`. Сначала срабатывают `list` и `retrieve`. Два следующих ответа выглядят одинаково, но причины разные.
+
+- `use_regex_path=False` включает преобразователи путей Django. Правило `int` отклоняет `abc` ещё до вызова `retrieve`.
+- Число 999 проходит в `retrieve`. В словаре нет такого ключа, поэтому обработчик поднимает `NotFound`.
+- Адрес списка существует. Для POST у него нет действия `create`, поэтому ответ — 405.
 
 ## Типичные ошибки
 
@@ -78,9 +98,16 @@ print("Список и карточка доступны, создание не 
 Есть каталог с разрешёнными GET списка и GET карточки. Импорт запускается только отдельной POST-командой. Разложи требования по базовым классам. Назови способ проверить отсутствие DELETE.
 
 <details>
+<summary>Подсказка</summary>
+
+Раздели требования на действия над книгами и команду запуска. Для проверки метода используй адрес существующей книги.
+
+</details>
+
+<details>
 <summary>Сверка рассуждения</summary>
 
-Для двух связанных чтений подойдёт ReadOnlyModelViewSet с router, для команды — отдельная APIView с post. Можно написать две generic views. Проверь actual response 405 на DELETE для существующего detail URL.
+Для двух связанных чтений модели подойдёт `ReadOnlyModelViewSet` с маршрутизатором. Для команды — отдельный `APIView` с методом `post`. В примере проверь, что `client.delete("/books/1/")` вернёт 405.
 
 </details>
 
@@ -91,9 +118,9 @@ print("Список и карточка доступны, создание не 
 
 ## Хорошие ответы
 
-Каталог имеет стандартные list и retrieve. Использую read-only ViewSet с router или две generic views, если их настройки сильно различаются. Импорт — явный POST с собственной семантикой, для него подходит APIView.
+**Ответ Junior.** Для чтения каталога возьму ViewSet с `list` и `retrieve`. Если настройки сильно различаются, разделю обработчики. Для запуска импорта подойдёт отдельный `APIView`.
 
-APIView вызывает метод с именем HTTP-глагола. У ViewSet router или as_view связывает GET коллекции с list, а GET карточки с retrieve. Один ViewSet обслуживает оба пути.
+**Follow-up.** В `APIView` для GET вызывается метод `get`. У `ViewSet` маршрутизатор связывает GET коллекции с `list`, а GET карточки с `retrieve`.
 
 ## Критерии хорошего ответа
 
@@ -105,7 +132,7 @@ APIView вызывает метод с именем HTTP-глагола. У View
 
 ## Задача
 
-Добавь в демо отдельный `APIView` для POST `/book-import/` и проверь, что GET этого пути даёт 405. Убедись, что доступность команды не добавила POST к `/books/`.
+Добавь в демо отдельный `APIView` для POST `/book-import/`. Пусть учебная команда возвращает 202 без реального импорта. Проверь, что GET этого пути и POST к `/books/` дают 405. В 26.9 установим ещё одно условие — кому доступна операция.
 
 ## Шпаргалка
 
@@ -117,3 +144,4 @@ APIView вызывает метод с именем HTTP-глагола. У View
 - [DRF: Views](https://www.django-rest-framework.org/api-guide/views/)
 - [DRF: Generic views](https://www.django-rest-framework.org/api-guide/generic-views/)
 - [DRF: ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/)
+- [DRF: преобразователи пути в SimpleRouter](https://www.django-rest-framework.org/api-guide/routers/#using-django-path-with-routers)

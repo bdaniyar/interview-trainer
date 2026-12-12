@@ -1,5 +1,7 @@
 # Authentication and permissions
 
+Покупатель вошёл в приложение и открыл ссылку на чужую заметку. Адрес существует, метод GET разрешён. Как убедиться, что заметка принадлежит именно этому человеку?
+
 ## Учебные цели
 
 - Разделить проверку личности, разрешение на вход в ручку и проверку объекта.
@@ -27,13 +29,13 @@ Generic views для деталей вызывают `check_object_permissions()
 
 ## Что нужно знать на Junior
 
-- `IsAuthenticated` подтверждает личность, но сам по себе не проверяет владельца.
+- `IsAuthenticated` проверяет, что пользователь уже опознан. Определением личности занимается отдельный механизм аутентификации.
 - Object permission не заменяет фильтр списка и правила создания.
 - Сервер устанавливает owner из доверенного контекста запроса.
 
 ## Примеры кода
 
-Запусти файл локально с Django 5.2 и DRF 3.16 (`python -m pip install "Django~=5.2.0" "djangorestframework~=3.16.0"`). Учебный Runner не включает Django и DRF. `force_authenticate` — тестовая подстановка личности, она не тестирует реальный протокол authentication.
+Запусти `python example.py` в локальном окружении 26.7 (Django 5.2.20, DRF 3.16.1). Встроенный Runner не содержит этих библиотек. В отличие от клиента из 26.8, `APIRequestFactory` только создаёт запрос. Мы сами вызываем обработчик, минуя поиск URL. `force_authenticate` подставляет учебную личность для проверки прав. Реальный вход здесь не проверяем.
 
 ```python
 from types import SimpleNamespace
@@ -44,6 +46,7 @@ import django
 django.setup()
 
 from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 from rest_framework.test import APIRequestFactory, force_authenticate
 from rest_framework.views import APIView
@@ -53,6 +56,7 @@ class IsOwner(BasePermission):
         return obj["owner_id"] == request.user.pk
 
 class NoteDetail(APIView):
+    authentication_classes = [SessionAuthentication]
     permission_classes = [IsAuthenticated, IsOwner]
 
     def get(self, request):
@@ -62,12 +66,21 @@ class NoteDetail(APIView):
 
 factory = APIRequestFactory()
 view = NoteDetail.as_view()
-for user_id, expected in [(10, 200), (20, 403)]:
+for user_id, expected in [(10, 200), (20, 403), (None, 403)]:
     request = factory.get("/notes/1/")
-    force_authenticate(request, user=SimpleNamespace(pk=user_id, is_authenticated=True))
-    assert view(request).status_code == expected
-print("Владелец получил 200, другой пользователь получил 403")
+    if user_id is not None:
+        force_authenticate(request, user=SimpleNamespace(pk=user_id, is_authenticated=True))
+    response = view(request)
+    print(user_id, response.status_code)
+    assert response.status_code == expected
+    assert ("id" in response.data) == (user_id == 10)
 ```
+
+| Вывод | Где принято решение |
+| --- | --- |
+| `10 200` | Пользователь опознан, `check_object_permissions` находит совпадение с `owner_id` |
+| `20 403` | Пользователь опознан, но `IsOwner` запрещает чтение |
+| `None 403` | `IsAuthenticated` останавливает запрос ещё до `get`. Здесь используется `SessionAuthentication`, который не предлагает клиенту схему входа через `WWW-Authenticate` |
 
 ## Типичные ошибки
 
@@ -78,6 +91,13 @@ print("Владелец получил 200, другой пользовател�
 ## Практика
 
 Пользователю 10 принадлежат заметки 1 и 2, пользователю 20 — заметка 3. Запрос пользователя 10 на список и на `/notes/3/` использует QuerySet с фильтром по владельцу. Что увидит он в каждом ответе? Где назначить владельца при POST?
+
+<details>
+<summary>Подсказка</summary>
+
+В примере заметка найдена до проверки владельца. В упражнении сначала исключи чужие записи. Есть ли теперь заметка 3 среди доступных объектов?
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -93,9 +113,9 @@ print("Владелец получил 200, другой пользовател�
 
 ## Хорошие ответы
 
-Authenticator формирует request.user и request.auth. Permission учитывает этого пользователя в запросе и иногда на конкретном объекте. IsAuthenticated пропустит любого вошедшего, поэтому для пользовательских записей добавляю собственное ограничение владельца.
+**Ответ Junior.** Аутентификация определяет пользователя. Разрешение проверяет, можно ли ему выполнить действие. Для личной заметки проверяю и владельца объекта.
 
-Для списка фильтрую queryset до пагинации. Для POST проверяю право создавать и устанавливаю owner из request.user в trusted коде. Для detail отдельно проверяю разрешение на найденный объект.
+**Follow-up.** У списка проверка отдельной записи не вызывается автоматически. Фильтрую выборку до пагинации. При создании объекта ещё нет, поэтому проверяю право создавать и беру владельца из `request.user`.
 
 ## Критерии хорошего ответа
 
@@ -107,7 +127,7 @@ Authenticator формирует request.user и request.auth. Permission учи
 
 ## Задача
 
-К примеру детали добавь тест без пользователя и отдельную функцию выборки собственных записей для списка. Проверь, что изменение присланного клиентом owner_id никак не влияет на владельца новой записи.
+Напиши две функции для списка словарей. Первая выбирает заметки пользователя. Вторая создаёт запись из разрешённого поля `title` и номера текущего пользователя. Проверь, что если пользователь 10 прислал `owner_id=20`, запись всё равно принадлежит 10 и видна только в его списке. В 26.10 разделим этот список на страницы.
 
 ## Шпаргалка
 
