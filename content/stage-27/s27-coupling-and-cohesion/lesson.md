@@ -34,7 +34,7 @@
 
 ## Примеры кода
 
-Сравни контракты двух вариантов передачи события.
+Вставь пример в редактор Python 3.12 и нажми Run. До запуска предскажи, какой объект сохранит ID. `Protocol` описывает метод, который нужен вызывающему коду. В Python класс `MemoryEvents` может предоставить его без наследования от `BookingEvents`.
 
 ```python
 from typing import Protocol
@@ -54,10 +54,11 @@ def reserve(events: BookingEvents, order_id: str) -> None:
 
 events = MemoryEvents()
 reserve(events, "booking-42")
+print(events.recorded)
 assert events.recorded == ["booking-42"]
 ```
 
-Пример проверяет одну границу вызова. Реальный контракт проекта дополнительно задаёт соединение, форму события и транзакцию.
+Увидишь `['booking-42']`. Функция `reserve` знает только о методе `record`. Решение о добавлении строки в список принимает `MemoryEvents`. В проекте `projects/architecture_lab/architecture/orders.py` метод получает ещё и соединение, а вместо одной строки — словарь события. Список не проверяет транзакции. Отдельного Check здесь нет.
 
 ## Типичные ошибки
 
@@ -66,7 +67,7 @@ assert events.recorded == ["booking-42"]
 
 ## Практика
 
-BookingService напрямую обновляет `notifications.status` и `notifications.attempts`. Планируется заменить таблицу журналом событий. Какая часть вызова вынуждает бронирование знать новый формат?
+Представь другой вариант реализации. BookingService напрямую обновляет `notifications.status` и `notifications.attempts`. Планируется заменить таблицу журналом событий. Какая часть вызова вынуждает бронирование знать новый формат?
 
 <details>
 <summary>Подсказка 1</summary>
@@ -127,4 +128,4 @@ BookingService напрямую обновляет `notifications.status` и `no
 ## Источники
 
 - [Alistair Cockburn, Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture)
-- [Martin Fowler, Coupling and Test Design](https://martinfowler.com/articles/practical-test-pyramid.html)
+- [Python 3.12, структурные интерфейсы Protocol](https://docs.python.org/3.12/library/typing.html#typing.Protocol)
