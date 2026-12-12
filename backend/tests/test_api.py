@@ -52,6 +52,31 @@ def test_lesson_exposes_learn_flow_and_answer_levels(client):
     assert question["follow_up_answer"]
 
 
+def test_workspace_ignores_generated_bytecode(client, monkeypatch, tmp_path):
+    lesson = tmp_path / "module" / "test-workspace"
+    lesson.mkdir(parents=True)
+    (lesson / "metadata.json").write_text(
+        json.dumps({"slug": "test-workspace", "order": 1, "module_slug": "module"}), encoding="utf-8"
+    )
+    (lesson / "lesson.md").write_text("# Test", encoding="utf-8")
+    for folder in ("starter", "solution"):
+        directory = lesson / folder
+        (directory / "__pycache__").mkdir(parents=True)
+        (directory / "__pycache__" / "main.cpython-312.pyc").write_bytes(b"\xff\x00")
+        (directory / "old.pyc").write_bytes(b"\xff\x00")
+        (directory / "nested").mkdir()
+        (directory / "main.py").write_text("print('example')\n", encoding="utf-8")
+        (directory / "nested" / "data.txt").write_text("example", encoding="utf-8")
+
+    repository = ContentRepository(tmp_path)
+    monkeypatch.setattr(main_module, "content_repo", repository)
+    expected = {"main.py": "print('example')\n", "nested/data.txt": "example"}
+    response = client.get("/api/lessons/test-workspace")
+    assert response.status_code == 200
+    assert response.json()["files"] == expected
+    assert repository.solution_files("test-workspace") == expected
+
+
 def test_user_files_survive_lesson_reload(client):
     files = {"main.py": "print('saved')\n", "service.py": "VALUE = 42\n"}
     saved = client.put("/api/lessons/is-vs-eq/files", json={"files": files})
@@ -189,7 +214,7 @@ def frozen_ai_repository(destination, current, release):
         ("r1", "r2", 29, 36),
         ("r2", "r3", 36, 46),
         ("r3", "r4", 46, 58),
-        ("r4", None, 58, 60),
+        ("r4", None, 58, 62),
     ],
 )
 def test_expansion_preserves_synthetic_progress_and_files(
@@ -235,10 +260,11 @@ def test_expansion_preserves_synthetic_progress_and_files(
         assert ai9["slug"] == "ai-stage-09"
         assert [lesson["slug"] for lesson in ai9["lessons"]] == [
             "ai09-langgraph-state-model", "ai09-checkpoint-persistence",
+            "ai09-interrupt-and-resume", "ai09-replay-idempotency",
         ]
         assert all(lesson["practice"] == "graded" and lesson["has_task"] for lesson in ai9["lessons"])
-        assert [stage["planned"] for stage in after["ai"]["roadmap"]] == [0] * 8 + [5, 7]
-        assert client.get("/api/lessons/ai09-interrupt-and-resume").status_code == 404
+        assert [stage["planned"] for stage in after["ai"]["roadmap"]] == [0] * 8 + [3, 7]
+        assert client.get("/api/lessons/ai09-agent-regression-evals").status_code == 404
         assert client.get("/api/lessons/ai10-production-ai-contracts").status_code == 404
     if release in {"r1", "r2", "r3", "r4"}:
         for lesson in after["ai"]["modules"][-1]["lessons"]:

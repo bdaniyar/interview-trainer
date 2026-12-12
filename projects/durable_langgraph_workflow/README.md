@@ -75,3 +75,9 @@ P8_THREAD=$("$P8_PYTHON" -c 'import json, sys; print(json.load(sys.stdin)["threa
 
 - [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) и [persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
 - [Durability modes](https://docs.langchain.com/oss/python/langgraph/durable-execution) и [SqliteSaver 3.1.3](https://pypi.org/project/langgraph-checkpoint-sqlite/3.1.3/).
+
+## Следующая практика
+
+[Пауза внутри узла и подтверждение](AI9_APPROVAL_PRACTICE.md): сначала предскажи трассу, затем запусти LangGraph с одобрением и отказом. Это отдельный пример в одном процессе.
+
+В AI9.4 проверь другое окно сбоя: учебный провайдер успевает сохранить запись, а клиент не получает квитанцию. Тест `test_replay_process_boundary.py` запускает следующий Python-процесс с тем же ключом и проверяет, что он получает старую квитанцию, а запись остаётся одна. Это отдельная модель провайдера, без внешнего сервиса и без обещания exactly-once для LangGraph.

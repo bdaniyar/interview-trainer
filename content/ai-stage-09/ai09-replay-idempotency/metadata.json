@@ -1,0 +1,61 @@
+{
+  "id": "ai-engineering.09.04.replay-idempotency",
+  "slug": "ai09-replay-idempotency",
+  "number": "AI9.4",
+  "title": "Повтор узла, внешние эффекты и окна сбоя",
+  "prerequisites": [
+    "ai-engineering.09.03.interrupt-and-resume"
+  ],
+  "practice": "graded",
+  "module_slug": "ai-stage-09",
+  "module_order": 109,
+  "module_title": "LangGraph, evaluation и безопасность",
+  "order": 1904,
+  "description": "Различи отсутствие отправки и потерю ответа, повтори с устойчивым ключом.",
+  "duration": 210,
+  "xp": 25,
+  "tracks": [
+    "ai-engineering"
+  ],
+  "topics": [
+    "Окна сбоя",
+    "Идемпотентный повтор",
+    "Сверка неопределённого результата"
+  ],
+  "has_task": true,
+  "has_solution": true,
+  "modes": [
+    "learn",
+    "practice",
+    "interview"
+  ],
+  "priority": "P1",
+  "interview_probability": "high",
+  "market_frequency": "not_assessed",
+  "market_evidence": "Прикладная проверка согласия и восстановления входит в практику P8.",
+  "content_status": "complete",
+  "content_source": "curated",
+  "editorial_status": "published",
+  "quality_revision": 1,
+  "last_verified": "2026-12-11",
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "source_id": "AI9.4-source-1",
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "section": "Persistence and checkpoints",
+      "applicability": "Checkpoint описывает состояние исполнения графа, не транзакцию внешнего провайдера.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    },
+    {
+      "source_id": "AI9.4-source-2",
+      "url": "https://docs.python.org/3.12/library/sqlite3.html#transaction-control",
+      "section": "Transaction control",
+      "applicability": "Локальная лабораторная моделирует commit и потерю квитанции средствами SQLite.",
+      "verified_on": "2026-12-11",
+      "claim_kind": "documented"
+    }
+  ],
+  "task_id": "ai-engineering.09.04.replay-idempotency.practice"
+}

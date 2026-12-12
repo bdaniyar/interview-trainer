@@ -124,8 +124,9 @@ try {
   }
   await size(1720,1050);
   const r5Only = process.argv.includes('--r5-only');
-  if (r5Only || process.argv.includes('--ai-only')) {
-    await aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only });
+  const labSlug = process.argv.find(arg => arg.startsWith('--ai-lab='))?.slice('--ai-lab='.length);
+  if (r5Only || labSlug !== undefined || process.argv.includes('--ai-only')) {
+    await aiWalkthrough({ call, evaluate, until, click, typePython, type, api, size, frontendOrigin, r5Only, labSlug });
     await call('Target.closeTarget', {targetId}, null);
   } else if (process.argv.includes('--stage11-only')) {
     await call('Page.navigate', {url: frontendOrigin + '/?lesson=s11-jsonb'});
