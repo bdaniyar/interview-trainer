@@ -213,16 +213,15 @@ A recreated SQL controller ends ephemeral sessions; the workspace can recreate
 its session while browser drafts and persistent task completion remain saved.
 Tests use only the separate stack and never stop main services for test purposes.
 
-For a repeatable Chrome walkthrough, run this after the HTTP smoke has removed
-its stack. It requires a fresh tmpfs DB, Node 22 and Chrome (set
-`SQL_TEST_CHROME` to the executable path on another platform):
+For a repeatable Chrome walkthrough, use the disposable stack with its fresh
+tmpfs database. Use Compose v2.24.4 or newer, Node 22 and Chrome. Set
+`SQL_TEST_CHROME` if Chrome is installed at a different path.
 
 ```sh
-docker compose build sandbox sql-sandbox sql-runner
-docker compose -f docker-compose.sql-workspace-test.yml up -d --build --wait
+docker compose -p pythoria-sql-workspace-test -f docker-compose.yml -f docker-compose.sql-workspace-test.yml up -d --build --wait
 # http://localhost:13000/?lesson=s10-select-aliases-and-expressions
 node scripts/smoke_sql_browser.mjs
-docker compose -f docker-compose.sql-workspace-test.yml down
+docker compose -p pythoria-sql-workspace-test -f docker-compose.yml -f docker-compose.sql-workspace-test.yml down
 ```
 
 The real PostgreSQL execution/security tests from Phase 1 remain separate:

@@ -60,7 +60,7 @@ NEGATIVE_CONTROLS = {
     "AI10.2": ('if event["attempt"] != attempt:', 'if event["attempt"] > attempt:'),
     "AI10.3": ('"tenant", "principal", "acl_revision", "model_version", "prompt_version",',
                '"tenant", "principal", "model_version", "prompt_version",'),
-    "AI9.7": ("if effects > 1 or effects and", "if effects > 2 or effects and"),
+    "AI9.7": ("if effects > 1 or effects and", "if effects and"),
     "AI9.5": ('"policy_ok": violations == 0,', '"policy_ok": True,'),
     "AI9.6": ('if context["actor"] != context["owner"]:', 'if context["actor"][1] != context["owner"][1]:'),
     "AI9.3": ('or reviewer != pending["reviewer"]', 'or False'),

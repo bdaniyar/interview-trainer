@@ -34,7 +34,7 @@ Browser
   └── :8080  FastAPI (порт 8000 внутри контейнера)
                 ├── content/ lesson loader
                 ├── SQLAlchemy → SQLite volume
-                └── :8001 Runner API
+                └── runner:8001 Runner API (сеть Compose)
                            └── Docker Engine
                                 └── temporary pythoria-sandbox container
                                      ├── Python 3.12
@@ -49,7 +49,7 @@ FastAPI никогда не исполняет пользовательский 
 
 - Docker Desktop / Docker Engine с Compose v2;
 - не менее 3 GB свободного места для первых image builds;
-- свободные порты `3000`, `8080`, `8001`.
+- свободные порты `3000` и `8080`.
 
 Для локальной разработки без Compose:
 
@@ -84,9 +84,8 @@ docker compose up --build
 
 - UI: [http://localhost:3000](http://localhost:3000)
 - Backend API: [http://localhost:8080/docs](http://localhost:8080/docs)
-- Runner health: [http://localhost:8001/health](http://localhost:8001/health)
 
-Compose публикует эти порты только на IPv4 loopback (`127.0.0.1`). Это локальный учебный стенд. Не выставляй его в интернет и не проксируй Runner наружу: для запуска учебных контейнеров он имеет доступ к Docker socket.
+Compose публикует UI и Backend API только на IPv4 loopback (`127.0.0.1`). Backend обращается к Runner по `http://runner:8001` внутри сети Compose. Для запуска учебных контейнеров Runner имеет доступ к Docker socket.
 
 Остановка без удаления SQLite volume:
 
@@ -428,7 +427,13 @@ cd frontend
 npm run build
 ```
 
-End-to-end smoke-test для уже запущенного стека:
+Проверка Python Runner из контейнера Compose:
+
+```bash
+docker compose exec -T runner python -c 'from urllib.request import urlopen; print(urlopen("http://127.0.0.1:8001/health", timeout=5).read().decode())'
+```
+
+End-to-end smoke-test сохраняет код и завершает задачу `is-vs-eq`. Запускай его на одноразовом стенде с отдельной базой:
 
 ```bash
 python scripts/smoke_test.py
@@ -436,7 +441,7 @@ python scripts/smoke_test.py
 
 В ручном dev-режиме укажи `PYTHORIA_SMOKE_API_ORIGIN=http://localhost:8000` перед командой.
 
-Smoke-test проверяет frontend response, backend/runner health, 370 published lessons, 20 interview sets, сохранение файлов, stdout, SyntaxError, failed/passed hidden tests, terminal и persistent progress.
+Smoke-test проверяет ответ UI и состояние Backend API, 370 опубликованных уроков, 20 наборов собеседований, сохранение файлов и прогресса. Вызовы Run, Check и терминала проверяют Runner через Backend API, включая stdout, SyntaxError, провал и успешное прохождение скрытых тестов.
 
 Трек [AI Engineering](docs/AI_TRACK.md) открывается из верхней панели Pythoria. R4 включает 58 из 72 запланированных уроков (AI1–AI8) и семь локальных проектов. [P6 сравнение LangChain и прямого SDK](projects/langchain_comparison/README.md). [P7 локальный помощник и MCP](projects/multi_tool_assistant/README.md). [Проверки R4](docs/AI_R4_VERIFICATION.md). [P1 LLM Chat API](projects/chat_api/README.md) разбирает контракт чат-сервиса и streaming. [P2 Structured Trip Extraction](projects/trip_extraction/README.md) показывает, как проверить структурированный ответ и оценить регрессии на фиксированном наборе запросов. [P3 Controlled Booking Assistant](projects/booking_assistant/README.md) объединяет авторизованные tools, ограниченный async loop и изоляцию истории. [P4 PostgreSQL Vector Search](projects/vector_search/README.md) проверяет exact и HNSW на PG17. [P5 Document Knowledge Assistant](projects/document_rag/README.md) связывает гибридный поиск, актуальные цитаты и офлайн-оценку на русском, казахском и английском. [Проверки R3](docs/AI_R3_VERIFICATION.md).
 

@@ -42,7 +42,7 @@ request = {"jsonrpc": "2.0", "id": 1, "method": "server/discover",
 print(request["id"], request["method"])
 ```
 
-Вывод: 1 server/discover. Тест SDK ждёт ответ с ID 1 и supportedVersions. [Запись формата](../../../projects/multi_tool_assistant/README.md) содержит поля, реально увиденные на stdio, а не выдуманный обмен.
+Вывод: 1 server/discover. Тест SDK ждёт ответ с ID 1 и supportedVersions. [Запись формата](https://github.com/bdaniyar/interview-trainer/blob/e1fbd8047c2c28f28c70fbf8fd0d6e66c01954ff/projects/multi_tool_assistant/README.md) содержит поля, реально увиденные на stdio, а не выдуманный обмен.
 
 ## Типичные ошибки
 

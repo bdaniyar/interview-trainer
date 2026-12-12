@@ -43,11 +43,11 @@ services:
       SQL_RUNNER_URL: http://sql-runner:8002
       TX_RUNNER_URL: http://tx-runner:8003
       FRONTEND_ORIGINS: http://localhost:13000,http://127.0.0.1:13000
-    volumes:
+    volumes: !override
       - ./content:/content:ro
     tmpfs:
       - /data:size=32m
-    ports:
+    ports: !override
       - "127.0.0.1:18080:8000"
     depends_on:
       sql-runner:
@@ -69,7 +69,7 @@ services:
         NEXT_PUBLIC_API_URL: http://localhost:18080
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:18080
-    ports:
+    ports: !override
       - "127.0.0.1:13000:3000"
     depends_on:
       backend:

@@ -8,7 +8,7 @@ from main import chunk_text
 @pytest.mark.parametrize("text,size,overlap", [
     ("", 4, 1), ("\n\n", 3, 0), ("абвгдежзий", 3, 2), ("Қазақша 😀", 4, 0),
     ("# А\nсөз\n\n# Б\r\nкелесі", 6, 2), ("<!-- page: 9 -->\nкүрделі", 5, 1), ("z" * 147, 17, 16),
-])
+], ids=("empty", "blank-lines", "cyrillic", "emoji", "headings-crlf", "page-marker", "high-overlap"))
 def test_offsets_lossless_coverage_and_progress(text, size, overlap):
     chunks = chunk_text("guide", 2, text, size, overlap)
     assert chunks == chunk_text("guide", 2, text, size, overlap)
