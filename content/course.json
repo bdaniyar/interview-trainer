@@ -498,7 +498,7 @@
             "nested mutable data",
             "when deepcopy is inappropriate."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Выясни, как изменение вложенного списка в ответе API затронуло исходный профиль.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -511,7 +511,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Shallow and deep copy и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Поверхностной копии бывает недостаточно, чтобы безопасно изменить данные для второго запроса.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.1.6.assignment-aliases-and-nested-mutation"
@@ -526,7 +526,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.1.7.shallow-and-deep-copy.practice",
           "task_title": "Изолировать вложенный payload",
@@ -535,7 +535,10 @@
             "copy",
             "references"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.1.8.numbers-strings-bytes-and-encoding",
@@ -1161,7 +1164,7 @@
             "sentinel pattern",
             "`None` pattern and its limitations."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Пойми, почему история одного запроса осталась в следующем, и проверь явный пустой список.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1174,7 +1177,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Default arguments и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Аргумент по умолчанию может связать несколько запросов через общий список.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.3.positional-only-and-keyword-only-parameters"
@@ -1189,8 +1192,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
-          "generated_by": "populate_curriculum.py"
+          "last_verified": "2026-12-13",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.5.args-kwargs-and-unpacking",
@@ -1470,7 +1476,7 @@
             "factory function",
             "`functools.partial`."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Отследи, какое имя читает функция при запуске задания после цикла.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1483,7 +1489,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Late binding и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Планировщик может направить все задания в последний регион, если функции читают одну общую переменную.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.9.closures-and-free-variables"
@@ -1498,7 +1504,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.10.late-binding.practice",
           "task_title": "Исправить late binding",
@@ -1507,7 +1513,10 @@
             "late-binding",
             "closure"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.11.basic-decorators",
@@ -1584,7 +1593,7 @@
             "`__wrapped__`",
             "why frameworks/tools care."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+          "description": "Сравни сигнатуру обработчика с реальным поведением его обёртки.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -1597,7 +1606,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить `functools.wraps` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Обёртка может скрыть параметры от средств документирования API или потерять результат вызова.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.3.11.basic-decorators"
@@ -1612,7 +1621,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.3.12.functools-wraps.practice",
           "task_title": "Сохранить metadata wrapper",
@@ -1621,7 +1630,10 @@
             "functools.wraps",
             "introspection"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.13.decorator-factory-and-decorator-arguments",
