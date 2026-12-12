@@ -4118,11 +4118,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.9.2.multiprocessing",
@@ -4169,11 +4169,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.9.3.threadpoolexecutor",
@@ -4219,11 +4219,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
