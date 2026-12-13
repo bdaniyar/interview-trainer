@@ -39,6 +39,33 @@ def test_lesson_output(tmp_path, lesson, expected):
     assert result.stdout.strip() == expected
 
 
+@pytest.mark.parametrize("split_commits", [False, True], ids=["solution", "two-commits"])
+def test_transfer_check_requires_atomicity(tmp_path, split_commits):
+    lesson = ROOT / "content/stage-16/s16-explicit-transactions"
+    shutil.copytree(lesson / "tests", tmp_path / "tests")
+    main = tmp_path / "main.py"
+    if split_commits:
+        main.write_text("""def transfer(session, source, target, amount):
+    if amount <= 0 or amount > source.balance:
+        raise ValueError
+    source.balance -= amount
+    session.commit()
+    target.balance += amount
+    session.commit()
+""", encoding="utf-8")
+    else:
+        shutil.copyfile(lesson / "solution/main.py", main)
+
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
+        cwd=tmp_path, capture_output=True, text=True, timeout=20,
+    )
+    assert result.returncode == (1 if split_commits else 0), result.stdout + result.stderr
+    if split_commits:
+        assert "test_credit_failure_rolls_back_debit" in result.stdout
+        assert "(17, 5)" in result.stdout
+
+
 def test_revision_path_with_old_booking(tmp_path):
     lab = shutil.copytree(MIGRATIONS, tmp_path / "lab", ignore=shutil.ignore_patterns("__pycache__"))
     result = run(lab / "verify.py")

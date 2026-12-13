@@ -351,6 +351,7 @@ export function CourseApp() {
               hasTask={lesson.has_task}
               hasSolution={lesson.has_solution}
               files={files}
+              exampleCode={lesson.example_code}
               theme={theme}
               onFilesChange={setFiles}
               onSaved={saveFiles}
