@@ -164,12 +164,20 @@ def lesson_workspace(lesson: dict) -> str:
 @app.get("/api/lessons/{slug}")
 def get_lesson(slug: str, db: Session = Depends(get_db)):
     lesson = content_repo.lesson(slug)
-    files = saved_files(db, slug) or content_repo.starter_files(slug)
+    kind = lesson_workspace(lesson)
+    files = saved_files(db, slug)
+    if not files:
+        files = content_repo.starter_files(slug)
+    elif kind == "python" and lesson.get("has_task") is False and AI_TRACK not in lesson.get("tracks", []):
+        # An earlier visit may have saved the old starter as the learner's draft.
+        starter = content_repo.starter_files(slug)
+        if starter.keys() == {"main.py"} and starter["main.py"] != files.get("main.py"):
+            lesson["example_code"] = starter["main.py"]
     progress = get_progress(db, slug)
     db.commit()
     return {
         **lesson,
-        "workspace_kind": lesson_workspace(lesson),
+        "workspace_kind": kind,
         "files": files,
         "progress": {
             "status": progress.status,

@@ -5,6 +5,8 @@ on:
     types: [opened, reopened, synchronize, edited]
     paths:
       - 'content/**'
+      - 'tools/tests/**'
+      - 'scripts/booking_migrations/**'
       - 'frontend/**'
       - 'backend/**'
       - 'runner/**'
@@ -24,6 +26,18 @@ permissions:
   contents: read
 
 jobs:
+  lessons:
+    name: Lesson examples and grading regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run the published examples and Check regression tests
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/lessons"
+          "$RUNNER_TEMP/lessons/bin/python" -m pip install -r requirements-dev.txt
+          "$RUNNER_TEMP/lessons/bin/python" -m pytest tools/tests
+
   p8:
     name: P8 runtime and checkpoint upgrade
     runs-on: ubuntu-24.04
