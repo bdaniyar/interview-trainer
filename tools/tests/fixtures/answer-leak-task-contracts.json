@@ -5,7 +5,7 @@
   "content/stage-08/s08-blocking-code-inside-async-code/lesson.md": "71aeb8552b7420b7ffd554be5978909458ce8422486a1dca8b5b111cb17c3c8c",
   "content/stage-01/s01-truthiness/lesson.md": "6f0aca83ae00c3f4421b8dc491a10b936cfbe54f474694057972fbe1bcdb6bed",
   "content/functions-api/mutable-default-arguments/lesson.md": "0509a4b8956980a7ee0668640d9aec35973f10cf97fb6d087fcf249548ce3304",
-  "content/functions-api/functools-wraps/lesson.md": "7c29cbc6f7a29aacebc89636307a5bd83ae78480630e85f19cf4c10cf83f8d31",
+  "content/functions-api/functools-wraps/lesson.md": "ca5477a3f50c95a3dc76fe36e20147416555b533b2ed18d61fc7614e4f87cdb8",
   "content/functions-api/decorators/lesson.md": "dd3a58232e830c30fe707e45d16f723c9d690de3c8fe38119832bff4078bd3e3",
   "content/functions-api/args-kwargs/lesson.md": "41a79b267557ffdfa71f9cc7202440760e4a609150154977083990faf8bb7238",
   "content/functions-api/positional-only/lesson.md": "342a58617715bf4c83b991e3b3fe3cf16f34b9976ae5170bca65488498cb1b8a",

@@ -56,6 +56,7 @@ export interface LessonData extends Omit<LessonSummary, 'status' | 'theory_compl
   workspace_kind?: 'python' | 'sql' | 'transaction' | 'postgres_examples' | 'index' | 'project';
   markdown: string;
   files: Record<string, string>;
+  example_code?: string;
   interview: InterviewQuestion[];
   progress: {
     status: LessonStatus;
