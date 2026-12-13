@@ -60,13 +60,15 @@ def wrap_error(exc, context):
     return response
 
 class TicketInput(serializers.Serializer):
+    default_error_messages = {"invalid": "Ожидается JSON-объект с полем priority."}
     priority = serializers.IntegerField(min_value=1, max_value=3)
 
 class TicketView(APIView):
     def post(self, request):
-        if request.data.get("wait"):
+        data = request.data
+        if isinstance(data, dict) and data.get("wait"):
             raise Throttled(wait=8)
-        ticket = TicketInput(data=request.data)
+        ticket = TicketInput(data=data)
         ticket.is_valid(raise_exception=True)
         return Response(ticket.validated_data)
 
@@ -74,16 +76,26 @@ caller = APIRequestFactory()
 view = TicketView.as_view()
 valid = view(caller.post("/tickets/", {"priority": 2}, format="json"))
 invalid = view(caller.post("/tickets/", {"priority": 0}, format="json"))
+array = view(caller.post("/tickets/", [{"priority": 2}], format="json"))
 throttled = view(caller.post("/tickets/", {"wait": True}, format="json"))
 assert valid.status_code == 200 and valid.data == {"priority": 2}
 assert invalid.status_code == 400 and "priority" in invalid.data["error"]
+assert array.status_code == 400
+assert array.data["error"]["non_field_errors"] == ["Ожидается JSON-объект с полем priority."]
 assert throttled.status_code == 429 and throttled.headers["Retry-After"] == "8"
 assert "error" in throttled.data
 assert wrap_error(RuntimeError("internal"), {}) is None
-print(valid.status_code, invalid.status_code, throttled.status_code, throttled.headers["Retry-After"])
+print(
+    valid.status_code, invalid.status_code, array.status_code,
+    throttled.status_code, throttled.headers["Retry-After"],
+)
 ```
 
-Результат — `200 400 429 8`. В первом запросе ошибок нет. Во втором приоритет 0 приводит к `ValidationError`, а `wrap_error` помещает ошибку поля внутрь `error`. Третий запрос остановлен раньше проверки приоритета. Стандартный обработчик уже записал заголовок со значением 8 секунд. Наша функция сохранила тот же объект ответа.
+Результат — `200 400 400 429 8`. Первый запрос проходит проверку. Во втором приоритет 0 приводит к `ValidationError`, а `wrap_error` помещает ошибку поля в `error.priority`.
+
+В третьем запросе приоритет допустимый, но вместо одной заявки пришёл JSON-массив. В Python это список. Вызов `.get("wait")` у списка привёл бы к `AttributeError` и ответу 500, поэтому флаг читаем только у словаря. Сериализатор отклоняет массив целиком. В `error.non_field_errors` клиент получает подсказку из `default_error_messages`.
+
+Четвёртый запрос остановлен до проверки приоритета. Стандартный обработчик уже записал заголовок `Retry-After` со значением 8 секунд. Наша функция сохранила тот же объект ответа.
 
 ## Типичные ошибки
 
