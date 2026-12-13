@@ -3,6 +3,8 @@ import ast
 import json
 from pathlib import Path
 
+from backend.app.content import content_repo
+from runner.app.main import ExecutionRequest, execute_local
 from tools.content_quality import lesson_issues
 from tools.lesson_markdown import fenced_blocks, public_markdown
 
@@ -40,3 +42,27 @@ def test_early_answers_are_hidden_and_rubrics_do_not_contradict_them():
                         failures.append((meta["id"], f"published solution: {item.name}"))
 
     assert not failures, failures
+
+
+def test_functools_wraps_check_detects_lost_arguments_and_original_mutations():
+    slug = "functools-wraps"
+    reference = content_repo.solution_files(slug)["main.py"]
+    tests = content_repo.hidden_tests(slug)
+
+    def check(source, expected_exit):
+        result = execute_local(ExecutionRequest(
+            mode="check", files={"main.py": source}, tests=tests,
+            command=["pytest", "-v", "--tb=short", "-p", "no:cacheprovider", "tests"],
+        ))
+        assert result["exit_code"] == expected_exit, result
+        return {case["name"] for case in result["tests"] if case["status"] == "failed"}
+
+    check(reference, 0)
+    check(content_repo.starter_files(slug)["main.py"], 1)
+    # A wrapper with one required argument passed when only add(2, right=3) ran.
+    failed = check(reference.replace("*args", "first"), 1)
+    assert {"test_two_positional_arguments", "test_no_arguments_and_marker_on_wrapper_only"} <= failed
+
+    for mutation in ("function.traced = True", "function.__doc__ = None", "wrapper.__annotations__ = {}"):
+        changed = reference.replace("return wrapper", f"{mutation}\n    return wrapper")
+        assert "test_no_arguments_and_marker_on_wrapper_only" in check(changed, 1)
