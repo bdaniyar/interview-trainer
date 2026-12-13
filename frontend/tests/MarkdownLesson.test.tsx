@@ -68,6 +68,21 @@ function parentAnswer(text: string): HTMLDetailsElement {
   return details!;
 }
 
+it('lets the learner predict LEFT JOIN results before revealing the rows', () => {
+  const lesson = loadLesson('stage-10/s10-left-join');
+  render(<MarkdownLesson {...props} lesson={lesson} />);
+  expect(screen.getByText(/предскажи, сколько строк/).closest('details')).toBeNull();
+  expect(screen.getByText(/Запиши для покупателей/).closest('details')).toBeNull();
+  for (const text of ['Две строки, 10 и 11', 'Всего шесть строк', 'Есть new-заказ 14',
+                      'Останутся только три строки', 'Получим четыре строки']) {
+    expect(parentAnswer(text).open).toBe(false);
+  }
+  const answer = parentAnswer('Есть new-заказ 14');
+  fireEvent.click(within(answer).getByText('Сверить два прогноза и разобрать ON и WHERE'));
+  expect(answer.open).toBe(true);
+  expect(answer.textContent).toContain('Останутся только три строки');
+});
+
 it('keeps the Stage 8.1 answer closed in both modes and resets opened answers on mode changes', () => {
   const lesson = loadLesson('stage-08/s08-sync-concurrency-and-parallelism');
   render(<MarkdownLesson {...props} lesson={lesson} />);
