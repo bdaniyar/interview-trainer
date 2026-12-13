@@ -54,6 +54,12 @@ async def exercise_pool():
             rejected = await client.post("/values/3?fail=true")
             assert rejected.status_code == 409, rejected.text
             assert engine.pool.checkedout() == 0, "Failing request still holds its connection"
+            async with engine.connect() as conn:
+                inserted = await conn.scalar(text("SELECT is_called FROM rejected_insert"))
+                assert inserted, "Request 3 must INSERT before returning 409"
+                assert await conn.scalar(text("SELECT count(*) FROM values_received WHERE number = 3")) == 0, (
+                    "Request 3 must roll back its INSERT"
+                )
             recovered = await client.post("/values/4")
             assert recovered.status_code == 200 and recovered.json() == {"number": 4}
         async with engine.connect() as conn:
