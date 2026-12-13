@@ -26,6 +26,7 @@ interface Props {
   hasTask: boolean;
   hasSolution: boolean;
   files: Record<string, string>;
+  exampleCode?: string;
   theme: 'dark' | 'light';
   onFilesChange: (files: Record<string, string>) => void;
   onSaved: () => Promise<void>;
@@ -42,7 +43,7 @@ function storedTerminalHeight() {
   return stored >= 110 && stored <= 360 ? stored : 164;
 }
 
-export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, onFilesChange, onSaved, onCheckComplete }: Props) {
+export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, exampleCode, theme, onFilesChange, onSaved, onCheckComplete }: Props) {
   const [activeFile, setActiveFile] = useState('main.py');
   const [running, setRunning] = useState<'run' | 'check' | 'terminal' | null>(null);
   const [command, setCommand] = useState('');
@@ -230,6 +231,18 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
     setSaved(false);
   };
 
+  const openExample = (code: string) => {
+    let name = 'example.py';
+    for (let i = 2; files[name] !== undefined && files[name] !== code; i++) {
+      name = `example_${i}.py`;
+    }
+    if (files[name] === undefined) {
+      onFilesChange({ ...files, [name]: code });
+      setSaved(false);
+    }
+    setActiveFile(name);
+  };
+
   const renameFile = () => {
     if (!activeFile) return;
     const name = cleanFileName(window.prompt('Новое имя', activeFile) ?? '');
@@ -301,6 +314,11 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, theme, 
           </aside>
           <div className="editor-panel">
             <div className="editor-tabs">
+              {exampleCode && exampleCode !== files['main.py'] && exampleCode !== files[activeFile] ? (
+                <button className="open-example" title="Открыть в отдельном файле и запустить кнопкой Run" onClick={() => openExample(exampleCode)}>
+                  Открыть пример
+                </button>
+              ) : null}
               {fileNames.map((name) => (
                 <button key={name} className={name === activeFile ? 'active' : ''} onClick={() => setActiveFile(name)}><FileCode2 size={12} />{name}{name === activeFile ? <span>×</span> : null}</button>
               ))}
