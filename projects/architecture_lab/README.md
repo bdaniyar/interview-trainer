@@ -114,7 +114,8 @@ python3 projects/architecture_lab/check_deployment.py
 Test Compose не публикует ports и хранит PostgreSQL в tmpfs. Он не использует dev
 volume или SQLite Pythoria. Test-only admin connection управляет fixture и fault
 injection; оба API имеют только свою application role. Код не получает Docker
-socket. Trap удаляет только `pythoria-architecture-test`.
+socket. Каждый запуск получает свой Compose-проект и тег образа. При выходе скрипт
+удаляет только ресурсы этого запуска.
 
 Проверки включают concurrent booking, replay/conflicting payload, local rollback,
 unavailable service, реальный HTTP timeout после receiver COMMIT, duplicate message,

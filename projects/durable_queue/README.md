@@ -174,7 +174,8 @@ API/worker используют queueapp без superuser/DDL/TEMP. Student Pyth
 
 Полный скрипт `scripts/test_queue_brokers.sh` запускает Redis, Celery worker,
 RabbitMQ и Kafka в другой внутренней сети с временным хранилищем. Порты не
-публикуются. Какие операции выполняет стенд?
+публикуются. Каждый запуск получает свой Compose-проект и тег образа. Клиент
+Kafka проверяет тот же проект, который скрипт удалит при выходе.
 
 - Redis Lists: RPUSH/BLPOP, порядок двух элементов и пустая очередь. BLPOP удаляет
   элемент до business effect: потеря consumer после pop требует другого протокола.

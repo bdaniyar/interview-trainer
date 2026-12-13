@@ -49,11 +49,11 @@ Topic → раздел → offset. Группа хранит своё место
 ```bash
 (
   set -e
-  export COMPOSE_PROJECT_NAME="pythoria-kafka-lesson-$$"
-  compose=(docker compose -f projects/durable_queue/compose.brokers.yml)
+  project="pythoria-kafka-$(python3 -c 'from uuid import uuid4; print(uuid4().hex)')"
+  compose=(docker compose -p "$project" -f projects/durable_queue/compose.brokers.yml)
   trap '"${compose[@]}" down' EXIT
   "${compose[@]}" up -d --wait kafka
-  python3 projects/durable_queue/check_kafka.py
+  python3 projects/durable_queue/check_kafka.py --project-name "$project"
 )
 ```
 
