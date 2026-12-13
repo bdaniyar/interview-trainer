@@ -152,6 +152,25 @@ export async function backendWalkthrough({
     assert.equal((await api('/api/course')).summary.xp, before);
   };
 
+  // Simulate opening pytest before its runnable starter was published.
+  const pytestPath = '/api/lessons/pytest';
+  const oldFiles = {
+    'main.py': '"""Заготовка для урока: pytest."""\n\n\ndef main():\n    raise NotImplementedError("Задача будет добавлена позже")\n',
+    'notes.py': '# Мои заметки\n',
+  };
+  const example = await readFile(new URL('../content/reliability/pytest/starter/main.py', import.meta.url), 'utf8');
+  await api(pytestPath + '/files', { files: oldFiles }, 'PUT');
+  await selectLesson((await api(pytestPath)).title, 'pytest');
+  await until(`${editor}?.getModel()?.uri.toString().includes('pytest/main.py') && document.querySelector('.open-example')`);
+  assert.equal(await evaluate(read), oldFiles['main.py']);
+  await click('.open-example');
+  await until(`${editor}?.getModel()?.uri.toString().includes('pytest/example.py')`);
+  assert.equal(await evaluate(read), example);
+  assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+  await run('2 passed');
+  assert.deepEqual((await api(pytestPath)).files, { ...oldFiles, 'example.py': example });
+  assert.equal((await api('/api/course')).summary.xp, before);
+
   await selectLesson(lesson.title, slug);
   await until(`${editor}?.getModel()?.uri.toString().includes('${slug}/main.py') && ${hidden}`);
   assert.equal(await evaluate(read), lesson.files['main.py']);
@@ -192,6 +211,7 @@ export async function backendWalkthrough({
     const python = await api(path);
     assert.equal(python.progress.task_completed, true);
     assert.equal(python.files['main.py'], draft);
+    assert.deepEqual((await api(pytestPath)).files, { ...oldFiles, 'example.py': example });
     assert.equal((await api('/api/course')).summary.xp, before + 20);
     assert.equal((await api('/api/sql/lessons/' + sqlSlug)).completed, true);
   };
