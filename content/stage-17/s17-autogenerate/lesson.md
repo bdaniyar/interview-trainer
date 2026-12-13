@@ -4,8 +4,8 @@
 
 ## Учебные цели
 
-- Проверь на примере свой ответ на вопрос «Что даёт autogenerate?».
-- Примени механизм к задаче из практики и объясни ограничение.
+- Найди опасную пару операций при переименовании заполненного столбца.
+- Сверь, что осталось в конкретной строке после изменения схемы.
 
 ## Теория
 
@@ -23,7 +23,13 @@ Autogenerate сравнивает отражённую схему выбранн
 
 ## Модель понимания
 
-Связь между схемой «до», намерением изменения и схемой «после» формулирует человек.
+| Шаг | Что известно |
+| --- | --- |
+| До сравнения | База хранит `caption='April'` |
+| После сравнения | В модели появилось `title` и исчезло `caption` |
+| После переименования | Прежняя строка должна содержать `title='April'` |
+
+Новая модель описывает только имена и свойства полей. Ни один из этих признаков не говорит, что две колонки означают одно и то же.
 
 ## Что нужно знать на Junior
 
@@ -37,10 +43,12 @@ Autogenerate сравнивает отражённую схему выбранн
 
 ## Примеры кода
 
+Выполни отдельным файлом (Python 3.12, SQLAlchemy 2.0.43, Alembic 1.19.1, SQLite 3.35+). Сначала проверь предположение инструмента, затем явно переименуй столбец.
+
 ```python
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
-from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
+from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, text
 
 old = MetaData()
 Table("receipts", old, Column("id", Integer, primary_key=True), Column("caption", String(50)))
@@ -49,12 +57,15 @@ Table("receipts", new, Column("id", Integer, primary_key=True), Column("title", 
 
 engine = create_engine("sqlite://")
 old.create_all(engine)
-with engine.connect() as connection:
+with engine.begin() as connection:
+    connection.execute(text("INSERT INTO receipts VALUES (1, 'April')"))
     diff = compare_metadata(MigrationContext.configure(connection), new)
     print(sorted(change[0] for change in diff))
+    connection.execute(text("ALTER TABLE receipts RENAME COLUMN caption TO title"))
+    print(connection.scalar(text("SELECT title FROM receipts WHERE id = 1")))
 ```
 
-Вывод `['add_column', 'remove_column']`. Черновик не доказал, что `caption` и `title` — одно поле. Выбери явное переименование или совместимый переход с переносом данных.
+Сначала видим `['add_column', 'remove_column']`. `compare_metadata` вернул различия и ничего не выполнил. Затем наш собственный `ALTER TABLE` сменил имя. Чтение той же строки дало `April`. Если старое приложение ещё обращается к `caption`, такой переход потребует согласования версий, как в 17.5.
 
 ## Типичные ошибки
 
@@ -62,7 +73,7 @@ with engine.connect() as connection:
 
 ## Практика
 
-В базе есть `caption='April'`. Черновик добавляет `title` и удаляет `caption`. Какое наблюдение в тесте отличит миграцию переименования от потери данных?
+Поменяй значение на `May`. Вместо переименования выполни сначала `ALTER TABLE receipts ADD COLUMN title TEXT`, затем `ALTER TABLE receipts DROP COLUMN caption` отдельными вызовами. Предскажи значение последнего SELECT.
 
 <details>
 <summary>Подсказка</summary>
@@ -72,9 +83,16 @@ with engine.connect() as connection:
 </details>
 
 <details>
+<summary>Вторая подсказка</summary>
+
+Какая из двух операций переносит значение из старого столбца в новый?
+
+</details>
+
+<details>
 <summary>Сверить результат</summary>
 
-Целевой столбец title должен содержать April. Факт его существования и успешный exit code миграции недостаточны для проверки.
+Получишь `None`. У нового столбца в старой строке появилось NULL. Удаление прежнего поля уничтожило `May`. Сравнение только имён колонок пропустило бы потерю.
 
 </details>
 
@@ -100,13 +118,18 @@ with engine.connect() as connection:
 
 ## Критерии хорошего ответа
 
-Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
+Назови источник обеих схем и объясни своими словами, почему даже успешный upgrade не доказывает сохранность значения.
 
 ## Задача
 
 В `main.py` реализуй `unsafe_operations(operations)`. Верни исходные строки в том же порядке, если при сравнении без учёта регистра в них есть `drop `, `delete `, `set not null` или `nullable=false`. Например, `["ADD COLUMN title", "DROP COLUMN caption"]` даёт `["DROP COLUMN caption"]`. Это учебный фильтр строк для ревью, а полноценный анализ миграции требует проверить её операции и контекст.
 
 ## Шпаргалка
+
+### Проверка в редакторе
+
+Первые два маркера включают пробел после глагола. Сохрани регистр и повторы входных строк. `remove_column` из `compare_metadata` — внутреннее имя операции Alembic. Check передаёт в функцию текстовые строки, поэтому этот фильтр не заменяет просмотр списка различий.
+
 
 ### Краткий конспект
 

@@ -10282,7 +10282,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.2.declarative-models.practice",
           "task_title": "Declarative User model",
@@ -10293,8 +10293,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.3.relationships",
@@ -10314,7 +10314,7 @@
             "`back_populates`",
             "ownership vs navigation."
           ],
-          "description": "В ответе об обращении нужно показать автора и его сообщения. Таблицы уже связаны внешним ключом. Добавим удобный доступ на уровне Python и объясним, когда чтение атрибута отправляет SQL.",
+          "description": "Как ORM получает список броней гостя, если в таблице guests такого столбца нет? Проследим связь Python-объектов и запись внешнего ключа.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -10327,7 +10327,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Relationships и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Позволяет отличить синхронизацию объектов от проверки ограничений базы.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.2.declarative-models"
@@ -10342,11 +10342,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.4.session-mental-model",
@@ -10426,7 +10426,7 @@
             "request-scoped session",
             "never share one session globally."
           ],
-          "description": "Обработчик прочитал заявку, изменил статус, а при сериализации ответа возникло исключение. Отметим, где заканчиваются операции обращения и кто принимает решение о фиксации.",
+          "description": "Гость получил 201, но комната свободна. Проследим запрос от проверки входных данных до записи брони и прочитаем результат из другой сессии.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -10439,7 +10439,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Session lifecycle и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Помогает выбрать место фиксации, чтобы API не подтверждал отменённую бронь.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.4.session-mental-model"
@@ -10454,11 +10454,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.6.sqlalchemy-2-x-select",
@@ -10507,7 +10507,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.6.sqlalchemy-2-x-select.practice",
           "task_title": "SQLAlchemy select",
@@ -10518,8 +10518,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.7.session-get",
@@ -10564,7 +10564,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.7.session-get.practice",
           "task_title": "Session.get repository",
@@ -10575,8 +10575,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.8.add-flush-commit-and-refresh",
@@ -10596,7 +10596,7 @@
             "`refresh` reloads",
             "generated ID may appear after flush."
           ],
-          "description": "Сервис создаёт счёт и строку счёта в одной транзакции. Для привязки строки уже нужен id счёта, но подтверждать весь сценарий ещё рано.",
+          "description": "Сервису нужен ключ брони до окончания расчёта. Посмотрим, как получить его и сохранить возможность отмены.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -10609,7 +10609,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Add, flush, commit and refresh и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Ранний commit ради получения ключа может оставить данные незавершённой операции.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.7.session-get"
@@ -10624,7 +10624,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.8.add-flush-commit-and-refresh.practice",
           "task_title": "Flush generated id",
@@ -10635,8 +10635,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.9.rollback",
@@ -10682,7 +10682,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.9.rollback.practice",
           "task_title": "Rollback failed unit of work",
@@ -10693,8 +10693,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.10.explicit-transactions",
@@ -10740,7 +10740,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.10.explicit-transactions.practice",
           "task_title": "Explicit transfer transaction",
@@ -10751,8 +10751,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.11.joins",
@@ -10798,7 +10798,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.11.joins.practice",
           "task_title": "ORM join",
@@ -10809,8 +10809,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.12.lazy-loading",
@@ -10856,11 +10856,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.13.n-plus-1",
@@ -10879,7 +10879,7 @@
             "logs/query count",
             "eager loading."
           ],
-          "description": "API открывает список досок одним запросом. Когда формируется JSON с карточками, журнал показывает дополнительный SELECT на каждую доску. Измерим, какой шаг создаёт лишние обращения.",
+          "description": "При загрузке гостей экран бронирований замедляется. Измерим, сколько SELECT добавляет сборка ответа и как загрузить связи по списку ключей.",
           "has_task": true,
           "has_solution": true,
           "priority": "P0",
@@ -10892,7 +10892,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить N+1 и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Тест с одной строкой может пропустить рост числа запросов при выдаче страницы гостей.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.12.lazy-loading"
@@ -10907,7 +10907,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.13.n-plus-1.practice",
           "task_title": "Убрать N+1",
@@ -10919,8 +10919,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.14.selectinload",
@@ -10966,7 +10966,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.14.selectinload.practice",
           "task_title": "selectinload collection",
@@ -10977,8 +10977,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.15.joinedload",
@@ -11025,7 +11025,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.16.15.joinedload.practice",
           "task_title": "joinedload scalar",
@@ -11036,8 +11036,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.16.cascade-and-delete-orphan",
@@ -11083,11 +11083,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.17.async-engine-and-asyncsession",
@@ -11106,7 +11106,7 @@
             "one session per task/request",
             "no concurrent use of one AsyncSession."
           ],
-          "description": "Два асинхронных запроса одновременно читают статистику. Они могут использовать общий движок, но каждой операции нужна отдельная сессия и собственное состояние транзакции.",
+          "description": "Две задачи одновременно читают брони разных комнат. Проследим, что каждая хранит в своей AsyncSession и какие ресурсы можно разделить.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -11119,7 +11119,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Async engine and AsyncSession и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Одна сессия на конкурентные задачи смешивает их транзакционное состояние.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.16.16.cascade-and-delete-orphan"
@@ -11134,11 +11134,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.18.async-lazy-loading-pitfalls",
@@ -11184,11 +11184,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.16.19.constraints-and-indexes-in-models",
@@ -11233,11 +11233,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -11309,7 +11309,7 @@
           "topics": [
             "Revision, upgrade and downgrade"
           ],
-          "description": "Локальная БД уже создана, и новой версии приложения нужна таблица меток. Подключим изменение к известному состоянию схемы и проверим путь применения и отката.",
+          "description": "Добавим заметку к существующей брони. Проверим на временной БД, какие данные переживут откат схемы и повторное обновление.",
           "has_task": false,
           "has_solution": false,
           "priority": "P0",
@@ -11322,7 +11322,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Revision, upgrade and downgrade и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Успешное переключение ревизии не гарантирует, что сохранились значения изменённого поля.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.17.1.why-migrations-exist"
@@ -11337,11 +11337,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.3.autogenerate",
@@ -11387,7 +11387,7 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "task_id": "backend-interview.17.3.autogenerate.practice",
           "task_title": "Review autogenerate",
@@ -11398,8 +11398,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.4.data-migrations",
@@ -11445,11 +11445,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.5.safe-schema-changes",
@@ -11496,11 +11496,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.17.6.migration-history-conflicts",
@@ -11546,11 +11546,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
