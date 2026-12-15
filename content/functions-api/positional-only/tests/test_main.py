@@ -21,6 +21,12 @@ def test_other_resources_and_inclusive_limits():
 
 
 def test_invalid_page_boundaries():
-    for name, options in [("events", {"limit": 101}), ("events", {"offset": -1}), ("", {})]:
+    for name, options in [
+        ("events", {"limit": -1}),
+        ("events", {"limit": 0.5}),
+        ("events", {"limit": 101}),
+        ("events", {"offset": -1}),
+        ("", {}),
+    ]:
         with pytest.raises(ValueError):
             build_page_query(name, **options)

@@ -61,3 +61,8 @@ def test_forwards_user_and_keyword_argument():
 
     editor = User({"editor"})
     assert tag_note(editor, 19, tag="draft") == (editor, 19, "draft")
+
+
+def test_additional_role_does_not_cancel_admin_access():
+    user = User({"admin", "editor"})
+    assert protected_delete()(user, 9) == 9

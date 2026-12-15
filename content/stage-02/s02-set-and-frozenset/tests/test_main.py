@@ -6,7 +6,9 @@ def test_immutable(): assert isinstance(normalize_scopes(["read"]), frozenset)
 
 
 def test_internal_spaces_distinguish_scopes():
-    assert normalize_scopes([" Read All ", "READALL"]) == frozenset({"read all", "readall"})
+    assert normalize_scopes([" Read All ", "READALL", "Read  All"]) == frozenset({
+        "read all", "readall", "read  all",
+    })
 
 
 def test_strip_whitespace_at_edges_only():

@@ -21,5 +21,6 @@ def test_one_address_per_active_user():
         {"active": True, "email": " A@x.io "},
         {"active": True, "email": "b@x.io"},
         {"active": True, "email": "a@x.io"},
+        {"active": True, "email": "b@x.io"},
     ]
-    assert active_emails(users) == ["a@x.io", "b@x.io", "a@x.io"]
+    assert active_emails(users) == ["a@x.io", "b@x.io", "a@x.io", "b@x.io"]

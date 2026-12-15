@@ -28,3 +28,9 @@ def test_preserves_complete_events():
     before = [row.copy() for row in rows]
     assert sort_events(rows) == [before[1], before[0]]
     assert rows == before
+
+
+def test_short_inputs_also_get_a_new_list():
+    for rows in ([], [{"id": "a", "created_at": 5}]):
+        result = sort_events(rows)
+        assert result == rows and result is not rows

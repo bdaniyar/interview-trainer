@@ -20,4 +20,4 @@ def test_preserves_input_records():
 
 def test_duplicate_after_a_different_id():
     with pytest.raises(ValueError, match="^duplicate id: 4$"):
-        index_by_id([{"id": 4}, {"id": 5}, {"id": 4}])
+        index_by_id([{"id": 4, "name": "North"}, {"id": 5}, {"id": 4, "name": "West"}])

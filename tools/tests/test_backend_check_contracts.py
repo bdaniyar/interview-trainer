@@ -66,12 +66,49 @@ def failed_checks(slug, source):
     ("s04-try-except-else-finally", 'value is None or value == ""', "not value", "test_integer_zero_is_present"),
     ("s04-try-except-else-finally", "value is None", "value is None or value is False", "test_false_is_not_missing"),
     ("s05-classmethod-and-staticmethod", "    @staticmethod\n", "", "test_normalization_through_instance"),
+    ("s02-dict", "if key in result:", "if record in result.values():", "test_duplicate_after_a_different_id"),
+    ("s02-set-and-frozenset", "scope.strip().lower()", '" ".join(scope.lower().split())',
+     "test_internal_spaces_distinguish_scopes"),
+    ("s02-comprehensions", "for user in users",
+     'for user in {row.get("email"): row for row in users}.values()', "test_one_address_per_active_user"),
+    ("s02-sorting", "return sorted", "if len(events) < 2: return events\n    return sorted",
+     "test_short_inputs_also_get_a_new_list"),
+    ("positional-only", "not 1 <= limit <= 100", "limit == 0 or limit > 100", "test_invalid_page_boundaries"),
+    ("positional-only", "not 1 <= limit <= 100", "not 0 < limit <= 100", "test_invalid_page_boundaries"),
+    ("decorators", "role not in user.roles", "user.roles != {role}", "test_additional_role_does_not_cancel_admin_access"),
+    ("s03-decorator-factory-and-decorator-arguments", "except exceptions:", "except ValueError:",
+     "test_retries_type_error_by_default_and_when_explicit"),
+    ("s03-decorator-factory-and-decorator-arguments", "exceptions=(Exception,)", "exceptions=()",
+     "test_retries_type_error_by_default_and_when_explicit"),
+    ("s04-try-except-else-finally", "return int(value)",
+     "return (int(value) or None) if isinstance(value, str) else int(value)", "test_integer_zero_is_present"),
+    ("s05-classmethod-and-staticmethod", "@staticmethod\n    def normalize_email(value):",
+     "@classmethod\n    def normalize_email(cls, value):", "test_normalizer_is_static"),
 ])
 def test_check_distinguishes_contract_violation(slug, before, after, expected_failure):
     reference = content_repo.solution_files(slug)["main.py"]
     assert not failed_checks(slug, reference)
     assert reference.count(before) == 1, "Update the example for the current reference"
     assert expected_failure in failed_checks(slug, reference.replace(before, after))
+
+
+@pytest.mark.parametrize(("slug", "before", "after"), [
+    ("s02-dict", "if key in result:", "if key in result.keys():"),
+    ("s02-set-and-frozenset", "scope.strip().lower()", "scope.lower().strip()"),
+    ("s02-comprehensions", 'user["email"].strip().lower()', 'user["email"].lower().strip()'),
+    ("s02-sorting", 'event["created_at"], reverse=True', '-event["created_at"]'),
+    ("positional-only", "not 1 <= limit <= 100", "limit < 1 or limit > 100"),
+    ("decorators", "role not in user.roles", "not any(r == role for r in user.roles)"),
+    ("s03-decorator-factory-and-decorator-arguments", "if attempt == attempts:", "if attempt >= attempts:"),
+    ("s04-try-except-else-finally", "raise ValueError(\"invalid integer\") from exc",
+     'error = ValueError("invalid integer")\n        error.__cause__ = exc\n        raise error'),
+    ("s05-classmethod-and-staticmethod", "    @staticmethod\n    def normalize_email(value):\n"
+     "        return value.strip().lower()", "    normalize_email = staticmethod(lambda value: value.lower().strip())"),
+])
+def test_check_accepts_an_alternative(slug, before, after):
+    source = content_repo.solution_files(slug)["main.py"]
+    assert source.count(before) == 1
+    assert not failed_checks(slug, source.replace(before, after))
 
 
 @pytest.mark.parametrize(("slug", "observed"), [
