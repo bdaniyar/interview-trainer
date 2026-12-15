@@ -9,7 +9,7 @@
 
 ### Что это
 
-Два клиента подключились к разным API-процессам. Каждый процесс может напрямую писать только в свои соединения. При вертикальном переходе от одного процесса к двум локальный broadcast уже не достигает всех участников.
+Два клиента подключились к разным API-процессам. Каждый процесс может напрямую писать только в свои соединения. Если реплик стало две, локальная рассылка из первой не достигает клиентов второй. Добавление реплик называют горизонтальным масштабированием.
 
 ### Как работает
 
@@ -33,38 +33,15 @@
 
 ## Примеры кода
 
-Запусти с FastAPI 0.116.1 и HTTPX 0.28.1. `read` служит тестовым триггером для считывания очереди, поэтому пример не заменяет server push при реальной публикации.
+Допустим, для реплики уже доступно одно событие. Если двое клиентов заберут его из одного списка, сколько получат копию? Проверь в Python 3.12 командой `python demo.py`.
 
 ```python
-from fastapi import FastAPI, WebSocket
-from fastapi.testclient import TestClient
-
-queues = {"a": [], "b": []}
-
-def replica(name: str) -> FastAPI:
-    app = FastAPI()
-
-    @app.post("/test-events/{seq}")
-    def publish(seq: int):
-        for inbox in queues.values():
-            inbox.append(seq)
-        return {"accepted": seq}
-
-    @app.websocket("/test-room")
-    async def live(socket: WebSocket):
-        await socket.accept()
-        if await socket.receive_text() == "read":
-            await socket.send_json({"replica": name, "seq": queues[name].pop(0)})
-
-    return app
-
-with TestClient(replica("a")) as a, TestClient(replica("b")) as b:
-    with b.websocket_connect("/test-room") as ws:
-        assert a.post("/test-events/16").json() == {"accepted": 16}
-        ws.send_text("read")
-        assert ws.receive_json() == {"replica": "b", "seq": 16}
-print("Клиент B получил событие, опубликованное через A")
+shared = [16]
+for client in ("B1", "B2"):
+    print(client, shared.pop() if shared else None)
 ```
+
+Получится `B1 16` и `B2 None`. Чтение с удалением удобно для распределения работы. В чате же оба подписчика одной комнаты должны получить сообщение. Проверим, как меняется результат с отдельными списками.
 
 ## Типичные ошибки
 
@@ -74,12 +51,62 @@ print("Клиент B получил событие, опубликованно�
 
 ## Практика
 
-Клиенты A1 и A2 подключены к реплике A, B1 — к B. Событие для общей комнаты опубликовано через A. Опиши, кто держит соединения, где шина и кто выполнит вызовы отправки.
+На реплике B открыты три соединения. B1 и B2 читают комнату `notes`, C читает `books`. Реплика A публикует событие 16 в `notes`. Предскажи три списка в порядке B1, B2, C. Потом замени **только** путь публикации `/test-events/notes/16` на `/test-events/books/16` и повтори прогноз.
 
-<details>
-<summary>Сверка рассуждения</summary>
+Сохрани блок как `demo.py`. В отдельном окружении Python 3.12 выполни `python -m pip install fastapi==0.116.1 httpx==0.28.1` и `python demo.py`. Повтори команду после изменения пути. Это локальный тест вне встроенного Runner. TestClient открывает настоящие обработчики в одном процессе. Общий словарь моделирует доставку между репликами без Redis. Команда `read` возвращает буфер одного соединения.
 
-A держит A1/A2, B держит B1. Общая шина доводит уведомление до обеих реплик. Каждая формирует локальную рассылку. Отключённый сокет получает историю отдельно.
+```python
+from fastapi import FastAPI, WebSocket
+from fastapi.testclient import TestClient
+
+rooms = {"B1": "notes", "B2": "notes", "C": "books"}
+subscribers = {"a": {}, "b": {}}
+
+def replica(name: str) -> FastAPI:
+    app = FastAPI()
+
+    @app.post("/test-events/{room}/{seq}")
+    def publish(room: str, seq: int):
+        for connections in subscribers.values():
+            for client_id, inbox in connections.items():
+                if rooms[client_id] == room:
+                    inbox.append(seq)
+        return {"accepted": seq}
+
+    @app.websocket("/test-room/{client_id}")
+    async def live(socket: WebSocket, client_id: str):
+        inbox = []
+        subscribers[name][client_id] = inbox
+        try:
+            await socket.accept()
+            if await socket.receive_text() == "read":
+                await socket.send_json(inbox)
+        finally:
+            del subscribers[name][client_id]
+
+    return app
+
+with TestClient(replica("a")) as a, TestClient(replica("b")) as b:
+    with (
+        b.websocket_connect("/test-room/B1") as b1,
+        b.websocket_connect("/test-room/B2") as b2,
+        b.websocket_connect("/test-room/C") as c,
+    ):
+        assert a.post("/test-events/notes/16").json() == {"accepted": 16}
+        for ws in (b1, b2, c):
+            ws.send_text("read")
+            print(ws.receive_json())
+```
+
+<details><summary>Подсказка</summary>
+
+Сначала найди в `rooms` комнату каждого клиента. Затем проследи, в какие буферы попадёт номер при одном вызове `publish`.
+
+</details>
+
+<details><summary>Сверить результат</summary>
+
+В первом запуске получишь `[16]`, `[16]`, `[]`. Во втором — `[]`, `[]`, `[16]`. Если у B2 пропадает событие, проверь, не забрал ли его B1 из общего списка. Локальная рассылка и доставка между процессами проверяются отдельно. В сервисе дополнительно нужны проверка членства и очистка подписок при отключении.
 
 </details>
 
@@ -92,7 +119,7 @@ A держит A1/A2, B держит B1. Общая шина доводит ув
 
 После проверки прав и фиксации сообщения A публикует уведомление. B является подписчиком канала и отправляет своим локальным потребителям. Ни A, ни broker не обращаются к объекту сокета из другого процесса напрямую.
 
-Поднимаю независимые экземпляры и тестовую Redis. Сокет открывает только B, HTTP идёт A. Сверяю нужное сообщение у B и отсутствие его в чужой комнате. После отключения отдельным тестом читаю историю.
+Поднимаю независимые экземпляры приложения и тестовый Redis. Сокеты клиентов подключаю к B, HTTP-запрос направляю на A. Сверяю нужное сообщение у B и отсутствие его в чужой комнате. После отключения отдельным тестом читаю историю.
 
 ## Критерии хорошего ответа
 
@@ -105,7 +132,13 @@ A держит A1/A2, B держит B1. Общая шина доводит ув
 
 ## Задача
 
-Разверни две тестовые реплики с отдельными очередями и настоящей шиной в своей копии. Подключи клиента только к B, отправь через A, проверь event ID. Затем отключи подписку B, продолжи отправку и проверь отдельную историю.
+Верни путь публикации `/test-events/notes/16`. Теперь поменяй в `rooms` только привязку B2 на `books` и проверь рассылку заново. Для отдельного стенда с настоящей шиной опиши тест, в котором отправитель и получатель работают в разных процессах. Как проверить добор истории после отключения B?
+
+<details><summary>Сверить локальный опыт</summary>
+
+Событие получит только B1. Для B2 и C придут два пустых списка. Если оба получили 16, проверь, вернул ли ты путь публикации в `notes`.
+
+</details>
 
 ## Шпаргалка
 

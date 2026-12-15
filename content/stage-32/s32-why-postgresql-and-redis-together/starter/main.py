@@ -6,15 +6,17 @@ db.execute("INSERT INTO community VALUES (1, 'Базы данных')")
 cache = {1: "Базы данных"}
 reads = 0
 
-def title(community_id: int) -> str:
+def title(community_id: int) -> str | None:
     global reads
     if community_id not in cache:
         reads += 1
-        (value,) = db.execute("SELECT title FROM community WHERE id=?", (community_id,)).fetchone()
-        cache[community_id] = value
+        row = db.execute("SELECT title FROM community WHERE id=?", (community_id,)).fetchone()
+        if row is None:
+            return None
+        cache[community_id] = row[0]
     return cache[community_id]
 
 assert title(1) == "Базы данных" and reads == 0
 cache.clear()
 assert title(1) == "Базы данных" and reads == 1
-print("Кеш восстановлен из источника")
+print(title(1), title(2), sorted(cache))

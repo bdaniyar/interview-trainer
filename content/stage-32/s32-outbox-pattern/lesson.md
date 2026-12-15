@@ -34,6 +34,8 @@
 
 ## Примеры кода
 
+Вспомни, что исключение на выходе из `with db` откатывает транзакцию SQLite. До **Run** запиши число заказов и уведомлений после отката заказа 1 и двух доставок события заказа 2.
+
 SQLite показывает rollback обеих строк и сохранение готового намерения. Реальные HTTP и сбой процесса есть в Architecture Lab.
 
 ```python
@@ -54,10 +56,12 @@ def place(order_id: int, *, rollback: bool = False) -> None:
         if rollback:
             raise ValueError("Проверка отката")
 
-def receive(event_id: str) -> None:
+def receive(event_id: str, *, interrupt: bool = False) -> None:
     with db:
         inserted = db.execute("INSERT OR IGNORE INTO inbox VALUES (?)", (event_id,))
         if inserted.rowcount:
+            if interrupt:
+                raise RuntimeError("Сбой перед созданием уведомления")
             db.execute("INSERT INTO notifications VALUES (?)", (event_id,))
 
 try:
@@ -71,7 +75,7 @@ event_id, = db.execute("SELECT event_id FROM outbox").fetchone()
 receive(event_id)
 receive(event_id)
 assert db.execute("SELECT event_id FROM notifications").fetchall() == [("created-2",)]
-print(event_id)
+print(event_id, db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0])
 ```
 
 ## Типичные ошибки
@@ -82,12 +86,27 @@ print(event_id)
 
 ## Практика
 
-Заказ 42 и outbox-событие `created-42` зафиксированы. Relay отправил сообщение. Получатель записал уведомление, но HTTP-ответ потерян. Назови состояние каждого хранилища. Что произойдёт при повторе, если inbox и эффект фиксируются вместе?
+У заказа 2 есть событие `created-2`. Перед первым обычным вызовом `receive(event_id)` вставь этот сбой. Предскажи размеры `inbox` и `notifications` сразу после сбоя и после двух обычных доставок. Почему важно ловить ошибку снаружи транзакции?
+
+```python
+try:
+    receive(event_id, interrupt=True)
+except RuntimeError:
+    print(db.execute("SELECT COUNT(*) FROM inbox").fetchone()[0])
+    print(db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0])
+```
+
+<details>
+<summary>Подсказка</summary>
+
+Найди первую вставку и проверь, какое исключение дошло до выхода из `with db`.
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
 
-Заказ и outbox сохранены, статус relay ещё не подтверждён. У получателя сохранены inbox и эффект. Повтор того же ID не создаст второе локальное уведомление. Без идемпотентной границы повтор мог бы повторить эффект.
+Сразу после ошибки обе таблицы пусты. Затем в каждой ровно одна строка. Если видишь ID без уведомления, проверь, не перехватил ли исключение внутри транзакции. Тогда мог сохраниться только ID и повтор был бы ошибочно пропущен. При потере ответа после успешного коммита всё наоборот — сохранены уже обе строки.
 
 </details>
 

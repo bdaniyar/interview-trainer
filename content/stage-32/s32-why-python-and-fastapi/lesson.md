@@ -33,27 +33,31 @@ Python ценен, когда команда умеет поддерживать
 
 ## Примеры кода
 
-Скопируй файл в Python-окружение с FastAPI 0.116.1 и HTTPX 0.28.1. TestClient проверяет JSON и схему, не использует внешний сервер.
+После тем про модель запроса и HTTP 422 сохрани пример как `demo.py`. В отдельном окружении Python 3.12 установи зависимости командой `python -m pip install fastapi==0.116.1 pydantic==2.11.7 httpx==0.28.1` и запусти `python demo.py`. Предскажи содержимое `saved`. Это журнал вызовов обработчика. TestClient работает без внешнего сервера.
 
 ```python
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 app = FastAPI()
+saved = []
 
 class NewPost(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=80)
 
 @app.post("/posts")
 def post(data: NewPost):
+    saved.append(data.title)
     return {"title": data.title}
 
 with TestClient(app) as client:
     assert client.post("/posts", json={"title": "Вопрос"}).json() == {"title": "Вопрос"}
     assert client.post("/posts", json={"title": ""}).status_code == 422
+    assert client.post("/posts", json={"title": "   "}).status_code == 422
     assert "post" in client.get("/openapi.json").json()["paths"]["/posts"]
-    print("Контракт, ошибка входа и OpenAPI проверены")
+    print(saved)
 ```
 
 ## Типичные ошибки
@@ -64,12 +68,45 @@ with TestClient(app) as client:
 
 ## Практика
 
-Для `/posts` нужен обязательный title и право публикации в community 12. Какая часть уже проверяется моделью `NewPost`, а какую ещё надо добавить и отдельно протестировать?
+Пост без сообщества не должен попасть в журнал `saved`. Пока модель проверяет только заголовок. До запуска выпиши три пары «статус, длина журнала» для отсутствующего `community_id`, нуля и 12. Журнал накапливает записи за весь запуск.
 
-<details>
-<summary>Сверка рассуждения</summary>
+Сохрани блок в `demo.py`. В локальном окружении Python 3.12 выполни `python -m pip install fastapi==0.116.1 pydantic==2.11.7 httpx==0.28.1`, затем `python demo.py`. TestClient отправляет запросы в памяти. Встроенный редактор можно использовать для заметок.
 
-Модель проверяет наличие, тип и длину title. Право на сообщество проверяется по установленной сервером личности и объекту, оно требует отдельного изменения и теста отказа.
+Теперь добавь в `NewPost` обязательное целое поле `community_id` строго больше нуля. Снова сделай прогноз и запусти файл с начала, чтобы `saved` был пуст. Изменился ли обработчик? Доказывает ли последний статус право публикации?
+
+```python
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, ConfigDict, Field
+
+app = FastAPI()
+saved = []
+
+class NewPost(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    title: str = Field(min_length=1, max_length=80)
+
+@app.post("/posts")
+def post(data: NewPost):
+    saved.append(data.title)
+    return {"title": data.title}
+
+cases = [{}, {"community_id": 0}, {"community_id": 12}]
+with TestClient(app) as client:
+    for fields in cases:
+        response = client.post("/posts", json={"title": "Вопрос", **fields})
+        print(response.status_code, len(saved))
+```
+
+<details><summary>Подсказка</summary>
+
+Сначала найди, где FastAPI создаёт `NewPost` и где журнал пополняется. Для нижней границы посмотри на параметр `gt` у `Field`. Не задавай значение по умолчанию обязательному полю.
+
+</details>
+
+<details><summary>Сверить результат</summary>
+
+Исходная модель пропускает все три запроса. Лишние поля по умолчанию игнорируются, поэтому получаются `200 1`, `200 2`, `200 3`. Добавив `community_id: int = Field(gt=0)`, получишь `422 0`, `422 0`, `200 1`. Первые два запроса остановились до `post`. Последний содержит допустимый номер, но пока сервер ничего не знает о пользователе.
 
 </details>
 
@@ -94,7 +131,25 @@ FastAPI даёт валидацию запроса и схему OpenAPI, что
 
 ## Задача
 
-Добавь ограничение на второй параметр и тест ответа для отсутствующего поля. Затем спроектируй первый сервисный тест сохранения и ответ на вопрос, когда готовая Django admin экономит больше времени.
+Продолжи с моделью, в которой `community_id` уже обязателен. Проверки членства пока нет. Реализуй её сам, затем покажи, что отказ не оставил записи.
+
+1. Перед обработчиком задай учебные серверные данные `members = {12: {7}}` и `current_user = 8`. В этом опыте личность уже установлена сервером. В тело запроса её не добавляй.
+2. Проверь в `post`, входит ли текущий пользователь в сообщество из запроса. Неизвестное сообщество считай пустым. При отказе верни HTTP 403 до записи.
+3. В новом запуске замени цикл по `cases` двумя одинаковыми POST с `{"title": "Вопрос", "community_id": 12}`. После первого запроса смени `current_user` на 7. Проверь статус и полный список `saved` после каждого запроса.
+
+Как отличить отказ в доступе от ошибки входных данных? В какой задаче готовая Django admin сэкономила бы больше времени?
+
+<details><summary>Подсказка к проверке прав</summary>
+
+Для отказа FastAPI поддерживает `HTTPException`. Сравни содержимое журнала до запроса и сразу после него. У второго запроса меняется только личность.
+
+</details>
+
+<details><summary>Сверить два запроса</summary>
+
+Пользователь 8 получает `403`, журнал остаётся `[]`. Пользователь 7 получает `200`, журнал равен `["Вопрос"]`. При `422` проверь тело запроса. Проверка членства в этом случае ещё не выполнялась. Для реального сервиса личность передают в контексте каждого запроса. Общая изменяемая переменная допустима только в этом последовательном опыте.
+
+</details>
 
 ## Шпаргалка
 

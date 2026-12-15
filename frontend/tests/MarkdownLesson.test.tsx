@@ -175,3 +175,62 @@ describe('structural authoring boundaries', () => {
     expect(splitContent(outer.body)[0]).toEqual({ kind: 'answer', summary: 'Inner', body: 'secret' });
   });
 });
+
+it.each([
+  ['stage-02/s02-set-and-frozenset', 'requested =', 'granted ='],
+  ['stage-02/s02-choosing-a-collection', 'ordered_ids =', '[5, 3, 5]'],
+  ['stage-02/s02-sorting', 'users =', '"score": 10'],
+  ['stage-03/s03-global-and-nonlocal', 'def make_counter', 'second = make_counter()'],
+  ['functions-api/decorators', 'def profile', 'False, True'],
+  ['stage-03/s03-decorator-factory-and-decorator-arguments', 'def labelled', 'health("ready")'],
+  ['stage-04/s04-generator-expression-vs-list-comprehension', 'def square', 'next(lazy)'],
+  ['stage-04/s04-try-except-else-finally', 'def parse', 'parse("bad")'],
+  ['stage-04/s04-raising-and-re-raising', 'def load_id', 'load_id("x")'],
+  ['stage-05/s05-class-instance-and-attributes', 'class User', 'alice.kind ='],
+  ['stage-05/s05-methods-and-self', 'class Counter', 'counter.increment(2)'],
+  ['functions-api/dataclasses', 'class Booking', 'Booking(15)'],
+  ['stage-23/s23-reading-searching-logs-and-files', 'ERROR r170 busy', 'ERROR r17 timeout'],
+])('keeps prediction inputs visible before revealing help in Review: %s', (path, context, input) => {
+  const { container } = render(<MarkdownLesson {...props} lesson={loadLesson(path)} />);
+  review();
+  const practice = container.querySelector('[data-section="практика"]')!;
+  const help = practice.querySelectorAll('details');
+  expect(help.length).toBeGreaterThanOrEqual(2);
+  expect(Array.from(help).every(block => !block.open)).toBe(true);
+  const prompt = practice.cloneNode(true) as Element;
+  prompt.querySelectorAll('details').forEach(block => block.remove());
+  expect(prompt.textContent).toContain(context);
+  expect(prompt.textContent).toContain(input);
+  fireEvent.click(help[0].querySelector('summary')!);
+  expect(help[0].open).toBe(true);
+  expect(help[help.length - 1].open).toBe(false);
+});
+
+it.each([
+  ['stage-13/s13-jwt-pitfalls', 'PyJWT==2.15.1', 'python main.py',
+    ['def issue(', 'def validate_for_api(', 'def count_reads(', 'billing-api', 'student-7'], '[1, 0, 0, 0]'],
+  ['stage-32/s32-why-python-and-fastapi', 'fastapi==0.116.1', 'python demo.py',
+    ['class NewPost(', 'saved = []', 'TestClient', '"community_id": 0', '"community_id": 12'], '422 0'],
+  ['stage-32/s32-websockets-plus-redis-pub-sub', 'httpx==0.28.1', 'python demo.py',
+    ['"B1": "notes"', '"B2": "notes"', '"C": "books"', '/test-events/notes/16', 'websocket_connect'], 'В первом запуске получишь'],
+  ['stage-32/s32-alembic', 'alembic==1.19.1', 'python demo.py',
+    ['sqlite://', 'CREATE TABLE ticket', 'INSERT INTO ticket', 'UPDATE ticket SET priority=2 WHERE priority IS NULL', 'batch_alter_table'], 'IntegrityError'],
+] as const)('shows the standalone starter in Review before revealing the outcome: %s', (path, dependency, command, inputs, result) => {
+  const { container } = render(<MarkdownLesson {...props} lesson={loadLesson(path)} />);
+  review();
+  const practice = container.querySelector('[data-section="практика"]')!;
+  const help = practice.querySelectorAll('details');
+  expect(help.length).toBeGreaterThanOrEqual(2);
+  expect(practice.textContent).toContain(result);
+  const prompt = practice.cloneNode(true) as Element;
+  prompt.querySelectorAll('details').forEach(block => block.remove());
+  expect(prompt.textContent).toContain(dependency);
+  expect(prompt.textContent).toContain(command);
+  const program = prompt.querySelector('pre code')!.textContent;
+  for (const input of inputs) expect(program).toContain(input);
+  expect(prompt.textContent).not.toContain(result);
+  expect(Array.from(container.querySelectorAll('details[open]'))).toHaveLength(0);
+  fireEvent.click(help[0].querySelector('summary')!);
+  expect(help[0].open).toBe(true);
+  expect(help[help.length - 1].open).toBe(false);
+});

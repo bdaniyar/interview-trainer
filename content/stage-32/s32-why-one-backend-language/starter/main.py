@@ -4,4 +4,9 @@ same_runtime_optimized = {**baseline, "db_ms": 30}
 assert sum(baseline.values()) == 140
 assert sum(faster.values()) == 132
 assert sum(same_runtime_optimized.values()) == 80
-print("140 → 132 мс от handler; 140 → 80 мс при изменении чтения")
+
+def remote_total(transfer_ms: int) -> int:
+    return sum(faster.values()) + transfer_ms
+
+print(sum(baseline.values()), sum(faster.values()), sum(same_runtime_optimized.values()))
+print("Отдельный сервис, мс", remote_total(12))

@@ -34,7 +34,34 @@ SQLite batch operations могут пересоздать таблицу; так
 
 ## Примеры кода
 
-Запусти локально с `alembic==1.19.1` и `SQLAlchemy==2.0.43`. `Operations` выполняет маленькую миграцию в SQLite, но пример напрямую не ведёт журнал `alembic_version`.
+В старой таблице есть одна заявка. Если добавить колонку без значения по умолчанию, что увидит читатель? Этот короткий опыт запускается в Python 3.12 со встроенным SQLite командой `python demo.py`.
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE ticket (id INTEGER PRIMARY KEY)")
+db.execute("INSERT INTO ticket VALUES (1)")
+db.execute("ALTER TABLE ticket ADD COLUMN priority INTEGER")
+print(db.execute("SELECT id, priority FROM ticket").fetchall())
+db.close()
+```
+
+Получишь `[(1, None)]`. Старая строка сохранилась, а значению SQL `NULL` в Python соответствует `None`. Заполнив старую строку, мы пока не исключили появление новой пустой.
+
+## Типичные ошибки
+
+- Применить сгенерированный drop старой колонки вместо переименования без оценки потери данных.
+- Добавить `NOT NULL` до заполнения и получить отказ на старых строках.
+- Связать готовность миграции только с тестом на чистой базе.
+
+## Практика
+
+Заявка 1 создана до миграции. Мы заполняем её приоритет, но старый клиент успевает записать заявку 2 без этого поля. Перед запуском предскажи список ID перед последним заполнением и состояние таблицы после миграции.
+
+Сохрани блок как `demo.py`. В локальном окружении Python 3.12 выполни `python -m pip install alembic==1.19.1 SQLAlchemy==2.0.43` и `python demo.py`. Для этого опыта нужен Alembic вне встроенного Runner. Каждый запуск создаёт новую SQLite в памяти. `Operations` выполняет операции напрямую, без журнала `alembic_version`.
+
+Для второго запуска убери **только** команду `UPDATE ticket SET priority=2 WHERE priority IS NULL`. Чтение списка ID оставь. На каком этапе сломается переход? Почему важен момент остановки старых клиентов?
 
 ```python
 import sqlalchemy as sa
@@ -49,28 +76,28 @@ with engine.begin() as conn:
     op.add_column("ticket", sa.Column("priority", sa.Integer(), nullable=True))
     assert conn.execute(sa.text("SELECT title, priority FROM ticket")).one() == ("Старая заявка", None)
     conn.execute(sa.text("UPDATE ticket SET priority=2 WHERE id=1"))
+    # Старый клиент пропускает новое поле.
+    conn.execute(sa.text("INSERT INTO ticket(id, title) VALUES (2, 'Новая заявка')"))
+    print(conn.execute(sa.text("SELECT id FROM ticket WHERE priority IS NULL")).all())
+    # В этом опыте старый клиент остановлен. Значение 2 согласовано с продуктом.
+    conn.execute(sa.text("UPDATE ticket SET priority=2 WHERE priority IS NULL"))
     with op.batch_alter_table("ticket") as batch:
         batch.alter_column("priority", existing_type=sa.Integer(), nullable=False)
-    result = conn.execute(sa.text("SELECT title, priority FROM ticket")).one()
-    assert result == ("Старая заявка", 2)
+    result = conn.execute(sa.text("SELECT title, priority FROM ticket ORDER BY id")).all()
+    assert result == [("Старая заявка", 2), ("Новая заявка", 2)]
     assert not next(col for col in sa.inspect(conn).get_columns("ticket") if col["name"] == "priority")["nullable"]
     print(result)
 ```
 
-## Типичные ошибки
+<details><summary>Подсказка</summary>
 
-- Применить сгенерированный drop старой колонки вместо переименования без оценки потери данных.
-- Добавить `NOT NULL` до заполнения и получить отказ на старых строках.
-- Связать готовность миграции только с тестом на чистой базе.
+Проследи две вставки отдельно. Какое значение оказывается во второй строке и когда база впервые обязана проверить ограничение для неё?
 
-## Практика
+</details>
 
-Переименовывается `nickname` в `display_name`, при этом старая версия приложения ещё пишет в `nickname`. Как временно поддержать оба имени и когда можно удалить прежнюю колонку?
+<details><summary>Сверить результат</summary>
 
-<details>
-<summary>Сверка рассуждения</summary>
-
-Добавь расширение, проверь backfill и совместимый путь обновления для старой и новой версии. Переключи чтение и запись после проверки данных, затем ограничи и удали прежнее поле только после ухода старого кода и с планом восстановления.
+До последнего заполнения запрос вернёт `[(2,)]`. С заполнением приоритет обеих заявок равен 2. Без него при выходе из `batch_alter_table` Alembic копирует строки в новую таблицу SQLite с ограничением `NOT NULL`. Вторая строка приводит к `IntegrityError`. Если старый клиент продолжает запись, такая строка может появиться даже после заполнения. Сначала переведи всех писателей на новый контракт. Серверное значение по умолчанию помогает для пропущенного поля, но не исправляет явный `NULL`.
 
 </details>
 

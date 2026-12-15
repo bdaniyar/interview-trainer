@@ -318,3 +318,49 @@ export async function backendWalkthrough({
     flushPassed:true, xp:20, solutionRevealed:true, backendRecreated:recreate, serverFilesAndProgress:true,
     browserSqlDraft:true, sqlCheckProgress:true}));
 }
+
+// Review must supply the exercise inputs even on a narrow screen. Opening
+// one hint must leave the explanation closed.
+export async function reviewInputs({api, selectLesson, evaluate, until, size}) {
+  const examples = [
+    ['s02-sorting', ['users =', '"score": 10'], '[2, 1, 3]'],
+    ['s23-reading-searching-logs-and-files', ['ERROR r170 busy', 'ERROR r17 timeout'], "rg -n '^ERROR r17 '"],
+    ['s13-jwt-pitfalls', ['def issue(', 'def validate_for_api(', 'def count_reads('], '[1, 0, 0, 0]'],
+    ['s32-why-python-and-fastapi', ['class NewPost(', 'saved = []', '"community_id": 12'], '422 0'],
+    ['s32-websockets-plus-redis-pub-sub', ['"B2": "notes"', '/test-events/notes/16'], 'В первом запуске получишь'],
+    ['s32-alembic', ['CREATE TABLE ticket', 'UPDATE ticket SET priority=2 WHERE priority IS NULL'], 'IntegrityError'],
+  ];
+  const mode = label => evaluate(`Array.from(document.querySelectorAll('.lesson-mode-switch button'))
+    .find(b => b.textContent.includes(${JSON.stringify(label)})).click()`);
+  for (const [slug, inputs, answer] of examples) {
+    const {title} = await api('/api/lessons/' + slug);
+    await selectLesson(title, slug);
+    await until(`document.querySelector('.lesson-title-row h1')?.textContent === ${JSON.stringify(title)}`);
+    await size(390, 844, true);
+    await until("document.querySelector('.course-sidebar').getBoundingClientRect().right <= 0");
+    await mode('Повторение');
+    await until("document.querySelector('.lesson-reader .review-intro')");
+    const result = await evaluate(`(() => {
+      const section = document.querySelector('.lesson-reader [data-section="практика"]');
+      const help = [...section.querySelectorAll('details')];
+      const code = [...section.querySelectorAll('pre')].filter(el => !el.closest('details') && el.getClientRects().length);
+      const before = {
+        width: window.innerWidth,
+        inputs: code.map(el => el.textContent).join(' '),
+        prompt: section.innerText,
+        explanation: help.at(-1)?.textContent,
+        hidden: !document.querySelector('.lesson-reader details[open]'),
+      };
+      help[0].querySelector('summary').click();
+      return {...before, hintOnly: help.length >= 2 && help[0].open && !help.at(-1).open};
+    })()`);
+    assert.equal(result.width, 390, slug);
+    for (const input of inputs) assert.ok(result.inputs.includes(input), slug + ' missing ' + input);
+    assert.ok(result.explanation.includes(answer), slug + ' missing explanation');
+    assert.ok(result.hidden && !result.prompt.includes(answer) && result.hintOnly, slug + ' premature answer');
+    await mode('Обучение');
+    await size(1720, 1050);
+    await until("document.querySelector('.course-sidebar').getBoundingClientRect().left >= -0.5");
+    console.log(JSON.stringify({review: slug, inputsVisible: true, hintOnly: true, width: result.width}));
+  }
+}

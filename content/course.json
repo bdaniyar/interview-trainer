@@ -18390,8 +18390,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.3.why-one-backend-language",
@@ -18439,8 +18439,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.4.why-async",
@@ -18488,8 +18488,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.5.why-postgresql-and-redis-together",
@@ -18537,8 +18537,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.6.websockets-plus-redis-pub-sub",
@@ -18586,8 +18586,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.7.why-pub-sub-is-not-storage",
@@ -18637,8 +18637,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.8.outbox-pattern",
@@ -18688,8 +18688,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.9.why-outbox-instead-of-celery-in-studyhub",
@@ -18789,8 +18789,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.11.jwt-refresh-sessions",
@@ -18892,8 +18892,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.13.rate-limiting",
@@ -18942,8 +18942,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.14.minio-and-presigned-urls",
@@ -18994,8 +18994,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.15.alembic",
@@ -19044,8 +19044,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.16.pytest-and-80-coverage-gate",
@@ -19093,8 +19093,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.17.hotel-booking-and-double-booking",
@@ -19347,8 +19347,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.22.redis-backed-password-reset",
@@ -19398,8 +19398,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.32.23.honest-boundaries",
@@ -19452,8 +19452,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     }
