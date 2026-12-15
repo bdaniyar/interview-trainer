@@ -1,3 +1,13 @@
-"""Практическая заметка к уроку: `__repr__` and `__str__`."""
+class Job:
+    def __init__(self, job_id):
+        self.job_id = job_id
 
-# Автоматическая coding-задача для этого урока не требуется.
+    def __repr__(self):
+        return f"Job(job_id={self.job_id!r})"
+
+    def __str__(self):
+        return f"Задача {self.job_id}"
+
+job = Job(7)
+print(job)
+print([job])

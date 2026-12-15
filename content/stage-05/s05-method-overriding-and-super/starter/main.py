@@ -1,3 +1,9 @@
-"""Практическая заметка к уроку: Method overriding and `super()`."""
+class Formatter:
+    def format(self, text):
+        return f"message: {text}"
 
-# Автоматическая coding-задача для этого урока не требуется.
+class UrgentFormatter(Formatter):
+    def format(self, text):
+        return f"urgent {super().format(text)}"
+
+print(UrgentFormatter().format("saved"))

@@ -1,3 +1,9 @@
-"""Практическая заметка к уроку: `__eq__` and `__hash__`."""
+from dataclasses import dataclass
 
-# Автоматическая coding-задача для этого урока не требуется.
+@dataclass(frozen=True)
+class UserId:
+    value: int
+
+left, right = UserId(7), UserId(7)
+print(left == right)
+print({left: "Aida"}[right])

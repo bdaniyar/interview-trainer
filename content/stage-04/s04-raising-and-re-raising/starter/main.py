@@ -1,3 +1,11 @@
-"""Практическая заметка к уроку: Raising and re-raising."""
+def load_id(raw):
+    try:
+        return int(raw)
+    except ValueError:
+        print("invalid id")
+        raise
 
-# Автоматическая coding-задача для этого урока не требуется.
+try:
+    print(load_id("x"))
+except ValueError:
+    print("caller decides")

@@ -36,42 +36,40 @@
 
 ### Обязательно
 
-- C3 linearization intuition
-- `Class.__mro__`
-- diamond problem
-- cooperative `super`
-
-### Полезно
-
-- common interview predictions
-
-### Можно не учить глубоко
-
-- детали внутренней реализации Python за пределами описанного поведения
+- Прочитать порядок поиска методов в `__mro__`.
+- Определить, в каком методе прекратилась передача управления.
 
 ## Примеры кода
 
-Выполни пример в Python 3.12, затем сравни вывод с объяснением.
+Вспомни вызов `super()` из 5.7. Примесь (mixin) здесь добавляет один шаг к обработке запроса. До Run выпиши порядок классов и отдельно метки, которые вернёт метод.
 
-### MRO and multiple inheritance: отдельный пример
+Нажми **Run** в редакторе. Если в `main.py` уже есть черновик, кнопка **Открыть пример** добавит код в отдельный файл.
 
 ```python
 class TraceMixin:
     def handle(self):
         return ["trace", *super().handle()]
 
+class ValidateMixin:
+    def handle(self):
+        return ["validate", *super().handle()]
+
 class Handler:
     def handle(self):
         return ["handler"]
 
-class ApiHandler(TraceMixin, Handler):
+class ApiHandler(TraceMixin, ValidateMixin, Handler):
     pass
 
 print([cls.__name__ for cls in ApiHandler.__mro__])
 print(ApiHandler().handle())
 ```
 
-Список имён — `["ApiHandler", "TraceMixin", "Handler", "object"]`. Метод `TraceMixin.handle` первым добавляет `"trace"`, затем `Handler.handle` даёт `"handler"`.
+<details><summary>Сверить вывод и разобраться</summary>
+
+Первая строка перечисляет `ApiHandler, TraceMixin, ValidateMixin, Handler, object`. Вторая содержит `['trace', 'validate', 'handler']`. Оба вызова `super()` сдвигают поиск к следующей реализации. Звёздочка разворачивает полученный список, чтобы метки оказались на одном уровне.
+
+</details>
 
 ## Типичные ошибки
 
@@ -81,7 +79,19 @@ print(ApiHandler().handle())
 
 ## Практика
 
-**A · Предсказание.** Поменяй местами `TraceMixin` и `Handler` в примере. Предскажи MRO и результат `handle()`.
+**A · Предсказание.** В редакторе `TraceMixin` и `ValidateMixin` добавляют свои метки и вызывают `super().handle()`. `Handler` возвращает `["handler"]` без следующего вызова. Для `ApiHandler(TraceMixin, Handler, ValidateMixin)` запиши два списка до Run. Какая метка может исчезнуть, хотя её класс по-прежнему есть в `__mro__`?
+
+<details><summary>Первая подсказка</summary>
+
+Читай от первого найденного метода. Где нет команды продолжить поиск?
+
+</details>
+
+<details><summary>Сверить прогноз</summary>
+
+Порядок поиска — `ApiHandler → TraceMixin → Handler → ValidateMixin → object`. В результате только `["trace", "handler"]`. Метод `Handler.handle` вернул готовый список, поэтому Python не дошёл до `ValidateMixin`.
+
+</details>
 
 **B · Найди ошибку.** Почему прямой вызов `Base.handle(self)` из `Left` может пропустить `Right`?
 
@@ -138,17 +148,17 @@ MRO задаёт один согласованный порядок классо
 
 ## Задача
 
-Добавь в пример `ValidateMixin` с тем же методом `handle` и явным вызовом `super()`. Проверь порядок трассировки и валидации до перехода к конечному обработчику. Поменяй примеси местами и повтори.
+В примере помести `ValidateMixin` первым, затем `TraceMixin` и `Handler`. Убедись, что обе метки есть в результате. Теперь измени только `ValidateMixin.handle`, чтобы он возвращал `["validate"]`. Какая из двух строк вывода изменится?
 
 <details><summary>Первая подсказка</summary>
 
-Сначала выпиши порядок базовых классов у итогового обработчика.
+Раздели порядок поиска методов и вызовы, сделанные из их тел.
 
 </details>
 
 <details><summary>Сверить ход рассуждения</summary>
 
-Для каждого вызова `super()` переставь указатель на следующую подходящую реализацию в `__mro__`. Обращение к фиксированному классу меняет этот путь.
+Сначала метки идут в порядке `validate, trace, handler`. После изменения остаётся одна `validate`. Порядок классов прежний. Если исчезла часть обработки запроса, проверь последний сработавший метод и передачу управления дальше.
 
 </details>
 
