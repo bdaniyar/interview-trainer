@@ -1,3 +1,8 @@
-"""Практическая заметка к уроку: Class, instance and attributes."""
+class User:
+    kind = "account"
 
-# Автоматическая coding-задача для этого урока не требуется.
+    def __init__(self, email):
+        self.email = email
+
+user = User("a@example.com")
+print(user.email, user.kind, type(user).__name__)

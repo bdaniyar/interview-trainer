@@ -1,3 +1,7 @@
-"""Практическая заметка к уроку: Numbers, strings, bytes and encoding."""
+from decimal import Decimal
 
-# Автоматическая coding-задача для этого урока не требуется.
+total = Decimal("5.50") + Decimal("4.20")
+message = f"Чек {total:.2f}"
+raw = message.encode("utf-8")
+print(len(message), len(raw))
+print(raw.decode("utf-8"))

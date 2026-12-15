@@ -1,3 +1,9 @@
-"""Практическая заметка к уроку: Generator expression vs list comprehension."""
+def square(value):
+    print("compute", value)
+    return value * value
 
-# Автоматическая coding-задача для этого урока не требуется.
+lazy = (square(x) for x in [1, 2])
+eager = [square(x) for x in [1, 2]]
+print(eager)
+print(next(lazy))
+print(list(lazy))

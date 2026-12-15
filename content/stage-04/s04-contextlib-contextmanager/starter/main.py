@@ -1,3 +1,18 @@
-"""Практическая заметка к уроку: `contextlib.contextmanager`."""
+from contextlib import contextmanager
 
-# Автоматическая coding-задача для этого урока не требуется.
+@contextmanager
+def resource(name):
+    print("open", name)
+    try:
+        yield name
+    except ValueError:
+        print("invalid data")
+        raise
+    finally:
+        print("close", name)
+
+try:
+    with resource("db"):
+        raise ValueError("bad data")
+except ValueError:
+    print("caller handled error")
