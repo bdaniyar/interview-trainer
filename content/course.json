@@ -7795,8 +7795,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.5.access-and-refresh-tokens",
@@ -7848,8 +7848,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.6.jwt-pitfalls",
@@ -7901,8 +7901,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.7.rbac-and-permissions",
@@ -8004,8 +8004,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.9.authorization-code-plus-pkce",
@@ -8057,8 +8057,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.10.sql-injection",
@@ -8107,8 +8107,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.11.xss",
@@ -8157,8 +8157,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.12.csrf",
@@ -8311,8 +8311,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.15.rate-limiting",
@@ -8364,8 +8364,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.13.16.https-and-secure-cookies",
@@ -8465,8 +8465,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },

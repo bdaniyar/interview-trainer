@@ -5,7 +5,7 @@
 ## Учебные цели
 
 - Проверь на примере свой ответ на вопрос «Что связывает PKCE?».
-- Примени механизм к задаче из практики и объясни ограничение.
+- Сопоставь два параллельных входа с ответами и проверь повторный callback.
 
 ## Теория
 
@@ -37,6 +37,8 @@ Verifier и state живут в рамках одного запуска обм�
 
 ## Примеры кода
 
+Запусти `main.py` кнопкой **Run**. Если в редакторе сохранён черновик, нажми **Открыть пример** для запуска в отдельном файле.
+
 ```python
 import base64
 import hashlib
@@ -55,12 +57,15 @@ verifier = secrets.token_urlsafe(32)
 state = secrets.token_urlsafe(32)
 challenge = s256(verifier)
 assert len(challenge) == 43
+# Публичная пара из RFC 7636, приложение B.
+example = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+assert s256(example) == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 assert callback_matches(state, received_state=state)
 assert not callback_matches(state, received_state=None)
 print("сформирован challenge S256, callback без state отклонён")
 ```
 
-Локальный пример проверяет форму challenge и отказывает при отсутствии ожидаемого состояния callback. Настоящий provider и token endpoint не вызываются.
+Сравнение с известным результатом из RFC проверяет само вычисление S256. Одна длина 43 не выявила бы ошибку в выборе входных байтов. При отсутствии state в callback функция возвращает `False`. Настоящий provider и token endpoint не вызываются.
 
 ## Типичные ошибки
 
@@ -68,19 +73,37 @@ print("сформирован challenge S256, callback без state отклон
 
 ## Практика
 
-У клиента открыты две разные операции входа. У каждой свой `state` и verifier. Какому обмену принадлежит callback и где применяется verifier?
+В одной учебной сессии ждут два входа. Для A сохранены `state_a` и `verifier_a`, для B — другая пара. Сначала возвращается callback с `state_b`, затем приходит такой же callback ещё раз. Предскажи, сколько раз клиент начнёт обмен, какой verifier понадобится и какая операция останется в ожидании. Проверь журнал из одних меток операций, без кодов и секретов.
 
 <details>
 <summary>Подсказка</summary>
 
-Сопоставь callback с сохранённым state до запроса на token endpoint.
+После успешного сопоставления убери из ожидающих только использованную запись. Что найдёт повторный поиск?
 
 </details>
 
 <details>
 <summary>Сверить результат</summary>
 
-Сначала найди соответствующую ожидающую операцию по state в доверенном контексте клиента. Затем один раз передай её verifier при обмене кода. При отсутствии соответствия остановись до обмена.
+Один раз выбран B с его собственным verifier. При повторе B уже отсутствует. A всё ещё ждёт. Допиши этот фрагмент к примеру. Список `selected` фиксирует выбор перед обменом. Сетевого обмена нет.
+
+```python
+state_a, state_b = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+verifier_a, verifier_b = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+pending = {state_a: ("A", verifier_a), state_b: ("B", verifier_b)}
+selected = []
+
+for received in (state_b, state_b):
+    attempt = pending.pop(received, None)
+    if attempt is not None:
+        label, saved = attempt
+        assert label == "B" and saved == verifier_b
+        selected.append(label)
+
+assert pending == {state_a: ("A", verifier_a)}
+print(selected)
+assert selected == ["B"]
+```
 
 </details>
 
@@ -106,11 +129,11 @@ print("сформирован challenge S256, callback без state отклон
 
 ## Критерии хорошего ответа
 
-Назови исходное состояние, объясни следующий шаг и опиши наблюдаемый результат для примера этого урока. Укажи, при каком изменении входа или контекста результат будет другим.
+Объясни две связи. Клиент связывает возврат с ожидающей операцией через state. Сервер сверяет преобразованный verifier с challenge при обмене кода. Чем опасна одна общая ячейка для двух запусков?
 
 ## Задача
 
-Реши сценарий из раздела «Практика» и объясни ожидаемое наблюдение своими словами. Затем измени ровно одно условие и проверь свой прогноз.
+Добавь в конец последовательности возврат с `state_a`. До Run назови порядок двух выбранных операций и остаток в `pending`. Измени ожидания для A и B и проверь, что у каждой свой verifier.
 
 ## Шпаргалка
 
@@ -122,3 +145,5 @@ print("сформирован challenge S256, callback без state отклон
 ## Источники
 
 - [RFC 7636 — Proof Key for Code Exchange](https://www.rfc-editor.org/rfc/rfc7636)
+- [RFC 7636, приложение B — пример S256](https://www.rfc-editor.org/rfc/rfc7636#appendix-B)
+- [RFC 6749, раздел 4.1.2 — возврат state](https://www.rfc-editor.org/rfc/rfc6749#section-4.1.2)
