@@ -8,14 +8,24 @@ SQLAlchemy 2 используется для границ транзакций �
 
 ## Быстрый запуск
 
-Из этой директории:
+В Bash из этой директории начните новую серию. Нужны Python 3, Docker Compose,
+curl и свободный порт 18090. Если запуск не удался, не отправляйте POST.
 
-```sh
-docker compose up -d --build --wait --scale worker=2
+```bash
+series=$(python3 -c 'from uuid import uuid4; print(uuid4().hex)') &&
+queue=(docker compose -p "pythoria-jobs-$series" -f compose.yml) &&
+job_key="sum-$series" &&
+"${queue[@]}" up -d --build --wait --scale worker=2 &&
+curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18090/health
+```
+
+Для повтора одной отправки повторяйте только `curl`, сохраняя `job_key`.
+
+```bash
 curl -i -X POST http://127.0.0.1:18090/jobs \
-  -H 'Content-Type: application/json' -H 'Idempotency-Key: first-training' \
+  -H 'Content-Type: application/json' -H "Idempotency-Key: $job_key" \
   -d '{"payload":{"n":10},"max_attempts":3}'
-docker compose logs --tail=30 worker relay
+"${queue[@]}" logs --tail=30 worker relay
 ```
 
 POST вернёт `201` и UUID. `GET /jobs/<UUID>` покажет queued/running/succeeded.
@@ -31,8 +41,10 @@ generation увеличивается и старый worker теряет пра
 
 `worker` не имеет HTTP-порта и Docker socket. DB не публикует TCP на host.
 API подключён к отдельной edge-сети для loopback-порта; БД, workers и relay используют внутреннюю lab-сеть. `queue_data` — новый volume этого проекта; он не связан с `pythoria_data`.
-`docker compose down` останавливает проект и оставляет учебные jobs. Для полностью
-чистого теста используйте test script ниже: он вообще не монтирует этот volume.
+После опыта `"${queue[@]}" down` в том же окне остановит только этот проект
+и оставит его учебные задания в томе. Следующая серия с новым `series` получит
+отдельный том. Для теста без постоянного тома используйте `scripts/test_durable_queue.sh`
+из корня репозитория.
 Schema выполняется при первом создании учебной базы; это не production migration.
 
 ## Границы транзакций
@@ -176,6 +188,13 @@ API/worker используют queueapp без superuser/DDL/TEMP. Student Pyth
 RabbitMQ и Kafka в другой внутренней сети с временным хранилищем. Порты не
 публикуются. Каждый запуск получает свой Compose-проект и тег образа. Клиент
 Kafka проверяет тот же проект, который скрипт удалит при выходе.
+
+В первой строке JSON сравните `redis_sent` с тремя значениями `redis_reads`
+и найдите ответ worker в `celery_result`. Для `rabbit_sent` проследите тело
+и флаг `redelivered` в `rabbit_deliveries` до и после потери соединения,
+затем причину отклонения в `rabbit_dead_letter_message`. Во второй строке
+сопоставьте отправленную последовательность `kafka_sent` с чтениями групп
+`kafka_reads.a` и `kafka_reads.b`. Данные для отчёта берутся из вызовов клиентов.
 
 - Redis Lists: RPUSH/BLPOP, порядок двух элементов и пустая очередь. BLPOP удаляет
   элемент до business effect: потеря consumer после pop требует другого протокола.

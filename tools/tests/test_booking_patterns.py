@@ -45,3 +45,20 @@ def test_booking_pattern(slug, original, variation, expected):
         )
         assert result["exit_code"] == 0, result["stderr"]
         assert result["stdout"].strip() == target
+
+
+def test_reused_key_rejected_even_when_second_room_is_free():
+    folder = Path(__file__).resolve().parents[2] / "content/reliability/package-design"
+    source = (folder / "starter/main.py").read_text(encoding="utf-8")
+    practice = (folder / "lesson.md").read_text(encoding="utf-8").split("## Практика", 1)[1]
+    # If room 8 is missing, "no availability" can mask a forgotten key check.
+    start = 'requests = [("A", "7"), ("A", 7), ("A", 7), ("B", 7)]'
+    assert start in source
+    variation = re.search(r"```python\n(.*?)\n```", practice, re.S).group(1)
+    code = source.replace(start, variation)
+    code += '\nprint(bookings["K"], available[7], available[8])\n'
+    result = execute_local(
+        ExecutionRequest(mode="run", command=["python", "main.py"], files={"main.py": code})
+    )
+    assert result["exit_code"] == 0, result["stderr"]
+    assert result["stdout"].splitlines() == ["201 0 1", "409 0 1", "200 0 1", "7 0 1"]

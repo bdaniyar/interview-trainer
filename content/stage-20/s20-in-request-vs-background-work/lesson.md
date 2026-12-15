@@ -44,13 +44,23 @@
 
 ## Примеры кода
 
-В одном окне Bash из корня репозитория запусти отдельный проект Docker Compose. Понадобится свободный локальный порт 18090. Сначала подними только БД и API, чтобы увидеть задание до обработки.
+Открой Bash в корне репозитория. Нужны Docker Compose, Python 3, curl и свободный локальный порт 18090. Все команды выполняй в одном окне. Сначала подними только БД и API, чтобы увидеть задание до обработки.
+
+Начни новую серию один раз. Случайный `series` даёт отдельное имя проекту и его тому. `job_key` обозначает одно действие внутри серии. Если запуск не удался, остановись и проверь порт, прежде чем отправлять запросы.
 
 ```bash
-queue=(docker compose -p "pythoria-jobs-$$" -f projects/durable_queue/compose.yml)
-"${queue[@]}" up -d --build --wait db api
+series=$(python3 -c 'from uuid import uuid4; print(uuid4().hex)') &&
+queue=(docker compose -p "pythoria-jobs-$series" -f projects/durable_queue/compose.yml) &&
+job_key="sum-$series" &&
+"${queue[@]}" up -d --build --wait db api &&
 curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18090/health
-curl -i -X POST http://127.0.0.1:18090/jobs -H 'Content-Type: application/json' -H 'Idempotency-Key: request-example' -d '{"payload":{"n":10}}'
+```
+
+После успешной проверки `/health` отправь первое задание. При повторной отправке запускай только эту команду, чтобы сохранить ключ.
+
+```bash
+curl -i -X POST http://127.0.0.1:18090/jobs -H 'Content-Type: application/json' \
+  -H "Idempotency-Key: $job_key" -d '{"payload":{"n":10}}'
 ```
 
 Найди `id` в ответе 201. Повтори только POST с теми же ключом и телом. Ожидай 200 и прежний `id`. Если поменять `n` на 11, оставив старый ключ, API вернёт 409 — ключ уже обозначает другую работу.
@@ -64,7 +74,7 @@ curl -fsS "http://127.0.0.1:18090/jobs/$job_id"
 curl -fsS "http://127.0.0.1:18090/jobs/$job_id"
 ```
 
-Повтори последний GET, если задание ещё выполняется. При успехе найди `"state":"succeeded"` и число `385` в `result.sum_squares`. Обработчик сложил квадраты от 1 до 10. После практики выполни `"${queue[@]}" down` в том же окне. Эта команда оставляет том с учебными данными. Подробности — в `projects/durable_queue/README.md`.
+Повтори последний GET, если задание ещё выполняется. При успехе найди `"state":"succeeded"` и число `385` в `result.sum_squares`. Обработчик сложил квадраты от 1 до 10. Оставь стенд включённым до конца практики. Подробности — в `projects/durable_queue/README.md`.
 
 ## Типичные ошибки
 
@@ -74,7 +84,29 @@ curl -fsS "http://127.0.0.1:18090/jobs/$job_id"
 
 ## Практика
 
-Останови оба обработчика командой `"${queue[@]}" stop worker`. Повтори POST с `n=3` и новым ключом `request-queued-example`. Что покажет GET для нового `id` до и после `"${queue[@]}" start worker`?
+Используй стенд из раздела «Примеры кода». Если открыл урок сразу в режиме повторения, сначала выполни команды этого раздела в «Обучении». Предскажи состояние задания для `n=3` до и после запуска worker.
+
+Останови оба обработчика. Для нового задания создай отдельный ключ. Для повтора этого же задания повторяй только `curl`.
+
+```bash
+"${queue[@]}" stop worker &&
+queued_key=$(python3 -c 'from uuid import uuid4; print(uuid4().hex)') &&
+curl -i -X POST http://127.0.0.1:18090/jobs -H 'Content-Type: application/json' \
+  -H "Idempotency-Key: $queued_key" -d '{"payload":{"n":3}}'
+```
+
+Выполни строки по одной и введи UUID из последнего ответа POST. Если сразу видишь старый результат, сравни оба UUID и проверь, что передал новый ключ.
+
+```bash
+read -r -p "UUID нового задания: " queued_id
+curl -fsS "http://127.0.0.1:18090/jobs/$queued_id"
+"${queue[@]}" start worker
+curl -fsS "http://127.0.0.1:18090/jobs/$queued_id"
+```
+
+Повторяй последний GET до завершения задания. Объясни, почему для этого не нужен ещё один POST.
+
+После опыта выполни `"${queue[@]}" down` в том же окне. Команда освободит порт и оставит том этой серии. Чтобы начать с пустой базы, повтори первый блок с генерацией `series`. Даже в том же Bash получится новое имя проекта и новый том.
 
 <details>
 <summary>Подсказка 1</summary>

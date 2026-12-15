@@ -17,12 +17,17 @@ def main():
     )
     assert client.ping()
     queue = "learning-" + uuid4().hex
-    client.rpush(queue, "first", "second")
-    assert client.blpop(queue, timeout=1) == (queue, "first")
-    assert client.blpop(queue, timeout=1) == (queue, "second")
-    assert client.blpop(queue, timeout=1) is None
+    redis_sent = ["first", "second"]
+    client.rpush(queue, *redis_sent)
+    first = client.blpop(queue, timeout=1)
+    second = client.blpop(queue, timeout=1)
+    empty = client.blpop(queue, timeout=1)
+    assert first == (queue, "first")
+    assert second == (queue, "second")
+    assert empty is None
     result = sum_squares.delay(10)
-    assert result.get(timeout=20) == 385
+    value = result.get(timeout=20)
+    assert value == 385
     result.forget()
     params = pika.ConnectionParameters(
         "rabbit",
@@ -47,15 +52,17 @@ def main():
         },
     )
     channel.confirm_delivery()
+    rabbit_sent = b"work"
     channel.basic_publish(
         "",
         name,
-        b"work",
+        rabbit_sent,
         properties=pika.BasicProperties(delivery_mode=2),
         mandatory=True,
     )
     method, _, body = channel.basic_get(name, auto_ack=False)
-    assert method and body == b"work"
+    assert method and not method.redelivered and body == b"work"
+    deliveries = [dict(body=body.decode(), redelivered=method.redelivered)]
     conn.close()  # Deliberately lose an unacknowledged delivery.
     conn = pika.BlockingConnection(params)
     channel = conn.channel()
@@ -68,6 +75,7 @@ def main():
             assert monotonic() < deadline
             Event().wait(0.02)
         assert method.redelivered and body == b"work"
+        deliveries.append(dict(body=body.decode(), redelivered=method.redelivered))
         channel.basic_nack(method.delivery_tag, requeue=False)
         deadline = monotonic() + 5
         while True:
@@ -76,9 +84,9 @@ def main():
                 break
             assert monotonic() < deadline
             Event().wait(0.02)
-        assert (
-            body == b"work" and properties.headers["x-death"][0]["reason"] == "rejected"
-        )
+        death_reason = properties.headers["x-death"][0]["reason"]
+        assert body == b"work" and death_reason == "rejected"
+        dead_letter = dict(body=body.decode(), reason=death_reason)
         channel.basic_ack(method.delivery_tag)
         assert channel.basic_get(name)[0] is None and channel.basic_get(dead)[0] is None
     finally:
@@ -95,6 +103,12 @@ def main():
                 rabbit_publisher_confirm=True,
                 rabbit_unacked_redelivery=True,
                 rabbit_dead_letter=True,
+                redis_sent=redis_sent,
+                redis_reads=[first[1], second[1], empty],
+                celery_result=value,
+                rabbit_sent=rabbit_sent.decode(),
+                rabbit_deliveries=deliveries,
+                rabbit_dead_letter_message=dead_letter,
             )
         )
     )

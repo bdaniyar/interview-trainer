@@ -55,9 +55,11 @@ def main():
         "--replication-factor",
         "1",
     )
+    sent = ["first", "second"]
+    reads = {}
     try:
         cli(
-            "kafka-console-producer", *common, "--topic", topic, input="first\nsecond\n"
+            "kafka-console-producer", *common, "--topic", topic, input="\n".join(sent) + "\n"
         )
         for suffix in ["a", "b"]:
             actual = cli(
@@ -74,10 +76,20 @@ def main():
                 "15000",
             )
             assert actual == ["first", "second"], actual
+            reads[suffix] = actual
     finally:
         cli("kafka-topics", *common, "--delete", "--topic", topic)
     print(
-        json.dumps(dict(kafka_retained_replay=True, groups=2, partitions=1, records=2))
+        json.dumps(
+            dict(
+                kafka_retained_replay=True,
+                groups=len(reads),
+                partitions=1,
+                records=len(sent),
+                kafka_sent=sent,
+                kafka_reads=reads,
+            )
+        )
     )
 
 

@@ -122,8 +122,39 @@ if __name__ == "__main__":
         print("booking", key, "exists", session.get(Booking, key) is not None)
 `;
 
+// Read the response from the actual Run click. Terminal text also contains the
+// command, exit status and elapsed time, any of which can match a substring.
+export async function checkDemoRun({ ws, sessionId, apiOrigin, call }, slug, expected, run) {
+  const requests = [];
+  const observe = event => {
+    const message = JSON.parse(event.data);
+    if (message.sessionId !== sessionId || message.method !== 'Network.requestWillBeSent') return;
+    const { request, requestId } = message.params;
+    if (request.method === 'POST' && request.url === apiOrigin + '/api/run') requests.push(requestId);
+  };
+  ws.addEventListener('message', observe);
+  try {
+    await run();
+  } finally {
+    ws.removeEventListener('message', observe);
+  }
+  assert.equal(requests.length, 1, slug + ' expected exactly one Run');
+  const request = { requestId: requests[0] };
+  const { postData } = await call('Network.getRequestPostData', request);
+  assert.equal(JSON.parse(postData).lesson_slug, slug);
+  const { body, base64Encoded } = await call('Network.getResponseBody', request);
+  const execution = JSON.parse(base64Encoded ? Buffer.from(body, 'base64').toString() : body);
+  assert.equal(execution.exit_code, 0, execution.stderr);
+  assertDemoStdout(slug, execution.stdout, expected);
+}
+
+export function assertDemoStdout(slug, stdout, expected) {
+  const lines = stdout.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
+  assert.deepEqual(lines, expected, slug + ' stdout');
+}
+
 export async function backendWalkthrough({
-  api, evaluate, until, selectLesson, call, click, typePython, type, frontendOrigin, apiOrigin, recreate,
+  api, evaluate, until, selectLesson, call, click, typePython, type, frontendOrigin, apiOrigin, recreate, ws, sessionId,
 }, [sqlSlug, taskId, sqlDraft]) {
   const slug = 's16-add-flush-commit-and-refresh';
   const path = '/api/lessons/' + slug;
@@ -245,7 +276,7 @@ export async function backendWalkthrough({
     await until(`${editor}?.getModel()?.uri.toString().includes('${demoSlug}/main.py')`);
     assert.equal(await evaluate(read), demoLesson.files['main.py']);
     assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
-    await run(expected[0]);
+    await checkDemoRun({ ws, sessionId, apiOrigin, call }, demoSlug, expected, () => run(expected[0]));
     const output = await evaluate("document.querySelector('.terminal-panel').innerText");
     for (const line of expected) assert.ok(output.includes(line), demoSlug + ' missing ' + line);
     assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
