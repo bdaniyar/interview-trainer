@@ -73,3 +73,28 @@ def test_changed_input_recomputes_result(slug, before, after, expected, tmp_path
     starter, follow_up = exercise(slug)
     assert follow_up.count(before) == 1
     assert run(tmp_path, starter + "\n" + follow_up.replace(before, after))[-1] == expected
+
+
+def test_jwt_instruction_removes_a_complete_entry():
+    path = CONTENT / "stage-13/s13-jwt-pitfalls/lesson.md"
+    parts = {s.title: s.body for s in sections(path.read_text(encoding="utf-8"))}
+    source = fenced_blocks(public_markdown(parts["Практика"]))[0][1]
+    fragment = '"sub": "student-7",'
+    assert f"`{fragment}`" in public_markdown(parts["Задача"])
+    assert source.count(fragment) == 1
+    changed = source.split("cases =", 1)[0].replace(fragment, "") + "print(count_reads(issue()))"
+    compile(changed, str(path), "exec")
+
+
+def test_tie_prediction_precedes_the_expected_order(tmp_path):
+    slug = "s28-backend-oriented-coding-set"
+    starter, _ = exercise(slug)
+    lesson = (CONTENT / "stage-28" / slug / "lesson.md").read_text(encoding="utf-8")
+    first = lesson.split("## Типичные ошибки")[0]
+    expected = "[('busy', 2), ('timeout', 2)]"
+    assert run(tmp_path, starter) == [expected]
+    prompt = public_markdown(first)
+    assert expected not in prompt and expected.replace("'", '"') not in prompt
+    assert "порядок определяет имя" not in prompt and "(-count, name)" not in prompt
+    answer = disclosures(first)[-1]
+    assert answer.closed and not answer.initially_open and expected in answer.body
