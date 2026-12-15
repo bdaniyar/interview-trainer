@@ -10629,8 +10629,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 4,
+          "reviewed_on": "2026-12-14"
         },
         {
           "id": "backend-interview.16.8.add-flush-commit-and-refresh",
@@ -11031,8 +11031,8 @@
           ],
           "task_estimated_minutes": 20,
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 4,
+          "reviewed_on": "2026-12-14"
         },
         {
           "id": "backend-interview.16.15.joinedload",

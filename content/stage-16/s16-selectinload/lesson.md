@@ -83,7 +83,7 @@ with Session(engine) as session:
 
 ## Практика
 
-Перед строкой с `parents` добавь `query = query.where(Board.name == "missing")`. Затем замени имя на `"empty"`. Сравни число запросов и длины коллекций.
+У доски `ready` две карточки, у `empty` ни одной, доски `missing` нет. В «Обучении» открой «Примеры кода». Перед строкой с `parents` добавь `query = query.where(Board.name == "missing")`. Затем замени имя на `"empty"`. Сравни число запросов и длины коллекций.
 
 <details>
 <summary>Подсказка</summary>
@@ -103,6 +103,15 @@ with Session(engine) as session:
 <summary>Сверить результат</summary>
 
 Для `missing` получишь `[] 1` и `False` — нет ключей для второго SELECT. Для `empty` получишь `[0] 2` и `True`. Нашли одну доску, а затем выяснили, что у неё нет карточек.
+
+</details>
+
+**Что отличает две стратегии?** Верни обе доски без фильтра. В импорте и в `options` замени `selectinload` на `subqueryload`. Этот загрузчик использует исходный запрос как подзапрос для выбора ключей. До запуска предскажи, изменятся ли длины списков, число запросов и проверка на `IN`. Затем добавь в конец `print(statements[1])` и сравни запросы.
+
+<details>
+<summary>Сравнить вторые SELECT</summary>
+
+Обе стратегии дают `[2, 0] 2`, но с `subqueryload` вторая строка станет `False`. Здесь `selectinload` передаёт уже известные ключи досок через `IN`. При `subqueryload` карточки соединяются с подзапросом по доскам. Одного счётчика SQL для различения этих вариантов недостаточно.
 
 </details>
 
@@ -144,3 +153,4 @@ with Session(engine) as session:
 ## Источники
 
 - [SQLAlchemy 2.0 — Select IN loading](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#select-in-loading)
+- [SQLAlchemy 2.0 — Subquery eager loading](https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html#subquery-eager-loading)
