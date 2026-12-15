@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { aiWalkthrough } from './smoke_ai_browser.mjs';
-import { backendWalkthrough, checkExplorer, checkSqlRows, resetProjection } from './smoke_backend_browser.mjs';
+import { backendWalkthrough, reviewInputs, checkExplorer, checkSqlRows, resetProjection } from './smoke_backend_browser.mjs';
 import { indexWalkthrough } from './smoke_index_browser.mjs';
 import { transactionWalkthrough } from './smoke_transaction_browser.mjs';
 // Run against a disposable workspace only.
@@ -337,6 +337,7 @@ try {
     console.log(JSON.stringify({architectureLesson:slug,projectPracticeDocumented:true,learnReviewAnswersClosed:true}));
   }
   assert.equal((await api('/api/course')).summary.xp,workerXpBefore+100);
+  await reviewInputs({api, evaluate, until, selectLesson, size});
   await transactionWalkthrough({api,evaluate,until,selectLesson,call,size,screenshot});
   await selectLesson((await api('/api/lessons/s11-jsonb')).title, 's11-jsonb');
   await stage11Walkthrough();
