@@ -15353,8 +15353,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.24.3.github-actions-or-existing-ci",
@@ -15459,8 +15459,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.24.5.ci-debugging",
@@ -15509,8 +15509,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -15614,8 +15614,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.25.7.backend-signals",
@@ -15667,8 +15667,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -16757,8 +16757,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.2.array-list",
@@ -16804,8 +16804,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.3.hash-table-dict-set",
@@ -16853,8 +16853,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.4.stack",
@@ -16902,8 +16902,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.5.queue-deque",
@@ -16951,8 +16951,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.6.binary-search",
@@ -17000,8 +17000,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.7.sorting-basics",
@@ -17050,8 +17050,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.28.8.backend-oriented-coding-set",
@@ -17104,8 +17104,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -17257,8 +17257,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.29.4.background-jobs",
@@ -17719,8 +17719,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.2.why-python",
@@ -17819,8 +17819,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.4.why-fastapi",
@@ -18074,8 +18074,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.9.what-would-you-improve",
@@ -18124,8 +18124,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.10.teamwork-and-code-review",
@@ -18175,8 +18175,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.11.student-schedule-and-availability",
@@ -18226,8 +18226,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.31.12.english-project-explanation",
@@ -18278,8 +18278,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },

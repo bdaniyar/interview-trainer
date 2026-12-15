@@ -33,12 +33,12 @@ Purpose → own change → failure behavior → evidence. В PR те же эле
 
 ## Примеры кода
 
-Английский ответ о небольшом учебном проекте.
+Представь учебный API материалов. Для рассказа о своём проекте выбери только те изменения, которые можешь показать в конкретном коммите.
 
 ```text
-StudyHub helps students share study materials.
-I implemented the upload endpoint and validated file metadata.
-When an upload fails, the API does not publish the item.
+Our demo app helps students share study materials.
+I added a metadata check to POST /materials.
+When the title is missing, the API rejects the upload before publication.
 I tested a successful upload and a rejected file.
 I use async I/O for waiting and a short transaction for the final metadata update.
 ```
@@ -51,19 +51,27 @@ I use async I/O for waiting and a short transaction for the final metadata updat
 
 ## Практика
 
-На английском опиши один баг из проекта в трёх предложениях. Что видел пользователь, что ты исправил и как проверил?
+Исходно опубликован только материал 5. Учебный `POST /materials` для материала 7 вернул `422` из-за пустого заголовка. После этого `GET /materials` показывает `[5, 7]`. На английском опиши ошибку, предложи изменение и назови проверку. Почему проверки одного статуса недостаточно?
 
 <details>
 <summary>Первая подсказка</summary>
 
-Используй три начала: `When ...`, `I changed ...`, `I tested ...`.
+Используй три начала для наблюдения и плана проверки. `When ...`, `I would change ...`, `I would test ...`.
 
 </details>
 
 <details>
 <summary>Сверить ход рассуждения</summary>
 
-Проверь, относится ли каждое предложение к одному наблюдению. Например, тест воспроизводит повтор загрузки и утверждает, что у клиента есть один доступный материал.
+Вариант ответа о предполагаемой правке.
+
+```text
+When the title was empty, the API returned 422 but still published the item.
+I would validate the title before publishing.
+I would check that the API returns 422 and the published list still contains only item 5.
+```
+
+Пока исправление только предложено, используй `I would`. Скажи `I fixed` после изменения и успешного повторного теста. Сравнение всего списка выявит и ошибочную публикацию, и потерю материала 5.
 
 </details>
 
@@ -86,13 +94,13 @@ How did you handle a failed upload, and what did you test?
 ### Нормальный ответ уровня Junior
 
 ```text
-StudyHub helps students share study materials. I implemented the upload endpoint. I tested a valid file and a request with invalid metadata.
+Our demo app helps students share study materials. I added a metadata check to POST /materials. I tested a valid file and a request with invalid metadata.
 ```
 
 ### Углубление / дополнительный вопрос
 
 ```text
-When an upload fails, the API does not publish the item. I tested the failure response and checked that the item is missing from the published list.
+When the title is missing, the API rejects the upload before publication. I tested the failure response and checked that the item is missing from the published list.
 ```
 
 ## Критерии хорошего ответа
@@ -114,3 +122,4 @@ When an upload fails, the API does not publish the item. I tested the failure re
 
 - [GitHub · Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
 - [Pythoria · Как защищать проект](/?lesson=s00-kak-zaschischat-proekt)
+- [Pythoria · StudyHub и границы подтверждённого опыта](/?lesson=s32-studyhub-in-60-seconds)

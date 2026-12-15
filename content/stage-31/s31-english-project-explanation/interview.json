@@ -9,9 +9,9 @@
       "Назван конкретный тест."
     ],
     "short_answer": "Начни с пользователя, затем назови свой вклад и проверку.",
-    "junior_answer": "StudyHub helps students share study materials. I implemented the upload endpoint. I tested a valid file and a request with invalid metadata.",
+    "junior_answer": "Our demo app helps students share study materials. I added a metadata check to POST /materials. I tested a valid file and a request with invalid metadata.",
     "follow_up_question": "How did you handle a failed upload, and what did you test?",
-    "follow_up_answer": "When an upload fails, the API does not publish the item. I tested the failure response and checked that the item is missing from the published list.",
+    "follow_up_answer": "When the title is missing, the API rejects the upload before publication. I tested the failure response and checked that the item is missing from the published list.",
     "expected_answer": {
       "must_mention": [
         "В английском ответе понятны назначение и личный вклад.",
@@ -53,9 +53,9 @@
       "Тест проверяет наблюдаемый результат."
     ],
     "short_answer": "Опиши наблюдаемое поведение и один тест на английском.",
-    "junior_answer": "When an upload fails, the API does not publish the item. I tested the failure response and checked that the item is missing from the published list.",
+    "junior_answer": "When the title is missing, the API rejects the upload before publication. I tested the failure response and checked that the item is missing from the published list.",
     "follow_up_question": "Could you describe your backend project and one part you implemented?",
-    "follow_up_answer": "StudyHub helps students share study materials. I implemented the upload endpoint. I tested a valid file and a request with invalid metadata.",
+    "follow_up_answer": "Our demo app helps students share study materials. I added a metadata check to POST /materials. I tested a valid file and a request with invalid metadata.",
     "expected_answer": {
       "must_mention": [
         "Назван сценарий отказа.",

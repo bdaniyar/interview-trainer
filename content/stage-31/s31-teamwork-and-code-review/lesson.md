@@ -50,19 +50,42 @@
 
 ## Практика
 
-В PR предлагают заменить все ошибки на 500. В одном сценарии пользователь присылает неверный JSON. Ответь двумя фразами: какое поведение важно для клиента и какой тест добавишь.
+В PR предлагают возвращать `500` при любой ошибке. Маршрут `POST /orders` ждёт JSON-объект. Клиент отправил `Content-Type: application/json` и единственный символ `{`. Во втором запросе JSON корректен, но обработчик завершился с необработанным исключением. Какой статус вернёт FastAPI 0.116.1 без специальных обработчиков ошибок в каждом случае? Ответь ревьюеру двумя фразами о риске и проверке.
 
 <details>
 <summary>Первая подсказка</summary>
 
-Отличи ошибку входных данных от необработанного сбоя сервера.
+При каком запросе FastAPI не дошёл до вызова обработчика? Какой из двух случаев клиент может исправить сам?
 
 </details>
 
 <details>
 <summary>Сверить ход рассуждения</summary>
 
-Для неверного запроса нужен точный статус и понятное описание проблемы. Один тест отправляет неверное тело и сверяет ответ, второй сохраняет проверку неожиданного сбоя по контракту сервиса.
+«Клиенту нужно отличить некорректное тело от сбоя сервиса. Проверю `422` и `detail[0].type = "json_invalid"` для оборванного JSON и отдельно `500` для сбоя обработчика».
+
+Сверь на локальном Python 3.12 с зависимостями из `backend/requirements.txt`. Тестовый маршрут намеренно завершает любой вызов исключением. Если JSON нельзя разобрать, FastAPI отклонит его раньше. Параметр `raise_server_exceptions=False` позволяет увидеть HTTP-ответ при сбое.
+
+```python
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+app = FastAPI()
+
+@app.post("/orders")
+def create_order(order: dict):
+    raise RuntimeError("storage unavailable")
+
+with TestClient(app, raise_server_exceptions=False) as client:
+    invalid = client.post("/orders", content="{", headers={"Content-Type": "application/json"})
+    assert invalid.status_code == 422
+    assert invalid.json()["detail"][0]["type"] == "json_invalid"
+    failure = client.post("/orders", json={"id": 1})
+    assert failure.status_code == 500
+    print(invalid.status_code, invalid.json()["detail"][0]["type"], failure.status_code)
+```
+
+При запуске увидишь `422 json_invalid 500`. Так работает выбранная версия FastAPI с настройками по умолчанию. В другом сервисе сначала сверь его контракт и обработчики исключений.
 
 </details>
 
@@ -108,3 +131,6 @@
 ## Источники
 
 - [GitHub · About pull request reviews](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)
+- [FastAPI 0.116.1 · Разбор JSON](https://github.com/fastapi/fastapi/blob/0.116.1/fastapi/routing.py#L268-L279)
+- [FastAPI 0.116.1 · Ответ при ошибке валидации](https://github.com/fastapi/fastapi/blob/0.116.1/fastapi/exception_handlers.py#L20-L26)
+- [Starlette · TestClient и исключения](https://www.starlette.io/testclient/)
