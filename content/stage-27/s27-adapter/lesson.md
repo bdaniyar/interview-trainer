@@ -34,7 +34,7 @@ BookingService описывает нужную операцию, а адапте
 
 ## Примеры кода
 
-Короткий адаптер переводит событие в необходимые получателю поля. Настоящий сетевой вызов здесь заменён накоплением отправленных объектов.
+Получатель ждёт поля `id` и `booking`, а модуль бронирования называет их `event_id` и `order_id`. Перед Run предскажи, что попадёт в список `received`. Тот же пример можно запустить через `python main.py` во встроенном терминале.
 
 ```python
 class NotificationAdapter:
@@ -44,13 +44,28 @@ class NotificationAdapter:
     def record(self, event):
         self.send({"id": event["event_id"], "booking": event["order_id"]})
 
+
 received = []
 adapter = NotificationAdapter(received.append)
 adapter.record({"event_id": "event-42", "order_id": "booking-7"})
+print(received)
 assert received == [{"id": "event-42", "booking": "booking-7"}]
 ```
 
-Проверяется перевод имени поля. Проверку идемпотентности оставь для реального получателя в наборе архитектурных тестов.
+<details>
+<summary>Сверить результат</summary>
+
+В `self.send` хранится метод `received.append`. При вызове `record` он добавляет в список словарь с новыми именами полей.
+
+```text
+[{'id': 'event-42', 'booking': 'booking-7'}]
+```
+
+Поменяй местами значения `id` и `booking` внутри `record`. Сравни вывод с условием `assert`. Почему проверка только имён полей пропустила бы ошибку?
+
+</details>
+
+У Run нет отправки по сети и отдельного Check. Это вымышленный формат получателя. В `projects/architecture_lab` HTTP-событие содержит `event_id`, `order_id`, `kind` и `correlation_id`. Из корня репозитория с Docker Compose запусти `scripts/test_architecture_lab.sh -k 'duplicate_message or unknown_timeout'`. Ожидай `2 passed`. Один тест проверяет повтор и конфликт данных, второй — повтор после потери ответа. В обоих случаях получатель сохраняет ровно одно уведомление.
 
 ## Типичные ошибки
 

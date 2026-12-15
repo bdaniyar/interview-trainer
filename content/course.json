@@ -12853,11 +12853,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.20.2.fastapi-backgroundtasks",
@@ -13265,11 +13265,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.20.10.rabbitmq-basics",
@@ -13314,11 +13314,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.20.11.kafka-basics",
@@ -13368,11 +13368,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.20.12.delivery-semantics",
@@ -16314,11 +16314,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.27.4.coupling-and-cohesion",
@@ -16362,11 +16362,11 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.27.5.separation-of-concerns",
@@ -16560,11 +16560,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.27.12.adapter",
@@ -16608,11 +16608,11 @@
             "full"
           ],
           "content_status": "complete",
-          "last_verified": "2026-11-17",
+          "last_verified": "2026-12-13",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -17215,10 +17215,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.29.5.database-bottlenecks",
@@ -17367,10 +17367,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.29.8.chat-websocket-design",
@@ -17521,10 +17521,10 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-13",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.29.11.scaling-sequence",

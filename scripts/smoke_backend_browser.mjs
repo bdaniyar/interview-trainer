@@ -251,6 +251,33 @@ export async function backendWalkthrough({
     assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
     console.log(JSON.stringify({demoSlug, run: true, expected, checkDisabled: true, xpUnchanged: true}));
   }
+  // External projects still use the regular notes editor. A fresh lesson
+  // must provide a file even before the first keystroke or autosave gets 422.
+  const walkthroughs = ['s20-broker-fundamentals', 's20-rabbitmq-basics', 's20-kafka-basics',
+    's27-microservices', 's27-repository-pattern', 's27-adapter'];
+  for (const name of walkthroughs) {
+    const path = '/api/lessons/' + name;
+    const page = await api(path);
+    assert.ok(page.files['main.py']?.trim(), name);
+    await selectLesson(page.title, name);
+    await until(`${editor}?.getModel()?.uri.toString().includes('${name}/main.py')`);
+    assert.equal(await evaluate(read), page.files['main.py']);
+    assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+    // Save a distinct note through Monaco, without invoking Run or a manual save.
+    const note = '# My notes on ' + name;
+    await typePython(note);
+    await until(`${read} === ${JSON.stringify(note)} && document.querySelector('.save-status')?.textContent === 'Сохранено'`);
+    const deadline = Date.now() + 15000;
+    while ((await api(path)).files['main.py'] !== note) {
+      assert.ok(Date.now() < deadline, 'Autosave timed out in ' + name);
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+  }
+  for (const name of walkthroughs) {
+    assert.equal((await api('/api/lessons/' + name)).files['main.py'], '# My notes on ' + name);
+  }
+  assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
+  console.log(JSON.stringify({externalLessonDrafts: walkthroughs.length, autosave: true, xpUnchanged: true}));
   await selectLesson((await api('/api/lessons/' + sqlSlug)).title, sqlSlug);
   await until(`document.querySelector('.sql-task-completed') && document.querySelector('.sql-footer')?.textContent.includes('сессия активна')
     && ${sqlEditor}?.getModel()?.uri.toString().includes('${taskId}')`);

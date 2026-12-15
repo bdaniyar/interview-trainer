@@ -58,7 +58,7 @@ services:
   celery:
     mem_limit: 192m
     cpus: 0.5
-    image: pythoria-durable-queue:test
+    image: ${PYTHORIA_TEST_IMAGE:-pythoria-durable-queue:test}
     command: ["celery","-A","queue_app.celery_demo:app","worker","--concurrency=1","--loglevel=WARNING"]
     environment:
       CELERY_BROKER_URL: redis://:synthetic-local-only@redis:6379/0
@@ -70,7 +70,7 @@ services:
   client:
     mem_limit: 192m
     cpus: 0.5
-    image: pythoria-durable-queue:test
+    image: ${PYTHORIA_TEST_IMAGE:-pythoria-durable-queue:test}
     command: ["python","-m","queue_app.brokers_smoke"]
     environment:
       CELERY_BROKER_URL: redis://:synthetic-local-only@redis:6379/0
