@@ -757,7 +757,10 @@
             "dict",
             "data-integrity"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.2.4.set-and-frozenset",
@@ -815,7 +818,10 @@
             "set",
             "normalization"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.2.5.choosing-a-collection",
@@ -923,7 +929,10 @@
             "comprehension",
             "backend-transform"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.2.7.sorting",
@@ -982,7 +991,10 @@
             "sorting",
             "stability"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         }
       ]
     },
@@ -1151,7 +1163,10 @@
             "signature",
             "api-design"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.4.default-arguments",
@@ -1591,7 +1606,10 @@
             "decorator",
             "authorization"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.12.functools-wraps",
@@ -1706,7 +1724,10 @@
             "decorator-factory",
             "retry"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.3.14.multiple-decorators-and-order",
@@ -2073,7 +2094,10 @@
             "exceptions",
             "input-validation"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.4.9.raising-and-re-raising",
@@ -2531,7 +2555,10 @@
             "classmethod",
             "staticmethod"
           ],
-          "task_estimated_minutes": 20
+          "task_estimated_minutes": 20,
+          "content_source": "curated",
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-13"
         },
         {
           "id": "backend-interview.5.5.encapsulation-abstraction-and-polymorphism",

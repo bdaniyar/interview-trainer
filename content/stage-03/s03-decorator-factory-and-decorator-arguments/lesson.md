@@ -81,7 +81,36 @@ print(health("ready"))
 
 ## Практика
 
-**A · Предсказание.** В примере с `labelled` поменяй префикс с `"api"` на `"jobs"`. Предскажи результат вызова функции.
+Здесь декоратор настраивается до вызова функции. В `main.py` задано три попытки для `ValueError`. Сколько раз войдём в `send` при `TypeError`? После реализации проверь журнал через **Run**. Если видишь лишние записи, сравни тип перехваченного исключения с настройкой фабрики.
+
+**A · Предсказание.** Поменяй `"api"` на `"jobs"` и предскажи вывод. В какой момент выбирается префикс и когда вычисляется статус?
+
+```python
+def labelled(prefix):
+    def decorate(function):
+        def wrapper(status):
+            return f"{prefix}: {function(status)}"
+        return wrapper
+    return decorate
+
+@labelled("api")
+def health(status):
+    return status
+
+print(health("ready"))
+```
+
+<details><summary>Подсказка к прогнозу</summary>
+
+Раздели вызов фабрики при объявлении функции и запуск обёртки.
+
+</details>
+
+<details><summary>Сверить прогноз</summary>
+
+Получится `jobs: ready`. Вызов `labelled("jobs")` сохраняет префикс при оформлении функции. Аргумент `"ready"` попадёт в обёртку только в последней строке.
+
+</details>
 
 **B · Найди ошибку.** Что произойдёт, если для фабрики `labelled(prefix)` написать `@labelled`? Проследи, что получит параметр `prefix`.
 

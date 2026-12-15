@@ -54,5 +54,8 @@
     "set",
     "normalization"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }
