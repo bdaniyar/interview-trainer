@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Слоистая архитектура отделяет ввод и вывод от применения бизнес-правил и деталей инфраструктуры. Направление вызовов и граница атомарности становятся частью проекта.",
+  "why_it_matters": "Если бронь и запись в outbox зафиксировать отдельно, после сбоя можно потерять уведомление.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.27.5.separation-of-concerns"
@@ -43,9 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-11-17",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

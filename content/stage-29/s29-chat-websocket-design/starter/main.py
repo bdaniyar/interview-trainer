@@ -17,4 +17,5 @@ a, b, c = Message(11, "Привет"), Message(12, "Проверяю"), Message(
 assert merge_after(10, [a, b], [b, c]) == [a, b, c]
 assert merge_after(10, [a], [c]) == [a]
 assert merge_after(13, [a, b], [c]) == []
-print([message.seq for message in merge_after(10, [a, b], [b, c])])
+for history, live in [([a, b], [b, c]), ([a], [c])]:
+    print([message.seq for message in merge_after(10, history, live)])
