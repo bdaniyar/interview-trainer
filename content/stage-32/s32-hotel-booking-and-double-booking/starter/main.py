@@ -27,4 +27,11 @@ except sqlite3.IntegrityError:
 else:
     raise AssertionError("Повтор без idempotency слоя должен нарушить уникальность")
 assert db.execute("SELECT available FROM inventory WHERE id=1").fetchone() == (1,)
-print("Один слот, одна запись, отказ INSERT откатил списание")
+print("После отката", db.execute("SELECT available FROM inventory").fetchone()[0])
+
+def overlaps(start: int, end: int) -> bool:
+    if start >= end:
+        raise ValueError("Нужен хотя бы один день")
+    return start < 12 and 10 < end
+
+print(overlaps(11, 13), overlaps(12, 14))
