@@ -9,4 +9,5 @@ assert can_read(visibility="public", is_member=False)
 assert can_read(visibility="members", is_member=True)
 assert not can_read(visibility="members", is_member=False)
 assert not can_read(visibility="unknown", is_member=True)
-print("Публичное чтение, членство и отказ проверены отдельно")
+for member in (True, False):
+    print(member, can_read(visibility="members", is_member=member))

@@ -1,19 +1,21 @@
-from dataclasses import dataclass
+pending = {"post-7"}
+published = []
+seen = set()
+notifications = []
 
-@dataclass(frozen=True)
-class Snapshot:
-    post: bool
-    intent: bool
-    broker: bool
+def relay(event_id: str, *, confirmed: bool) -> None:
+    if event_id in pending:
+        published.append(event_id)
+        if confirmed:
+            pending.remove(event_id)
 
-after_plain_commit = Snapshot(post=True, intent=False, broker=False)
-after_commit_with_outbox = Snapshot(post=True, intent=True, broker=False)
-publish_then_rollback = Snapshot(post=False, intent=False, broker=True)
+relay("post-7", confirmed=False)
+print("Ожидают повтора", sorted(pending))
+relay("post-7", confirmed=True)
+for event_id in published:
+    if event_id not in seen:
+        seen.add(event_id)
+        notifications.append(event_id)
 
-def relay_can_recover(snapshot: Snapshot) -> bool:
-    return snapshot.post and snapshot.intent
-
-assert not relay_can_recover(after_plain_commit)
-assert relay_can_recover(after_commit_with_outbox)
-assert publish_then_rollback.broker and not publish_then_rollback.post
-print("Восстановление возможно, когда после коммита сохранено намерение")
+print("Публикации", published)
+print("Уведомления", sorted(notifications))
