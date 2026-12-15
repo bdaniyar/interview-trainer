@@ -1,3 +1,5 @@
+from inspect import getattr_static
+
 import pytest
 from main import User
 
@@ -18,3 +20,11 @@ def test_negative_id_and_blank_email():
 def test_normalization_through_instance():
     user = User.from_mapping({"id": 2, "email": "b@x"})
     assert user.normalize_email(" A@X ") == "a@x"
+
+
+def test_normalizer_is_static():
+    # Both classmethod and staticmethod work via the class and an instance.
+    # Inspect the declared descriptor before Python binds it to a class.
+    assert isinstance(getattr_static(User, "normalize_email"), staticmethod), (
+        "normalize_email должна быть статическим методом без привязки к классу"
+    )

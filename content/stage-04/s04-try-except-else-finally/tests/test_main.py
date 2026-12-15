@@ -16,8 +16,9 @@ def test_retains_conversion_cause():
 
 
 def test_integer_zero_is_present():
-    result = parse_optional_int(0)
-    assert type(result) is int and result == 0
+    for value in (0, "0"):
+        result = parse_optional_int(value)
+        assert type(result) is int and result == 0
 
 
 def test_false_is_not_missing():

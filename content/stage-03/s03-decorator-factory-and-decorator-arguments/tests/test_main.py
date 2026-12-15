@@ -68,3 +68,18 @@ def test_preserves_arguments_on_retry():
 
     assert send(8, tag="new") == "new"
     assert calls == [(8, "new"), (8, "new")]
+
+
+def test_retries_type_error_by_default_and_when_explicit():
+    for decorate in (retry(2), retry(2, (TypeError,))):
+        calls = []
+
+        @decorate
+        def work():
+            calls.append("call")
+            if len(calls) == 1:
+                raise TypeError("temporary")
+            return 42
+
+        assert work() == 42
+        assert calls == ["call", "call"]
