@@ -83,6 +83,34 @@ def test_user_files_survive_lesson_reload(client):
     assert saved.status_code == 200
     lesson = client.get("/api/lessons/is-vs-eq").json()
     assert lesson["files"] == files
+    assert "example_code" not in lesson  # graded lesson
+
+
+def test_saved_draft_keeps_current_backend_example_available(client):
+    path = "/api/lessons/pytest"
+    fresh = client.get(path).json()
+    assert "example_code" not in fresh
+    assert "pytest.main" in fresh["files"]["main.py"]
+    client.put(path + "/files", json={"files": fresh["files"]}).raise_for_status()
+    assert "example_code" not in client.get(path).json()
+
+    draft = {"main.py": "# старая заготовка\n", "notes.py": "# мой конспект\n"}
+    client.put(path + "/files", json={"files": draft}).raise_for_status()
+    restored = client.get(path).json()
+    assert restored["files"] == draft
+    assert restored["example_code"] == fresh["files"]["main.py"]
+    assert restored["progress"] == fresh["progress"]
+    assert client.get(path).json()["files"] == draft
+
+
+@pytest.mark.parametrize("slug", ["ai01-ai-roles-and-boundaries", "s10-select-aliases-and-expressions"])
+def test_saved_files_do_not_enable_python_examples_in_other_workspaces(client, slug):
+    path = f"/api/lessons/{slug}"
+    draft = {"main.py": "# draft"}
+    client.put(path + "/files", json={"files": draft}).raise_for_status()
+    lesson = client.get(path).json()
+    assert lesson["files"] == draft
+    assert "example_code" not in lesson
 
 
 def test_open_lesson_marks_it_in_progress(client):

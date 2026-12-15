@@ -16,7 +16,7 @@
     "`back_populates`",
     "ownership vs navigation."
   ],
-  "description": "В ответе об обращении нужно показать автора и его сообщения. Таблицы уже связаны внешним ключом. Добавим удобный доступ на уровне Python и объясним, когда чтение атрибута отправляет SQL.",
+  "description": "Как ORM получает список броней гостя, если в таблице guests такого столбца нет? Проследим связь Python-объектов и запись внешнего ключа.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Relationships и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Позволяет отличить синхронизацию объектов от проверки ограничений базы.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.16.2.declarative-models"
@@ -44,9 +44,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

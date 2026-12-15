@@ -24,3 +24,4 @@ assert finalize(upload, 7, "stage/abc", 500, "v1") == "ready"
 assert finalize(upload, 7, "stage/abc", 500, "v1") == "ready"
 assert finalize(upload, 7, "stage/abc", 500, "v2") == "conflict"
 print(upload.ready_version)
+print(finalize(upload, 7, "stage/abc", 500, "v2"), upload.ready_version)

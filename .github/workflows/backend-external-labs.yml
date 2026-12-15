@@ -1,0 +1,36 @@
+name: Backend external labs
+
+on:
+  pull_request:
+    paths:
+      - 'projects/architecture_lab/**'
+      - 'projects/durable_queue/**'
+      - 'scripts/check_lab_isolation.sh'
+      - 'scripts/test_architecture_lab.sh'
+      - 'scripts/test_queue_brokers.sh'
+      - 'content/stage-20/**'
+      - 'content/stage-27/**'
+      - 'content/stage-29/**'
+      - 'content/reliability/**'
+      - '.github/workflows/backend-external-labs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  brokers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Confirm delivery, redelivery, dead lettering and replay
+        run: scripts/check_lab_isolation.sh scripts/test_queue_brokers.sh
+
+  architecture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Exercise the monolith and split services against PostgreSQL
+        run: scripts/check_lab_isolation.sh scripts/test_architecture_lab.sh -v

@@ -152,6 +152,25 @@ export async function backendWalkthrough({
     assert.equal((await api('/api/course')).summary.xp, before);
   };
 
+  // Simulate opening pytest before its runnable starter was published.
+  const pytestPath = '/api/lessons/pytest';
+  const oldFiles = {
+    'main.py': '"""Заготовка для урока: pytest."""\n\n\ndef main():\n    raise NotImplementedError("Задача будет добавлена позже")\n',
+    'notes.py': '# Мои заметки\n',
+  };
+  const example = await readFile(new URL('../content/reliability/pytest/starter/main.py', import.meta.url), 'utf8');
+  await api(pytestPath + '/files', { files: oldFiles }, 'PUT');
+  await selectLesson((await api(pytestPath)).title, 'pytest');
+  await until(`${editor}?.getModel()?.uri.toString().includes('pytest/main.py') && document.querySelector('.open-example')`);
+  assert.equal(await evaluate(read), oldFiles['main.py']);
+  await click('.open-example');
+  await until(`${editor}?.getModel()?.uri.toString().includes('pytest/example.py')`);
+  assert.equal(await evaluate(read), example);
+  assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+  await run('2 passed');
+  assert.deepEqual((await api(pytestPath)).files, { ...oldFiles, 'example.py': example });
+  assert.equal((await api('/api/course')).summary.xp, before);
+
   await selectLesson(lesson.title, slug);
   await until(`${editor}?.getModel()?.uri.toString().includes('${slug}/main.py') && ${hidden}`);
   assert.equal(await evaluate(read), lesson.files['main.py']);
@@ -192,6 +211,7 @@ export async function backendWalkthrough({
     const python = await api(path);
     assert.equal(python.progress.task_completed, true);
     assert.equal(python.files['main.py'], draft);
+    assert.deepEqual((await api(pytestPath)).files, { ...oldFiles, 'example.py': example });
     assert.equal((await api('/api/course')).summary.xp, before + 20);
     assert.equal((await api('/api/sql/lessons/' + sqlSlug)).completed, true);
   };
@@ -211,6 +231,53 @@ export async function backendWalkthrough({
     loaded => {window.__phase8aMonaco = loaded.m || loaded; resolve(true)}, reject))`);
   assert.equal(await evaluate(read), draft);
   await verify();
+  // These lessons expose Run without Check. Test the actual starter in a new
+  // Python sandbox, including two spawned workers and the parent's empty list.
+  const xpAfterCheck = (await api('/api/course')).summary.xp;
+  for (const [demoSlug, expected] of [
+    ['threads', ['300']],
+    ['processes', ['[4, 9, 16]', '[]']],
+    ['thread-pool', ['[450, 120]']],
+  ]) {
+    const demoLesson = await api('/api/lessons/' + demoSlug);
+    assert.equal(demoLesson.has_task, false);
+    await selectLesson(demoLesson.title, demoSlug);
+    await until(`${editor}?.getModel()?.uri.toString().includes('${demoSlug}/main.py')`);
+    assert.equal(await evaluate(read), demoLesson.files['main.py']);
+    assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+    await run(expected[0]);
+    const output = await evaluate("document.querySelector('.terminal-panel').innerText");
+    for (const line of expected) assert.ok(output.includes(line), demoSlug + ' missing ' + line);
+    assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
+    console.log(JSON.stringify({demoSlug, run: true, expected, checkDisabled: true, xpUnchanged: true}));
+  }
+  // External projects still use the regular notes editor. A fresh lesson
+  // must provide a file even before the first keystroke or autosave gets 422.
+  const walkthroughs = ['s20-broker-fundamentals', 's20-rabbitmq-basics', 's20-kafka-basics',
+    's27-microservices', 's27-repository-pattern', 's27-adapter'];
+  for (const name of walkthroughs) {
+    const path = '/api/lessons/' + name;
+    const page = await api(path);
+    assert.ok(page.files['main.py']?.trim(), name);
+    await selectLesson(page.title, name);
+    await until(`${editor}?.getModel()?.uri.toString().includes('${name}/main.py')`);
+    assert.equal(await evaluate(read), page.files['main.py']);
+    assert.equal(await evaluate("document.querySelector('.workspace-actions .check-button').disabled"), true);
+    // Save a distinct note through Monaco, without invoking Run or a manual save.
+    const note = '# My notes on ' + name;
+    await typePython(note);
+    await until(`${read} === ${JSON.stringify(note)} && document.querySelector('.save-status')?.textContent === 'Сохранено'`);
+    const deadline = Date.now() + 15000;
+    while ((await api(path)).files['main.py'] !== note) {
+      assert.ok(Date.now() < deadline, 'Autosave timed out in ' + name);
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+  }
+  for (const name of walkthroughs) {
+    assert.equal((await api('/api/lessons/' + name)).files['main.py'], '# My notes on ' + name);
+  }
+  assert.equal((await api('/api/course')).summary.xp, xpAfterCheck);
+  console.log(JSON.stringify({externalLessonDrafts: walkthroughs.length, autosave: true, xpUnchanged: true}));
   await selectLesson((await api('/api/lessons/' + sqlSlug)).title, sqlSlug);
   await until(`document.querySelector('.sql-task-completed') && document.querySelector('.sql-footer')?.textContent.includes('сессия активна')
     && ${sqlEditor}?.getModel()?.uri.toString().includes('${taskId}')`);

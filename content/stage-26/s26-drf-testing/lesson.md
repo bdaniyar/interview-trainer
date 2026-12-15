@@ -1,5 +1,7 @@
 # DRF testing
 
+Клиент увидел 400 и исправил название заявки. Менеджер открыл журнал и нашёл две записи, одну с пустым названием. Как поймать такую ошибку, если проверка HTTP-статуса проходит?
+
 ## Учебные цели
 
 - Выбрать APIClient или APIRequestFactory в зависимости от проверяемой границы.
@@ -33,9 +35,10 @@
 
 ## Примеры кода
 
-Запусти файл локально с Django 5.2 и DRF 3.16 (`python -m pip install "Django~=5.2.0" "djangorestframework~=3.16.0"`). Учебный Runner не включает Django и DRF. Для компактности вместо БД используется список. Для рабочей ручки проверяй изолированную тестовую БД.
+Запусти `python example.py` в локальном окружении 26.7 (Django 5.2.20, DRF 3.16.1). Встроенный Runner не содержит этих библиотек. Записывать заявки разрешено сотрудникам с признаком `is_staff`. Две тестовые личности подставим через `force_authenticate` как в 26.9. Список `created` заменяет хранилище только на время процесса. Так можно проверить порядок действий, а для проверки транзакций понадобится изолированная тестовая БД.
 
 ```python
+from types import SimpleNamespace
 from django.conf import settings
 
 settings.configure(ROOT_URLCONF=__name__, ALLOWED_HOSTS=["testserver"], REST_FRAMEWORK={"UNAUTHENTICATED_USER": None})
@@ -44,6 +47,7 @@ django.setup()
 
 from django.urls import path
 from rest_framework import serializers, status
+from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
 from rest_framework.test import APIClient
 from rest_framework.views import APIView
@@ -54,6 +58,8 @@ class TicketInput(serializers.Serializer):
     title = serializers.CharField(max_length=40)
 
 class TicketView(APIView):
+    permission_classes = [IsAdminUser]
+
     def post(self, request):
         serializer = TicketInput(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -63,13 +69,20 @@ class TicketView(APIView):
 
 urlpatterns = [path("tickets/", TicketView.as_view())]
 client = APIClient()
+client.force_authenticate(user=SimpleNamespace(is_staff=True, is_authenticated=True))
 ok = client.post("/tickets/", {"title": "Исправить тест"}, format="json")
-assert ok.status_code == 201 and len(created) == 1
+expected = {"id": 1, "title": "Исправить тест"}
+assert ok.status_code == 201 and ok.json() == expected and created == [expected]
 bad = client.post("/tickets/", {"title": ""}, format="json")
 assert bad.status_code == 400 and "title" in bad.json()
-assert created == [{"id": 1, "title": "Исправить тест"}]
-print("201 и одна запись, 400 и состояние без новых записей")
+assert created == [expected]
+client.force_authenticate(user=SimpleNamespace(is_staff=False, is_authenticated=True))
+denied = client.post("/tickets/", {"title": "Лишняя запись"}, format="json")
+assert denied.status_code == 403 and created == [expected]
+print(ok.status_code, bad.status_code, denied.status_code, len(created))
 ```
+
+Ожидается `201 400 403 1`. Первая заявка проходит проверку прав и полей, после чего появляется в журнале. Вторая останавливается внутри `is_valid`. Третья содержит допустимый заголовок, но `IsAdminUser` останавливает запрос до `post`. Мы сравниваем весь список после каждого отказа. Даже замена первой строки без изменения длины будет заметна.
 
 ## Типичные ошибки
 
@@ -80,6 +93,13 @@ print("201 и одна запись, 400 и состояние без новых
 ## Практика
 
 У API-записи есть проверки `201`, `400` и `403`. В тесте 403 вызван через `force_authenticate` с пользователем без права. Какие утверждения проверены, если тест смотрит только статус? Что нужно добавить, чтобы проверить целостность и механизм входа?
+
+<details>
+<summary>Подсказка</summary>
+
+Смог бы тест со сравнением только статуса заметить лишнюю запись? Кто установил пользователя для этого запроса?
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -95,9 +115,9 @@ print("201 и одна запись, 400 и состояние без новых
 
 ## Хорошие ответы
 
-Использую APIClient и отдельную тестовую БД. Отправляю валидный JSON, проверяю 201, тело и строку. Для неверных данных проверяю 400, ключ поля и отсутствие новой строки. Для отказа доступа проверяю статус и отсутствие изменений.
+**Ответ Junior.** Использую `APIClient` и отдельную тестовую БД. Для допустимого JSON проверяю 201, тело и строку в БД. Для ошибки поля и отказа доступа сверяю статус и отсутствие изменений.
 
-Подставленный пользователь проходит тестовую границу без штатного протокола. Проверяю ownership или роль таким тестом. Отдельно отправляю действительные и недействительные тестовые credentials, чтобы проверить механизм authentication.
+**Follow-up.** Подставленный пользователь позволяет проверить роль. Способ входа вынесу в отдельный тест с синтетическими учётными данными.
 
 ## Критерии хорошего ответа
 
@@ -109,7 +129,7 @@ print("201 и одна запись, 400 и состояние без новых
 
 ## Задача
 
-Добавь тест на отсутствие поля title, затем поменяй порядок действий в учебном view, чтобы запись происходила ошибочно до валидации. Убедись, что проверка состояния на невалидном запросе поймает это изменение. Верни правильный порядок.
+До переключения на пользователя без прав отправь пустой объект `{}`. Проверь 400, ошибку `title` и прежний список. В локальной копии попробуй ошибочно записывать исходные данные перед проверкой полей. Убедись, что тест замечает лишнюю запись даже при правильном статусе, затем верни исходный порядок. В 26.13 сравним, как два фреймворка сообщают клиенту об одном и том же нарушении.
 
 ## Шпаргалка
 

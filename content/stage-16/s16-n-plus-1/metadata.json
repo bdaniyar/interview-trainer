@@ -15,7 +15,7 @@
     "logs/query count",
     "eager loading."
   ],
-  "description": "API открывает список досок одним запросом. Когда формируется JSON с карточками, журнал показывает дополнительный SELECT на каждую доску. Измерим, какой шаг создаёт лишние обращения.",
+  "description": "При загрузке гостей экран бронирований замедляется. Измерим, сколько SELECT добавляет сборка ответа и как загрузить связи по списку ключей.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить N+1 и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Тест с одной строкой может пропустить рост числа запросов при выдаче страницы гостей.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.16.12.lazy-loading"
@@ -43,7 +43,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.16.13.n-plus-1.practice",
   "task_title": "Убрать N+1",
@@ -55,6 +55,6 @@
   ],
   "task_estimated_minutes": 20,
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }

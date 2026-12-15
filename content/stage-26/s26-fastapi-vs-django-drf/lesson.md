@@ -1,5 +1,7 @@
 # FastAPI vs Django/DRF
 
+Нужно перенести расчёт стоимости из одного API в другой. Оба верно считают цену трёх единиц товара. Можно ли переключить клиента, если он подсвечивает ошибки формы по данным из ответа?
+
 ## Учебные цели
 
 - Обосновать выбор FastAPI или Django/DRF требованиями команды и продукта.
@@ -32,13 +34,15 @@ FastAPI может быть проще для отдельного typed API б�
 
 ## Что нужно знать на Junior
 
-- Что входят в Django и DRF и что нужно подключить в FastAPI отдельно.
+- Что входит в Django и DRF и что нужно подключить в FastAPI отдельно.
 - Модель API и схема валидации отличаются от модели хранения и доступа.
 - Приводи измерение только с сопоставимой нагрузкой.
 
 ## Примеры кода
 
-Для примера локально установи `Django~=5.2.0`, `djangorestframework~=3.16.0`, `fastapi==0.116.1` и `httpx==0.28.1`. Оба примера используют тестового клиента и ничего не пишут в базу.
+Дополни локальное окружение 26.7 (Python 3.12, Django 5.2.20, DRF 3.16.1) командой `python -m pip install fastapi==0.116.1 httpx==0.28.1 pydantic==2.11.7`. Сохрани блок в `example.py`, запусти `python example.py`. Используются тестовые клиенты без сервера и базы. Во встроенном Runner нет Django и DRF.
+
+Один товар стоит две единицы. Сначала проверь расчёт для трёх товаров. Затем, как в 26.12, сравни статус и тело ответа на ошибку.
 
 ```python
 from django.conf import settings
@@ -76,12 +80,22 @@ class EstimateView(APIView):
 
 urlpatterns = [path("estimate", EstimateView.as_view())]
 fast, drf = TestClient(app), APIClient()
-assert fast.post("/estimate", json={"quantity": 3}).json() == {"total": 6}
-assert drf.post("/estimate", {"quantity": 3}, format="json").json() == {"total": 6}
-assert fast.post("/estimate", json={"quantity": 0}).status_code == 422
-assert drf.post("/estimate", {"quantity": 0}, format="json").status_code == 400
-print("Один расчёт, оба отклоняют 0, статусы валидации различаются")
+
+def compare(quantity):
+    data = {"quantity": quantity}
+    return fast.post("/estimate", json=data), drf.post("/estimate", data, format="json")
+
+left, right = compare(3)
+assert left.status_code == right.status_code == 200
+assert left.json() == right.json() == {"total": 6}
+print(left.json(), right.json())
+left, right = compare(0)
+assert left.status_code == 422 and left.json()["detail"][0]["loc"][-1] == "quantity"
+assert right.status_code == 400 and "quantity" in right.json()
+print(left.status_code, list(left.json()), right.status_code, list(right.json()))
 ```
+
+В первой строке получатся два одинаковых словаря `{'total': 6}`. Во второй — `422 ['detail'] 400 ['quantity']`. При нуле вычисление даже не начинается. В FastAPI имя поля лежит в пути ошибки внутри `detail`. В DRF имя поля — ключ словаря. Клиенту, который читает только `detail`, потребуется согласованный формат.
 
 ## Типичные ошибки
 
@@ -92,6 +106,13 @@ print("Один расчёт, оба отклоняют 0, статусы вал
 ## Практика
 
 Команда из двух человек строит каталог. Нужны роли `editor` и `admin`, веб-админка и управление карточками каталога. Отдельная команда делает JSON-API потокового ответа со своей БД и проверенной системой доступа. Какой вариант исследуешь первым для каждого, и что ещё нужно проверить?
+
+<details>
+<summary>Подсказка</summary>
+
+Составь для каждой команды список компонентов, которые уже готовы, и список тех, которые придётся написать и поддерживать.
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -107,9 +128,9 @@ print("Один расчёт, оба отклоняют 0, статусы вал
 
 ## Хорошие ответы
 
-FastAPI удобно собирает typed JSON API в выбранном стеке. Django/DRF даёт ORM, migrations, стандартную админку и auth. Для проекта выбираю решение с учётом имеющейся инфраструктуры, навыков команды и измеряемого сценария нагрузки.
+**Ответ Junior.** Для JSON API в готовой инфраструктуре рассмотрю FastAPI. Если команде сразу нужны ORM, миграции, учётные записи и админка, оценю Django с DRF. Проверю покрытие требований и стоимость поддержки.
 
-У обоих можно задать quantity больше нуля. Дефолтная обработка FastAPI и DRF даёт разные статусы ошибок и структуру. Если нужна замена implementation, зафиксирую прежний контракт API и проверю граничные примеры у обеих реализаций.
+**Follow-up.** В обоих можно потребовать количество больше нуля, но клиенты получат разные ошибки. Перед заменой зафиксирую статусы, формат и допустимые типы входа.
 
 ## Критерии хорошего ответа
 
@@ -121,7 +142,14 @@ FastAPI удобно собирает typed JSON API в выбранном ст�
 
 ## Задача
 
-Обнови демо так, чтобы оба endpoint принимали `quantity` от 1 до 50. Добавь тесты 1, 50 и 51 для каждого и отдельно опиши, что потребуется унифицировать, если клиент ожидает одинаковые ошибки.
+Ограничь `quantity` диапазоном от 1 до 50. Проверь 1, 50 и 51 в обоих обработчиках. Затем предскажи и проверь результат `compare(True)`. Что произойдёт, если бизнес требует принимать только числа, без автоматического преобразования логических значений?
+
+<details>
+<summary>Сверить границы и тип входа</summary>
+
+С `le=50` у `Field` и `max_value=50` у `IntegerField` оба API возвращают суммы 2 и 100, а 51 отклоняется. Для JSON `true` в этих версиях Pydantic по умолчанию преобразует значение в 1 и получается 200 с суммой 2. DRF отвечает 400. Добавь `strict=True` в `Field` и проверь снова. Теперь FastAPI вернёт 422. Отдельно договорись, допустима ли строка `"3"` в обоих API.
+
+</details>
 
 ## Шпаргалка
 
@@ -131,6 +159,7 @@ FastAPI удобно собирает typed JSON API в выбранном ст�
 ## Источники
 
 - [FastAPI: Features](https://fastapi.tiangolo.com/features/)
+- [Pydantic 2.11: строгая проверка поля](https://docs.pydantic.dev/2.11/concepts/strict_mode/#strict-mode-with-field)
 - [Django 5.2: The Django admin site](https://docs.djangoproject.com/en/5.2/ref/contrib/admin/)
 - [Django 5.2: Asynchronous support](https://docs.djangoproject.com/en/5.2/topics/async/)
 - [DRF: Serializers](https://www.django-rest-framework.org/api-guide/serializers/)

@@ -1,5 +1,6 @@
 """Host-side trusted CLI smoke; broker and messages stay in the test network."""
 
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -7,9 +8,16 @@ from uuid import uuid4
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project-name", required=True)
+    project = parser.parse_args().project_name
+    if not project:
+        parser.error("empty Compose project name")
     compose = [
         "docker",
         "compose",
+        "-p",
+        project,
         "-f",
         str(Path(__file__).with_name("compose.brokers.yml")),
     ]

@@ -34,7 +34,7 @@
 
 ## Примеры кода
 
-Бесплатная доставка начинается с `1000`. Сохрани пример как `test_shipping.py` и запусти `python -m pytest -q test_shipping.py`.
+Бесплатная доставка начинается с `1000`. В Pythoria нажми Run или введи `python main.py`. Как в 18.2, последняя строка запускает pytest 8.4.1 для текущего файла. Проверь, что каждая из трёх цен дала отдельный успешный случай. Урок без Check. Локально с Python 3.12 и pytest сохрани блок как `test_shipping.py` и запусти `python -m pytest -q test_shipping.py`.
 
 ```python
 import pytest
@@ -88,7 +88,7 @@ def test_shipping_cost(subtotal, expected):
 
 ## Предсказание результата кода
 
-Сколько проверок запустит pytest и сколько из них пройдёт? Сначала предскажи итог, затем сохрани пример как `test_positive.py` и выполни `python -m pytest -q test_positive.py`.
+Сколько проверок запустит pytest и сколько из них пройдёт? Сначала предскажи итог, затем создай в редакторе отдельный файл `test_positive.py`, вставь этот блок и введи в терминале `pytest`. В чистом примере `main.py` при таком поиске не запускается. Локальная команда — `python -m pytest -q test_positive.py`.
 
 ```python
 import pytest

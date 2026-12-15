@@ -9,13 +9,15 @@
 
 ### Что это
 
-p95 списка заказов вырос с 150 до 900 мс. PostgreSQL грузит CPU, но причина пока неизвестна: план тяжёлый у одного запроса, приложение делает слишком много небольших, поток ждёт ресурс или транзакцию.
+Список заказов стал открываться медленнее. Раньше 95 из 100 запросов укладывались в 150 мс, теперь такая граница проходит на 900 мс. Эту границу называют **p95**. В то же время выросла загрузка процессора PostgreSQL. Что измерить, прежде чем переписывать SQL?
+
+Проследи один запрос от начала до конца. Время могло уйти на ожидание свободного соединения, на один тяжёлый запрос или на сотни коротких обращений. Если сначала получить список из N заказов и затем для каждого отдельно искать имя покупателя, получится **N+1** запросов.
 
 ### Как работает
 
 | Гипотеза | Проверяемое наблюдение |
 | --- | --- |
-| Один тяжёлый запрос | В `pg_stat_statements` растёт суммарное время конкретного нормализованного запроса. `EXPLAIN` показывает путь доступа. |
+| Один тяжёлый запрос | В расширении `pg_stat_statements` сопоставь число вызовов (`calls`) и время на вызов (`mean_exec_time`) для одного шаблона SQL. Проверь путь доступа через `EXPLAIN`. |
 | N+1 | Число SQL-обращений растёт вместе с числом объектов на странице. Найди скрытый вызов в цикле или сериализаторе. |
 | Пул исчерпан | Время получения соединения выросло, а DB execution может быть прежним. Сверь общий размер пулов всех реплик, очередь и лимит БД. |
 | Lock contention | `pg_stat_activity` показывает ожидание Lock, а `pg_blocking_pids(pid)` помогает найти блокирующую транзакцию. |
@@ -29,7 +31,7 @@ p95 списка заказов вырос с 150 до 900 мс. PostgreSQL гр
 
 ## Модель понимания
 
-Раздели latency на ожидание ресурса и исполнение. Если запросов слишком много, снижай число вызовов. Если дорог сам запрос, работай с планом. Если есть блокировка, ищи владельца и время удержания.
+Два шаблона SQL потратили по 1 секунде за один интервал. Первый запускался 500 раз по 2 мс, второй дважды по 500 мс. Сумма одинакова. Для первого проверь число вызовов на один HTTP-запрос, для второго изучи план и ожидание блокировок. Счётчики расширения накапливаются. Для выбранного интервала без сброса статистики раздели прирост `total_exec_time` на прирост `calls`, если были вызовы. Время ожидания блокировки внутри SQL уже входит во время оператора.
 
 ## Что нужно знать на Junior
 
@@ -39,10 +41,27 @@ p95 списка заказов вырос с 150 до 900 мс. PostgreSQL гр
 
 ## Примеры кода
 
-SQLite в памяти показывает N+1 по числу SELECT. Это иллюстрация количества обращений, не измерение плана PostgreSQL.
+Сколько раз мы спросим имя Миры, если у неё два заказа? Запусти пример в редакторе. SQLite в памяти позволяет сосчитать обращения. По ним нельзя оценить сетевую задержку или план PostgreSQL.
 
 ```python
 import sqlite3
+
+
+def compare(db):
+    statements = []
+    db.set_trace_callback(statements.append)
+    initial = []
+    for order, owner in db.execute("SELECT id, customer_id FROM orders ORDER BY id"):
+        name, = db.execute("SELECT name FROM customer WHERE id=?", (owner,)).fetchone()
+        initial.append((order, name))
+    first_count = len(statements)
+    statements.clear()
+    batched = db.execute("SELECT o.id, c.name FROM orders o JOIN customer c ON c.id=o.customer_id ORDER BY o.id").fetchall()
+    db.set_trace_callback(None)
+    assert initial == batched
+    assert (first_count, len(statements)) == (len(initial) + 1, 1)
+    return batched, first_count, len(statements)
+
 
 with sqlite3.connect(":memory:") as db:
     db.executescript("""
@@ -51,17 +70,19 @@ with sqlite3.connect(":memory:") as db:
         INSERT INTO customer VALUES (1, 'Мира'), (2, 'Дан');
         INSERT INTO orders VALUES (10, 1), (11, 2), (12, 1);
     """)
-    statements = []
-    db.set_trace_callback(statements.append)
-    initial = [(order, db.execute("SELECT name FROM customer WHERE id=?", (owner,)).fetchone()[0])
-               for order, owner in db.execute("SELECT id, customer_id FROM orders ORDER BY id")]
-    first_count = len(statements)
-    statements.clear()
-    batched = db.execute("SELECT o.id, c.name FROM orders o JOIN customer c ON c.id=o.customer_id ORDER BY o.id").fetchall()
-    assert initial == batched
-    assert (first_count, len(statements)) == (4, 1)
-    print(f"{first_count} SELECT → {len(statements)} SELECT")
+    rows, first_count, joined_count = compare(db)
+    print(rows)
+    print(f"{first_count} SELECT → {joined_count} SELECT")
+db.close()
 ```
+
+На экране появятся `[(10, 'Мира'), (11, 'Дан'), (12, 'Мира')]` и `4 SELECT → 1 SELECT`.
+
+1. Ставим счётчик после заполнения таблиц, поэтому в нём нет команд подготовки.
+2. Первый SELECT даёт три заказа. Внутри цикла ищем покупателей 1, 2 и снова 1. Повтор имени не экономит запрос.
+3. Сохраняем число вызовов и очищаем только список команд. JOIN связывает те же строки за один запрос. Сравнение двух списков проверяет и значения, и порядок. Счётчик выключаем, чтобы в список не попал COMMIT при выходе из блока.
+
+Все три заказа имеют покупателя. Если `customer_id` допускает NULL, распаковка отсутствующей строки сломается, а INNER JOIN потеряет заказ. Чтобы оставить его с пустым именем, обработай отсутствие совпадения в цикле и используй LEFT JOIN.
 
 ## Типичные ошибки
 
@@ -72,6 +93,13 @@ with sqlite3.connect(":memory:") as db:
 ## Практика
 
 На странице из 50 заказов SQL trace показывает 51 SELECT, большинство короче 3 мс. На другой ручке — только 1 SELECT, но 800 мс lock wait. Какая гипотеза подходит каждой ручке и что измерить после исправления?
+
+<details>
+<summary>Подсказка</summary>
+
+Что вырастет при удвоении размера страницы, если время одного вызова останется прежним?
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
@@ -103,12 +131,21 @@ with sqlite3.connect(":memory:") as db:
 
 Добавь к демо 20 заказов. Сравни число запросов на обоих путях и содержание результата. Для варианта с блокировкой нарисуй две SQL-транзакции и подпиши, какой вызов и сколько времени может ждать.
 
+<details>
+<summary>Проверить эксперимент с 20 новыми заказами</summary>
+
+Добавь их перед вызовом `compare(db)` с существующими покупателями. Теперь заказов 23, значит, ожидаются 24 SELECT в первом случае и один во втором. Списки из 23 пар должны совпасть. Замерь длительность ожидания отдельно в Transaction Lab 11.12, удерживая строку в A до COMMIT.
+
+</details>
+
 ## Шпаргалка
 
-- Латентность в пуле, исполнении запроса и ожидании lock — разные измерения.
-- При N+1 рост размера списка увеличивает число SQL-вызовов.
+- Измерь время до получения соединения и длительность SQL. Отдельно выясни, была ли блокировка внутри запроса.
+- При N+1 размер списка влияет на число обращений. Сравни и результат, и число команд.
 
 ## Источники
+
+- [Python 3.12 · sqlite3.set_trace_callback](https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.set_trace_callback)
 
 - [PostgreSQL 17: Using EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html)
 - [PostgreSQL 17: Monitoring Database Activity](https://www.postgresql.org/docs/17/monitoring-stats.html)
