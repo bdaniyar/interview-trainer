@@ -7901,8 +7901,8 @@
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 3,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 4,
+          "reviewed_on": "2026-12-14"
         },
         {
           "id": "backend-interview.13.7.rbac-and-permissions",
@@ -17104,8 +17104,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-14"
         }
       ]
     },
