@@ -341,7 +341,7 @@ try {
   await selectLesson((await api('/api/lessons/s11-jsonb')).title, 's11-jsonb');
   await stage11Walkthrough();
   await indexWalkthrough({api,evaluate,until,selectLesson,call,size,screenshot});
-  await backendWalkthrough({api, evaluate, until, selectLesson, call, click, typePython, type,
+  await backendWalkthrough({api, evaluate, until, selectLesson, call, click, typePython, type, ws, sessionId,
     frontendOrigin, apiOrigin, recreate: process.argv.includes('--recreate-backend')}, tasks[0]);
   await call('Target.closeTarget',{targetId},null);
   console.log(JSON.stringify({browser:'Headless Chrome',allTwentyThree:true,totalChecks:23,newChecks:11,actualMonacoTyping:true,theme:true,monacoShortcuts:true,desktop1720:true,mobile390:true,mobileVisibleRows:2,explorerSelfFK:true,sqlPythonRoundTrip:true,pythonFilesPreserved:true,draftRestoration:true,sqlXpZero:true}));
