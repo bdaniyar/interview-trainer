@@ -15,7 +15,7 @@
     "object-level authorization",
     "UI is not security boundary."
   ],
-  "description": "У читателя и редактора разные действия. При этом даже редактор может менять только документы своей команды. Разложим решение на право совершать действие и право использовать конкретную запись.",
+  "description": "Разреши редактору менять документы своей команды и проверь, что при отказе запись не произошла.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить RBAC and permissions и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Проверка области действия роли защищает заметки соседних команд, даже если кнопка «Изменить» видна всем.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.13.6.jwt-pitfalls"
@@ -43,9 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }
