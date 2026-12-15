@@ -18339,8 +18339,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 4,
+          "reviewed_on": "2026-12-14"
         },
         {
           "id": "backend-interview.32.2.why-python-and-fastapi",
@@ -18738,8 +18738,8 @@
           "content_status": "complete",
           "last_verified": "2026-12-09",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 4,
+          "reviewed_on": "2026-12-14"
         },
         {
           "id": "backend-interview.32.10.multiple-outbox-workers",
