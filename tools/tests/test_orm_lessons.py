@@ -94,11 +94,16 @@ def test_revision_path_with_old_booking(tmp_path):
     assert "Expected bookings" in result.stderr
 
 
-# Opt into a disposable, socket-only cluster with PostgreSQL 17 tools on PATH:
+# GitHub's Ubuntu image ships a local server. Exercise both dialects there.
+# Elsewhere, opt into the same socket-only Check with PostgreSQL 17 on PATH:
 # PYTHORIA_ORM_POSTGRES=1 python -m pytest tools/tests/test_orm_lessons.py -k orm_check
-@pytest.fixture(scope="module", params=["sqlite"] + (
-    ["postgresql"] if os.environ.get("PYTHORIA_ORM_POSTGRES") == "1" else []
-))
+ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
+DIALECTS = ["sqlite"]
+if ACTIONS or os.environ.get("PYTHORIA_ORM_POSTGRES") == "1":
+    DIALECTS.append("postgresql")
+
+
+@pytest.fixture(scope="module", params=DIALECTS)
 def orm_backend(request):
     if request.param == "sqlite":
         yield {}
@@ -106,13 +111,20 @@ def orm_backend(request):
 
     # Never use an existing server, environment DSN or the application's data.
     env = {key: value for key, value in os.environ.items() if not key.startswith("PG")}
+    if ACTIONS:
+        # Ubuntu 24.04 provides 16 by default. Prefer 17 when installed.
+        for version in ("17", "16"):
+            bindir = Path("/usr/lib/postgresql") / version / "bin"
+            if (bindir / "initdb").is_file():
+                env["PATH"] = str(bindir) + os.pathsep + env["PATH"]
+                break
     with tempfile.TemporaryDirectory(prefix="orm-") as directory:
         data = Path(directory) / "data"
         subprocess.run(
             ["initdb", "-D", data, "--auth-local=peer", "--auth-host=reject",
              "--no-locale", "-E", "UTF8"], check=True, env=env,
         )
-        assert (data / "PG_VERSION").read_text().strip() == "17"
+        assert (data / "PG_VERSION").read_text().strip() in ({"16", "17"} if ACTIONS else {"17"})
         ctl = ["pg_ctl", "-D", data, "-w"]
         options = f"-c listen_addresses='' -c unix_socket_permissions=0700 -k {shlex.quote(directory)}"
         subprocess.run(
