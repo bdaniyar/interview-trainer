@@ -10,4 +10,6 @@ def local_effects(events: list[str]) -> tuple[int, list[str]]:
 attempts, effects = local_effects(["notice-1", "notice-1", "notice-2"])
 assert attempts == 3
 assert effects == ["notice-1", "notice-2"]
-print(f"Доставок {attempts}, эффектов {len(effects)} в модели одного процесса")
+print("Один пакет", attempts, effects)
+for batch in [["notice-1"], ["notice-1", "notice-2"]]:
+    print("Отдельный вызов", local_effects(batch))

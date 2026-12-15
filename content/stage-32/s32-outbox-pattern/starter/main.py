@@ -15,10 +15,12 @@ def place(order_id: int, *, rollback: bool = False) -> None:
         if rollback:
             raise ValueError("Проверка отката")
 
-def receive(event_id: str) -> None:
+def receive(event_id: str, *, interrupt: bool = False) -> None:
     with db:
         inserted = db.execute("INSERT OR IGNORE INTO inbox VALUES (?)", (event_id,))
         if inserted.rowcount:
+            if interrupt:
+                raise RuntimeError("Сбой перед созданием уведомления")
             db.execute("INSERT INTO notifications VALUES (?)", (event_id,))
 
 try:
@@ -32,4 +34,4 @@ event_id, = db.execute("SELECT event_id FROM outbox").fetchone()
 receive(event_id)
 receive(event_id)
 assert db.execute("SELECT event_id FROM notifications").fetchall() == [("created-2",)]
-print(event_id)
+print(event_id, db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0])

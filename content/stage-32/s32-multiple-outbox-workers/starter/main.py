@@ -26,4 +26,4 @@ new = lease.claim(15)
 assert new == 2
 assert not lease.finish(old, 16)
 assert lease.finish(new, 16) and lease.claim(22) is None
-print("Просроченное поколение отклонено")
+print("Поколение", lease.generation, "завершено", lease.delivered)

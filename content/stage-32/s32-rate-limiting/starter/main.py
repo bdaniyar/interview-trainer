@@ -19,4 +19,6 @@ assert quota.attempt(12) == (True, 10)
 assert quota.attempt(13) == (True, 9)
 assert quota.attempt(14) == (False, 8)
 assert quota.attempt(22) == (True, 10)
-print("Два запроса разрешены, третий отклонён, следующее окно открывается в срок")
+window = Window(period=10, limit=2)
+for t in [30, 39, 40, 40, 41]:
+    print(t, window.attempt(t))

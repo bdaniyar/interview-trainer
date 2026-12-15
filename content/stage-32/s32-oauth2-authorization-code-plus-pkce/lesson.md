@@ -34,6 +34,8 @@ Verifier остаётся у initiating клиента до обмена. Challe
 
 ## Примеры кода
 
+Из OAuth здесь нужны две связи. Клиент по `state` находит начатую попытку, а сервер сверяет `verifier` с ранее полученным `challenge`. До **Run** реши, как выбрать правильную пару, если два окна завершают вход в обратном порядке.
+
 Используется официальный тестовый вектор из RFC 7636 Appendix B. Это локальная проверка стандартного преобразования без HTTP и реальных credentials.
 
 ```python
@@ -49,7 +51,20 @@ verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
 expected = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 assert compare_digest(challenge_s256(verifier), expected)
 assert not compare_digest(challenge_s256(verifier[:-1] + "A"), expected)
-print("RFC 7636: преобразование S256 совпало")
+# Только тестовые метки вместо случайных значений. Модель одной сессии.
+pending = {"A": verifier, "B": "b" * 43}
+issued = {"code-A": expected, "code-B": challenge_s256(pending["B"])}
+
+def callback(state: str, code: str) -> str:
+    chosen = pending.pop(state, None)
+    if chosen is None:
+        return "ignored"
+    if compare_digest(challenge_s256(chosen), issued.get(code, "")):
+        return "matched"
+    return "mismatch"
+
+for state in ("B", "A", "B"):
+    print(state, callback(state, "code-" + state), sorted(pending))
 ```
 
 ## Типичные ошибки
@@ -60,12 +75,19 @@ print("RFC 7636: преобразование S256 совпало")
 
 ## Практика
 
-Клиент хранит пару `state-A` и verifier для одной ожидающей попытки. Получил redirect со `state-B`. Как должен вести себя до обращения к token endpoint? Что проверяет сервер при корректном state и переданном verifier?
+В рамках одной сессии ожидают завершения попытки A и B. Вернулись B с кодом B, A с кодом A и снова B с кодом B. Для каждой запиши, какие попытки останутся в `pending` и произойдёт ли сверка. Затем в новом запуске перед циклом вызови `print(callback("B", "code-A"))`. Почему одной проверки `state` недостаточно?
+
+<details>
+<summary>Подсказка</summary>
+
+Найди, где удаляется использованная попытка. В модели `issued` хранит соответствие кода и challenge сервера.
+
+</details>
 
 <details>
 <summary>Сверка рассуждения</summary>
 
-Клиент отклоняет неожиданный state и не выполняет обмен в этой попытке. При ожидаемом state сервер связывает код с клиентом и допустимым URI, проверяет срок, одноразовость и S256 от verifier.
+Успешная B оставляет A, затем A опустошает словарь, повтор B получает `ignored` без сверки. В отдельном опыте получишь `mismatch`. Попытка B известна, но её verifier не подходит к коду A. Если результаты зависят от порядка создания окон, проверь, не перезаписывает ли один общий verifier другую попытку. Здесь проверяется связь значений, без реального обмена токенами.
 
 </details>
 

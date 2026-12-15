@@ -16,4 +16,13 @@ assert can_edit(8, Material(10, 8), roles)
 assert not can_edit(8, Material(10, 9), roles)
 del roles[(7, 10)]
 assert not can_edit(7, Material(10, 8), roles)
-print("Границы сообщества и отзыв роли проверены")
+def edit(actor: int, material: Material) -> bool:
+    if not can_edit(actor, material, roles):
+        return False
+    edits.append((actor, material.owner))
+    return True
+
+edits = []
+roles[(7, 10)] = "member"
+for item in [Material(10, 8), Material(10, 7)]:
+    print(edit(7, item), edits)

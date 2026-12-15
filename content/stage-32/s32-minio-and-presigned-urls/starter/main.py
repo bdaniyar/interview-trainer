@@ -1,3 +1,6 @@
-"""Практическая заметка к уроку: MinIO and presigned URLs."""
+def finalize(actor, owner, checked_version, current_version):
+    if actor != owner or checked_version is None or current_version != checked_version:
+        return None
+    return checked_version
 
-# Автоматическая coding-задача для этого урока не требуется.
+print(finalize(7, 7, "v1", "v2"))
