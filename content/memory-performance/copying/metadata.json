@@ -18,7 +18,7 @@
     "nested mutable data",
     "when deepcopy is inappropriate."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Выясни, как изменение вложенного списка в ответе API затронуло исходный профиль.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -31,7 +31,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Shallow and deep copy и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Поверхностной копии бывает недостаточно, чтобы безопасно изменить данные для второго запроса.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.1.6.assignment-aliases-and-nested-mutation"
@@ -46,7 +46,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.1.7.shallow-and-deep-copy.practice",
   "task_title": "Изолировать вложенный payload",
@@ -55,5 +55,8 @@
     "copy",
     "references"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }

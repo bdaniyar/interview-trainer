@@ -15,7 +15,7 @@
     "relationship with FastAPI/Pydantic",
     "return annotations."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Сравни поиск по номеру 7 и по строке «7», затем проверь, что хранит аннотация функции.",
   "has_task": false,
   "has_solution": false,
   "priority": "P0",
@@ -28,7 +28,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Function annotations и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Ошибка в типе входного значения может выглядеть как отсутствие пользователя.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.3.5.args-kwargs-and-unpacking"
@@ -43,6 +43,9 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "last_verified": "2026-12-13",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-13"
 }

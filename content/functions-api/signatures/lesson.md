@@ -1,9 +1,6 @@
 # Parameters vs arguments
 
-> [!IMPORTANT]
-> **P0 · вероятность на интервью: very_high · 12 минут.** Python указан в 18/18; functions/scope/decorators регулярно проверяют на screening.
-
-При вызове функции создания пользователя адрес передают дважды: первым аргументом и через `email=`. Код внутри функции ещё не начал выполняться. Ошибка возникла, когда Python сопоставлял переданные значения с именами.
+Функция создания пользователя получает адрес дважды — первым аргументом и через `email=`. Код внутри функции ещё не начал выполняться. Ошибка возникла, когда Python сопоставлял переданные значения с именами.
 
 ## Учебные цели
 
@@ -27,58 +24,62 @@ Python сопоставляет позиционные аргументы с п�
 
 ## Модель понимания
 
-У каждой сигнатуры есть набор мест для значений. Отмечай, какие места уже заняты, до того как будешь читать тело функции.
+У сигнатуры — записи параметров функции — есть места для значений. Заполни их перед тем, как читать тело функции.
+
+| Вызов | Источник `email` | Источник `active` |
+| --- | --- | --- |
+| `create_user("a@example.org")` | первая позиция | значение по умолчанию |
+| `create_user("b@example.org", active=False)` | первая позиция | аргумент по имени |
 
 ## Что нужно знать на Junior
 
 ### Обязательно
 
-- parameter
-- argument
-- positional
-- keyword
-
-### Полезно
-
-- binding process
-
-### Можно не учить глубоко
-
-- implementation internals, не влияющие на Junior-код и типичный interview дополнительный вопрос
+Позиционный аргумент (positional argument) связывается с параметром по порядку. У именованного (keyword argument) указано, к какому параметру он относится. Значение по умолчанию используется, только когда параметр остался незаполненным.
 
 ## Примеры кода
 
-### Parameters vs arguments: отдельный пример
+Предскажи обе строки и нажми **Run** в `main.py`. В Python 3.12 здесь доступна самопроверка без Check. Если сохранился черновик, вставь пример в отдельный файл.
 
 ```python
+# До Run предскажи значение active в каждом вызове.
 def create_user(email, active=True):
     return {"email": email, "active": active}
 
-user = create_user("a@example.com", active=False)
-print(user)
+print(create_user("a@example.org"))
+print(create_user("b@example.org", active=False))
 ```
 
-`email` и `active` — parameters определения; переданные значения — arguments конкретного вызова.
+```text
+{'email': 'a@example.org', 'active': True}
+{'email': 'b@example.org', 'active': False}
+```
+
+Первый вызов заполняет только `email`. Второй явно задаёт `False`. Ложное значение остаётся переданным аргументом, поэтому Python сохраняет его в результате.
 
 ## Типичные ошибки
 
-Именованный аргумент всегда перезаписывает позиционный. Проверь это утверждение на коде из урока и объясни, где механизм даёт другой результат.
+Вызов `create_user("a@example.org", email="b@example.org")` назначает `email` дважды. Python поднимет `TypeError`. Если в начале тела есть запись в журнал, при таком вызове она не появится.
 
 ## Практика
 
-Для `create_user(email, active=True)` проверь вызовы `create_user("a@example.com")`, `create_user(email="a@example.com", active=False)` и `create_user("a@example.com", email="b@example.com")`. Что дойдёт до тела?
+Добавь в начало тела `print("entered")`. По одному проверь `create_user(email="c@example.org")`, `create_user(active=False)` и `create_user("d@example.org", False)`. Сколько раз появится метка? Запускай вызовы отдельно, чтобы ошибка одного не остановила остальные.
 
-<details>
-<summary>Подсказка</summary>
+<details><summary>Первая подсказка</summary>
 
-Для каждого вызова выпиши, откуда параметр `email` получает значение.
+Найди единственный обязательный параметр.
 
 </details>
 
-<details>
-<summary>Сверить результат</summary>
+<details><summary>Вторая подсказка</summary>
 
-Первые два дойдут до тела с `active=True` и `active=False` соответственно. Третий поднимет `TypeError`: позиционный аргумент и ключ `email` занимают одно место.
+Зачеркни занятые места в каждом вызове. Проверь, что осталось незаполненным.
+
+</details>
+
+<details><summary>Сверить вызовы</summary>
+
+Метка появится дважды. Первый вызов заполняет `email` по имени. Во втором `email` отсутствует, поэтому получишь `TypeError` до входа в тело. Последний передаёт оба значения по позиции.
 
 </details>
 
@@ -110,7 +111,34 @@ Python поднимет TypeError до входа в тело. Оба аргум
 
 ## Задача
 
-Сделай короткую письменную практику по теме **Parameters vs arguments**: реши один пункт из раздела «Практика», затем сравни своё объяснение с хорошим ответом уровня Junior. Для этого урока автоматические скрытые тесты не требуются.
+Запиши функцию `reserve(room, nights=1)`, которая возвращает пару «номер, число ночей». Проверь `reserve(12)` и `reserve(nights=3, room=8)`. Объясни, что исправить в `reserve(12, room=3)`, если гость хочет номер 12 на три ночи.
+
+<details><summary>Подсказка</summary>
+
+Определи, куда попало число 12. Какой параметр ещё свободен?
+
+</details>
+
+<details><summary>Проверить бронирования</summary>
+
+```python
+def reserve(room, nights=1):
+    return room, nights
+
+print(reserve(12))
+print(reserve(nights=3, room=8))
+print(reserve(12, nights=3))
+```
+
+```text
+(12, 1)
+(8, 3)
+(12, 3)
+```
+
+Порядок именованных аргументов во втором вызове не меняет их назначения. В третьем первый аргумент уже задаёт `room`, поэтому по имени передаём `nights`.
+
+</details>
 
 ## Шпаргалка
 
@@ -120,9 +148,5 @@ Python поднимет TypeError до входа в тело. Оба аргум
 
 ## Источники
 
-Материал написан своими словами и сверён с актуальными разделами официальной документации:
-
-- [Python function definitions](https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions)
-- [functools](https://docs.python.org/3.12/library/functools.html)
-
-Последняя проверка версий: **2026-08-27**.
+- [Python 3.12 · Вызов функции](https://docs.python.org/3.12/reference/expressions.html#calls)
+- [Python 3.12 · Значения по умолчанию](https://docs.python.org/3.12/reference/compound_stmts.html#function-definitions)

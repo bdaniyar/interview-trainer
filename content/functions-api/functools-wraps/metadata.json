@@ -16,7 +16,7 @@
     "`__wrapped__`",
     "why frameworks/tools care."
   ],
-  "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Сравни сигнатуру обработчика с реальным поведением его обёртки.",
   "has_task": true,
   "has_solution": true,
   "priority": "P0",
@@ -29,7 +29,7 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `functools.wraps` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Обёртка может скрыть параметры от средств документирования API или потерять результат вызова.",
   "difficulty": "junior",
   "prerequisites": [
     "backend-interview.3.11.basic-decorators"
@@ -44,7 +44,7 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-13",
   "generated_by": "populate_curriculum.py",
   "task_id": "backend-interview.3.12.functools-wraps.practice",
   "task_title": "Сохранить metadata wrapper",
@@ -53,5 +53,8 @@
     "functools.wraps",
     "introspection"
   ],
-  "task_estimated_minutes": 20
+  "task_estimated_minutes": 20,
+  "content_source": "curated",
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-13"
 }
