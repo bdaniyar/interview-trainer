@@ -105,19 +105,40 @@ Decorator скрывает signature без `@wraps(fn)`.
 
 ## Практика
 
-В примере `profile` под `@require_active` передай `{"active": False, "name": "Ирина"}`, затем значения с `active=True`. Где добавишь счётчик, который докажет отсутствие исполнения при отказе?
+Функцию можно сохранить в переменной. В `main.py` выражение `require_role("editor")(save)` должно вернуть защищённую функцию. До **Run** отметь, в чьём запросе появится строка «Запись». Реализуй декоратор из «Задачи». Если в одном запросе видны и запись, и отказ, проследи, в какой момент вызывается `save`.
+
+Вызови `profile` для двух пользователей. Где поставить счётчик, чтобы отличить попытку вызова от фактического входа в функцию? До Run предскажи вывод и число входов.
+
+```python
+def require_active(function):
+    def wrapper(user):
+        if not user["active"]:
+            raise PermissionError
+        return function(user)
+    return wrapper
+
+@require_active
+def profile(user):
+    return user["name"]
+
+for flag in (False, True):
+    try:
+        print(profile({"active": flag, "name": "Ирина"}))
+    except PermissionError:
+        print("отказ")
+```
 
 <details>
 <summary>Подсказка</summary>
 
-Поставь счётчик в исходную функцию, а не перед входом в обёртку.
+На каком шаге можно отличить попытку входа от чтения имени?
 
 </details>
 
 <details>
 <summary>Сверить результат</summary>
 
-С первым значением возникает `PermissionError`, исходная функция не выполняется. Со вторым возвращается имя и счётчик увеличивается на один.
+Счётчик в начале исходной функции покажет один вход. Первая попытка прервалась в обёртке с `PermissionError`, вторая вернула имя.
 
 </details>
 

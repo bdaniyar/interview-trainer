@@ -7,3 +7,14 @@ def test_subclass_and_normalization():
     assert isinstance(value, Admin) and (value.user_id, value.email) == (7, "a@example.com")
 def test_invalid():
     with pytest.raises(ValueError): User.from_mapping({"id": 0, "email": "a@x.io"})
+
+
+def test_negative_id_and_blank_email():
+    for user_id, email in [(-1, "a@x.io"), (1, "   ")]:
+        with pytest.raises(ValueError):
+            User.from_mapping({"id": user_id, "email": email})
+
+
+def test_normalization_through_instance():
+    user = User.from_mapping({"id": 2, "email": "b@x"})
+    assert user.normalize_email(" A@X ") == "a@x"
