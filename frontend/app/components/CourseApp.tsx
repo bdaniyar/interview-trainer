@@ -2,7 +2,6 @@
 
 import {
   Bot,
-  BookOpenCheck,
   Check,
   ChevronDown,
   ChevronRight,
@@ -19,13 +18,16 @@ import {
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { api } from '../api';
 import { resumeTrack, trackForLesson, trackModules } from '../courseTracks';
+import type { MentorSlot } from '../mentor';
 import type { CourseData, CourseTrack, ExecutionResult, LessonData, LessonSummary } from '../types';
 import { CodeWorkspace } from './CodeWorkspace';
 import { InterviewModal } from './InterviewModal';
 import { MarkdownLesson } from './MarkdownLesson';
+import { MentorDialog } from './MentorDialog';
 import { SqlWorkspace } from './SqlWorkspace';
 import { IndexWorkspace } from './IndexWorkspace';
 import { TransactionWorkspace } from './TransactionWorkspace';
@@ -54,6 +56,8 @@ export function CourseApp() {
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set());
   const [interviewOpen, setInterviewOpen] = useState(false);
   const [mentorOpen, setMentorOpen] = useState(false);
+  const [mentorHost, setMentorHost] = useState<HTMLDivElement | null>(null);
+  const mentorButton = useRef<HTMLButtonElement>(null);
   const [search, setSearch] = useState('');
   const [toast, setToast] = useState('');
   const filesRef = useRef(files);
@@ -244,6 +248,13 @@ export function CourseApp() {
     return <main className={`loading-screen ${theme}`}><div className="brand-mark pulse">P</div><p>Загружаем курс…</p></main>;
   }
 
+  // Render next to the lesson while the editor remains the sole owner of its live context.
+  const mentorReady = !loadingLesson && lesson?.slug === activeSlug;
+  const renderMentor: MentorSlot = (context = {}) => mentorHost && lesson && mentorReady
+    ? createPortal(<MentorDialog slug={lesson.slug} title={lesson.title} open={mentorOpen} context={context}
+      onClose={() => { setMentorOpen(false); mentorButton.current?.focus(); }} />,
+    mentorHost, `${lesson.slug}:${lesson.workspace_kind ?? 'python'}`) : null;
+
   const filteredModules = search.trim()
     ? modules.map((module) => ({ ...module, lessons: module.lessons.filter((item) => item.title.toLowerCase().includes(search.trim().toLowerCase())) })).filter((module) => module.lessons.length)
     : modules;
@@ -308,14 +319,17 @@ export function CourseApp() {
             <div className="lesson-toolbar">
               <div><span className="eyebrow">МОДУЛЬ {modules.findIndex((module) => module.slug === lesson?.module_slug) + 1} · УРОК {activePosition}</span><strong>{lesson?.number ? `${lesson.number} · ` : ''}{lesson?.title ?? 'Загрузка…'}</strong></div>
               <div className="toolbar-actions">
-                <button className={`mentor-button ${mentorOpen ? 'active' : ''}`} onClick={() => setMentorOpen(!mentorOpen)}><Bot size={15} /> AI-ментор</button>
+                <button ref={mentorButton} className={`mentor-button ${mentorOpen ? 'active' : ''}`}
+                  disabled={!mentorReady} aria-haspopup="dialog" aria-expanded={mentorOpen}
+                  aria-controls={mentorOpen ? 'mentor-dialog' : undefined}
+                  onClick={() => setMentorOpen(!mentorOpen)}><Bot size={15} /> AI-ментор</button>
                 <span>{activePosition} / {summary.total}</span>
               </div>
             </div>
             {loadingLesson || !lesson ? <div className="lesson-loading"><div /><div /><div /></div> : (
               <MarkdownLesson key={lesson.slug} lesson={lesson} theme={theme} position={activePosition} total={summary.total} onCompleteTheory={() => void completeTheory()} onNavigate={navigate} />
             )}
-            {mentorOpen && lesson ? <aside className="mentor-card"><header><Bot size={16} /><b>AI-ментор</b><button onClick={() => setMentorOpen(false)}><X size={14} /></button></header><p>Начни с контракта задачи. Для темы <b>{lesson.topics[0]}</b> проверь граничные случаи и не меняй публичную сигнатуру.</p><div className="mentor-tip"><BookOpenCheck size={14} /> {lesson.workspace_kind === 'sql' ? 'Открой схему базы, выбери столбцы и проверь результат через Run.' : 'Запусти Check: тесты укажут, какой сценарий ещё не покрыт.'}</div></aside> : null}
+            <div ref={setMentorHost} />
           </section>
           <div
             className="vertical-resizer workspace-resizer"
@@ -326,6 +340,7 @@ export function CourseApp() {
           />
           {!loadingLesson && lesson?.workspace_kind === 'project' ?
             <section className="workspace-pane tx-workspace pool-practice">
+              {renderMentor()}
               <header className="workspace-toolbar tx-toolbar"><strong>Практика FastAPI и PostgreSQL</strong></header>
               <div className="tx-scroll">
                 <p>Откройте <code>projects/pool_lab</code> в репозитории.</p>
@@ -335,8 +350,9 @@ export function CourseApp() {
                 <p>Команда использует локальный Docker. Результат появится в терминале.</p>
               </div>
             </section> : !loadingLesson && lesson?.workspace_kind === 'index' ?
-            <IndexWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} /> : !loadingLesson && lesson?.workspace_kind === 'postgres_examples' ?
+            <IndexWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} renderMentor={renderMentor} /> : !loadingLesson && lesson?.workspace_kind === 'postgres_examples' ?
             <section className="workspace-pane tx-workspace postgres-examples">
+              {renderMentor()}
               <header className="workspace-toolbar tx-toolbar"><strong>Примеры PostgreSQL</strong></header>
               <div className="tx-scroll">
                 <p className="tx-notice">В разделе «Примеры кода» есть запросы и ожидаемые результаты.</p>
@@ -344,8 +360,10 @@ export function CourseApp() {
                 <pre className="postgres-examples-command"><code>scripts/test_stage11_examples.sh</code></pre>
               </div>
             </section> : !loadingLesson && lesson?.workspace_kind === 'transaction' ?
-            <TransactionWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} /> : !loadingLesson && lesson?.workspace_kind === 'sql' ? <SqlWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} /> : !loadingLesson && lesson ? (
+            <TransactionWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} renderMentor={renderMentor} /> : !loadingLesson && lesson?.workspace_kind === 'sql' ?
+            <SqlWorkspace key={lesson.slug} lessonSlug={lesson.slug} theme={theme} renderMentor={renderMentor} /> : !loadingLesson && lesson ? (
             <CodeWorkspace
+              renderMentor={renderMentor}
               key={lesson.slug}
               lessonSlug={lesson.slug}
               hasTask={lesson.has_task}

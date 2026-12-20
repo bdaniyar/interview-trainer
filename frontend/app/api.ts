@@ -1,4 +1,5 @@
 import type { CourseData, ExecutionResult, InterviewData, LessonData } from './types';
+import type { MentorQuestion } from './mentor';
 
 export const API_ORIGIN = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
 
@@ -18,6 +19,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  mentor: (question: MentorQuestion, signal: AbortSignal) =>
+    request<{ answer: string }>('/api/mentor', { method: 'POST', body: JSON.stringify(question), signal }),
   course: () => request<CourseData>('/api/course'),
   lesson: (slug: string) => request<LessonData>(`/api/lessons/${slug}`),
   openLesson: (slug: string) => request(`/api/lessons/${slug}/open`, { method: 'POST' }),

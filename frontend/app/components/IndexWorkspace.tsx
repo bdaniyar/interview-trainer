@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { API_ORIGIN } from '../api';
+import { summarizeCheck, type MentorSlot } from '../mentor';
 import type { SqlCheckResult, SqlResult } from '../sqlTypes';
 import { SqlCheckFeedback } from './SqlCheckFeedback';
 import { SqlResultsTable } from './SqlResultsTable';
@@ -57,7 +58,9 @@ function PlanNode({ plan }: { plan: Plan }) {
   </li>;
 }
 
-export function IndexWorkspace({ lessonSlug, theme }: { lessonSlug: string; theme: 'dark' | 'light' }) {
+export function IndexWorkspace({ lessonSlug, theme, renderMentor }: {
+  lessonSlug: string; theme: 'dark' | 'light'; renderMentor?: MentorSlot;
+}) {
   const base = '/api/index-lab/lessons/' + lessonSlug;
   const [manifest, setManifest] = useState<Manifest>();
   const [draft, setDraft] = useState('');
@@ -117,6 +120,11 @@ export function IndexWorkspace({ lessonSlug, theme }: { lessonSlug: string; them
   }
 
   return <section className="workspace-pane tx-workspace index-workspace">
+    {renderMentor?.({
+      editor: manifest ? { label: 'Index Lab', code: draft } : undefined,
+      check: grade && grade.result.task_id === manifest?.task_id ? summarizeCheck(grade.result) : undefined,
+      stale: grade?.sql !== draft,
+    })}
     <header className="workspace-toolbar tx-toolbar">
       <strong>Индексы и планы запросов</strong>
       <div>
