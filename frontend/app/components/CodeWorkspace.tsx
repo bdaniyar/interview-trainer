@@ -19,9 +19,11 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { api } from '../api';
+import { summarizeCheck, type MentorCheck, type MentorSlot } from '../mentor';
 import type { ExecutionResult } from '../types';
 
 interface Props {
+  renderMentor?: MentorSlot;
   lessonSlug: string;
   hasTask: boolean;
   hasSolution: boolean;
@@ -43,7 +45,7 @@ function storedTerminalHeight() {
   return stored >= 110 && stored <= 360 ? stored : 164;
 }
 
-export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, exampleCode, theme, onFilesChange, onSaved, onCheckComplete }: Props) {
+export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, exampleCode, theme, onFilesChange, onSaved, onCheckComplete, renderMentor }: Props) {
   const [activeFile, setActiveFile] = useState('main.py');
   const [running, setRunning] = useState<'run' | 'check' | 'terminal' | null>(null);
   const [command, setCommand] = useState('');
@@ -51,6 +53,8 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
   const terminalLogRef = useRef<string[]>([]);
   const [saved, setSaved] = useState(true);
   const [result, setResult] = useState<ExecutionResult | null>(null);
+  // Run and terminal commands replace result, but never count as Check.
+  const [lastCheck, setLastCheck] = useState<MentorCheck>();
   const [solution, setSolution] = useState<Record<string, string> | null>(null);
   const [terminalHeight, setTerminalHeight] = useState(storedTerminalHeight);
   const [terminalReady, setTerminalReady] = useState(false);
@@ -153,11 +157,13 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
     if (busyRef.current || !hasTask) return;
     busyRef.current = true;
     setRunning('check');
+    setLastCheck(undefined);
     setResult(null);
     writeTerminal('Проверка задания…\r\n');
     try {
       await onSaved();
       const execution = await api.check(lessonSlug, filesRef.current);
+      setLastCheck(summarizeCheck(execution));
       setResult(execution);
       writeResult(execution);
       onCheckComplete(execution);
@@ -203,6 +209,7 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest('#mentor-dialog')) return;
       if (!(event.metaKey || event.ctrlKey) || event.key !== 'Enter') {
         if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
           event.preventDefault();
@@ -290,6 +297,10 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
 
   return (
     <section className="workspace-pane">
+      {renderMentor?.({
+        editor: activeFile && files[activeFile] !== undefined ? { label: activeFile, code: files[activeFile] } : undefined,
+        check: lastCheck,
+      })}
       <div className="workspace-toolbar">
         <div className="workspace-label"><Code2Icon /> Практика <span>{lessonSlug}</span></div>
         <div className="workspace-actions">

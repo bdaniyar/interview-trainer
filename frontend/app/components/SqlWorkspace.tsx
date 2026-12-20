@@ -6,6 +6,7 @@ import { CirclePlay, Database, FileCode2, RefreshCw, RotateCcw } from 'lucide-re
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { sqlApi, SqlApiError } from '../sqlApi';
+import { summarizeCheck, type MentorSlot } from '../mentor';
 import { draftKey, loadDraft, sqlPosition } from '../sqlDraft';
 import type { SqlCatalog, SqlCheckResult, SqlLesson, SqlResult, SqlSession } from '../sqlTypes';
 import { DatabaseExplorer, SqlTableList } from './DatabaseExplorer';
@@ -29,7 +30,7 @@ function sameSession(value: { session_id: string; generation: number }, session:
   }
 }
 
-type Props = { lessonSlug: string; theme: 'dark' | 'light' };
+type Props = { lessonSlug: string; theme: 'dark' | 'light'; renderMentor?: MentorSlot };
 // Serialize disposal with the next lesson's provisioning. The runner admits one
 // operation globally; starting Create alongside the previous Close races it.
 let releasedSession: Promise<void> = Promise.resolve();
@@ -38,7 +39,7 @@ export function SqlWorkspace(props: Props) {
   return <LessonSqlWorkspace key={props.lessonSlug} {...props} />;
 }
 
-function LessonSqlWorkspace({ lessonSlug, theme }: Props) {
+function LessonSqlWorkspace({ lessonSlug, theme, renderMentor }: Props) {
   const [lesson, setLesson] = useState<SqlLesson | null>(null);
   const [session, setSession] = useState<SqlSession | null>(null);
   const [catalog, setCatalog] = useState<SqlCatalog | null>(null);
@@ -193,6 +194,7 @@ function LessonSqlWorkspace({ lessonSlug, theme }: Props) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof Element && event.target.closest('#mentor-dialog')) return;
       if (!(event.metaKey || event.ctrlKey)) return;
       if (event.key.toLowerCase() === 's') { event.preventDefault(); event.stopPropagation(); saveDraft(queryRef.current); }
       if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (event.shiftKey) check(); else run(); }
@@ -259,6 +261,10 @@ function LessonSqlWorkspace({ lessonSlug, theme }: Props) {
   };
 
   return <section ref={workspaceRef} className="workspace-pane sql-workspace" aria-label="SQL Workspace">
+    {renderMentor?.({
+      editor: lesson ? { label: 'SQL', code: query } : undefined,
+      check: summarizeCheck(checkResult), stale: query !== checkedQuery,
+    })}
     <header className="workspace-toolbar sql-toolbar">
       <div className="workspace-label"><Database size={15} /> SQL Lab <span>PostgreSQL 17 · shop-v1</span></div>
       <div className="workspace-actions">

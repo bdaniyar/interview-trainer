@@ -10,6 +10,7 @@ import type { CourseData, LessonData } from '../app/types';
 import { SqlWorkspace } from '../app/components/SqlWorkspace';
 import { SqlResultsTable } from '../app/components/SqlResultsTable';
 import { CourseApp } from '../app/components/CourseApp';
+import { MentorDialog } from '../app/components/MentorDialog';
 
 vi.mock('@monaco-editor/react', () => ({ loader: { config: vi.fn() }, default: ({ value, onChange, language, theme }: {
   value: string; onChange: (value: string) => void; language: string; theme: string;
@@ -172,6 +173,31 @@ const graded: SqlLesson = { ...manifest, task_id: 'sql.guided.10.2.projection.v1
 const gradeResult: SqlCheckResult = { request_id: '00000000-0000-4000-8000-000000000000', task_id: graded.task_id,
   task_revision: 1, grader_revision: 'projection-v1', passed: true, tests_passed: 4, tests_total: 4,
   completed: true, feedback: [{ code: 'passed', message: 'Запрос прошёл все проверки.', sqlstate: null }] };
+
+it('offers only the current SQL and the last Check summary, never rows, feedback or Python files', async () => {
+  vi.mocked(sqlApi.lesson).mockResolvedValue(graded);
+  vi.mocked(sqlApi.check).mockResolvedValue(gradeResult);
+  const mentor = vi.spyOn(api, 'mentor').mockResolvedValue({ answer: 'Проверь псевдоним.' });
+  render(<SqlWorkspace lessonSlug={slug} theme="dark" renderMentor={context =>
+    <MentorDialog slug={slug} title="SQL" open context={context!} onClose={vi.fn()} />} />);
+  await ready();
+  const input = screen.getByLabelText('Твой вопрос');
+  fireEvent.keyDown(input, { ctrlKey: true, key: 'Enter' });
+  expect(sqlApi.run).not.toHaveBeenCalled();
+  edit('SELECT id AS user_id, email FROM users');
+  fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+  await screen.findByText(/Последний Check · пройден · 4\/4/);
+  fireEvent.click(screen.getByRole('tab', { name: 'query.sql' }));
+  edit('SELECT email FROM users');
+  expect(mentor).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('checkbox', { name: /Код · SQL/ }));
+  fireEvent.click(screen.getByRole('checkbox', { name: /код изменён/ }));
+  fireEvent.change(input, { target: { value: 'Что изменилось?' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Отправить' }));
+  await screen.findByText('Проверь псевдоним.');
+  expect(mentor.mock.calls[0][0]).toEqual({ lesson_slug: slug, question: 'Что изменилось?', history: [],
+    code: 'SELECT email FROM users', check: { status: 'passed', tests_passed: 4, tests_total: 4 } });
+});
 
 it('migrates the Phase 2 draft and checks via keyboard without a second simultaneous submission', async () => {
   localStorage.setItem(draftKey(manifest), 'SELECT saved_draft FROM users;');

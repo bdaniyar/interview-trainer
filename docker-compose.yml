@@ -119,6 +119,8 @@ services:
       RUNNER_URL: http://runner:8001
       SQL_RUNNER_URL: http://sql-runner:8002
       TX_RUNNER_URL: http://tx-runner:8003
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
     volumes:
       - pythoria_data:/data
       - ./content:/content:ro

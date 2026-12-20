@@ -261,6 +261,22 @@ export async function backendWalkthrough({
   await evaluate(`new Promise((resolve,reject) => window.require(['vs/editor/editor.main'],
     loaded => {window.__phase8aMonaco = loaded.m || loaded; resolve(true)}, reject))`);
   assert.equal(await evaluate(read), draft);
+  if (recreate) {
+    // Only the freshly recreated disposable stack. Refuse to submit if a real key is present.
+    execFileSync('docker', ['compose', 'exec', '-T', 'backend', 'python', '-c',
+      'import os, sys; sys.exit(bool(os.getenv("OPENAI_API_KEY")))']);
+    await click('.mentor-button');
+    await until("document.querySelector('#mentor-question')");
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#mentor-dialog input[type=checkbox]'), el => el.checked)"),
+      [false, false]);
+    await type('#mentor-question', 'Для чего нужен flush?');
+    await until("document.querySelector('#mentor-dialog button[type=submit]:enabled')");
+    await click('#mentor-dialog button[type=submit]');
+    await until("document.querySelector('#mentor-dialog [role=alert]')?.innerText.includes('не настроен')");
+    await click('#mentor-dialog header button');
+    assert.equal(await evaluate(read), draft);
+    console.log(JSON.stringify({mentorUnconfigured: true, draftUnchanged: true}));
+  }
   await verify();
   // These lessons expose Run without Check. Test the actual starter in a new
   // Python sandbox, including two spawned workers and the parent's empty list.

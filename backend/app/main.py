@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import asyncio
 import shlex
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
@@ -14,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from .content import AI_TRACK, content_repo
 from .database import Base, SessionLocal, engine, get_db
+from .mentor import Answer, Mentor, MentorGuard, Question
 from .models import Attempt, CodeFile, InterviewProgress, LessonProgress, UserState
 from .runner_client import execute_in_runner
 from .schemas import FilesPayload, InterviewAnswerPayload, PreferencesPayload, RunPayload, TerminalPayload, TheoryPayload
@@ -68,6 +70,7 @@ async def lifespan(application: FastAPI):
     with SessionLocal() as db:
         get_state(db)
         db.commit()
+    application.state.mentor = Mentor()
     application.state.sql_sessions = SQLSessions()
     application.state.sql_checks = SQLChecks()
     application.state.transaction_lab = TransactionService(application.state.sql_checks.lock)
@@ -80,10 +83,12 @@ async def lifespan(application: FastAPI):
 
 
 app = FastAPI(title="Pythoria API", version="0.1.0", lifespan=lifespan)
+origins = os.getenv("FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
 app.add_middleware(SQLBodyLimit)
+app.add_middleware(MentorGuard, origins=origins)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("FRONTEND_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(","),
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -100,6 +105,10 @@ async def sql_error(request, exc):
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request, exc):
+    if request.url.path.endswith("/api/mentor"):
+        # Default FastAPI errors echo invalid fields, including potential secrets.
+        return JSONResponse({"detail": "Проверь вопрос, историю и вложения. До 1500 символов в вопросе "
+                                       "и до 6000 в коде."}, status_code=422)
     if request.url.path.startswith(("/api/sql/", "/api/transactions/", "/api/index-lab/")):
         return JSONResponse({"error": {"code": "invalid_request", "message": "Некорректные параметры SQL-запроса."}}, status_code=422)
     return await request_validation_exception_handler(request, exc)
@@ -159,6 +168,30 @@ def lesson_workspace(lesson: dict) -> str:
     if slug == "s11-connection-pooling":
         kind = "project"
     return kind
+
+
+@app.post("/api/mentor", response_model=Answer)
+async def ask_mentor(payload: Question, request: Request):
+    metadata, _ = content_repo.lesson_dir(payload.lesson_slug)
+
+    async def disconnected():
+        # FastAPI already consumed the JSON body. Wait for the ASGI disconnect without polling.
+        while True:
+            if (await request.receive())["type"] == "http.disconnect":
+                return
+
+    reply = asyncio.create_task(request.app.state.mentor.ask(payload, metadata, lesson_workspace(metadata)))
+    closed = asyncio.create_task(disconnected())
+    try:
+        await asyncio.wait((reply, closed), return_when=asyncio.FIRST_COMPLETED)
+        if reply.done():
+            return reply.result()
+        raise HTTPException(499, "Клиент закрыл соединение.")
+    finally:
+        # Closing the transport releases the local slot. It cannot undo provider usage.
+        reply.cancel()
+        closed.cancel()
+        await asyncio.gather(reply, closed, return_exceptions=True)
 
 
 @app.get("/api/lessons/{slug}")

@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { API_ORIGIN } from '../api';
+import { summarizeCheck, type MentorSlot } from '../mentor';
 import type { SqlCheckResult, SqlResult } from '../sqlTypes';
 import { SqlCheckFeedback } from './SqlCheckFeedback';
 import { SqlResultsTable } from './SqlResultsTable';
@@ -83,7 +84,9 @@ function TimelineList({ entries }: { entries: Timeline[] }) {
   </ol>;
 }
 
-export function TransactionWorkspace({ lessonSlug, theme }: { lessonSlug: string; theme: 'dark' | 'light' }) {
+export function TransactionWorkspace({ lessonSlug, theme, renderMentor }: {
+  lessonSlug: string; theme: 'dark' | 'light'; renderMentor?: MentorSlot;
+}) {
   const base = '/api/transactions/lessons/' + lessonSlug;
   const [manifest, setManifest] = useState<Manifest>();
   const [draft, setDraft] = useState<Record<Side, string>>({ A: '', B: '' });
@@ -278,6 +281,12 @@ export function TransactionWorkspace({ lessonSlug, theme }: { lessonSlug: string
   }
 
   return <section className="workspace-pane tx-workspace" data-tab={tab}>
+    {renderMentor?.({
+      editor: manifest && (tab === 'A' || tab === 'B') ? { label: `Сессия ${tab}`, code: draft[tab] } : undefined,
+      check: tab === 'A' && grade && grade.result.task_id === manifest?.task_id
+        ? summarizeCheck(grade.result) : undefined,
+      checkLabel: 'Check A', stale: grade?.sql !== draft.A,
+    })}
     <header className="workspace-toolbar tx-toolbar">
       <strong>Transaction Lab</strong>
       <div>
@@ -305,7 +314,8 @@ export function TransactionWorkspace({ lessonSlug, theme }: { lessonSlug: string
         {(['A', 'B'] as const).map(side => {
           const pending = status?.pending[side];
           const state = status?.states[side];
-          return <section key={side} className="tx-editor" data-side={side} aria-label={`Сессия ${side}`}>
+          return <section key={side} className="tx-editor" data-side={side} aria-label={`Сессия ${side}`}
+            onFocusCapture={() => setTab(side)}>
             <header>
               <strong>Сессия {side}</strong>
               <span role="status">{pending?.blockers.length ? `Ждёт ${pending.blockers.join(', ')}`
