@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="256" viewBox="0 0 344 256"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Время ожидания цены и остатка в секундах</title>
+  <desc id="desc">При двух await подряд сначала ждём цену 0,4 с, затем остаток 0,2 с. С gather оба ожидания начинаются вместе и заканчиваются примерно за 0,4 с.</desc>
+  <rect x=".5" y=".5" width="343" height="255" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <path d="M16 128 H328" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#34405b">
+    <g id="scale">
+      <path d="M100 42 V95 M172 42 V95 M244 42 V95 M316 42 V95" stroke="#c0c8d9" stroke-width="1.5"/>
+      <text x="16" y="61">Цена</text>
+      <text x="16" y="89">Остаток</text>
+      <rect x="100" y="46" width="144" height="18" rx="5" fill="#6045cf"/>
+      <g text-anchor="middle" fill="#495570">
+        <text x="100" y="115">0</text>
+        <text x="172" y="115">0,2</text>
+        <text x="244" y="115">0,4</text>
+        <text x="316" y="115">0,6</text>
+      </g>
+    </g>
+    <use href="#scale" y="128"/>
+    <g font-weight="bold" font-size="19">
+      <text x="16" y="29">Два await подряд</text>
+      <text x="328" y="29" text-anchor="end">≈ 0,6 с</text>
+      <text x="16" y="157">asyncio.gather</text>
+      <text x="328" y="157" text-anchor="end">≈ 0,4 с</text>
+    </g>
+    <g fill="#007768">
+      <rect x="244" y="74" width="72" height="18" rx="5"/>
+      <rect x="100" y="202" width="72" height="18" rx="5"/>
+    </g>
+  </g>
+</svg>

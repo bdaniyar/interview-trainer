@@ -72,6 +72,7 @@ it.each([
   ['memory-performance/copying', /После append.*\[1, 2, 3, 4\]/],
   ['stage-05/s05-instance-vs-class-attributes', /После присваивания.*level со значением 5/],
   ['functions-api/legb', /От print.*Enclosing/],
+  ['concurrency/gather', /Два await подряд.*С gather/],
 ] as const)('keeps the result diagram and its alternative text in a closed answer in %s', (directory, result) => {
   render(<MarkdownLesson {...props} lesson={loadLesson(directory)} />);
   const answer = () => screen.getByAltText(result).closest('details')!;
