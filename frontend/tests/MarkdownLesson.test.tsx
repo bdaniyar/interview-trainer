@@ -68,6 +68,25 @@ function parentAnswer(text: string): HTMLDetailsElement {
   return details!;
 }
 
+it.each([
+  ['memory-performance/copying', /После append.*\[1, 2, 3, 4\]/],
+  ['stage-05/s05-instance-vs-class-attributes', /После присваивания.*level со значением 5/],
+  ['functions-api/legb', /От print.*Enclosing/],
+  ['concurrency/gather', /Два await подряд.*С gather/],
+  ['stage-10/s10-left-join', /С фильтром в ON пять строк.*В WHERE/],
+] as const)('keeps the result diagram and its alternative text in a closed answer in %s', (directory, result) => {
+  render(<MarkdownLesson {...props} lesson={loadLesson(directory)} />);
+  const answer = () => screen.getByAltText(result).closest('details')!;
+  for (const switchMode of [review, learn]) {
+    expect(answer().open).toBe(false);
+    fireEvent.click(answer().querySelector('summary')!);
+    expect(answer().open).toBe(true);
+    expect(screen.getByRole('img', { name: result })).toBeTruthy();
+    switchMode();
+  }
+  expect(answer().open).toBe(false);
+});
+
 it('lets the learner predict LEFT JOIN results before revealing the rows', () => {
   const lesson = loadLesson('stage-10/s10-left-join');
   render(<MarkdownLesson {...props} lesson={lesson} />);

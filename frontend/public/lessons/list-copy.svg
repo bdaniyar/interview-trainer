@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="200" viewBox="0 0 344 200"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Присваивание и копирование списка</title>
+  <desc id="desc">Стрелки от a и b ведут к одному списку, от c — к его поверхностной копии.</desc>
+  <style>
+    #after:target { display: inline }
+  </style>
+  <rect x="0.5" y="0.5" width="343" height="199" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="16" fill="#495570">
+    <text x="42" y="28">Имена</text>
+    <text x="232" y="28">Списки</text>
+  </g>
+  <g fill="#6045cf">
+    <rect x="21" y="42" width="42" height="40" rx="10"/>
+    <rect x="21" y="91" width="42" height="40" rx="10"/>
+    <path d="M71 62 C96 62 96 76 121 76 M71 111 C96 111 96 97 121 97" fill="none" stroke="#6045cf" stroke-width="3" stroke-linecap="round"/>
+    <path d="M118 70 l11 6 -11 6 Z M118 91 l11 6 -11 6 Z"/>
+    <rect x="138" y="55" width="188" height="63" rx="12" fill="#ede9ff" stroke="#947ede" stroke-width="1.5"/>
+  </g>
+  <g fill="#007768">
+    <rect x="21" y="143" width="42" height="40" rx="10"/>
+    <path d="M71 163 H121" stroke="#007768" stroke-width="3" stroke-linecap="round"/>
+    <path d="M118 157 l11 6 -11 6 Z"/>
+    <rect x="138" y="135" width="188" height="56" rx="12" fill="#dcf6f0" stroke="#47a696" stroke-width="1.5"/>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="white">
+    <text x="42" y="69">a</text>
+    <text x="42" y="118">b</text>
+    <text x="42" y="170">c</text>
+    <text x="232" y="94" fill="#342376">[1, 2, 3<tspan id="after" display="none" fill="#6045cf">, 4</tspan>]</text>
+    <text x="232" y="170" fill="#06584e">[1, 2, 3]</text>
+  </g>
+</svg>

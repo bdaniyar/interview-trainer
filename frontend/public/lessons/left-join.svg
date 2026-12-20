@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="238" viewBox="0 0 344 238"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Покупатели и заказы в LEFT JOIN</title>
+  <desc id="desc">Два запроса к одним таблицам shop-v1 с проверкой статуса оплаты в ON или WHERE.</desc>
+  <style>
+    #after:target { display: inline }
+    #after:target ~ #before { display: none }
+    text { font: 18px Arial, sans-serif; text-anchor: middle; fill: #25324b }
+    .title { font-weight: bold; fill: #342376 }
+    .fields text { font-weight: bold; font-size: 16px; fill: #4930aa }
+    .focus text { fill: #06584e; font-weight: bold }
+    .table { fill: white; stroke: #c1c8df }
+  </style>
+  <rect x=".5" y=".5" width="343" height="237" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g id="after" display="none">
+    <text class="title" x="88" y="27">Фильтр в ON</text>
+    <text class="title" x="256" y="27">Фильтр в WHERE</text>
+    <rect class="table" x="9" y="38" width="158" height="188" rx="9"/>
+    <rect class="table" x="177" y="38" width="158" height="126" rx="9"/>
+    <g id="paid">
+      <rect x="10" y="39" width="156" height="31" rx="8" fill="#ede9ff"/>
+      <g class="fields">
+        <text x="47" y="60">user_id</text><text x="126" y="60">order_id</text>
+      </g>
+      <path d="M10 101 H166 M10 132 H166" stroke="#dde2ee"/>
+      <text x="47" y="92">1</text><text x="126" y="92">10</text>
+      <text x="47" y="123">2</text><text x="126" y="123">12</text>
+      <text x="47" y="154">2</text><text x="126" y="154">13</text>
+    </g>
+    <use href="#paid" x="168"/>
+    <g class="focus">
+      <rect x="10" y="163" width="156" height="62" rx="8" fill="#dcf6f0"/>
+      <text x="47" y="185">3</text><text x="126" y="185">NULL</text>
+      <text x="47" y="216">4</text><text x="126" y="216">NULL</text>
+    </g>
+  </g>
+  <g id="before">
+    <text class="title" x="47" y="27">users</text>
+    <text class="title" x="215" y="27">orders</text>
+    <rect class="table" x="9" y="38" width="76" height="157" rx="9"/>
+    <rect class="table" x="95" y="38" width="240" height="188" rx="9"/>
+    <g class="fields">
+      <rect x="10" y="39" width="74" height="31" rx="8" fill="#ede9ff"/>
+      <rect x="96" y="39" width="238" height="31" rx="8" fill="#ede9ff"/>
+      <text x="47" y="60">id</text>
+      <text x="119" y="60">id</text><text x="181" y="60">user_id</text><text x="274" y="60">status</text>
+    </g>
+    <path d="M10 101 H84 M96 101 H334 M96 132 H334 M96 163 H334" stroke="#dde2ee"/>
+    <text x="47" y="92">1</text><text x="47" y="123">2</text>
+    <text x="119" y="92">10</text><text x="181" y="92">1</text><text x="274" y="92">paid</text>
+    <text x="119" y="123">11</text><text x="181" y="123">1</text><text x="274" y="123">cancelled</text>
+    <text x="119" y="154">12</text><text x="181" y="154">2</text><text x="274" y="154">paid</text>
+    <text x="119" y="185">13</text><text x="181" y="185">2</text><text x="274" y="185">paid</text>
+    <g class="focus">
+      <rect x="10" y="132" width="74" height="62" rx="8" fill="#dcf6f0"/>
+      <text x="47" y="154">3</text><text x="47" y="185">4</text>
+      <rect x="96" y="194" width="238" height="31" rx="8" fill="#dcf6f0"/>
+      <text x="119" y="216">14</text><text x="181" y="216">4</text><text x="274" y="216">new</text>
+    </g>
+  </g>
+</svg>
