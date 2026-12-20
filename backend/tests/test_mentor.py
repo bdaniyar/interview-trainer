@@ -304,3 +304,41 @@ def test_concurrency_and_deadline_release_slots(client, provider, monkeypatch):
     monkeypatch.setattr(mentor, "TIMEOUT_SECONDS", 0.1)
     assert client.post(ENDPOINT, json=QUERY).status_code == 504
     assert client.app.state.mentor.active == 0 and len(requests) == 3
+
+
+def test_disconnect_cancels_the_pending_sdk_call_without_retry(client, provider):
+    async def scenario():
+        started, cancelled = asyncio.Event(), asyncio.Event()
+
+        async def hold(request):
+            started.set()
+            try:
+                await asyncio.Event().wait()
+            except asyncio.CancelledError:
+                cancelled.set()
+                raise
+
+        provider.handler = hold
+        body = json.dumps(QUERY).encode()
+        scope = {
+            "type": "http", "method": "POST", "path": ENDPOINT, "scheme": "http", "query_string": b"",
+            "headers": [(b"content-type", b"application/json")], "server": ("127.0.0.1", 8080),
+        }
+        incoming = [{"type": "http.request", "body": body, "more_body": False}]
+        outgoing = []
+
+        async def receive():
+            if incoming:
+                return incoming.pop()
+            await started.wait()
+            return {"type": "http.disconnect"}
+
+        async def send(event):
+            outgoing.append(event)
+
+        await asyncio.wait_for(client.app(scope, receive, send), timeout=2)
+        assert cancelled.is_set() and client.app.state.mentor.active == 0
+        assert len(provider.requests) == len(client.app.state.mentor.starts) == 1
+        assert outgoing[0]["status"] == 499
+
+    client.portal.call(scenario)

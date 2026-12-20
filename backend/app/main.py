@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import shlex
 import os
 from contextlib import asynccontextmanager
@@ -172,7 +173,25 @@ def lesson_workspace(lesson: dict) -> str:
 @app.post("/api/mentor", response_model=Answer)
 async def ask_mentor(payload: Question, request: Request):
     metadata, _ = content_repo.lesson_dir(payload.lesson_slug)
-    return await request.app.state.mentor.ask(payload, metadata, lesson_workspace(metadata))
+
+    async def disconnected():
+        # FastAPI already consumed the JSON body. Wait for the ASGI disconnect without polling.
+        while True:
+            if (await request.receive())["type"] == "http.disconnect":
+                return
+
+    reply = asyncio.create_task(request.app.state.mentor.ask(payload, metadata, lesson_workspace(metadata)))
+    closed = asyncio.create_task(disconnected())
+    try:
+        await asyncio.wait((reply, closed), return_when=asyncio.FIRST_COMPLETED)
+        if reply.done():
+            return reply.result()
+        raise HTTPException(499, "Клиент закрыл соединение.")
+    finally:
+        # Closing the transport releases the local slot. It cannot undo provider usage.
+        reply.cancel()
+        closed.cancel()
+        await asyncio.gather(reply, closed, return_exceptions=True)
 
 
 @app.get("/api/lessons/{slug}")
