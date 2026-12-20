@@ -93,6 +93,45 @@ total 0
 
 ## Предсказание результата кода
 
+### Две метки и одно чтение
+
+В модуле и в функции `handle` заданы разные значения `label`. Вложенная функция `show` только читает это имя.
+
+![В show (Local) вызывается print(label), своего label нет. В handle (Enclosing) задано label = "api", в модуле (Global) задано label = "app". Среди встроенных имён (Builtins) есть print и len.](/lessons/legb.svg)
+
+**До запуска** предскажи, что напечатает `show()`. В какой области закончится поиск `label`?
+
+```python
+label = "app"
+
+def handle():
+    label = "api"
+
+    def show():
+        print(label)
+
+    show()
+
+handle()
+```
+
+Создай `labels.py`, вставь код и нажми **Run**. Если панель файлов скрыта, добавь пример в конец `main.py` без отступа, сверь последнюю строку вывода и убери пример.
+
+<details>
+<summary>Сверить прогноз</summary>
+
+```text
+api
+```
+
+![От print(label) в Local стрелка ведёт к label = "api" в Enclosing. Здесь поиск label заканчивается. До Global и Builtins он не доходит.](/lessons/legb.svg#after)
+
+У `show` нет своего `label`. Поиск заканчивается в ближайшей внешней функции `handle` (Enclosing). Python определяет эту связь при компиляции. Когда мы вызываем `show`, она читает текущее значение `label` из `handle`.
+
+Убери строку `label = "api"` и запусти код снова. Теперь `show` прочитает `"app"` из модуля.
+
+</details>
+
 ### LEGB и локальное имя
 
 ```python

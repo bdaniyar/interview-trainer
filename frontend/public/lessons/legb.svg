@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="220" viewBox="0 0 344 220"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Четыре области LEGB для имени label</title>
+  <desc id="desc">Внутри show читается label. У функции handle и у модуля есть свои значения этого имени.</desc>
+  <style>
+    #after:target { display: inline }
+  </style>
+  <g stroke="#acb7ce" stroke-width="1.5">
+    <rect x="1" y="1" width="342" height="218" rx="14" fill="#edf1fa"/>
+    <rect x="11" y="42" width="322" height="167" rx="12" fill="#f8f9fe"/>
+    <rect x="21" y="84" width="302" height="115" rx="10" fill="white"/>
+    <rect x="31" y="141" width="282" height="48" rx="9" fill="#ede9ff" stroke="#947ede"/>
+  </g>
+  <g id="after" display="none">
+    <rect x="143" y="91" width="164" height="33" rx="7" fill="#dcf6f0" stroke="#007768" stroke-width="2"/>
+    <path d="M252 153 V134" stroke="#007768" stroke-width="3" stroke-linecap="round"/>
+    <path d="M245 137 L252 125 L259 137 Z" fill="#007768"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#36425c">
+    <text x="16" y="28">Builtins</text>
+    <text x="26" y="69">Global</text>
+    <text x="36" y="114">Enclosing</text>
+    <text x="46" y="172" fill="#4930aa">Local</text>
+  </g>
+  <g text-anchor="middle" font-family="monospace" font-size="18" fill="#263451">
+    <text x="225" y="28">print, len, …</text>
+    <text x="225" y="69">label = "app"</text>
+    <text x="225" y="114">label = "api"</text>
+    <text x="225" y="172" fill="#342376" font-weight="bold">print(label)</text>
+  </g>
+</svg>
