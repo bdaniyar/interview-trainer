@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="337" viewBox="0 0 328 337"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Чтение версий при REPEATABLE READ</title>
+  <desc id="desc">Сверху вниз. A читает 1 и сохраняет снимок. B записывает 0 и фиксирует транзакцию. A опять видит 1 и завершает работу через ROLLBACK. Новый наблюдатель видит 0. В Read Committed второе чтение A уже видит 0.</desc>
+  <rect x=".5" y=".5" width="327" height="336" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">A · REPEATABLE READ</text>
+    <text x="311" y="27" text-anchor="end" font-size="19" font-weight="bold">B</text>
+    <path d="M86 48 V245 M242 48 V163" fill="none" stroke="#ccd4e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="42" width="144" height="34" rx="8" fill="#eae6ff"/>
+    <text x="86" y="65" text-anchor="middle" font-weight="bold" fill="#573dcc">SELECT → 1</text>
+    <rect x="171" y="85" width="143" height="34" rx="8" fill="#e4edfc"/>
+    <text x="242.5" y="108" text-anchor="middle" font-weight="bold" fill="#304465">UPDATE → 0</text>
+    <rect x="171" y="127" width="143" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="242.5" y="150" text-anchor="middle" font-weight="bold" fill="#006f62">COMMIT</text>
+    <path d="M14 167 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+    <rect x="14" y="175" width="144" height="34" rx="8" fill="#eae6ff"/>
+    <text x="86" y="198" text-anchor="middle" font-weight="bold" fill="#573dcc">SELECT → 1</text>
+    <rect x="14" y="217" width="144" height="34" rx="8" fill="#e4edfc"/>
+    <text x="86" y="240" text-anchor="middle" font-weight="bold" fill="#304465">ROLLBACK</text>
+    <text x="239" y="189" text-anchor="middle" font-size="17" fill="#465573">Снимок A</text>
+    <text x="239" y="212" text-anchor="middle" font-size="17" fill="#465573">прежний</text>
+    <rect x="14" y="260" width="300" height="35" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="283.5" text-anchor="middle" font-weight="bold" fill="#006f62">Наблюдатель · SELECT → 0</text>
+    <text x="164" y="322" text-anchor="middle" font-weight="bold">READ COMMITTED · A читает 0</text>
+  </g>
+</svg>
