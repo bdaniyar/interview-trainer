@@ -90,33 +90,51 @@ print(events)
 
 ## Предсказание результата кода
 
-### Context manager получает exception
+### На каком шаге оборвётся работа?
+
+`Guard` ведёт журнал. Для каждого значения `stop` выпиши записи по порядку. Где сработает `__exit__`, а где управление получит внешний `except`?
 
 ```python
 class Guard:
-    def __enter__(self): return self
+    def __init__(self, stop):
+        self.stop = stop
+        self.log = []
+
+    def __enter__(self):
+        self.log.append("in")
+        if self.stop == "enter":
+            raise ValueError
+        return self.log
+
     def __exit__(self, kind, value, tb):
-        print(kind.__name__)
+        self.log.append("error" if kind else "out")
         return True
-with Guard():
-    raise ValueError('x')
-print('after')
+
+for stop in ("ok", "body", "enter"):
+    guard = Guard(stop)
+    try:
+        with guard as log:
+            log.append("work")
+            if stop == "body":
+                raise ValueError
+    except ValueError:
+        guard.log.append("caught")
+    print(stop, guard.log)
 ```
 
-**Вопрос:** Что выведет код и почему? Сначала ответь без запуска.
+Проверь три строки через **Run** в файле `guard.py` или в конце `main.py`.
 
-<details><summary>Показать ответ</summary>
-
-Ожидаемый результат:
+<details><summary>Сверить три пути через with</summary>
 
 ```text
-ValueError
-after
+ok ['in', 'work', 'out']
+body ['in', 'work', 'error']
+enter ['in', 'caught']
 ```
 
-__exit__ получил тип ошибки и вернул True, поэтому исключение было подавлено.
+![Пути от входа в Guard до выхода или внешнего обработчика](/lessons/guard-paths.svg)
 
-Типичная ошибка мышления: `context-manager-suppression`.
+После успешного входа `__exit__` получает либо три `None`, либо сведения о `ValueError` из тела. Во втором случае `True` подавляет ошибку. Когда падает сам `__enter__`, тело и `__exit__` пропускаются. Только тогда запись `caught` добавляет внешний обработчик.
 
 </details>
 
