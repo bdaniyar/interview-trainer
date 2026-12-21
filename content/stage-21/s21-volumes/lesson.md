@@ -34,16 +34,12 @@ Bind mount удобен для исходников разработки. Под
 
 ## Примеры кода
 
-Создай уникальный учебный том и запиши в него значение из временного контейнера.
+В спецификации монтирования слева от двоеточия стоит имя тома, справа — путь внутри контейнера. Вариант `ro` (read-only) разрешает только чтение. Сравни аргументы двух запусков из практики.
 
-```sh
-lesson_volume="lesson-data-$(basename "$(mktemp -d)")"
-docker volume create "$lesson_volume"
-docker run --rm --network none -v "$lesson_volume:/data" alpine:3.22 sh -c 'echo 42 > /data/progress'
-docker run --rm --network none -v "$lesson_volume:/data" alpine:3.22 cat /data/progress
+```text
+A   -v "$volume:/data"
+B   -v "$volume:/data:ro"
 ```
-
-Последняя команда выведет `42`. Первый контейнер уже удалён. После проверки можно удалить именно созданный учебный том, если данные больше не нужны.
 
 ## Типичные ошибки
 
@@ -52,26 +48,49 @@ docker run --rm --network none -v "$lesson_volume:/data" alpine:3.22 cat /data/p
 
 ## Практика
 
-В Compose том подключён к `/data`, а SQLite открыт как `/app/progress.db`. Почему прогресс исчез после пересоздания и какой путь должен использовать backend?
+### Что переживёт замену контейнера?
 
-<details>
-<summary>Подсказка 1</summary>
+Контейнер A пишет `42` в `/data/progress` и `9` в `/tmp/progress`. После его удаления Docker запускает B из того же образа. В обоих запусках один и тот же именованный том подключён только к `/data`. Запиши, что прочитает B по каждому пути и где лежит каждый файл между запусками.
 
-Сопоставь путь открытого файла с границей /data.
+Сверь локально в Bash с Docker и Python 3. Выполни весь блок за один раз. Он создаёт одноразовый том со случайным именем, сверяет его метку и при выходе удаляет только этот том. `--rm` удаляет каждый контейнер после остановки. Встроенный Python Runner для этой проверки не используется.
+
+```bash
+(
+  set -eu
+  tag=$(python3 -c 'import uuid; print(uuid.uuid4().hex)')
+  volume="lesson-$tag"
+  docker volume create --label "lesson=$tag" "$volume" >/dev/null
+  owner=$(docker volume inspect -f '{{index .Labels "lesson"}}' "$volume")
+  test "$owner" = "$tag"
+  trap 'docker volume rm "$volume" >/dev/null' EXIT
+
+  docker run --rm --network none -v "$volume:/data" alpine:3.22 sh -ec '
+    echo 42 > /data/progress
+    echo 9 > /tmp/progress
+    echo A
+    cat /data/progress /tmp/progress
+  '
+  docker run --rm --network none -v "$volume:/data:ro" alpine:3.22 sh -ec '
+    echo B
+    cat /data/progress
+    if test -f /tmp/progress; then cat /tmp/progress; else echo "файла нет"; fi
+  '
+)
+```
+
+<details><summary>Подсказка</summary>
+
+Сравни начало каждого пути с точкой подключения тома. Создавал ли B собственный файл в `/tmp`?
 
 </details>
 
-<details>
-<summary>Подсказка 2</summary>
+<details><summary>Сверить пути и содержимое</summary>
 
-Файл внутри /app может принадлежать слою контейнера. Данные тома доступны только по подключённому пути.
+![Граница тома при замене контейнера A на B](/lessons/volume-handoff.svg)
 
-</details>
+Сначала выводятся `A`, `42` и `9`. Затем идут `B`, `42` и `файла нет`. Файл под `/data` всё время лежал в том же томе. Контейнер B может читать его даже с `ro`. Файл под `/tmp` был в слое A, который Docker удалил вместе с контейнером.
 
-<details>
-<summary>Сверить ход решения</summary>
-
-Файл лежал в слое старого контейнера вне /data. Нужно открыть SQLite в подключённом каталоге, например `/data/progress.db`, и проверить пересоздание со старым томом.
+Применение к прогрессу ученика. Если том смонтирован в `/data`, а SQLite открывает `/app/progress.db`, база останется вне тома. Укажи путь внутри него, например `/data/progress.db`, и проверь чтение после пересоздания.
 
 </details>
 
@@ -102,7 +121,7 @@ docker run --rm --network none -v "$lesson_volume:/data" alpine:3.22 cat /data/p
 
 ## Задача
 
-Проверь сохранение маркера после удаления и создания двух учебных контейнеров с одним томом. Сравни случай того же пути без подключения тома.
+Что произойдёт, если B стартует без подключения тома? Проверь путь `/data/progress` в новом временном контейнере командой `docker run --rm --network none alpine:3.22 ls /data/progress`. Объясни, почему этот опыт не доказывает удаление файла из самого тома.
 
 ## Шпаргалка
 
