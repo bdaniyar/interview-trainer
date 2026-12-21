@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="353" viewBox="0 0 328 353"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Что Git сравнивает перед вторым коммитом</title>
+  <desc id="desc">После правки на draft и git add в индексе draft. Повторная правка на ready меняет только рабочий файл. Разница с флагом cached ведёт от base к draft, обычная от draft к ready. Коммит сохраняет draft.</desc>
+  <rect x=".5" y=".5" width="327" height="352" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="28" font-size="19" font-weight="bold">note.txt · до коммита</text>
+    <rect x="14" y="43" width="300" height="39" rx="8" fill="#e4edfc"/>
+    <text x="26" y="69" font-size="19" font-weight="bold" fill="#304465">HEAD</text>
+    <text x="298" y="69" text-anchor="end" font-size="19" font-family="monospace" font-weight="bold" fill="#304465">base</text>
+    <path d="M38 86 L38 119 M41.7 113 L38 119 34.3 113" fill="none" stroke="#304465" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="109" font-size="17" font-family="monospace" font-weight="bold">git diff --cached</text>
+    <rect x="14" y="123" width="300" height="39" rx="8" fill="#eae6ff"/>
+    <text x="26" y="149" font-size="19" font-weight="bold" fill="#573dcc">Индекс</text>
+    <text x="298" y="149" text-anchor="end" font-size="19" font-family="monospace" font-weight="bold" fill="#573dcc">draft</text>
+    <path d="M38 166 L38 199 M41.7 193 L38 199 34.3 193" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="189" font-size="17" font-family="monospace" font-weight="bold">git diff</text>
+    <rect x="14" y="203" width="300" height="39" rx="8" fill="#d9f4ec"/>
+    <text x="26" y="229" font-size="19" font-weight="bold" fill="#006f62">На диске</text>
+    <text x="298" y="229" text-anchor="end" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">ready</text>
+    <path d="M14 257 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <text x="15" y="284" font-size="19" font-weight="bold">После git commit</text>
+    <text x="15" y="311">HEAD и индекс</text>
+    <text x="309" y="311" text-anchor="end" font-family="monospace" font-weight="bold" fill="#573dcc">draft</text>
+    <text x="15" y="337">На диске</text>
+    <text x="309" y="337" text-anchor="end" font-family="monospace" font-weight="bold" fill="#006f62">ready</text>
+  </g>
+</svg>
