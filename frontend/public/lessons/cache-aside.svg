@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="348" viewBox="0 0 328 348"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Промах и попадание при чтении товара 42</title>
+  <desc id="desc">Первый запрос не находит копию, читает available из базы и сохраняет значение в кэше. Источник меняется на sold. Второй запрос сразу получает прежний статус из кэша. После удаления копии идём в базу снова.</desc>
+  <rect x=".5" y=".5" width="327" height="347" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="26" font-size="19" font-weight="bold">1 · Промах</text>
+    <rect x="14" y="41" width="105" height="47" rx="8" fill="#eae6ff"/>
+    <text x="66.5" y="70.5" text-anchor="middle" font-weight="bold" fill="#573dcc">Ключ 42</text>
+    <path d="M123 64 L162 64 M156 60.3 L162 64 156 67.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="166" y="41" width="148" height="47" rx="8" fill="#e4edfc"/>
+    <text x="240" y="70.5" text-anchor="middle" font-weight="bold" fill="#304465">Копии нет</text>
+    <path d="M241 92 L241 107 M244.7 101 L241 107 237.3 101" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="111" width="300" height="35" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="134.5" text-anchor="middle" font-weight="bold" fill="#006f62">Читаем БД → available</text>
+    <path d="M164 150 L164 164 M167.7 158 L164 164 160.3 158" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="168" width="300" height="35" rx="8" fill="#eae6ff"/>
+    <text x="164" y="191.5" text-anchor="middle" font-weight="bold" fill="#573dcc">В кэш и в ответ · available</text>
+    <path d="M14 220 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <text x="16" y="245" font-weight="bold" fill="#a43836">В БД статус изменился на sold</text>
+    <text x="15" y="273" font-size="19" font-weight="bold">2 · Попадание</text>
+    <rect x="14" y="285" width="114" height="45" rx="8" fill="#eae6ff"/>
+    <text x="71" y="313.5" text-anchor="middle" font-weight="bold" fill="#573dcc">Кэш · 42</text>
+    <path d="M132 307 L159 307 M153 303.3 L159 307 153 310.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="163" y="285" width="151" height="45" rx="8" fill="#d9f4ec"/>
+    <text x="238.5" y="313.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">available</text>
+  </g>
+</svg>
