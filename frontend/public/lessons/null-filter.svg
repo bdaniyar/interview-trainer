@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="264" viewBox="0 0 328 264"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Два фильтра для одних и тех же заявок</title>
+  <desc id="desc">21 с GE даёт TRUE и проходит сравнение с GE. 22 с KZ даёт FALSE, 23 с NULL даёт UNKNOWN. Обе отсеиваются. IS NULL пропускает только 23.</desc>
+  <rect x=".5" y=".5" width="327" height="263" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="28" font-size="19" font-weight="bold">WHERE region = 'GE'</text>
+    <text x="14" y="67" font-size="17" font-weight="bold">21 · GE</text>
+    <path d="M103 61 L119 61 M113 57.3 L119 61 113 64.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="124" y="44" width="114" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="181" y="67" text-anchor="middle" font-size="17" font-weight="bold" fill="#006f62">TRUE</text>
+    <path d="M243 61 L261 61 M255 57.3 L261 61 255 64.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="291" y="67" text-anchor="middle" font-weight="bold" fill="#006f62">да</text>
+    <text x="14" y="109" font-size="17" font-weight="bold">22 · KZ</text>
+    <path d="M103 103 L119 103 M113 99.3 L119 103 113 106.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="124" y="86" width="114" height="34" rx="8" fill="#fce5df"/>
+    <text x="181" y="109" text-anchor="middle" font-size="17" font-weight="bold" fill="#a43836">FALSE</text>
+    <path d="M243 103 L261 103 M255 99.3 L261 103 255 106.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="291" y="109" text-anchor="middle" font-weight="bold">нет</text>
+    <text x="14" y="151" font-size="17" font-weight="bold">23 · NULL</text>
+    <path d="M103 145 L119 145 M113 141.3 L119 145 113 148.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="124" y="128" width="114" height="34" rx="8" fill="#eae6ff"/>
+    <text x="181" y="151" text-anchor="middle" font-size="17" font-weight="bold" fill="#573dcc">UNKNOWN</text>
+    <path d="M243 145 L261 145 M255 141.3 L261 145 255 148.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="291" y="151" text-anchor="middle" font-weight="bold">нет</text>
+    <path d="M14 174 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="15" y="202" font-size="19" font-weight="bold">WHERE region IS NULL</text>
+    <rect x="14" y="216" width="94" height="34" rx="8" fill="#e4edfc"/>
+    <text x="61" y="239" text-anchor="middle" font-size="17" font-weight="bold">21 · нет</text>
+    <rect x="117" y="216" width="94" height="34" rx="8" fill="#e4edfc"/>
+    <text x="164" y="239" text-anchor="middle" font-size="17" font-weight="bold">22 · нет</text>
+    <rect x="220" y="216" width="94" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="267" y="239" text-anchor="middle" font-size="17" font-weight="bold" fill="#006f62">23 · да</text>
+  </g>
+</svg>

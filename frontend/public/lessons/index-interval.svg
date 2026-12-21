@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="299" viewBox="0 0 328 299"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Какие ID попадают в один интервал B-tree</title>
+  <desc id="desc">В порядке отель, дата, id подходящие 1, 3, 5 идут подряд до 6. В порядке дата, отель, id в интервале дат идут 1, 2, 4, 3, 5. Отфильтровываем 2 и 4. Запись 6 уже за границей дат.</desc>
+  <rect x=".5" y=".5" width="327" height="298" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="16" y="26" font-size="19" font-weight="bold">ID</text>
+    <text x="312" y="26" text-anchor="end" fill="#465573">Отель 7 · 8–10 ноября</text>
+    <text x="16" y="55" font-family="monospace" font-weight="bold">hotel_id, arrival, id</text>
+    <rect x="16" y="71" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="38.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">1</text>
+    <rect x="66" y="71" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="88.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">3</text>
+    <rect x="116" y="71" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="138.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">5</text>
+    <rect x="166" y="71" width="45" height="37" rx="8" fill="#e6e9f2"/>
+    <text x="188.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">6</text>
+    <rect x="216" y="71" width="45" height="37" rx="8" fill="#e6e9f2"/>
+    <text x="238.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">2</text>
+    <rect x="266" y="71" width="45" height="37" rx="8" fill="#e6e9f2"/>
+    <text x="288.5" y="96.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">4</text>
+    <path d="M17 114 v8 H159 v-8" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="164" y="148" text-anchor="middle">Один участок на три записи</text>
+    <text x="16" y="180" font-family="monospace" font-weight="bold">arrival, hotel_id, id</text>
+    <rect x="16" y="196" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="38.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">1</text>
+    <rect x="66" y="196" width="45" height="37" rx="8" fill="#fce5df"/>
+    <text x="88.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#a43836">2</text>
+    <rect x="116" y="196" width="45" height="37" rx="8" fill="#fce5df"/>
+    <text x="138.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#a43836">4</text>
+    <rect x="166" y="196" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="188.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">3</text>
+    <rect x="216" y="196" width="45" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="238.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#006f62">5</text>
+    <rect x="266" y="196" width="45" height="37" rx="8" fill="#e6e9f2"/>
+    <text x="288.5" y="221.5" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">6</text>
+    <path d="M17 239 v8 H259 v-8" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="164" y="273" text-anchor="middle">Внутри есть ID 2 и 4 отеля 8</text>
+    <path d="M14 159 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+  </g>
+</svg>
