@@ -94,6 +94,12 @@ it.each([
   ["python-model/context-managers", "guard-paths", "guard = Guard(stop)", "enter ['in', 'caught']"],
   ["stage-05/s05-mro-and-multiple-inheritance", "handler-mro", "ApiHandler(TraceMixin, ValidateMixin, Handler)", "['trace', 'validate', 'handler']"],
   ["stage-08/s08-blocking-code-inside-async-code", "heartbeat", "await asyncio.gather(action(log), heartbeat(log))", "['begin', 'tick', 'end']"],
+  ["stage-10/s10-null-and-three-valued-logic", "null-filter", "(22, 'KZ'), (23, NULL)", "Фильтр по коду оставляет только 21"],
+  ["stage-10/s10-having", "having-bonus", "(9, 'cancelled', 180)", "Бонус получает только 7"],
+  ["stage-10/s10-recursive-cte", "staff-chain", "(8, 5), (7, 2)", "сотрудники 7, 2, 8 и 5"],
+  ["stage-10/s10-row-number-rank-dense-rank", "score-ties", "(9, 90), (7, 90)", "У 10 тройка (4, 4, 2)"],
+  ["stage-11/s11-composite-indexes-and-column-order", "index-interval", "(5, 7, 10)", "ID 1, 3 и 5 лежат подряд"],
+  ["stage-11/s11-mvcc-basics", "mvcc-snapshots", "A повторяет SELECT", "1 → 1 → 0"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
