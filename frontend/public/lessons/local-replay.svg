@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="362" viewBox="0 0 328 362"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Два шага rebase в приватной ветке</title>
+  <desc id="desc">Стрелка идёт от родителя к потомку. До переноса дети A — M и F1, за F1 следует F2. После переноса цепочка идёт от A через M к F1′ и F2′. Оба SHA ветки feature изменились.</desc>
+  <rect x=".5" y=".5" width="327" height="361" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">До · две ветки от A</text>
+    <rect x="17" y="65" width="48" height="34" rx="8" fill="#eae6ff"/>
+    <text x="41" y="88" text-anchor="middle" font-weight="bold" fill="#573dcc">A</text>
+    <rect x="108" y="42" width="48" height="34" rx="8" fill="#eae6ff"/>
+    <text x="132" y="65" text-anchor="middle" font-weight="bold" fill="#573dcc">M</text>
+    <rect x="108" y="93" width="48" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="132" y="116" text-anchor="middle" font-weight="bold" fill="#006f62">F1</text>
+    <rect x="189" y="93" width="48" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="213" y="116" text-anchor="middle" font-weight="bold" fill="#006f62">F2</text>
+    <path d="M67 78 L104 59 M97 58.4 L104 59 100.4 65" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M67 86 L104 110 M101 103.6 L104 110 97 109.8" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M159 110 L185 110 M179 106.3 L185 110 179 113.7" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="172" y="65" font-size="17" font-family="monospace" font-weight="bold" fill="#573dcc">main</text>
+    <text x="318" y="116" text-anchor="end" font-size="17" font-family="monospace" font-weight="bold" fill="#006f62">feature</text>
+    <path d="M14 143 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="15" y="168" font-size="19" font-weight="bold">После · новая основа M</text>
+    <rect x="17" y="182" width="48" height="34" rx="8" fill="#eae6ff"/>
+    <text x="41" y="205" text-anchor="middle" font-weight="bold" fill="#573dcc">A</text>
+    <rect x="99" y="182" width="48" height="34" rx="8" fill="#eae6ff"/>
+    <text x="123" y="205" text-anchor="middle" font-weight="bold" fill="#573dcc">M</text>
+    <path d="M68 199 L95 199 M89 195.3 L95 199 89 202.7" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="181" y="182" width="48" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="205" y="205" text-anchor="middle" font-weight="bold" fill="#006f62">F1′</text>
+    <path d="M150 199 L177 199 M171 195.3 L177 199 171 202.7" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="263" y="182" width="48" height="34" rx="8" fill="#d9f4ec"/>
+    <text x="287" y="205" text-anchor="middle" font-weight="bold" fill="#006f62">F2′</text>
+    <path d="M232 199 L259 199 M253 195.3 L259 199 253 202.7" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="123" y="239" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#573dcc">main</text>
+    <text x="274" y="239" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#006f62">feature</text>
+    <path d="M14 253 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="164" y="280" text-anchor="middle" font-weight="bold">SHA в одном запуске</text>
+    <text x="17" y="311" font-size="17" font-weight="bold">F1</text>
+    <text x="101" y="311" text-anchor="middle" font-size="17" font-family="monospace" fill="#465573">41b90ca</text>
+    <path d="M151 305 L183 305 M177 301.3 L183 305 177 308.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="244" y="311" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#006f62">0111521</text>
+    <text x="17" y="342" font-size="17" font-weight="bold">F2</text>
+    <text x="101" y="342" text-anchor="middle" font-size="17" font-family="monospace" fill="#465573">d1fab54</text>
+    <path d="M151 336 L183 336 M177 332.3 L183 336 177 339.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="244" y="342" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#006f62">5722663</text>
+  </g>
+</svg>

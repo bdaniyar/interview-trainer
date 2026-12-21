@@ -34,20 +34,15 @@
 
 ## Примеры кода
 
-Выполни в Bash. Команды создадут отдельный репозиторий без связи с проектом.
+Если файл `note.txt` уже есть в последнем коммите, три команды позволяют по отдельности прочитать его из `HEAD`, из индекса и с диска.
 
 ```sh
-demo_repo=$(mktemp -d)
-git -C "$demo_repo" init -q -b main
-echo staged > "$demo_repo/note.txt"
-git -C "$demo_repo" add note.txt
-echo working > "$demo_repo/note.txt"
-git -C "$demo_repo" status --short
-git -C "$demo_repo" show :note.txt
-cat "$demo_repo/note.txt"
+git show HEAD:note.txt
+git show :note.txt
+cat note.txt
 ```
 
-Статус `AM note.txt` означает: добавление готово к коммиту, рабочий файл дополнительно изменён. Из индекса читается `staged`, с диска — `working`.
+Вторая команда читает именно подготовленную версию. В опыте ниже можно вставить эти три строки перед вторым `git commit`.
 
 ## Типичные ошибки
 
@@ -56,26 +51,52 @@ cat "$demo_repo/note.txt"
 
 ## Практика
 
-Обычный `git commit` выполняется после примера. Какое слово окажется в HEAD, а какое останется на диске?
+### Что уйдёт в историю?
 
-<details>
-<summary>Подсказка 1</summary>
+В `HEAD` хранится `base`. Ты заменил текст в `note.txt` на `draft`, выполнил `git add` и перед коммитом отредактировал файл ещё раз, теперь там `ready`. Запиши две пары «было → стало» для `git diff --cached` и `git diff`. Что напечатают `git show` и `cat` в конце?
 
-Сравни два показанных значения файла перед коммитом.
+Проверь в локальном Bash с Git 2.28 или новее. Выполни блок целиком. Он создаёт временный репозиторий без удалённых веток и печатает его путь. Встроенный Python Runner здесь не нужен.
+
+```bash
+(
+  set -eu
+  folder=$(mktemp -d)
+  cd "$folder"
+  pwd
+  git init -q -b main
+  git config user.name Learner
+  git config user.email learner@example.invalid
+  echo base >note.txt
+  git add note.txt
+  git commit -qm base
+
+  echo draft >note.txt
+  git add note.txt
+  echo ready >note.txt
+  git status --short
+  git diff --cached -- note.txt
+  git diff -- note.txt
+
+  git commit -qm update
+  git show HEAD:note.txt
+  cat note.txt
+  git status --short
+)
+```
+
+<details><summary>Подсказка</summary>
+
+После каждой правки отметь, какая из трёх копий изменилась. Сколько новых `git add` было после появления `ready`?
 
 </details>
 
-<details>
-<summary>Подсказка 2</summary>
+<details><summary>Сопоставить две разницы и коммит</summary>
 
-Следующий снимок берётся из индекса. Открытый на диске файл сам по себе не меняет уже подготовленную копию.
+![Три версии note.txt и границы сравнения Git](/lessons/three-copies.svg)
 
-</details>
+Перед коммитом статус `MM note.txt` показывает две правки. `git diff --cached` сравнивает `base` с `draft`, а `git diff` — `draft` с `ready`. Буквы относятся к разным парам версий.
 
-<details>
-<summary>Сверить ход решения</summary>
-
-Индекс содержит `staged`, значит это попадёт в коммит. На диске останется `working`; оно ещё отличается от индекса.
+После обычного коммита `HEAD` содержит `draft`, а на диске остаётся `ready`. В `git status --short` первая позиция теперь пустая, вторая остаётся `M`. Для следующего коммита можно заново выполнить `git add note.txt`.
 
 </details>
 
@@ -106,7 +127,7 @@ cat "$demo_repo/note.txt"
 
 ## Задача
 
-После завершения примера подготовь ещё одну версию. Покажи разницу между git diff и git diff --cached до и после команды add.
+В напечатанном временном каталоге подготовь оставшуюся правку. Покажи разницу между `git diff` и `git diff --cached` до и после `git add note.txt`.
 
 ## Шпаргалка
 

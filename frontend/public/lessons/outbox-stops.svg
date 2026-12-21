@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="336" viewBox="0 0 328 336"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Где прервалась доставка события E</title>
+  <desc id="desc">В каждой тройке указано число заданий, событий и эффектов. До COMMIT остаются три нуля. После него есть задание и событие. После действия до ack есть все три записи. Повтор E не создаёт второй эффект у получателя, проверяющего ключ.</desc>
+  <rect x=".5" y=".5" width="327" height="335" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">Задания / события / эффекты</text>
+    <circle cx="27" cy="64" r="13" fill="#a43836"/>
+    <text x="27" y="70" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">1</text>
+    <text x="48" y="70" font-size="17" font-weight="bold">До COMMIT</text>
+    <rect x="182" y="46" width="132" height="36" rx="8" fill="#fce5df"/>
+    <text x="248" y="70" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#a43836">0 / 0 / 0</text>
+    <path d="M27 82 L27 128 M30.7 122 L27 128 23.3 122" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="48" y="112" font-size="17" fill="#465573">COMMIT источника</text>
+    <circle cx="27" cy="148" r="13" fill="#573dcc"/>
+    <text x="27" y="154" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">2</text>
+    <text x="48" y="154" font-size="17" font-weight="bold">До отправки</text>
+    <rect x="182" y="130" width="132" height="36" rx="8" fill="#eae6ff"/>
+    <text x="248" y="154" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">1 / 1 / 0</text>
+    <path d="M27 166 L27 212 M30.7 206 L27 212 23.3 206" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="48" y="196" font-size="17" fill="#465573">Получатель записал эффект</text>
+    <circle cx="27" cy="232" r="13" fill="#006f62"/>
+    <text x="27" y="238" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">3</text>
+    <text x="48" y="238" font-size="17" font-weight="bold">До ack</text>
+    <rect x="182" y="214" width="132" height="36" rx="8" fill="#d9f4ec"/>
+    <text x="248" y="238" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">1 / 1 / 1</text>
+    <path d="M14 264 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="164" y="290" text-anchor="middle" font-weight="bold" fill="#304465">Повтор E после потери ответа</text>
+    <text x="164" y="318" text-anchor="middle" font-size="19" font-weight="bold" fill="#006f62">2 отправки → 1 эффект</text>
+  </g>
+</svg>

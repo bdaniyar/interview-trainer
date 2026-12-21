@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="330" viewBox="0 0 328 330"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Два контейнера, один именованный том</title>
+  <desc id="desc">A пишет 42 в progress под /data и 9 в progress под /tmp. Тот же том передаёт 42 контейнеру B. Вне тома слой A исчез. В /tmp нового контейнера файла нет.</desc>
+  <rect x=".5" y=".5" width="327" height="329" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="28" font-size="19" font-weight="bold">Два файла с именем progress</text>
+    <rect x="14" y="44" width="139" height="38" rx="8" fill="#eae6ff"/>
+    <text x="83.5" y="69" text-anchor="middle" font-weight="bold" fill="#573dcc">A · запись</text>
+    <rect x="175" y="44" width="139" height="38" rx="8" fill="#e4edfc"/>
+    <text x="244.5" y="69" text-anchor="middle" font-weight="bold" fill="#304465">B · чтение</text>
+    <rect x="14" y="96" width="300" height="94" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="122" text-anchor="middle" font-weight="bold" fill="#006f62">Один том в /data</text>
+    <text x="77" y="163" text-anchor="middle" font-size="22" font-family="monospace" font-weight="bold" fill="#006f62">42</text>
+    <path d="M105 156 L222 156 M216 152.3 L222 156 216 159.7" fill="none" stroke="#006f62" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="249" y="163" text-anchor="middle" font-size="22" font-family="monospace" font-weight="bold" fill="#006f62">42</text>
+    <text x="164" y="219" text-anchor="middle" font-size="19" font-weight="bold">Разные слои · /tmp</text>
+    <rect x="14" y="232" width="139" height="41" rx="8" fill="#fce5df"/>
+    <text x="83.5" y="259.5" text-anchor="middle" font-size="20" font-family="monospace" font-weight="bold" fill="#a43836">9</text>
+    <rect x="175" y="232" width="139" height="41" rx="8" fill="#e4edfc"/>
+    <text x="244.5" y="258.5" text-anchor="middle" font-weight="bold" fill="#304465">файла нет</text>
+    <path d="M164 231 V278" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <text x="164" y="308" text-anchor="middle" font-weight="bold" fill="#a43836">Слой A удалён до запуска B</text>
+  </g>
+</svg>
