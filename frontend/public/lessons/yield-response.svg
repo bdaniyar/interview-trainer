@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="332" viewBox="0 0 328 332"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Время жизни зависимости в FastAPI 0.116.1</title>
+  <desc id="desc">В обоих запросах идут open, handle и close. Успешный путь затем передаёт статус 200 и читает поток. При отказе передаётся статус 409 и генератор не вызывается.</desc>
+  <rect x=".5" y=".5" width="327" height="331" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">FastAPI 0.116.1</text>
+    <text x="86" y="57" text-anchor="middle" font-size="19" font-weight="bold">Поток</text>
+    <rect x="16" y="70" width="140" height="33" rx="8" fill="#eae6ff"/>
+    <text x="86" y="92.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">open</text>
+    <path d="M86 106 L86 117 M89.7 111 L86 117 82.3 111" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="16" y="121" width="140" height="33" rx="8" fill="#e4edfc"/>
+    <text x="86" y="143.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">handle</text>
+    <path d="M86 157 L86 168 M89.7 162 L86 168 82.3 162" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="16" y="172" width="140" height="33" rx="8" fill="#d9f4ec"/>
+    <text x="86" y="194.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">close</text>
+    <rect x="16" y="235" width="140" height="33" rx="8" fill="#e4edfc"/>
+    <text x="86" y="257.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">start 200</text>
+    <path d="M86 207 L86 231 M89.7 225 L86 231 82.3 225" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="242" y="57" text-anchor="middle" font-size="19" font-weight="bold">Отказ</text>
+    <rect x="172" y="70" width="140" height="33" rx="8" fill="#eae6ff"/>
+    <text x="242" y="92.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">open</text>
+    <path d="M242 106 L242 117 M245.7 111 L242 117 238.3 111" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="172" y="121" width="140" height="33" rx="8" fill="#e4edfc"/>
+    <text x="242" y="143.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">handle</text>
+    <path d="M242 157 L242 168 M245.7 162 L242 168 238.3 162" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="172" y="172" width="140" height="33" rx="8" fill="#d9f4ec"/>
+    <text x="242" y="194.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">close</text>
+    <rect x="172" y="235" width="140" height="33" rx="8" fill="#e4edfc"/>
+    <text x="242" y="257.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">start 409</text>
+    <path d="M242 207 L242 231 M245.7 225 L242 231 238.3 225" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M14 219 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <path d="M86 271 L86 284 M89.7 278 L86 284 82.3 278" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="16" y="287" width="140" height="32" rx="8" fill="#eae6ff"/>
+    <text x="86" y="309" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">stream</text>
+    <text x="242" y="309" text-anchor="middle" font-weight="bold" fill="#a43836">Без потока</text>
+  </g>
+</svg>
