@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="342" viewBox="0 0 328 342"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">MRO экземпляра ApiHandler</title>
+  <desc id="desc">В MRO идут ApiHandler, TraceMixin, ValidateMixin, Handler, object. Поиск handle начинается в ApiHandler. Два super передают вызов следующему классу. Handler возвращает список, до object вызов не доходит.</desc>
+  <rect x=".5" y=".5" width="327" height="341" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">Порядок MRO</text>
+    <text x="312" y="27" text-anchor="end" font-weight="bold" fill="#465573">Метка handle</text>
+    <rect x="13" y="43" width="175" height="37" rx="8" fill="#e4edfc"/>
+    <text x="100.5" y="67.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">ApiHandler</text>
+    <text x="255" y="68" text-anchor="middle" fill="#304465">поиск</text>
+    <path d="M101 84 L101 100 M104.7 94 L101 100 97.3 94" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="13" y="104" width="175" height="37" rx="8" fill="#eae6ff"/>
+    <text x="100.5" y="128.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">TraceMixin</text>
+    <text x="255" y="129" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">trace</text>
+    <path d="M101 145 L101 161 M104.7 155 L101 161 97.3 155" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="123" y="159" font-size="17" font-family="monospace" fill="#573dcc">super()</text>
+    <rect x="13" y="165" width="175" height="37" rx="8" fill="#eae6ff"/>
+    <text x="100.5" y="189.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">ValidateMixin</text>
+    <text x="255" y="190" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">validate</text>
+    <path d="M101 206 L101 222 M104.7 216 L101 222 97.3 216" fill="none" stroke="#573dcc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="123" y="220" font-size="17" font-family="monospace" fill="#573dcc">super()</text>
+    <rect x="13" y="226" width="175" height="37" rx="8" fill="#d9f4ec"/>
+    <text x="100.5" y="250.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">Handler</text>
+    <text x="255" y="251" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">handler</text>
+    <path d="M101 268 v13" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+    <text x="123" y="281" font-size="17" fill="#006f62">конец цепочки</text>
+    <rect x="13" y="287" width="175" height="37" rx="8" fill="#e8ebf3"/>
+    <text x="100.5" y="311.5" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#465573">object</text>
+    <text x="255" y="312" text-anchor="middle" font-size="17" fill="#465573">нет вызова</text>
+  </g>
+</svg>

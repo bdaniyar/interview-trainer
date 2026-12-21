@@ -87,6 +87,48 @@ it.each([
   expect(answer().open).toBe(false);
 });
 
+it.each([
+  ["functions-api/mutable-default-arguments", "default-bucket", "print(a is b, a, b)", "True [1, 2] [1, 2]"],
+  ["functions-api/late-binding", "callback-region", "k = \"W\"", "['W', 'W', 'W']"],
+  ["python-model/generators", "generator-steps", "n += 3", "Второй next(g) продолжает"],
+  ["python-model/context-managers", "guard-paths", "guard = Guard(stop)", "enter ['in', 'caught']"],
+  ["stage-05/s05-mro-and-multiple-inheritance", "handler-mro", "ApiHandler(TraceMixin, ValidateMixin, Handler)", "['trace', 'validate', 'handler']"],
+  ["stage-08/s08-blocking-code-inside-async-code", "heartbeat", "await asyncio.gather(action(log), heartbeat(log))", "['begin', 'tick', 'end']"],
+])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
+  const lesson = loadLesson(directory);
+  const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
+  const src = `/lessons/${asset}.svg`;
+  expect(readFileSync(resolve(process.cwd(), 'public', src.slice(1)), 'utf8')).toContain('<svg');
+  const picture = () => container.querySelector<HTMLImageElement>(`img[src="${src}"]`)!;
+
+  for (const switchMode of [review, learn]) {
+    const image = picture();
+    const answer = image.closest('details')!;
+    const button = answer.querySelector('summary')!;
+    expect(answer.open).toBe(false);
+    expect(image.alt.trim()).not.toBe('');
+    expect(lesson.markdown).toContain('![' + image.alt + '](' + src + ')');
+    expect(image.alt).not.toContain(result);
+    expect(answer.textContent).toContain(result);
+
+    // Keep summaries in the public text. jsdom does not lay out closed details.
+    const visible = container.cloneNode(true) as HTMLElement;
+    visible.querySelectorAll('details:not([open]) > :not(summary)').forEach(el => el.remove());
+    expect(visible.textContent).toContain(input);
+    expect(visible.textContent).not.toContain(result);
+    expect(visible.querySelector(`img[src="${src}"]`)).toBeNull();
+
+    fireEvent.click(button);
+    expect(answer.open).toBe(true);
+    expect(screen.getByRole('img', { name: image.alt })).toBe(image);
+    fireEvent.click(button);
+    expect(answer.open).toBe(false);
+    fireEvent.click(button);
+    switchMode();
+  }
+  expect(picture().closest('details')!.open).toBe(false);
+});
+
 it('lets the learner predict LEFT JOIN results before revealing the rows', () => {
   const lesson = loadLesson('stage-10/s10-left-join');
   render(<MarkdownLesson {...props} lesson={lesson} />);
