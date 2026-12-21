@@ -255,6 +255,42 @@ def test_actual_api_idempotency_contract_under_concurrent_duplicate_requests(api
     assert api.get("/jobs/" + responses[0].json()["id"]).status_code == 200
 
 
+def test_retry_after_lost_response_keeps_one_job_and_one_effect(api, env):
+    store, admin = env
+
+    def send(n):
+        return api.post(
+            "/jobs", headers={"Idempotency-Key": "k4"}, json={"payload": {"n": n}}
+        )
+
+    # The test observes the first response. The client retries with no ID from it.
+    first = send(4)
+    retry = send(4)
+    changed = send(5)
+    statuses = [r.status_code for r in (first, retry, changed)]
+    print("HTTP", statuses)
+    assert statuses == [201, 200, 409]
+    assert retry.json()["id"] == first.json()["id"]
+    assert count(admin, "jobs") == count(admin, "outbox") == 1
+
+    lease = store.claim("worker")
+    assert str(lease.id) == retry.json()["id"]
+    process(store, lease)
+    assert store.claim("another") is None
+    job = store.get(lease.id)
+    effects = count(admin, "effects")
+    print("job", job["state"], "effects", effects, "result", job["result"])
+    assert job["state"] == "succeeded" and job["result"] == {"sum_squares": 30}
+    assert effects == 1
+
+
+def delivery_counts(admin, stage):
+    tables = ("jobs", "outbox", "external_effects")
+    rows = tuple(count(admin, table) for table in tables)
+    print(stage, " / ".join(tables), rows)
+    return rows
+
+
 def test_job_and_outbox_are_atomic_even_if_producer_crashes_before_publish(env):
     store, admin = env
 
@@ -263,9 +299,9 @@ def test_job_and_outbox_are_atomic_even_if_producer_crashes_before_publish(env):
 
     with pytest.raises(RuntimeError):
         store.submit("rollback", {"n": 1}, after_insert=broken)
-    assert count(admin, "jobs") == count(admin, "outbox") == 0
+    assert delivery_counts(admin, "rollback") == (0, 0, 0)
     job, _ = store.submit("committed", {"n": 1})
-    assert count(admin, "jobs") == count(admin, "outbox") == 1
+    assert delivery_counts(admin, "commit") == (1, 1, 0)
     event = store.claim_event()
     assert event["payload"]["job_id"] == str(job["id"])
     # Producer/relay dies without acknowledgement; expiry permits redelivery.
@@ -566,12 +602,14 @@ def test_outbox_redelivery_after_lost_ack_keeps_one_receiver_effect(api, env):
             raise TimeoutError
 
     assert not deliver_once(store, send)
-    assert count(admin, "external_effects") == 1
+    assert delivery_counts(admin, "before ack") == (1, 1, 1)
     with admin.begin() as conn:
         assert conn.execute(text("SELECT delivered FROM outbox")).scalar_one() is False
         conn.execute(text("UPDATE outbox SET lease_until = clock_timestamp()"))
     assert deliver_once(store, send)
     assert len(keys) == 2 and keys[0] == keys[1]
+    print("attempts", len(keys), "unique keys", len(set(keys)))
+    assert delivery_counts(admin, "after retry") == (1, 1, 1)
     with admin.connect() as conn:
         assert conn.execute(text("SELECT delivered FROM outbox")).scalar_one() is True
         assert conn.execute(text("SELECT key FROM external_effects")).scalar_one() == keys[0]

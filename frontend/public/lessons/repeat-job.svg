@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="338" viewBox="0 0 328 338"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Потерянный ответ и повтор с тем же ключом</title>
+  <desc id="desc">При ключе k4 и n равном 4 сервер создаёт задание J. Первый ответ 201 потерян. Повтор с 4 возвращает 200 и J. При 5 тот же ключ вызывает 409. У J один эффект с результатом 30.</desc>
+  <rect x=".5" y=".5" width="327" height="337" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="28" font-size="19" font-weight="bold">Один ключ k4 · три POST</text>
+    <rect x="14" y="47" width="83" height="36" rx="8" fill="#e4edfc"/>
+    <text x="55.5" y="71" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">n = 4</text>
+    <path d="M101 65 L133 65 M127 61.3 L133 65 127 68.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="137" y="47" width="177" height="36" rx="8" fill="#eae6ff"/>
+    <text x="225.5" y="71" text-anchor="middle" font-weight="bold" fill="#573dcc">201 · создано J</text>
+    <rect x="14" y="116" width="83" height="36" rx="8" fill="#e4edfc"/>
+    <text x="55.5" y="140" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">n = 4</text>
+    <path d="M101 134 L133 134 M127 130.3 L133 134 127 137.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="137" y="116" width="177" height="36" rx="8" fill="#d9f4ec"/>
+    <text x="225.5" y="140" text-anchor="middle" font-weight="bold" fill="#006f62">200 · то же J</text>
+    <rect x="14" y="185" width="83" height="36" rx="8" fill="#e4edfc"/>
+    <text x="55.5" y="209" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#304465">n = 5</text>
+    <path d="M101 203 L133 203 M127 199.3 L133 203 127 206.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="137" y="185" width="177" height="36" rx="8" fill="#fce5df"/>
+    <text x="225.5" y="209" text-anchor="middle" font-weight="bold" fill="#a43836">409 · конфликт</text>
+    <text x="164" y="106" text-anchor="middle" font-size="17" fill="#a43836">Ответ потерян · ID неизвестен</text>
+    <text x="164" y="176" text-anchor="middle" font-size="17" fill="#465573">Меняем данные при ключе k4</text>
+    <path d="M14 237 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <rect x="14" y="251" width="109" height="41" rx="8" fill="#eae6ff"/>
+    <text x="68.5" y="277.5" text-anchor="middle" font-weight="bold" fill="#573dcc">Задание J</text>
+    <path d="M127 271 L190 271 M184 267.3 L190 271 184 274.7" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="194" y="251" width="120" height="41" rx="8" fill="#d9f4ec"/>
+    <text x="254" y="277.5" text-anchor="middle" font-weight="bold" fill="#006f62">Эффект</text>
+    <text x="164" y="320" text-anchor="middle" font-size="19" font-weight="bold">Одна запись · сумма 30</text>
+  </g>
+</svg>
