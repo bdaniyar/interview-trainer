@@ -91,6 +91,18 @@ def test_all_sql_examples_from_three_lessons_execute_on_shared_schema(manager, s
             assert not result["truncated"]
 
 
+def test_null_prediction_compares_each_row_before_applying_where(manager, session):
+    lesson = Path(__file__).resolve().parents[3] / "content/stage-10/s10-null-and-three-valued-logic/lesson.md"
+    practice = lesson.read_text().split("## Практика\n", 1)[1]
+    query = re.search(r"```sql\n(.*?)```", practice, re.S)[1]
+    rows = [["21", "GE", True, False], ["22", "KZ", False, False], ["23", None, None, True]]
+    for predicate, expected in [("", rows), ("WHERE region = 'GE'", rows[:1]), ("WHERE region IS NULL", rows[2:])]:
+        sql = query.replace("ORDER BY id", f"{predicate} ORDER BY id")
+        result = manager.run(session["session_id"], 1, sql)
+        assert result["error"] is None and not result["truncated"]
+        assert result["rows"] == expected
+
+
 def test_fixture_references_have_expected_cardinalities(manager):
     # Verify the edge-case design itself, not only student/reference agreement.
     expected = {"sql.basic.01": [3, 4, 3, 0, 0], "sql.basic.03": [1, 3, 0, 1, 0]}
