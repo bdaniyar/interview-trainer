@@ -106,6 +106,12 @@ it.each([
   ["stage-14/s14-yield-dependencies", "yield-response", "/events?fail=true", "'close', 'start 200', 'stream'"],
   ["stage-16/s16-add-flush-commit-and-refresh", "flush-visibility", "Booking(room=301)", "302 []"],
   ["stage-16/s16-n-plus-1", "guest-queries", "Guest(id=2)", "[2, 0] 3"],
+  ["stage-19/s19-cache-aside", "cache-aside", "source[42] = \"sold\"", "sold 2"],
+  ["stage-20/s20-idempotency", "repeat-job", "{\"payload\":{\"n\":5}}", "HTTP [201, 200, 409]"],
+  ["stage-20/s20-outbox-pattern", "outbox-stops", "Получатель зафиксировал эффект", "1 / 1 / 1"],
+  ["stage-21/s21-volumes", "volume-handoff", "echo 9 > /tmp/progress", "Затем идут B, 42 и файла нет"],
+  ["stage-22/s22-repository-working-tree-index-and-commit", "three-copies", "echo ready >note.txt", "MM note.txt"],
+  ["stage-22/s22-rebase-basics", "local-replay", "echo ship >>notes", "Теперь родитель F1′ — M"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
