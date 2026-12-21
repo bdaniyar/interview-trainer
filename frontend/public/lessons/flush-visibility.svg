@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="358" viewBox="0 0 328 358"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Что видят объект и два соединения</title>
+  <desc id="desc">После add у брони нет ключа, flush выдаёт ключ 1. После SQL UPDATE в транзакции уже 302, в объекте ещё 301. Refresh перечитывает 302. Пока нет commit, другой читатель видит пустой список. После commit он видит 302.</desc>
+  <rect x=".5" y=".5" width="327" height="357" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="26" font-size="19" font-weight="bold">add · комната 301, id = None</text>
+    <rect x="14" y="40" width="300" height="34" rx="8" fill="#eae6ff"/>
+    <text x="164" y="63" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#573dcc">flush → INSERT · id = 1</text>
+    <text x="164" y="98" text-anchor="middle" font-size="17" fill="#465573">Комната у автора A и читателя B</text>
+    <text x="58" y="125" text-anchor="middle" font-size="17" font-weight="bold">Объект</text>
+    <text x="164" y="125" text-anchor="middle" font-size="17" font-weight="bold">Строка A</text>
+    <text x="270" y="125" text-anchor="middle" font-size="17" font-weight="bold">Чтение B</text>
+    <rect x="14" y="135" width="88" height="32" rx="8" fill="#eae6ff"/>
+    <text x="58" y="158" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#573dcc">301</text>
+    <rect x="120" y="135" width="88" height="32" rx="8" fill="#e4edfc"/>
+    <text x="164" y="158" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#304465">301</text>
+    <rect x="226" y="135" width="88" height="32" rx="8" fill="#ffffff"/>
+    <text x="270" y="158" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">[]</text>
+    <text x="164" y="190" text-anchor="middle" font-size="17" font-weight="bold" fill="#465573">UPDATE через SQL</text>
+    <rect x="14" y="200" width="88" height="32" rx="8" fill="#eae6ff"/>
+    <text x="58" y="223" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#573dcc">301</text>
+    <rect x="120" y="200" width="88" height="32" rx="8" fill="#e4edfc"/>
+    <text x="164" y="223" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#304465">302</text>
+    <rect x="226" y="200" width="88" height="32" rx="8" fill="#ffffff"/>
+    <text x="270" y="223" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">[]</text>
+    <text x="164" y="255" text-anchor="middle" font-size="17" font-weight="bold" fill="#465573">refresh</text>
+    <rect x="14" y="265" width="88" height="32" rx="8" fill="#eae6ff"/>
+    <text x="58" y="288" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#573dcc">302</text>
+    <rect x="120" y="265" width="88" height="32" rx="8" fill="#e4edfc"/>
+    <text x="164" y="288" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#304465">302</text>
+    <rect x="226" y="265" width="88" height="32" rx="8" fill="#ffffff"/>
+    <text x="270" y="288" text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold" fill="#465573">[]</text>
+    <path d="M14 306 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <rect x="14" y="316" width="300" height="32" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="338" text-anchor="middle" font-weight="bold" fill="#006f62">commit → B видит [302]</text>
+  </g>
+</svg>

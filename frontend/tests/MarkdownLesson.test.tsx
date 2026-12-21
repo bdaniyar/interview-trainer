@@ -100,6 +100,12 @@ it.each([
   ["stage-10/s10-row-number-rank-dense-rank", "score-ties", "(9, 90), (7, 90)", "У 10 тройка (4, 4, 2)"],
   ["stage-11/s11-composite-indexes-and-column-order", "index-interval", "(5, 7, 10)", "ID 1, 3 и 5 лежат подряд"],
   ["stage-11/s11-mvcc-basics", "mvcc-snapshots", "A повторяет SELECT", "1 → 1 → 0"],
+  ["stage-11/s11-deadlocks", "wait-cycle", "B пробует изменить строку 1", "A → B → A"],
+  ["stage-11/s11-booking-concurrency", "last-seat", "В первом A делает COMMIT", "остаток 0 и одна бронь"],
+  ["stage-14/s14-dependency-injection-with-depends", "request-cache", "def panel(value: int = Depends(settings))", "[1, 1] 1"],
+  ["stage-14/s14-yield-dependencies", "yield-response", "/events?fail=true", "'close', 'start 200', 'stream'"],
+  ["stage-16/s16-add-flush-commit-and-refresh", "flush-visibility", "Booking(room=301)", "302 []"],
+  ["stage-16/s16-n-plus-1", "guest-queries", "Guest(id=2)", "[2, 0] 3"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);

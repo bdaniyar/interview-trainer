@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="337" viewBox="0 0 328 337"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Последовательность SELECT для двух гостей</title>
+  <desc id="desc">При ленивой загрузке сначала читаются гости, затем брони по ключу 1 и по ключу 2. При selectinload после гостей выполняется один SELECT с двумя ключами. В обоих случаях у гостей две и ноль броней.</desc>
+  <rect x=".5" y=".5" width="327" height="336" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">Ленивая загрузка · 3 SELECT</text>
+    <rect x="14" y="41" width="300" height="34" rx="8" fill="#eae6ff"/>
+    <text x="164" y="64" text-anchor="middle" font-weight="bold" fill="#573dcc">Гости · id 1 и 2</text>
+    <path d="M164 78 L164 91 M167.7 85 L164 91 160.3 85" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="96" width="300" height="34" rx="8" fill="#e4edfc"/>
+    <text x="24" y="119" font-family="monospace" font-weight="bold" fill="#304465">guest_id = 1</text>
+    <text x="301" y="119" text-anchor="end" font-size="17" font-weight="bold">2 строки</text>
+    <rect x="14" y="136" width="300" height="34" rx="8" fill="#e4edfc"/>
+    <text x="24" y="159" font-family="monospace" font-weight="bold" fill="#304465">guest_id = 2</text>
+    <text x="301" y="159" text-anchor="end" font-size="17" font-weight="bold">0 строк</text>
+    <path d="M14 183 H314" fill="none" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="15" y="210" font-size="19" font-weight="bold">selectinload · 2 SELECT</text>
+    <rect x="14" y="223" width="300" height="34" rx="8" fill="#eae6ff"/>
+    <text x="164" y="246" text-anchor="middle" font-weight="bold" fill="#573dcc">Гости · id 1 и 2</text>
+    <path d="M164 260 L164 273 M167.7 267 L164 273 160.3 267" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="278" width="300" height="32" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="300" text-anchor="middle" font-family="monospace" font-weight="bold" fill="#006f62">guest_id IN (1, 2)</text>
+    <text x="164" y="330" text-anchor="middle" font-weight="bold">Брони у гостей · [2, 0]</text>
+  </g>
+</svg>
