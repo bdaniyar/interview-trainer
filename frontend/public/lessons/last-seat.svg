@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="326" viewBox="0 0 328 326"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Два исхода конкуренции за место</title>
+  <desc id="desc">Запрос A удерживает строку. B ждёт завершения транзакции A. Если A фиксирует уменьшение остатка и бронь вместе, место у A. При откате A место может занять B. После успешной попытки осталось ноль мест и одна бронь.</desc>
+  <rect x=".5" y=".5" width="327" height="325" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#273550">
+    <text x="15" y="27" font-size="19" font-weight="bold">Сначала 1 место · 0 броней</text>
+    <rect x="14" y="43" width="175" height="78" rx="8" fill="#eae6ff"/>
+    <text x="101" y="66" text-anchor="middle" font-weight="bold" fill="#573dcc">A · в работе</text>
+    <text x="101" y="91" text-anchor="middle" fill="#573dcc">Списание</text>
+    <text x="101" y="113" text-anchor="middle" fill="#573dcc">и бронь</text>
+    <rect x="202" y="43" width="112" height="78" rx="8" fill="#e4edfc"/>
+    <text x="258" y="77" text-anchor="middle" font-weight="bold" fill="#304465">B ждёт</text>
+    <text x="258" y="103" text-anchor="middle" fill="#304465">строку</text>
+    <path d="M14 137 H314" fill="none" stroke="#677698" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+    <text x="164" y="164" text-anchor="middle" font-weight="bold">Конец транзакции A</text>
+    <path d="M112.65 173 L85 187 M92 187.6 L85 187 88.7 181" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="14" y="191" width="142" height="33" rx="8" fill="#eae6ff"/>
+    <text x="85" y="213.5" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#573dcc">COMMIT</text>
+    <text x="85" y="248" text-anchor="middle" font-size="17" fill="#465573">B без места</text>
+    <text x="85" y="273" text-anchor="middle" font-size="19" font-weight="bold" fill="#006f62">Бронь у A</text>
+    <path d="M215.35 173 L243 187 M239.3 181 L243 187 236 187.6" fill="none" stroke="#677698" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="172" y="191" width="142" height="33" rx="8" fill="#eae6ff"/>
+    <text x="243" y="213.5" text-anchor="middle" font-size="17" font-family="monospace" font-weight="bold" fill="#573dcc">ROLLBACK</text>
+    <text x="243" y="248" text-anchor="middle" font-size="17" fill="#465573">B берёт место</text>
+    <text x="243" y="273" text-anchor="middle" font-size="19" font-weight="bold" fill="#006f62">Бронь у B</text>
+    <rect x="14" y="285" width="300" height="30" rx="8" fill="#d9f4ec"/>
+    <text x="164" y="306" text-anchor="middle" font-weight="bold" fill="#006f62">Итог · 0 мест, 1 бронь</text>
+  </g>
+</svg>
