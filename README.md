@@ -6,7 +6,7 @@ Pythoria — локальная платформа подготовки к со�
 
 - полная taxonomy из 406 стабильных lesson IDs в 33 stages;
 - 406 опубликованных уроков Backend.
-- 101 задание на Python, FastAPI, Pydantic, SQLAlchemy и Alembic со starter code, solutions и hidden pytest tests;
+- 104 задания на Python, FastAPI, Pydantic, SQLAlchemy и Alembic со starter code, solutions и hidden pytest tests;
 - 40 Python code-prediction snippets, 12 asyncio-задач, 50 PostgreSQL practice records (23 задачи подключены к SQL Lab), 59 debugging и 20 architecture scenarios;
 - 20 interview sets, включая 25-вопросный Full Junior Interview, Crash Course и Resume Defense;
 - Markdown с заголовками, списками, GFM-таблицами, цитатами/callouts, inline code и подсвеченными Python-блоками;

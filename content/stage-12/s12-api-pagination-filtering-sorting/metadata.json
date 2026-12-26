@@ -15,8 +15,8 @@
     "default/max limits."
   ],
   "description": "Задать устойчивый порядок и объяснить, откуда берётся курсор следующей страницы.",
-  "has_task": false,
-  "has_solution": false,
+  "has_task": true,
+  "has_solution": true,
   "priority": "P0",
   "priority_note": "P0 | high",
   "interview_probability": "high",
@@ -42,9 +42,18 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-12-09",
+  "last_verified": "2026-12-26",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.12.19.api-pagination-filtering-sorting.practice",
+  "task_title": "Продолжить ленту заказов без пропусков",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "pagination",
+    "filtering",
+    "sorting"
+  ],
+  "task_estimated_minutes": 18
 }

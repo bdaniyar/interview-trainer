@@ -15,8 +15,8 @@
     "idempotency."
   ],
   "description": "Предсказать изменение ресурса при замене представления и при применении документа обновления.",
-  "has_task": false,
-  "has_solution": false,
+  "has_task": true,
+  "has_solution": true,
   "priority": "P0",
   "priority_note": "P0 | very_high",
   "interview_probability": "very_high",
@@ -42,9 +42,18 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-12-09",
+  "last_verified": "2026-12-26",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.12.5.put-vs-patch.practice",
+  "task_title": "Обновить профиль по контракту API",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "HTTP",
+    "PUT",
+    "JSON Merge Patch"
+  ],
+  "task_estimated_minutes": 12
 }
