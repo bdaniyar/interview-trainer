@@ -80,3 +80,17 @@ def test_contract_with_incomplete_reference_and_near_miss(slug, original, defect
     assert not failed_cases(slug, source)
     assert source.count(original) == 1
     assert case in failed_cases(slug, source.replace(original, defect))
+
+
+def test_explicit_lock_and_finally_are_equivalent_to_a_context_manager():
+    assert not failed_cases("s09-shared-state-and-synchronization", """
+def take(stock, guard, amount):
+    guard.acquire(blocking=True)
+    try:
+        if amount > stock["left"]:
+            return False
+        stock["left"] -= amount
+        return True
+    finally:
+        guard.release()
+""")

@@ -11,8 +11,10 @@ class Guard:
         self.lock = Lock()
         self.epoch = 0
 
-    def acquire(self):
-        assert self.lock.acquire(blocking=False), "Повторный захват обычного Lock"
+    def acquire(self, blocking=True, timeout=-1):
+        # Fail fast on recursive acquisition instead of waiting for the sandbox timeout.
+        assert not self.lock.locked(), "Повторный захват обычного Lock"
+        assert self.lock.acquire(blocking, timeout)
         self.epoch += 1
         return True
 
