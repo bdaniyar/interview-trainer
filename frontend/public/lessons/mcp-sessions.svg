@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="339" viewBox="0 0 328 339"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">MCP · два соединения</title>
+  <desc id="desc">Оба клиента ждут ответ с номером 7 на своём соединении. В приложении для маршрутизации нужны и канал, и номер.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="338" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">MCP · два соединения</text>
+    <rect x="12" y="45" width="304" height="118" rx="7" fill="#eae6ff"/>
+    <text x="164" y="73" text-anchor="middle" font-size="18" fill="#273550" font-weight="bold">Host · приложение</text>
+    <text x="164" y="98" text-anchor="middle" font-size="17" fill="#465573">Выбор сервера и контекста</text>
+    <rect x="22" y="113" width="138" height="36" rx="7" fill="#ffffff"/>
+    <text x="91.0" y="137.0" text-anchor="middle" font-size="17" fill="#273550" font-weight="bold">Client A</text>
+    <rect x="168" y="113" width="138" height="36" rx="7" fill="#ffffff"/>
+    <text x="237.0" y="137.0" text-anchor="middle" font-size="17" fill="#273550" font-weight="bold">Client B</text>
+    <path d="M74 168 L74 181" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M221 168 L221 181" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M108 183 L108 169" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M255 183 L255 169" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="194" width="146" height="36" rx="7" fill="#e4edfc"/>
+    <text x="87.0" y="218.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">Server A</text>
+    <rect x="168" y="194" width="146" height="36" rx="7" fill="#e4edfc"/>
+    <text x="241.0" y="218.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">Server B</text>
+    <rect x="14" y="235" width="146" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="87.0" y="259.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">7 · билеты</text>
+    <rect x="168" y="235" width="146" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="241.0" y="259.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">7 · отели</text>
+    <text x="164" y="296" text-anchor="middle" font-size="17" fill="#465573">Ответ сверяем в своём канале</text>
+    <text x="164" y="320" text-anchor="middle" font-size="17" fill="#465573">ID запроса не даёт прав</text>
+  </g>
+</svg>

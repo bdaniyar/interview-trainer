@@ -18,7 +18,7 @@
     <path d="M93 145 L93 162" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
     <path d="M239 145 L239 162" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
     <rect x="14" y="168" width="138" height="36" rx="7" fill="#fce5df"/>
-    <text x="83.0" y="192.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">«2» · строка</text>
+    <text x="83.0" y="192.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">«2» · отказ</text>
     <rect x="159" y="168" width="155" height="36" rx="7" fill="#e4edfc"/>
     <text x="236.5" y="192.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">0 и 2 · целые</text>
     <text x="164" y="229" text-anchor="middle" font-size="17" fill="#465573">Затем проверяем срок брони</text>

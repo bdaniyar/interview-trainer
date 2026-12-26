@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="341" viewBox="0 0 328 341"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Сбой после записи</title>
+  <desc id="desc">При одинаковых параметрах и ключе K провайдер возвращает квитанцию R1. Новый ключ L означает ещё одно действие.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="340" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Сбой после записи</text>
+    <rect x="14" y="46" width="146" height="36" rx="7" fill="#e4edfc"/>
+    <text x="87.0" y="70.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">Попытка 1</text>
+    <path d="M164 64 L182 64" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="188" y="46" width="126" height="36" rx="7" fill="#eae6ff"/>
+    <text x="251.0" y="70.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">ключ K</text>
+    <path d="M164 86 L164 99" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="106" width="300" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="164.0" y="130.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Провайдер записал R1</text>
+    <text x="164" y="168" text-anchor="middle" font-size="17" fill="#465573">Ответ потерян до checkpoint</text>
+    <path d="M14 184 L314 184" stroke="#ccd4e5" stroke-width="1"/>
+    <text x="164" y="211" text-anchor="middle" font-size="17" fill="#465573">Повтор того же действия</text>
+    <rect x="14" y="225" width="145" height="36" rx="7" fill="#eae6ff"/>
+    <text x="86.5" y="249.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">Ключ K</text>
+    <rect x="169" y="225" width="145" height="36" rx="7" fill="#eae6ff"/>
+    <text x="241.5" y="249.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">Новый L</text>
+    <path d="M85 266 L85 279" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M241 266 L241 279" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="287" width="145" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="86.5" y="311.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Снова R1</text>
+    <rect x="169" y="287" width="145" height="36" rx="7" fill="#fce5df"/>
+    <text x="241.5" y="311.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">Дубль R2</text>
+  </g>
+</svg>

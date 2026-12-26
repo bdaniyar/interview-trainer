@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="321" viewBox="0 0 328 321"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Где выросла задержка</title>
+  <desc id="desc">Генерация занимает по 70 миллисекунд. Длина поиска выросла с 30 до 90, поэтому суммарная задержка выросла на 60 миллисекунд.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="320" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Где выросла задержка</text>
+    <text x="16" y="66" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Запрос A · 100 мс</text>
+    <rect x="14" y="80" width="56" height="36" rx="7" fill="#e4edfc"/>
+    <text x="42.0" y="104.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">30</text>
+    <rect x="72" y="80" width="130" height="36" rx="7" fill="#eae6ff"/>
+    <text x="137.0" y="104.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">70</text>
+    <text x="16" y="151" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Запрос B · 160 мс</text>
+    <rect x="14" y="165" width="167" height="36" rx="7" fill="#e4edfc"/>
+    <text x="97.5" y="189.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">90</text>
+    <rect x="183" y="165" width="130" height="36" rx="7" fill="#eae6ff"/>
+    <text x="248.0" y="189.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">70</text>
+    <text x="164" y="228" text-anchor="middle" font-size="17" fill="#465573">Слева поиск, справа генерация</text>
+    <rect x="14" y="246" width="300" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="164.0" y="270.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Разница · поиск +60 мс</text>
+    <text x="164" y="307" text-anchor="middle" font-size="17" fill="#465573">Интервалы идут друг за другом</text>
+  </g>
+</svg>
