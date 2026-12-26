@@ -117,6 +117,11 @@ it.each([
   ["ai-stage-03/ai03-retries-and-rate-limits", "retry-clock", "На всё есть 5 секунд", "send 0"],
   ["ai-stage-04/ai04-schema-and-domain-model", "schema-gates", "После извлечения данных", "wire rejected"],
   ["ai-stage-05/ai05-tool-call-protocol", "call-routing", "Сначала предложен вызов", "price 3 False"],
+  ["ai-stage-06/ai06-chunking-and-provenance", "chunk-offsets", "Текст документа", "0 5 'зал в'"],
+  ["ai-stage-06/ai06-citations-and-abstention", "citation-recheck", "В ответе уже есть ссылка", "same version True"],
+  ["ai-stage-06/ai06-cosine-similarity", "vector-angle", "Запрос", "A 1.0 4.0"],
+  ["ai-stage-06/ai06-hybrid-and-rerank", "rank-fusion", "Поиск по словам", "A 1/3"],
+  ["ai-stage-06/ai06-plain-python-rag", "context-route", "Документ v3 разбит", "skip"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
