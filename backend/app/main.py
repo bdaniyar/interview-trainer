@@ -201,11 +201,17 @@ def get_lesson(slug: str, db: Session = Depends(get_db)):
     files = saved_files(db, slug)
     if not files:
         files = content_repo.starter_files(slug)
-    elif kind == "python" and lesson.get("has_task") is False and AI_TRACK not in lesson.get("tracks", []):
-        # An earlier visit may have saved the old starter as the learner's draft.
+    elif kind == "python" and AI_TRACK not in lesson.get("tracks", []) and (
+        lesson.get("has_task") is False or "example_code" in lesson
+    ):
+        # Returning learners may still have the old note in their saved main.py.
+        # Keep the public demo and the graded starter separate from those files.
         starter = content_repo.starter_files(slug)
         if starter.keys() == {"main.py"} and starter["main.py"] != files.get("main.py"):
-            lesson["example_code"] = starter["main.py"]
+            if lesson.get("has_task") is True:
+                lesson["starter_code"] = starter["main.py"]
+            else:
+                lesson.setdefault("example_code", starter["main.py"])
     progress = get_progress(db, slug)
     db.commit()
     return {
