@@ -146,4 +146,3 @@ export function Experiment<T>({ title, initial, controls, plan, scene }: Experim
     </section>
   );
 }
-

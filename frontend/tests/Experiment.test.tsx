@@ -69,4 +69,3 @@ it('restarts the forecast when inputs change and restores the original data on r
   expect(button('Выполнить').disabled).toBe(true);
   expect(screen.queryByText('Прогноз совпал')).toBeNull();
 });
-
