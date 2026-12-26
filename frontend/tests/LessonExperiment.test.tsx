@@ -17,6 +17,8 @@ const activities = [
   'ai-stage-06/ai06-cosine-similarity',
   'ai-stage-06/ai06-chunking-and-provenance',
   'ai-stage-06/ai06-hybrid-and-rerank',
+  'ai-stage-06/ai06-plain-python-rag',
+  'ai-stage-09/ai09-checkpoint-persistence',
 ];
 
 function loadLesson(directory: string): LessonData {
