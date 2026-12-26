@@ -10296,9 +10296,9 @@
             "cleanup",
             "modern lifespan over scattered legacy hooks."
           ],
-          "description": "P1 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-          "has_task": false,
-          "has_solution": false,
+          "description": "Проверь, что несколько запросов используют один ресурс, а при завершении приложения он освобождается.",
+          "has_task": true,
+          "has_solution": true,
           "priority": "P1",
           "priority_note": "P1 | high",
           "interview_probability": "high",
@@ -10309,7 +10309,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Lifespan и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Ресурс приложения живёт между входом и выходом из lifespan. Клиент теста управляет этим интервалом.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.14.13.middleware"
@@ -10324,11 +10324,21 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.14.14.lifespan.practice",
+          "task_title": "Пул на время работы приложения",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "fastapi",
+            "lifespan",
+            "cleanup",
+            "testclient"
+          ],
+          "task_estimated_minutes": 18
         },
         {
           "id": "backend-interview.14.15.sync-vs-async-endpoints",
@@ -11271,9 +11281,9 @@
             "aliases",
             "secret fields."
           ],
-          "description": "P0 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-          "has_task": false,
-          "has_solution": false,
+          "description": "Подготовь событие для очереди. Сохрани явную очистку поля и не отправь внутренние данные вместе с обновлением.",
+          "has_task": true,
+          "has_solution": true,
           "priority": "P0",
           "priority_note": "P0 | high",
           "interview_probability": "high",
@@ -11284,7 +11294,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "Помогает объяснить Serialization and `model_dump` и применить тему без типичной backend-ошибки.",
+          "why_it_matters": "Для PATCH важно различать отсутствие поля и явное значение по умолчанию.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.15.7.model-validators"
@@ -11299,11 +11309,21 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-09",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.15.8.serialization-and-model-dump.practice",
+          "task_title": "Публичное событие PATCH",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "pydantic",
+            "serialization",
+            "aliases",
+            "partial-update"
+          ],
+          "task_estimated_minutes": 18
         },
         {
           "id": "backend-interview.15.9.model-validate",
@@ -13203,9 +13223,9 @@
             "dependency overrides",
             "lifespan."
           ],
-          "description": "Проверь маршрут через TestClient, замени одну зависимость и восстанови её после проверки.",
-          "has_task": false,
-          "has_solution": false,
+          "description": "Проверь HTTP-ответ и факт записи. Пусть твой тест обнаружит даже маршрут, который вернул правильную ошибку уже после изменения данных.",
+          "has_task": true,
+          "has_solution": true,
           "priority": "P0",
           "priority_note": "P0 | very_high",
           "interview_probability": "very_high",
@@ -13216,7 +13236,7 @@
             "technical_interview",
             "backend_work"
           ],
-          "why_it_matters": "FastAPI TestClient отправляет запрос прямо в ASGI-приложение. Он проверяет маршрутизацию, сериализацию, валидацию и зависимости без открытия сетевого порта.",
+          "why_it_matters": "Проверка побочного эффекта помогает отличить ранний отказ от ошибки уже после записи.",
           "difficulty": "junior",
           "prerequisites": [
             "backend-interview.18.7.monkeypatch-mock-and-asyncmock"
@@ -13231,11 +13251,21 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-13",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.18.8.fastapi-tests.practice",
+          "task_title": "Тест защищённого маршрута",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "fastapi",
+            "testclient",
+            "dependency-overrides",
+            "assertions"
+          ],
+          "task_estimated_minutes": 18
         },
         {
           "id": "backend-interview.18.9.database-tests",

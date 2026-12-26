@@ -84,6 +84,8 @@ str
 
 ## Практика
 
+Нажми **Открыть пример** над редактором. Внеси изменения в файл примера и используй **Run**. Задание в `main.py` можно решать отдельно.
+
 Попробуй `ProfilePatch(changed_on=date(2026, 1, 1))`. Сравни `model_dump(exclude_unset=True)` и `model_dump(exclude_defaults=True)`. Затем выясни, что произойдёт при `explicit.model_dump(exclude_unset=True, exclude_none=True)`.
 
 <details>
@@ -158,9 +160,9 @@ str
 
 Верни JSON-совместимый **словарь** только с переданными полями таблицы. Сохрани явные `None` и `False`. Дата должна стать строкой `YYYY-MM-DD`. Поле `internal_note` и любые дополнительные ключи не выпускай наружу, даже если модель сохраняет их. Ошибочная дата должна вызвать `pydantic.ValidationError`.
 
-Например, `{}` даёт `{}`, а `{"guest_name": None, "notify": False, "internal_note": "test"}` даёт `{"guestName": None, "notify": False}`. Если осталась старая заметка без модели, создай `BookingPatch(BaseModel)` по таблице с `ConfigDict(extra="allow")` и полем `internal_note: str | None = None`. Для имён события используй `Field(serialization_alias=...)`.
+Например, `{}` даёт `{}`, а `{"guest_name": None, "notify": False, "internal_note": "test"}` даёт `{"guestName": None, "notify": False}`.
 
-В новой заготовке `main.py` запусти пример задания через **Run**. Если осталась прежняя заметка, сохрани её и допиши функцию из условия в том же файле. Кнопка **Проверить** (Check) запускает отдельные тесты.
+В новой заготовке `main.py` запусти пример задания через **Run**. Если осталась старая заметка, нажми **Вернуть заготовку**. Подтверди действие, чтобы сохранить заметку в отдельном файле и открыть заготовку в `main.py`. Кнопка **Проверить** (Check) запускает отдельные тесты.
 
 <details>
 <summary>Первая подсказка</summary>

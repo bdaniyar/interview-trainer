@@ -7554,7 +7554,7 @@
             "cleanup",
             "modern lifespan over scattered legacy hooks."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s14-lifespan"
         },
         {
@@ -8253,7 +8253,7 @@
             "aliases",
             "secret fields."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s15-serialization-and-model-dump"
         },
         {
@@ -9652,7 +9652,7 @@
             "dependency overrides",
             "lifespan."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s18-fastapi-tests"
         },
         {
