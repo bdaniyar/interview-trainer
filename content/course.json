@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 374,
+  "lessons_count": 378,
   "modules": [
     {
       "slug": "stage-00",
@@ -3565,6 +3565,64 @@
           "reviewed_on": "2026-12-13"
         },
         {
+          "id": "backend-interview.6.5.typevar-and-generic",
+          "slug": "generic",
+          "title": "TypeVar and Generic",
+          "module_slug": "stage-06",
+          "module_title": "Этап 6 · Typing",
+          "module_order": 6,
+          "order": 70,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "reusable typed container/service",
+            "repository example",
+            "no unnecessary abstraction."
+          ],
+          "description": "Связать тип хранимого значения с результатом чтения и отличить статическую проверку от выполнения программы.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; typing повышает надёжность API contracts.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Сохранить тип передаваемого значения и отделить проверку аннотаций от валидации данных.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.6.4.literal-and-typeddict"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.6.5.typevar-and-generic.practice",
+          "task_title": "Одноразовая ячейка",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "generic",
+            "typevar",
+            "annotations"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
           "id": "backend-interview.6.6.protocol",
           "slug": "protocol",
           "title": "Protocol",
@@ -3613,6 +3671,63 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.6.7.self",
+          "slug": "s06-self",
+          "title": "Self",
+          "module_slug": "stage-06",
+          "module_title": "Этап 6 · Typing",
+          "module_order": 6,
+          "order": 72,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "fluent APIs",
+            "class-returning methods."
+          ],
+          "description": "Сохранить тип подкласса в цепочке вызовов и проверить, что альтернативный конструктор действительно его создаёт.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; typing повышает надёжность API contracts.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Сохранить тип подкласса в цепочке вызовов и отличить фабрику от изменения на месте.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.6.6.protocol"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.6.7.self.practice",
+          "task_title": "Позиция выгрузки",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "self",
+            "classmethod",
+            "fluent-api"
+          ],
+          "task_estimated_minutes": 15
         }
       ]
     },
@@ -3621,6 +3736,124 @@
       "title": "Этап 7 · CPython, Memory and Concurrency Foundations",
       "order": 7,
       "lessons": [
+        {
+          "id": "backend-interview.7.1.reference-counting-and-object-lifetime",
+          "slug": "object-lifetime",
+          "title": "Reference counting and object lifetime",
+          "module_slug": "stage-07",
+          "module_title": "Этап 7 · CPython, Memory and Concurrency Foundations",
+          "module_order": 7,
+          "order": 74,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "references",
+            "lifetime",
+            "`del` removes binding",
+            "implementation detail vs language guarantee."
+          ],
+          "description": "Найти сильные ссылки на один объект, проверить его время жизни и объяснить, почему `del` не закрывает внешний ресурс по расписанию.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; CPython details приоритетны только там, где объясняют реальные bugs.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Находить все ссылки на один объект в реестре, сохраняя независимые данные.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.1.1.object-type-name-and-binding"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.7.1.reference-counting-and-object-lifetime.practice",
+          "task_title": "Освобождение буфера",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "references",
+            "identity",
+            "mapping"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.7.2.cyclic-garbage-collector",
+          "slug": "cyclic-gc",
+          "title": "Cyclic garbage collector",
+          "module_slug": "stage-07",
+          "module_title": "Этап 7 · CPython, Memory and Concurrency Foundations",
+          "module_order": 7,
+          "order": 75,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "cycles",
+            "generations",
+            "`gc` awareness",
+            "no manual GC tuning for Junior."
+          ],
+          "description": "Отличить цикл, который ещё нужен программе, от недостижимой группы и проверить вывод наблюдением через слабую ссылку.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; CPython details приоритетны только там, где объясняют реальные bugs.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Отличать недостижимый цикл от объектов, которые удерживает очередь или подписка.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.7.1.reference-counting-and-object-lifetime"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.7.2.cyclic-garbage-collector.practice",
+          "task_title": "Достижимость задач",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "garbage-collection",
+            "references",
+            "graph"
+          ],
+          "task_estimated_minutes": 15
+        },
         {
           "id": "backend-interview.7.5.gil",
           "slug": "gil",

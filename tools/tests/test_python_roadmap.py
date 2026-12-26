@@ -49,6 +49,14 @@ def failures(slug, source):
     ("descriptors", "self._validate(self._start, value)\n        self._end = value",
      "self._end = value\n        self._validate(self._start, value)",
      "test_invalid_update_preserves_both_boundaries", "20"),
+    ("generic", "def take(self) -> T:", "def take(self) -> object:",
+     "test_one_parameter_for_both_methods", "0"),
+    ("s06-self", "return cls(0)", "return Cursor(0)",
+     "test_factory_keeps_subclass_and_independence", "5"),
+    ("object-lifetime", "obj is target", "obj == target",
+     "test_preserve_equal_but_distinct_and_do_not_clear_data", "2 {'b': [1]}"),
+    ("cyclic-gc", "pending = list(roots)", "pending = roots",
+     "test_directed_edges_reachable_and_unreachable_cycles", "{'c'}"),
 ])
 def test_python_roadmap_check(slug, before, after, miss, demo):
     example, expected = example_and_output(slug)
@@ -80,3 +88,18 @@ def test_callable_example_can_be_injected_without_reconstructing_it():
         assert client.get("/", params={"code": "kz-7"}).json() is True
         assert client.get("/", params={"code": "kz2-1"}).json() is False
         assert client.get("/").status_code == 422
+
+
+def test_extra_owner_delays_reclamation():
+    example, _ = example_and_output("object-lifetime")
+    retained = example.replace("recent.clear()", "saved = recent[0]\nrecent.clear()")
+    assert run(retained + "del saved\nprint(watch() is not None)") == "True\nTrue\nFalse\n"
+
+
+def test_collection_cannot_remove_reachable_cycle():
+    example, _ = example_and_output("cyclic-gc")
+    retained = example.replace("del job", "pending = [job]\n    del job")
+    retained = retained.replace(
+        "finally:", "    pending.clear()\n    gc.collect()\n    print(watch() is not None)\nfinally:",
+    )
+    assert run(retained) == "True\nTrue\nFalse\n"

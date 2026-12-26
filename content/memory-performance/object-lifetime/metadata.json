@@ -15,9 +15,9 @@
     "`del` removes binding",
     "implementation detail vs language guarantee."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Найти сильные ссылки на один объект, проверить его время жизни и объяснить, почему `del` не закрывает внешний ресурс по расписанию.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -28,19 +28,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Reference counting and object lifetime и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Находить все ссылки на один объект в реестре, сохраняя независимые данные.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.1.1.object-type-name-and-binding"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.7.1.reference-counting-and-object-lifetime.practice",
+  "task_title": "Освобождение буфера",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "references",
+    "identity",
+    "mapping"
+  ],
+  "task_estimated_minutes": 15
 }
