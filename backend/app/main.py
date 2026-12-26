@@ -13,6 +13,7 @@ from fastapi.exception_handlers import request_validation_exception_handler
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .check_feedback import backend_feedback
 from .content import AI_TRACK, content_repo
 from .database import Base, SessionLocal, engine, get_db
 from .mentor import Answer, Mentor, MentorGuard, Question
@@ -278,7 +279,7 @@ async def check_code(payload: RunPayload, db: Session = Depends(get_db)):
             "mode": "check",
             "files": payload.files,
             "tests": tests,
-            "command": ["pytest", "-v", "--tb=no" if ai_task else "--tb=short", "-p", "no:cacheprovider", "tests"],
+            "command": ["pytest", "-v", "--tb=no", "-p", "no:cacheprovider", "tests"],
         }
     )
     passed = result["exit_code"] == 0 and result.get("tests_total", 0) > 0
@@ -298,6 +299,8 @@ async def check_code(payload: RunPayload, db: Session = Depends(get_db)):
                 for index, item in enumerate(result.get("tests", []), 1)
             ],
         )
+    else:
+        result = backend_feedback(result, tests, passed)
     progress = get_progress(db, payload.lesson_slug)
     state = get_state(db)
     xp_awarded = 0
