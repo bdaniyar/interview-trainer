@@ -189,7 +189,7 @@ Backend	stage-14	14.10	published	backend-interview.14.10.yield-dependencies	s14-
 Backend	stage-14	14.11	published	backend-interview.14.11.validation-errors	s14-validation-errors	Validation errors		content/stage-14/s14-validation-errors/lesson.md
 Backend	stage-14	14.12	published	backend-interview.14.12.exception-handlers	s14-exception-handlers	Exception handlers	Python Check	content/stage-14/s14-exception-handlers/lesson.md
 Backend	stage-14	14.13	published	backend-interview.14.13.middleware	s14-middleware	Middleware	Python Check	content/stage-14/s14-middleware/lesson.md
-Backend	stage-14	14.14	published	backend-interview.14.14.lifespan	s14-lifespan	Lifespan		content/stage-14/s14-lifespan/lesson.md
+Backend	stage-14	14.14	published	backend-interview.14.14.lifespan	s14-lifespan	Lifespan	Python Check	content/stage-14/s14-lifespan/lesson.md
 Backend	stage-14	14.15	published	backend-interview.14.15.sync-vs-async-endpoints	s14-sync-vs-async-endpoints	Sync vs async endpoints		content/stage-14/s14-sync-vs-async-endpoints/lesson.md
 Backend	stage-14	14.16	published	backend-interview.14.16.backgroundtasks	s14-backgroundtasks	BackgroundTasks		content/stage-14/s14-backgroundtasks/lesson.md
 Backend	stage-14	14.17	published	backend-interview.14.17.cors-configuration	s14-cors-configuration	CORS configuration		content/stage-14/s14-cors-configuration/lesson.md
@@ -207,7 +207,7 @@ Backend	stage-15	15.4	published	backend-interview.15.4.optional-nullable-and-def
 Backend	stage-15	15.5	published	backend-interview.15.5.nested-models	s15-nested-models	Nested models	Python Check	content/stage-15/s15-nested-models/lesson.md
 Backend	stage-15	15.6	published	backend-interview.15.6.field-validators	s15-field-validators	Field validators	Python Check	content/stage-15/s15-field-validators/lesson.md
 Backend	stage-15	15.7	published	backend-interview.15.7.model-validators	s15-model-validators	Model validators	Python Check	content/stage-15/s15-model-validators/lesson.md
-Backend	stage-15	15.8	published	backend-interview.15.8.serialization-and-model-dump	s15-serialization-and-model-dump	Serialization and `model_dump`		content/stage-15/s15-serialization-and-model-dump/lesson.md
+Backend	stage-15	15.8	published	backend-interview.15.8.serialization-and-model-dump	s15-serialization-and-model-dump	Serialization and `model_dump`	Python Check	content/stage-15/s15-serialization-and-model-dump/lesson.md
 Backend	stage-15	15.9	published	backend-interview.15.9.model-validate	s15-model-validate	`model_validate`		content/stage-15/s15-model-validate/lesson.md
 Backend	stage-15	15.10	published	backend-interview.15.10.configdict	s15-configdict	ConfigDict		content/stage-15/s15-configdict/lesson.md
 Backend	stage-15	15.11	published	backend-interview.15.11.orm-integration	s15-orm-integration	ORM integration		content/stage-15/s15-orm-integration/lesson.md
@@ -243,7 +243,7 @@ Backend	stage-18	18.4	published	backend-interview.18.4.fixture-scope	s18-fixture
 Backend	stage-18	18.5	published	backend-interview.18.5.parametrization	parametrization	Parametrization		content/reliability/parametrization/lesson.md
 Backend	stage-18	18.6	published	backend-interview.18.6.mocking	mocks	Mocking		content/reliability/mocks/lesson.md
 Backend	stage-18	18.7	published	backend-interview.18.7.monkeypatch-mock-and-asyncmock	s18-monkeypatch-mock-and-asyncmock	`monkeypatch`, Mock and AsyncMock		content/stage-18/s18-monkeypatch-mock-and-asyncmock/lesson.md
-Backend	stage-18	18.8	published	backend-interview.18.8.fastapi-tests	s18-fastapi-tests	FastAPI tests		content/stage-18/s18-fastapi-tests/lesson.md
+Backend	stage-18	18.8	published	backend-interview.18.8.fastapi-tests	s18-fastapi-tests	FastAPI tests	Python Check	content/stage-18/s18-fastapi-tests/lesson.md
 Backend	stage-18	18.9	published	backend-interview.18.9.database-tests	s18-database-tests	Database tests		content/stage-18/s18-database-tests/lesson.md
 Backend	stage-18	18.10	published	backend-interview.18.10.redis-tests	s18-redis-tests	Redis tests		content/stage-18/s18-redis-tests/lesson.md
 Backend	stage-18	18.11	published	backend-interview.18.11.async-tests	async-testing	Async tests		content/reliability/async-testing/lesson.md
