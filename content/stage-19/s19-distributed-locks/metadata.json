@@ -16,9 +16,9 @@
     "DB constraints often stronger for business invariants",
     "no claims of perfect distributed correctness."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Различи истечение аренды, безопасное освобождение и запрет опоздавшей записи.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -29,19 +29,31 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Distributed locks и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "После паузы старый worker может удалить чужой ключ или затереть уже опубликованный отчёт.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.19.8.redis-pub-sub"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.19.9.distributed-locks.practice",
+  "task_title": "Отклонить опоздавшую публикацию",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "distributed-locks",
+    "fencing-token"
+  ],
+  "task_estimated_minutes": 12
 }
