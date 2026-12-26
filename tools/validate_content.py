@@ -115,9 +115,11 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
         for value, count in counts.items():
             if count > 1:
                 fail(errors, f"duplicate taxonomy {field}: {value}")
-    if not any(item["content_status"] == "planned" for item in taxonomy):
-        fail(errors, "taxonomy must keep honest planned P2/P3 records")
+    expected_bundles = {item["id"]: (item.get("implementation_slug"), item["content_status"]) for item in taxonomy}
+    bundles = {}
     for item in taxonomy:
+        if item["content_status"] not in {"planned", "complete"}:
+            fail(errors, f"invalid publication status: {item['number']}")
         if item["priority"] in {"P0", "P1"} and item["content_status"] != "complete":
             fail(errors, f"P0/P1 taxonomy record is not complete: {item['number']}")
         if not item.get("implementation_slug"):
@@ -209,6 +211,12 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
             fail(errors, f"duplicate published/legacy slug: {slug}")
         seen_slugs.add(slug)
         lesson_id = metadata.get("id")
+        if not is_ai and metadata.get("content_status") != "archived":
+            if lesson_id in bundles:
+                fail(errors, f"duplicate backend bundle: {lesson_id}")
+            bundles[lesson_id] = (slug, metadata.get("content_status"))
+            if directory.name != slug or bundles[lesson_id] != expected_bundles.get(lesson_id):
+                fail(errors, f"backend bundle differs from curriculum (slug or status): {directory}")
         if lesson_id and metadata.get("content_status") == "complete":
             if lesson_id in seen_ids:
                 fail(errors, f"duplicate published id: {lesson_id}")
@@ -287,6 +295,8 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
                 if not expected.exists():
                     fail(errors, f"task {slug} missing {expected.relative_to(directory)}")
 
+    for lesson_id in sorted(expected_bundles.keys() - bundles.keys()):
+        fail(errors, f"missing backend bundle: {lesson_id}")
     errors.extend(validate_ai(CONTENT, ai_bundles, taxonomy))
     for order in ai_orders.keys() & published_orders.keys():
         fail(errors, f"{ai_orders[order]}: AI order overlaps {published_orders[order]}")

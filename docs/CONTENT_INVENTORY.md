@@ -4,9 +4,9 @@
 
 | Трек | Опубликовано | Запланировано | Архивные комплекты |
 | --- | ---: | ---: | ---: |
-| Backend | 370 | 36 | 11 |
+| Backend | 374 | 32 | 11 |
 | AI Engineering | 72 | 0 | 0 |
-| Всего | 442 | 36 | 11 |
+| Всего | 446 | 32 | 11 |
 
 Реквизит практики в TSV берётся из манифеста AI и метаданных Python-задач. Привязки SQL и отдельные локальные лабораторные описаны в их реестрах и руководствах.
 
@@ -63,6 +63,6 @@ python3 scripts/smoke_test.py
 
 1. Existing lesson slugs and saved progress remain valid.
 2. New taxonomy metadata is additive; database tables do not require a migration.
-3. P2/P3 taxonomy records use `content_status: planned` until authored and are not published as empty pages.
+3. A planned record becomes visible only after its full bundle and publication status have been verified.
 4. SQL Lab выполняет PostgreSQL-задания в отдельном runner. [Границы SQL Runner](../sql_runner/README.md)
 5. Hidden tests and solutions remain backend-only and never enter the frontend bundle.

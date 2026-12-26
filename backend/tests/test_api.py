@@ -13,7 +13,11 @@ def test_course_catalog_contains_complete_backend_curriculum(client):
     response = client.get("/api/course")
     assert response.status_code == 200
     payload = response.json()
-    assert payload["summary"]["total"] == 370
+    catalog = json.loads((Path(__file__).parents[2] / "content/curriculum.json").read_text())
+    expected = {item["id"]: item["implementation_slug"] for stage in catalog["stages"]
+                for item in stage["lessons"] if item["content_status"] == "complete"}
+    assert payload["summary"]["total"] == len(expected)
+    assert {item["id"]: item["slug"] for module in payload["modules"] for item in module["lessons"]} == expected
     assert len(payload["modules"]) >= 30
     assert payload["modules"][0]["lessons"][0]["slug"] == "s00-diagnosticheskii-junior-python-backend-interview"
 

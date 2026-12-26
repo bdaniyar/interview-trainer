@@ -1,0 +1,82 @@
+"""Verify the worked predictions and the separate exercises for Python stages 3–7."""
+import pytest
+from fastapi import Depends, FastAPI
+from fastapi.testclient import TestClient
+
+from backend.app.content import content_repo
+from runner.app.main import ExecutionRequest, execute_local
+from tools.content_quality import lesson_issues
+from tools.lesson_markdown import fenced_blocks, public_markdown, sections
+
+
+def example_and_output(slug):
+    lesson = content_repo.lesson(slug)
+    reference = content_repo.solution_files(slug)["main.py"] if lesson["has_task"] else ""
+    assert not lesson_issues(lesson, lesson["markdown"], lesson["interview"], reference)
+    examples = next(s.body for s in sections(lesson["markdown"]) if s.title == "Примеры кода")
+    (lang, example, _), (fmt, output, _) = fenced_blocks(examples)
+    assert (lang, fmt) == ("python", "text")
+    assert output.strip() not in public_markdown(examples)
+    return example, output
+
+
+def run(source):
+    result = execute_local(ExecutionRequest(
+        mode="run", files={"main.py": source}, command=["python", "main.py"],
+    ))
+    assert result["exit_code"] == 0, result
+    return result["stdout"]
+
+
+def failures(slug, source):
+    result = execute_local(ExecutionRequest(
+        mode="check", files={"main.py": source}, tests=content_repo.hidden_tests(slug),
+        command=["pytest", "-v", "--tb=short", "-p", "no:cacheprovider", "tests"],
+    ))
+    assert result["tests_total"] > 0, result
+    failed = {case["name"] for case in result["tests"] if case["status"] == "failed"}
+    assert result["exit_code"] == (1 if failed else 0), result
+    return failed
+
+
+@pytest.mark.parametrize(("slug", "before", "after", "miss", "demo"), [
+    ("s03-method-and-class-decorators", "return method(self, *args, **kwargs)",
+     "return method(self, *args)", "test_forwarding_and_separate_instances", "0 [('Job', 'save')]"),
+    ("s04-yield-from", "yield from page", "for row in page:\n            yield row",
+     "test_close_active_page_with_external_owner", "['ab', 'ab', 0]"),
+    ("s05-callable-objects", "size > self.remaining", "size >= self.remaining",
+     "test_zero_size_at_zero_limit", "True False True 0"),
+    ("descriptors", "self._validate(self._start, value)\n        self._end = value",
+     "self._end = value\n        self._validate(self._start, value)",
+     "test_invalid_update_preserves_both_boundaries", "20"),
+])
+def test_python_roadmap_check(slug, before, after, miss, demo):
+    example, expected = example_and_output(slug)
+    assert run(example) == expected
+    starter = content_repo.starter_files(slug)["main.py"]
+    assert run(starter).startswith(expected)
+    assert failures(slug, starter)
+
+    reference = content_repo.solution_files(slug)["main.py"]
+    guard = 'if __name__ == "__main__":'
+    solved = reference + "\n" + guard + starter.split(guard, 1)[1]
+    assert run(solved) == expected + demo + "\n"
+    assert not failures(slug, solved)
+    assert reference.count(before) == 1
+    assert miss in failures(slug, reference.replace(before, after))
+
+
+def test_callable_example_can_be_injected_without_reconstructing_it():
+    example, _ = example_and_output("s05-callable-objects")
+    namespace = {}
+    exec(example, namespace)
+    app = FastAPI()
+
+    @app.get("/")
+    def included(ok: bool = Depends(namespace["check"])):
+        return ok
+
+    with TestClient(app) as client:
+        assert client.get("/", params={"code": "kz-7"}).json() is True
+        assert client.get("/", params={"code": "kz2-1"}).json() is False
+        assert client.get("/").status_code == 422

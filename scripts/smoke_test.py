@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -23,11 +24,15 @@ def request(path: str, method: str = "GET", payload: dict | None = None):
 
 def main() -> None:
     assert request("/api/health")[1]["status"] == "ok"
-    with urlopen("http://localhost:3000/", timeout=10) as response:
+    with urlopen(os.environ.get("PYTHORIA_SMOKE_UI_ORIGIN", "http://localhost:3000/"), timeout=10) as response:
         assert response.status == 200
 
     course = request("/api/course")[1]
-    assert course["summary"]["total"] == 370
+    snapshot = json.loads((Path(__file__).resolve().parents[1] / "content/course.json").read_text())
+    assert course["summary"]["total"] == snapshot["lessons_count"]
+    assert [item["slug"] for module in course["modules"] for item in module["lessons"]] == [
+        item["slug"] for module in snapshot["modules"] for item in module["lessons"]
+    ]
     assert len(course["modules"]) >= 30
     interview = request("/api/interview")[1]
     assert len(interview["questions"]) == 25 and len(interview["sets"]) == 20

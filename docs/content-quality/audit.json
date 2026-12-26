@@ -406,6 +406,104 @@
     "issues": []
   },
   {
+    "id": "ai-engineering.09.05.agent-regression-evals",
+    "slug": "ai09-agent-regression-evals",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.06.ai-security-regressions",
+    "slug": "ai09-ai-security-regressions",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.02.checkpoint-persistence",
+    "slug": "ai09-checkpoint-persistence",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.03.interrupt-and-resume",
+    "slug": "ai09-interrupt-and-resume",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.01.langgraph-state-model",
+    "slug": "ai09-langgraph-state-model",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.04.replay-idempotency",
+    "slug": "ai09-replay-idempotency",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.09.07.stateful-workflow-project",
+    "slug": "ai09-stateful-workflow-project",
+    "stage": 109,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.02.ai-background-jobs",
+    "slug": "ai10-ai-background-jobs",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.03.ai-cache-and-quota",
+    "slug": "ai10-ai-cache-and-quota",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.06.ai-deployment-recovery",
+    "slug": "ai10-ai-deployment-recovery",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.04.ai-observability",
+    "slug": "ai10-ai-observability",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.05.model-migration-ci",
+    "slug": "ai10-model-migration-ci",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.01.production-ai-contracts",
+    "slug": "ai10-production-ai-contracts",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "ai-engineering.10.07.production-capstone-review",
+    "slug": "ai10-production-capstone-review",
+    "stage": 110,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.8.3.await-and-cooperative-scheduling",
     "slug": "async-await",
     "stage": 8,
