@@ -663,3 +663,20 @@ it.each([manifest, orderOwners, withoutOrders, allProducts, managers, ...advance
   expect(screen.queryByRole('region', { name: 'Python Workspace' })).toBeNull();
   expect(!!within(screen.getByRole('region', { name: 'SQL Workspace' })).queryByText('Check')).toBe(selected.can_check);
 });
+
+it('keeps experiment shortcuts out of SQL even during capture', async () => {
+  vi.mocked(sqlApi.lesson).mockResolvedValue(graded);
+  render(<>
+    <section className="experiment"><input aria-label="Параметр" /></section>
+    <SqlWorkspace lessonSlug={slug} theme="dark" />
+  </>);
+  await ready();
+  const field = screen.getByLabelText('Параметр');
+  const draft = localStorage.getItem(draftKey(graded));
+  fireEvent.keyDown(field, { ctrlKey: true, key: 'Enter' });
+  fireEvent.keyDown(field, { metaKey: true, shiftKey: true, key: 'Enter' });
+  fireEvent.keyDown(field, { ctrlKey: true, key: 's' });
+  expect(sqlApi.run).not.toHaveBeenCalled();
+  expect(sqlApi.check).not.toHaveBeenCalled();
+  expect(localStorage.getItem(draftKey(graded))).toBe(draft);
+});

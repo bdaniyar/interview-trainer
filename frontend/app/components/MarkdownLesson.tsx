@@ -7,6 +7,7 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark, oneLight } from 'react-syntax-highlighter/dist/cjs/styles/prism';
 import remarkGfm from 'remark-gfm';
 
+import { LessonExperiment } from '../experiments/LessonExperiment';
 import type { LessonData } from '../types';
 import { splitSections, splitContent } from './lessonMarkdown';
 
@@ -120,6 +121,8 @@ export function MarkdownLesson({ lesson, theme, position, total, onCompleteTheor
             <span><b>Повторение</b><small>Вопросы без подсказок</small></span>
           </button>
         </div>
+
+        {mode === 'learn' && <LessonExperiment slug={lesson.slug} />}
 
         <div className="markdown-body" key={`${lesson.slug}:${mode}`}>
           {mode === 'learn' ? <MarkdownContent source={parsed.intro} theme={theme} /> : (
