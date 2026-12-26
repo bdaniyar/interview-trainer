@@ -108,7 +108,7 @@ print(restored["state"]["row_count"], restored["next_node"])
 ![Завершённый узел, сохранённое состояние и следующий шаг в другом процессе](/lessons/checkpoint-resume.svg)
 
 ```text
-chat has fact False
+chat has fact field False
 T draft D3
 ```
 
