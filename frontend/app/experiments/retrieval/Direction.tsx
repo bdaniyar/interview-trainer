@@ -1,4 +1,4 @@
-import type { KeyboardEvent, PointerEvent } from 'react';
+import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { Experiment, type Plan } from '../Experiment';
 import { compare, type Point, type Vectors } from './model';
 import { Range } from './Range';
@@ -64,19 +64,38 @@ const moves: Record<string, Point> = {
 
 function Plane({ value, step, change }: { value: Vectors; step: number; change: (next: Vectors) => void }) {
   const { dot, cosine, angle } = compare(value);
+  const qHandle = useRef<HTMLButtonElement>(null);
+  const dHandle = useRef<HTMLButtonElement>(null);
 
   function move(key: keyof Vectors, x: number, y: number) {
     const next = { x: clamp(x), y: clamp(y) };
     if (value[key].x !== next.x || value[key].y !== next.y) change({ ...value, [key]: next });
   }
 
-  function drag(event: PointerEvent<HTMLButtonElement>, key: keyof Vectors) {
-    const handle = event.currentTarget;
-    if (!handle.hasPointerCapture(event.pointerId)) return;
-    const box = handle.parentElement!.getBoundingClientRect();
+  function pointerPosition(event: PointerEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.parentElement!.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width;
     const y = (event.clientY - box.top) / box.height;
-    move(key, edge * (2 * x - 1), edge * (1 - 2 * y));
+    return { x: edge * (2 * x - 1), y: edge * (1 - 2 * y) };
+  }
+
+  function capture(event: PointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0) return;
+    // Transparent touch targets can overlap. Pick once in grid coordinates
+    // before dragging, keeping the split targets for exactly coincident tips.
+    event.preventDefault();
+    const { x, y } = pointerPosition(event);
+    const distance = (p: Point) => Math.hypot(x - p.x, y - p.y);
+    const difference = distance(value.q) - distance(value.d);
+    const handle = difference === 0 ? event.currentTarget : (difference < 0 ? qHandle : dHandle).current!;
+    handle.setPointerCapture(event.pointerId);
+    handle.focus({ preventScroll: true });
+  }
+
+  function drag(event: PointerEvent<HTMLButtonElement>, key: keyof Vectors) {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+    const { x, y } = pointerPosition(event);
+    move(key, x, y);
   }
 
   function nudge(event: KeyboardEvent, key: keyof Vectors) {
@@ -86,10 +105,11 @@ function Plane({ value, step, change }: { value: Vectors; step: number; change: 
     move(key, value[key].x + by.x, value[key].y + by.y);
   }
 
-  const coincident = value.q.x === value.d.x && value.q.y === value.d.y;
+  const separation = Math.max(Math.abs(value.q.x - value.d.x), Math.abs(value.q.y - value.d.y));
+  const coincident = separation === 0;
   return (
     <>
-      <div className="retrieval-plane" data-coincident={coincident}>
+      <div className="retrieval-plane" data-coincident={coincident} data-adjacent={separation === 1}>
         <svg viewBox={`${-edge} ${-edge} ${2 * edge} ${2 * edge}`} aria-hidden="true">
           {positions.map(n => (
             <path key={n} stroke={n === 0 ? 'var(--text-2)' : 'var(--lab-rule)'} strokeWidth={n === 0 ? '.07' : '.04'}
@@ -105,15 +125,11 @@ function Plane({ value, step, change }: { value: Vectors; step: number; change: 
           <circle r=".16" fill="var(--text)" />
         </svg>
         {keys.map(key => (
-          <button type="button" key={key} data-vector={key}
+          <button type="button" key={key} data-vector={key} ref={key === 'q' ? qHandle : dHandle}
             aria-label={`Вектор ${key} ${display(value[key])}. Двигай стрелками`}
             style={{ left: `${50 + value[key].x * 50 / edge}%`, top: `${50 - value[key].y * 50 / edge}%` }}
             onKeyDown={event => nudge(event, key)}
-            onPointerDown={event => {
-              if (event.button !== 0) return;
-              event.currentTarget.setPointerCapture(event.pointerId);
-              event.currentTarget.focus({ preventScroll: true });
-            }}
+            onPointerDown={capture}
             onPointerMove={event => drag(event, key)}>
             <span>{key}</span>
           </button>
