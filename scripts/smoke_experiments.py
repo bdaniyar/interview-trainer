@@ -144,11 +144,13 @@ def exercise(page, ui, slug, size, screenshots):
     expect(toggle).to_have_attribute("aria-expanded", "false")
     assert not requests, (slug, requests)
     page.context.set_offline(False)
-    # Navigating away also releases the SQL session through normal React cleanup.
+    # The adjacent lesson would claim a new SQL session. Switch tracks and
+    # wait for the original workspace to release its lease before closing.
     if slug == "s10-left-join":
-        page.locator(".lesson-reader").get_by_role("button", name="Далее", exact=True).click()
-        expect(lab).to_have_count(0)
-        page.wait_for_load_state("networkidle")
+        with page.expect_response(lambda r: "/api/sql/sessions/" in r.url and r.request.method == "DELETE") as release:
+            page.get_by_label("Учебный трек").select_option("ai-engineering")
+        assert release.value.status == 204
+        expect(page.locator(".sql-workspace")).to_have_count(0)
 
 
 def main():
