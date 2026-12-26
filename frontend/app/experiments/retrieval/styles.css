@@ -88,3 +88,42 @@
   margin-top: 6px;
 }
 .retrieval-metrics { background: var(--panel-2); padding: 6px; border-radius: 6px; font-size: 12px; }
+
+.retrieval-slices { display: grid; gap: 10px; }
+.retrieval-cells {
+  --count: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 3px;
+}
+@container experiment (min-width: 490px) {
+  .retrieval-cells { --count: 12; }
+}
+.retrieval-cells div {
+  display: grid;
+  justify-items: center;
+  background: var(--panel-2);
+  color: var(--text-2);
+  border-radius: 5px;
+  padding: 3px 0;
+}
+.retrieval-cells small { font-size: 11px; }
+.retrieval-cells b { font: 600 14px/1.6 var(--font-code); }
+.retrieval-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.retrieval-legend span { border-radius: 5px; padding: 3px 6px; }
+.experiment [data-span="previous"] {
+  border-bottom: 2px dotted currentColor;
+  background: var(--accent-bg);
+  color: var(--lab-ink);
+}
+.experiment [data-span="current"] {
+  border-bottom: 2px solid currentColor;
+  background: color-mix(in srgb, var(--lab-good) 10%, var(--panel));
+  color: var(--lab-good);
+}
+.experiment [data-span="both"] {
+  border-bottom: 4px double currentColor;
+  background: color-mix(in srgb, var(--lab-warm) 11%, var(--panel));
+  color: var(--lab-warm);
+}
+.retrieval-quote { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
