@@ -23,9 +23,10 @@
 | 24 | 5 | 5 | 0 |
 | 25 | 7 | 7 | 0 |
 | 26 | 13 | 13 | 0 |
-| 27 | 9 | 9 | 0 |
+| 27 | 13 | 13 | 0 |
 | 28 | 8 | 8 | 0 |
 | 29 | 11 | 11 | 0 |
+| 30 | 3 | 3 | 0 |
 | 31 | 12 | 12 | 0 |
 | 32 | 23 | 23 | 0 |
 | 101 | 4 | 4 | 0 |
@@ -380,10 +381,14 @@
 - `backend-interview.26.2.settings-and-environment` (s26-settings-and-environment): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.12.adapter` (s27-adapter): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.4.coupling-and-cohesion` (s27-coupling-and-cohesion): содержательно переработан; статических замечаний нет.
+- `backend-interview.27.11.factory` (s27-factory): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.3.microservices` (s27-microservices): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.2.modular-monolith` (s27-modular-monolith): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.1.monolith` (s27-monolith): содержательно переработан; статических замечаний нет.
+- `backend-interview.27.13.observer-pub-sub` (s27-observer-pub-sub): содержательно переработан; статических замечаний нет.
 - `backend-interview.27.8.repository-pattern` (s27-repository-pattern): содержательно переработан; статических замечаний нет.
+- `backend-interview.27.9.solid-basics` (s27-solid-basics): содержательно переработан; статических замечаний нет.
+- `backend-interview.27.10.strategy` (s27-strategy): содержательно переработан; статических замечаний нет.
 - `backend-interview.28.2.array-list` (s28-array-list): содержательно переработан; статических замечаний нет.
 - `backend-interview.28.8.backend-oriented-coding-set` (s28-backend-oriented-coding-set): содержательно переработан; статических замечаний нет.
 - `backend-interview.28.1.big-o` (s28-big-o): содержательно переработан; статических замечаний нет.
@@ -402,6 +407,9 @@
 - `backend-interview.29.7.preventing-double-booking` (s29-preventing-double-booking): содержательно переработан; статических замечаний нет.
 - `backend-interview.29.11.scaling-sequence` (s29-scaling-sequence): содержательно переработан; статических замечаний нет.
 - `backend-interview.29.2.stateless-api-and-horizontal-scaling` (s29-stateless-api-and-horizontal-scaling): содержательно переработан; статических замечаний нет.
+- `backend-interview.30.1.cloud-concepts` (s30-cloud-concepts): содержательно переработан; статических замечаний нет.
+- `backend-interview.30.3.nginx-plus-fastapi` (s30-nginx-plus-fastapi): содержательно переработан; статических замечаний нет.
+- `backend-interview.30.2.one-simple-deployment-mental-model` (s30-one-simple-deployment-mental-model): содержательно переработан; статических замечаний нет.
 - `backend-interview.31.8.difficult-bug` (s31-difficult-bug): содержательно переработан; статических замечаний нет.
 - `backend-interview.31.12.english-project-explanation` (s31-english-project-explanation): содержательно переработан; статических замечаний нет.
 - `backend-interview.31.11.student-schedule-and-availability` (s31-student-schedule-and-availability): содержательно переработан; статических замечаний нет.

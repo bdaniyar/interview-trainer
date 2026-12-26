@@ -13433,19 +13433,20 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
             "practical examples only",
             "no acronym memorization exam."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s27-solid-basics"
         },
         {
@@ -13468,19 +13469,20 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
             "interchangeable behavior",
             "payment/storage/notification example."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s27-strategy"
         },
         {
@@ -13503,18 +13505,19 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
             "construction based on config/type."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s27-factory"
         },
         {
@@ -13573,12 +13576,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -13586,7 +13590,7 @@
             "in-process vs Redis broker",
             "delivery limitations."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s27-observer-pub-sub"
         }
       ]
@@ -14360,12 +14364,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -14378,7 +14383,7 @@
             "deployment",
             "no vendor certification track."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s30-cloud-concepts"
         },
         {
@@ -14401,12 +14406,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -14417,7 +14423,7 @@
             "healthcheck",
             "rollback."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s30-one-simple-deployment-mental-model"
         },
         {
@@ -14440,12 +14446,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -14455,7 +14462,7 @@
             "TLS termination",
             "static/media distinction."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s30-nginx-plus-fastapi"
         },
         {
