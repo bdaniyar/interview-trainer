@@ -35,4 +35,3 @@ def test_prediction_is_runnable_and_result_is_hidden(path, tmp_path):
                          text=True, timeout=5, check=True)
     assert run.stdout == expected
     assert "Открыть пример" in public_markdown(lesson["markdown"])
-
