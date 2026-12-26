@@ -10,6 +10,9 @@ const activities = [
   'memory-performance/copying',
   'functions-api/mutable-default-arguments',
   'concurrency/gather',
+  'stage-10/s10-left-join',
+  'stage-16/s16-add-flush-commit-and-refresh',
+  'stage-20/s20-idempotency',
 ];
 
 function loadLesson(directory: string): LessonData {
