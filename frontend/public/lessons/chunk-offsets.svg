@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="272" viewBox="0 0 328 272"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Границы в исходном тексте</title>
+  <desc id="desc">В строке «зал в 10» обе копии подстроки « в» начинаются на смещении 3. Первый отрезок заканчивается перед позицией 5, второй перед позицией 8.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="271" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Границы в исходном тексте</text>
+    <text x="32" y="62" text-anchor="middle" font-size="17" fill="#273550">0</text>
+    <rect x="15" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="32.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">з</text>
+    <text x="70" y="62" text-anchor="middle" font-size="17" fill="#273550">1</text>
+    <rect x="53" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="70.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">а</text>
+    <text x="108" y="62" text-anchor="middle" font-size="17" fill="#273550">2</text>
+    <rect x="91" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="108.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">л</text>
+    <text x="146" y="62" text-anchor="middle" font-size="17" fill="#273550">3</text>
+    <rect x="129" y="74" width="34" height="36" rx="7" fill="#eae6ff"/>
+    <text x="146.0" y="98.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">␣</text>
+    <text x="184" y="62" text-anchor="middle" font-size="17" fill="#273550">4</text>
+    <rect x="167" y="74" width="34" height="36" rx="7" fill="#eae6ff"/>
+    <text x="184.0" y="98.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">в</text>
+    <text x="222" y="62" text-anchor="middle" font-size="17" fill="#273550">5</text>
+    <rect x="205" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="222.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">␣</text>
+    <text x="260" y="62" text-anchor="middle" font-size="17" fill="#273550">6</text>
+    <rect x="243" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="260.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">1</text>
+    <text x="298" y="62" text-anchor="middle" font-size="17" fill="#273550">7</text>
+    <rect x="281" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
+    <text x="298.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">0</text>
+    <rect x="15" y="121" width="186" height="36" rx="7" fill="#eae6ff"/>
+    <text x="108.0" y="145.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">[0, 5) · «зал в»</text>
+    <rect x="129" y="165" width="186" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="222.0" y="189.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">[3, 8) · « в 10»</text>
+    <path d="M129 117 L129 206" stroke="#677698" stroke-width="2"/>
+    <path d="M201 117 L201 206" stroke="#677698" stroke-width="2"/>
+    <text x="164" y="230" text-anchor="middle" font-size="17" fill="#465573">В обоих фрагментах позиции 3 и 4</text>
+    <text x="164" y="254" text-anchor="middle" font-size="17" fill="#465573">␣ обозначает один пробел</text>
+  </g>
+</svg>

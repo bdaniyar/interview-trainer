@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="320" viewBox="0 0 328 320"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Доступ на момент выдачи</title>
+  <desc id="desc">До генерации версия 7 документа D была доступна. Если к моменту выдачи права отозваны, удерживаем и цитату, и зависимый ответ.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="319" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Доступ на момент выдачи</text>
+    <rect x="14" y="43" width="300" height="36" rx="7" fill="#e4edfc"/>
+    <text x="164.0" y="67.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">В контексте · D, версия 7</text>
+    <path d="M164 83 L164 96" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="104" width="300" height="36" rx="7" fill="#eae6ff"/>
+    <text x="164.0" y="128.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">Черновик ответа с [D]</text>
+    <path d="M164 144 L164 157" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="164" width="300" height="36" rx="7" fill="#e4edfc"/>
+    <text x="164.0" y="188.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">Повторная проверка ACL</text>
+    <path d="M129 205 L86 230" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M199 205 L242 230" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="236" width="143" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="85.5" y="260.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Доступ есть</text>
+    <rect x="170" y="236" width="144" height="36" rx="7" fill="#fce5df"/>
+    <text x="242.0" y="260.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">Отозван</text>
+    <rect x="14" y="276" width="143" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="85.5" y="300.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Выдать</text>
+    <rect x="170" y="276" width="144" height="36" rx="7" fill="#fce5df"/>
+    <text x="242.0" y="300.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">Скрыть всё</text>
+  </g>
+</svg>
