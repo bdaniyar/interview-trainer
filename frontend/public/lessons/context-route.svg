@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="362" viewBox="0 0 328 362"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Как факт доходит до ответа</title>
+  <desc id="desc">Фрагмент b занимает пять байтов UTF-8. При остатке четыре до генератора ничего не доходит. При остатке пять используется время с указанием b.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="361" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Как факт доходит до ответа</text>
+    <rect x="14" y="46" width="300" height="36" rx="7" fill="#e4edfc"/>
+    <text x="164.0" y="70.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">Документ v3 · две выдержки</text>
+    <path d="M164 85 L164 98" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="105" width="145" height="36" rx="7" fill="#e4edfc"/>
+    <text x="86.5" y="129.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">a · зал 4</text>
+    <rect x="166" y="105" width="148" height="36" rx="7" fill="#e4edfc"/>
+    <text x="240.0" y="129.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">b · 18:00</text>
+    <text x="164" y="169" text-anchor="middle" font-size="17" fill="#465573">Вопрос о времени · доступ есть</text>
+    <path d="M164 181 L164 194" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="201" width="300" height="36" rx="7" fill="#eae6ff"/>
+    <text x="164.0" y="225.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">Поиск выбрал b · 18:00</text>
+    <path d="M164 240 L164 253" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="262" width="143" height="36" rx="7" fill="#fce5df"/>
+    <text x="85.5" y="286.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">4 байта</text>
+    <rect x="170" y="262" width="144" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="242.0" y="286.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">5 байтов</text>
+    <path d="M85 302 L85 315" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <path d="M242 302 L242 315" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="14" y="320" width="143" height="36" rx="7" fill="#fce5df"/>
+    <text x="85.5" y="344.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">Остановка</text>
+    <rect x="170" y="320" width="144" height="36" rx="7" fill="#d9f4ec"/>
+    <text x="242.0" y="344.0" text-anchor="middle" font-size="17" fill="#006659" font-weight="bold">Ответ [b]</text>
+  </g>
+</svg>
