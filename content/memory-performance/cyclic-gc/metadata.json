@@ -15,9 +15,9 @@
     "`gc` awareness",
     "no manual GC tuning for Junior."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Отличить цикл, который ещё нужен программе, от недостижимой группы и проверить вывод наблюдением через слабую ссылку.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -28,19 +28,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Cyclic garbage collector и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Отличать недостижимый цикл от объектов, которые удерживает очередь или подписка.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.7.1.reference-counting-and-object-lifetime"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.7.2.cyclic-garbage-collector.practice",
+  "task_title": "Достижимость задач",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "garbage-collection",
+    "references",
+    "graph"
+  ],
+  "task_estimated_minutes": 15
 }
