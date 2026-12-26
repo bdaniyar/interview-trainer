@@ -405,8 +405,8 @@
       "metaclasses",
       64,
       5,
-      null,
-      "planned"
+      "backend-interview.5.18.init-subclass-and-class-creation.practice",
+      "complete"
     ],
     "content/python-model/mutability-references/metadata.json": [
       "backend-interview.1.3.mutability-and-immutability",
@@ -709,8 +709,8 @@
       "s04-generator-send",
       39,
       5,
-      null,
-      "planned"
+      "backend-interview.4.6.generator-send.practice",
+      "complete"
     ],
     "content/stage-04/s04-iterable-vs-iterator/metadata.json": [
       "backend-interview.4.1.iterable-vs-iterator",
@@ -805,8 +805,8 @@
       "s05-metaclasses",
       65,
       5,
-      null,
-      "planned"
+      "backend-interview.5.19.metaclasses.practice",
+      "complete"
     ],
     "content/stage-05/s05-method-overriding-and-super/metadata.json": [
       "backend-interview.5.7.method-overriding-and-super",
@@ -853,8 +853,8 @@
       "s05-slots",
       63,
       5,
-      null,
-      "planned"
+      "backend-interview.5.17.slots.practice",
+      "complete"
     ],
     "content/stage-06/s06-collection-and-callable-types/metadata.json": [
       "backend-interview.6.3.collection-and-callable-types",
@@ -3479,9 +3479,9 @@
     "content/python-model/iterator-protocol/solution/main.py": "0b2fe40660452306f0e633025d6ee8caf2002da299ab72d9c69065e9997b1c95",
     "content/python-model/iterator-protocol/starter/main.py": "7d128dd7b95579a5cef38288f1f45e7e6496140c2365c8fbb22895380436cb54",
     "content/python-model/iterator-protocol/tests/test_main.py": "0327c5fa9fb1ce4fcd1a0b3ee7b5cc6c0b30a1ca8d56db96c4c10eb48513fe9d",
-    "content/python-model/metaclasses/lesson.md": "03c87146494cf09e6b8b60856b73cbea205349403ff46a49f54bd3855665fdd5",
-    "content/python-model/metaclasses/metadata.json": "00141c6c9693826802c19205049d0468bac4920908639d9eeebaa589fa924f15",
-    "content/python-model/metaclasses/starter/main.py": "4e622f8a9a29025fc5b4706a6f2eb0d7efd62e4d8c89c5d6cd85a7e0884ff0e3",
+    "content/python-model/metaclasses/lesson.md": "8c6421ed70e4770d788e9507b143990f45abeba8ade689c06a019c97a6126783",
+    "content/python-model/metaclasses/metadata.json": "07683d737af57a5aebf154fd7d761f14572f13a2562183642b9782d7b9cfda3c",
+    "content/python-model/metaclasses/starter/main.py": "324cc4ea36b3197dbdb47d79eda0862a79f7909c999357f881fa62072142e610",
     "content/python-model/mutability-references/interview.json": "c2747ade959c58df38687859606bc816ae6886f5bc8654e08ad012a60d1d6bd9",
     "content/python-model/mutability-references/lesson.md": "1ed2dc31b00211a6752332ecb7c772d8c746a42cb4cf7926a82c7169d4f41240",
     "content/python-model/mutability-references/metadata.json": "dbe5fac74fbce5f780d8123233ab65331de40767031947c1e64fab467a5ec11c",
@@ -3587,7 +3587,7 @@
     "content/stage-04/s04-generator-expression-vs-list-comprehension/lesson.md": "7619b1bb5fe05d116344d620c9497e91518ac5303d150bf3bc095bc32238a738",
     "content/stage-04/s04-generator-expression-vs-list-comprehension/metadata.json": "bce2930da4a3a10b9867b3d60f2507d47c41886a8db3da5a13319a0c8ee51b18",
     "content/stage-04/s04-generator-expression-vs-list-comprehension/starter/main.py": "0e44c39b8ae740809f4b5860a88be7c9e58475384e0b2f98a571ba04dbb89532",
-    "content/stage-04/s04-generator-send/metadata.json": "25513fcbcc70e93f8eac2839259efd05fc7e7771137b038fa4866b85a1cb007e",
+    "content/stage-04/s04-generator-send/metadata.json": "e4bb2beab18f0caa46983371a02123e57f258939c685f9a19f1075dd7a3b314f",
     "content/stage-04/s04-iterable-vs-iterator/interview.json": "8a28965938ac6e0dfd21e598b8478ede82b557573337aa3bc5451a57436af501",
     "content/stage-04/s04-iterable-vs-iterator/lesson.md": "f301bb5ee2dd398877d7964d9b423f28aba46292c6c1dc26dc032eacb77df20b",
     "content/stage-04/s04-iterable-vs-iterator/metadata.json": "fba236d7e6b1b1d25573ac0a51a61ba55c2bf8a34d0c2e2c61ed62ac71694a4d",
@@ -3632,7 +3632,7 @@
     "content/stage-05/s05-instance-vs-class-attributes/lesson.md": "c22247f4517532e341eea42a221c64c815a216744f859d3b64f59e7534a27409",
     "content/stage-05/s05-instance-vs-class-attributes/metadata.json": "983ba48379496504f8fc274528b2598065daa173be1eff9f454d5fb69d04f2ec",
     "content/stage-05/s05-instance-vs-class-attributes/starter/main.py": "f21525ef9061476758b39698e16045c1d73625e6d18b9fa9a404992d241b76fa",
-    "content/stage-05/s05-metaclasses/metadata.json": "c750179a8f3dabf1c30a6ed310923b7e57d94263cce7c98b58d88f0172569503",
+    "content/stage-05/s05-metaclasses/metadata.json": "b5946b39bfa270fee43c8492287a89a37ebe17f0fee4e1a4d243219fefd50828",
     "content/stage-05/s05-method-overriding-and-super/interview.json": "60fddddeb0d1f0b25ba12fa452de2b5c3920577cfba81aba54d6baf9db727b60",
     "content/stage-05/s05-method-overriding-and-super/lesson.md": "266c55fa70cfed13442623167020c57406e77868a1df66dbec36b582f16c112a",
     "content/stage-05/s05-method-overriding-and-super/metadata.json": "78e6e3c91e36ee217a53899632c5bfc098b69f9a707ab38d333304f10777e4f0",
@@ -3653,7 +3653,7 @@
     "content/stage-05/s05-repr-and-str/lesson.md": "1833463e273bfff7f23872ba3229495cf6f893c031f31b41ed5ebd6c3fab0a0d",
     "content/stage-05/s05-repr-and-str/metadata.json": "786b40e657d9cc4491219e0d62bacecb752736764d4d3615ff292837232de3ce",
     "content/stage-05/s05-repr-and-str/starter/main.py": "737b2c1bc3359701d65f6533dea1fa8079bcb7e7dc0612d80f713a0755c04932",
-    "content/stage-05/s05-slots/metadata.json": "02bff2a8a3f20164cd99d6c1dd373abd012493b357eaa8f4caf65c1e2940d183",
+    "content/stage-05/s05-slots/metadata.json": "a4106cf43ac0753bbb439f039c88157588dd8b1a581602efc3e223a06a3b90fe",
     "content/stage-06/s06-collection-and-callable-types/interview.json": "5f3ce1b4caa9907d32be57702818f2d0d8d29f48d75d109d2005c143ea966286",
     "content/stage-06/s06-collection-and-callable-types/lesson.md": "54f7864f83314fc68ef47bbf8be8a0470aca95ab14e5aadacb4038eab32fe98e",
     "content/stage-06/s06-collection-and-callable-types/metadata.json": "90b05c6b51f77b248a79b935849f425949c67243e41274c0a2e7c332ef32b413",
@@ -14417,6 +14417,102 @@
           "p2"
         ],
         "P2"
+      ]
+    ],
+    "content/stage-04/s04-generator-send/interview.json": [
+      [
+        "normal",
+        [
+          "stage-04"
+        ],
+        [
+          "stage-04",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-04"
+        ],
+        [
+          "stage-04",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-05/s05-slots/interview.json": [
+      [
+        "normal",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/python-model/metaclasses/interview.json": [
+      [
+        "normal",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-05/s05-metaclasses/interview.json": [
+      [
+        "normal",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "follow-up"
+        ],
+        "P3"
       ]
     ]
   }

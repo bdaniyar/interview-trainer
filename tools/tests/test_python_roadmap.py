@@ -57,6 +57,15 @@ def failures(slug, source):
      "test_preserve_equal_but_distinct_and_do_not_clear_data", "2 {'b': [1]}"),
     ("cyclic-gc", "pending = list(roots)", "pending = roots",
      "test_directed_edges_reachable_and_unreachable_cycles", "{'c'}"),
+    ("s04-generator-send", "if size is None:", "if not size:",
+     "test_accumulate_and_finish", "0 4 7"),
+    ("s05-slots", '__slots__ = ("attempt",)', "pass",
+     "test_no_dict_or_extra_attributes", "a 2"),
+    ("metaclasses", "super().__init_subclass__(**kwargs)", "super().__init_subclass__()",
+     "test_chain_and_rejected_registration", "True"),
+    ("s05-metaclasses", 'return type(name, (base,), {"table": table})',
+     "cls = type(name, (base,), {})\n    cls.table = table\n    return cls",
+     "test_table_visible_during_hook_and_base_unchanged", "Bill bills"),
 ])
 def test_python_roadmap_check(slug, before, after, miss, demo):
     example, expected = example_and_output(slug)

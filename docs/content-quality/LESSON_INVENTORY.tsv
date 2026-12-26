@@ -37,7 +37,7 @@ Backend	stage-04	4.2	published	backend-interview.4.2.iterator-protocol	iterator-
 Backend	stage-04	4.3	published	backend-interview.4.3.generator-function-and-yield	generators	Generator function and `yield`	Python Check	content/python-model/generators/lesson.md
 Backend	stage-04	4.4	published	backend-interview.4.4.generator-expression-vs-list-comprehension	s04-generator-expression-vs-list-comprehension	Generator expression vs list comprehension		content/stage-04/s04-generator-expression-vs-list-comprehension/lesson.md
 Backend	stage-04	4.5	published	backend-interview.4.5.yield-from	s04-yield-from	`yield from`	Python Check	content/stage-04/s04-yield-from/lesson.md
-Backend	stage-04	4.6	planned	backend-interview.4.6.generator-send	s04-generator-send	Generator `.send()`		content/stage-04/s04-generator-send/metadata.json
+Backend	stage-04	4.6	published	backend-interview.4.6.generator-send	s04-generator-send	Generator `.send()`	Python Check	content/stage-04/s04-generator-send/lesson.md
 Backend	stage-04	4.7	published	backend-interview.4.7.exception-hierarchy	exceptions	Exception hierarchy		content/reliability/exceptions/lesson.md
 Backend	stage-04	4.8	published	backend-interview.4.8.try-except-else-finally	s04-try-except-else-finally	`try/except/else/finally`	Python Check	content/stage-04/s04-try-except-else-finally/lesson.md
 Backend	stage-04	4.9	published	backend-interview.4.9.raising-and-re-raising	s04-raising-and-re-raising	Raising and re-raising		content/stage-04/s04-raising-and-re-raising/lesson.md
@@ -61,9 +61,9 @@ Backend	stage-05	5.13	published	backend-interview.5.13.eq-and-hash	s05-eq-and-ha
 Backend	stage-05	5.14	published	backend-interview.5.14.len-bool-contains-getitem	data-model	`__len__`, `__bool__`, `__contains__`, `__getitem__`		content/python-model/data-model/lesson.md
 Backend	stage-05	5.15	published	backend-interview.5.15.callable-objects	s05-callable-objects	Callable objects	Python Check	content/stage-05/s05-callable-objects/lesson.md
 Backend	stage-05	5.16	published	backend-interview.5.16.property-and-descriptors	descriptors	Property and descriptors	Python Check	content/python-model/descriptors/lesson.md
-Backend	stage-05	5.17	planned	backend-interview.5.17.slots	s05-slots	`__slots__`		content/stage-05/s05-slots/metadata.json
-Backend	stage-05	5.18	planned	backend-interview.5.18.init-subclass-and-class-creation	metaclasses	`__init_subclass__` and class creation		content/python-model/metaclasses/lesson.md
-Backend	stage-05	5.19	planned	backend-interview.5.19.metaclasses	s05-metaclasses	Metaclasses		content/stage-05/s05-metaclasses/metadata.json
+Backend	stage-05	5.17	published	backend-interview.5.17.slots	s05-slots	`__slots__`	Python Check	content/stage-05/s05-slots/lesson.md
+Backend	stage-05	5.18	published	backend-interview.5.18.init-subclass-and-class-creation	metaclasses	`__init_subclass__` and class creation	Python Check	content/python-model/metaclasses/lesson.md
+Backend	stage-05	5.19	published	backend-interview.5.19.metaclasses	s05-metaclasses	Metaclasses	Python Check	content/stage-05/s05-metaclasses/lesson.md
 Backend	stage-06	6.1	published	backend-interview.6.1.static-hints-vs-runtime-behavior	advanced-typing	Static hints vs runtime behavior		content/functions-api/advanced-typing/lesson.md
 Backend	stage-06	6.2	published	backend-interview.6.2.union-optional-and	s06-union-optional-and	Union, Optional and `|`		content/stage-06/s06-union-optional-and/lesson.md
 Backend	stage-06	6.3	published	backend-interview.6.3.collection-and-callable-types	s06-collection-and-callable-types	Collection and callable types		content/stage-06/s06-collection-and-callable-types/lesson.md

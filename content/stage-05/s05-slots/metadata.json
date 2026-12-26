@@ -14,9 +14,9 @@
     "limitations",
     "not a default optimization."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Предсказать доступность динамических атрибутов у класса и его наследника и понять, какие измерения нужны перед оптимизацией.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -27,19 +27,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `__slots__` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Сохранить фиксированные поля и поддержку слабых ссылок в иерархии записей очереди.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.5.16.property-and-descriptors"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.5.17.slots.practice",
+  "task_title": "Билет очереди",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "slots",
+    "inheritance",
+    "weakref"
+  ],
+  "task_estimated_minutes": 15
 }
