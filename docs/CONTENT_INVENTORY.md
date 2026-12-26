@@ -1,12 +1,12 @@
 # Инвентарь обучения и среды
 
-Состав курса включает все 72 урока AI Engineering. В поурочном инвентаре есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Инвентарь TSV](content-quality/LESSON_INVENTORY.tsv) · [Редакторский аудит R4](content-quality/LEARNING_AUDIT.md) · [Проверки первого среза R5](AI_R5_FOUNDATIONS_VERIFICATION.md)
+Состав курса включает все 72 урока AI Engineering. В поурочном инвентаре есть стабильные ID, slug и путь к исходному комплекту или записи плана. [Инвентарь TSV](content-quality/LESSON_INVENTORY.tsv) · [Редакторский аудит](content-quality/LEARNING_AUDIT.md) · [Проверки первого среза R5](AI_R5_FOUNDATIONS_VERIFICATION.md)
 
 | Трек | Опубликовано | Запланировано | Архивные комплекты |
 | --- | ---: | ---: | ---: |
-| Backend | 404 | 2 | 11 |
+| Backend | 406 | 0 | 11 |
 | AI Engineering | 72 | 0 | 0 |
-| Всего | 476 | 2 | 11 |
+| Всего | 478 | 0 | 11 |
 
 Реквизит практики в TSV берётся из манифеста AI и метаданных Python-задач. Привязки SQL и отдельные локальные лабораторные описаны в их реестрах и руководствах.
 
@@ -63,6 +63,6 @@ python3 scripts/smoke_test.py
 
 1. Existing lesson slugs and saved progress remain valid.
 2. New taxonomy metadata is additive; database tables do not require a migration.
-3. A planned record becomes visible only after its full bundle and publication status have been verified.
+3. Тема из плана становится видимой после проверки комплекта урока и смены статуса на `complete`.
 4. SQL Lab выполняет PostgreSQL-задания в отдельном runner. [Границы SQL Runner](../sql_runner/README.md)
 5. Hidden tests and solutions remain backend-only and never enter the frontend bundle.

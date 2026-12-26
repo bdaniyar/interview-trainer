@@ -368,8 +368,8 @@ Backend	stage-29	29.11	published	backend-interview.29.11.scaling-sequence	s29-sc
 Backend	stage-30	30.1	published	backend-interview.30.1.cloud-concepts	s30-cloud-concepts	Cloud concepts		content/stage-30/s30-cloud-concepts/lesson.md
 Backend	stage-30	30.2	published	backend-interview.30.2.one-simple-deployment-mental-model	s30-one-simple-deployment-mental-model	One simple deployment mental model	Python Check	content/stage-30/s30-one-simple-deployment-mental-model/lesson.md
 Backend	stage-30	30.3	published	backend-interview.30.3.nginx-plus-fastapi	s30-nginx-plus-fastapi	Nginx + FastAPI		content/stage-30/s30-nginx-plus-fastapi/lesson.md
-Backend	stage-30	30.4	planned	backend-interview.30.4.kubernetes	s30-kubernetes	Kubernetes		content/stage-30/s30-kubernetes/metadata.json
-Backend	stage-30	30.5	planned	backend-interview.30.5.terraform	s30-terraform	Terraform		content/stage-30/s30-terraform/metadata.json
+Backend	stage-30	30.4	published	backend-interview.30.4.kubernetes	s30-kubernetes	Kubernetes	Python Check	content/stage-30/s30-kubernetes/lesson.md
+Backend	stage-30	30.5	published	backend-interview.30.5.terraform	s30-terraform	Terraform	Python Check	content/stage-30/s30-terraform/lesson.md
 Backend	stage-31	31.1	published	backend-interview.31.1.tell-me-about-yourself	s31-tell-me-about-yourself	Tell me about yourself		content/stage-31/s31-tell-me-about-yourself/lesson.md
 Backend	stage-31	31.2	published	backend-interview.31.2.why-python	s31-why-python	Why Python?		content/stage-31/s31-why-python/lesson.md
 Backend	stage-31	31.3	published	backend-interview.31.3.why-backend	s31-why-backend	Why backend?		content/stage-31/s31-why-backend/lesson.md

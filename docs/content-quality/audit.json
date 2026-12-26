@@ -2520,6 +2520,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.30.4.kubernetes",
+    "slug": "s30-kubernetes",
+    "stage": 30,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.30.3.nginx-plus-fastapi",
     "slug": "s30-nginx-plus-fastapi",
     "stage": 30,
@@ -2529,6 +2536,13 @@
   {
     "id": "backend-interview.30.2.one-simple-deployment-mental-model",
     "slug": "s30-one-simple-deployment-mental-model",
+    "stage": 30,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.30.5.terraform",
+    "slug": "s30-terraform",
     "stage": 30,
     "reviewed": true,
     "issues": []

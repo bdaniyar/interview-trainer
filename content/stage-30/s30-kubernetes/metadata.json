@@ -13,9 +13,9 @@
     "pod/deployment/service/config/secret at awareness level",
     "do not spend significant course volume."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Сопоставь метки Pod и селектор Service. Найди причину, по которой работающий процесс не получает трафик.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -26,19 +26,33 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Kubernetes и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Желаемое число реплик и число готовых адресатов могут различаться после выпуска.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.30.3.nginx-plus-fastapi"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.30.4.kubernetes.practice",
+  "task_title": "Готовые адресаты Service",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "kubernetes",
+    "service",
+    "selector",
+    "readiness"
+  ],
+  "task_estimated_minutes": 10
 }

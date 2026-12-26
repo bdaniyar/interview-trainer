@@ -13,9 +13,9 @@
     "infrastructure as code awareness",
     "no provider/module deep dive."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Прочти план Terraform и отдели обновление ресурса от замены с удалением.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Terraform и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Правка одной строки конфигурации иногда требует пересоздания ресурса и проверки сохранности данных.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.30.4.kubernetes"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.30.5.terraform.practice",
+  "task_title": "Увидеть удаление внутри замены",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "terraform",
+    "plan",
+    "json"
+  ],
+  "task_estimated_minutes": 10
 }
