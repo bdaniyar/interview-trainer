@@ -13,9 +13,9 @@
     "explain briefly",
     "do not over-invest."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Прочитать выражение `value = yield result` в обе стороны и определить, что получит вызывающий код при завершении.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Generator `.send()` и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Управлять порционной обработкой, различая новую выдачу и окончательный итог.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.4.5.yield-from"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.4.6.generator-send.practice",
+  "task_title": "Счётчик порций",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "send",
+    "yield",
+    "stopiteration"
+  ],
+  "task_estimated_minutes": 15
 }

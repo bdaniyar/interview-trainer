@@ -13,9 +13,9 @@
     "registration/validation basics",
     "no deep framework construction."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Показать, когда выполняется `__init_subclass__`, и зарегистрировать новый класс без создания экземпляра.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить `__init_subclass__` and class creation и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Заметить дублирование маршрута при импорте и сохранить цепочку проверок родительских классов.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.5.17.slots"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.5.18.init-subclass-and-class-creation.practice",
+  "task_title": "Регистрация обработчиков",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "init-subclass",
+    "inheritance",
+    "registry"
+  ],
+  "task_estimated_minutes": 15
 }

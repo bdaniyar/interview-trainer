@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 397,
+  "lessons_count": 401,
   "modules": [
     {
       "slug": "stage-00",
@@ -2133,6 +2133,63 @@
           "task_estimated_minutes": 15
         },
         {
+          "id": "backend-interview.4.6.generator-send",
+          "slug": "s04-generator-send",
+          "title": "Generator `.send()`",
+          "module_slug": "stage-04",
+          "module_title": "Этап 4 · Iteration, Generators, Exceptions and Context Managers",
+          "module_order": 4,
+          "order": 39,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "explain briefly",
+            "do not over-invest."
+          ],
+          "description": "Прочитать выражение `value = yield result` в обе стороны и определить, что получит вызывающий код при завершении.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Python указан в 18/18; iteration/exceptions/resource cleanup нужны в production code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Управлять порционной обработкой, различая новую выдачу и окончательный итог.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.4.5.yield-from"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.4.6.generator-send.practice",
+          "task_title": "Счётчик порций",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "send",
+            "yield",
+            "stopiteration"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
           "id": "backend-interview.4.7.exception-hierarchy",
           "slug": "exceptions",
           "title": "Exception hierarchy",
@@ -3351,6 +3408,180 @@
             "property",
             "descriptors",
             "validation"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.5.17.slots",
+          "slug": "s05-slots",
+          "title": "`__slots__`",
+          "module_slug": "stage-05",
+          "module_title": "Этап 5 · OOP and Python Data Model",
+          "module_order": 5,
+          "order": 63,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "memory/layout idea",
+            "limitations",
+            "not a default optimization."
+          ],
+          "description": "Предсказать доступность динамических атрибутов у класса и его наследника и понять, какие измерения нужны перед оптимизацией.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Python указан в 18/18; OOP/data model важны для чтения framework и domain code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Сохранить фиксированные поля и поддержку слабых ссылок в иерархии записей очереди.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.5.16.property-and-descriptors"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.5.17.slots.practice",
+          "task_title": "Билет очереди",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "slots",
+            "inheritance",
+            "weakref"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.5.18.init-subclass-and-class-creation",
+          "slug": "metaclasses",
+          "title": "`__init_subclass__` and class creation",
+          "module_slug": "stage-05",
+          "module_title": "Этап 5 · OOP and Python Data Model",
+          "module_order": 5,
+          "order": 64,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "registration/validation basics",
+            "no deep framework construction."
+          ],
+          "description": "Показать, когда выполняется `__init_subclass__`, и зарегистрировать новый класс без создания экземпляра.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Python указан в 18/18; OOP/data model важны для чтения framework и domain code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Заметить дублирование маршрута при импорте и сохранить цепочку проверок родительских классов.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.5.17.slots"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.5.18.init-subclass-and-class-creation.practice",
+          "task_title": "Регистрация обработчиков",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "init-subclass",
+            "inheritance",
+            "registry"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.5.19.metaclasses",
+          "slug": "s05-metaclasses",
+          "title": "Metaclasses",
+          "module_slug": "stage-05",
+          "module_title": "Этап 5 · OOP and Python Data Model",
+          "module_order": 5,
+          "order": 65,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "“class of a class” mental model",
+            "`type`",
+            "awareness for framework internals",
+            "no metaclass-heavy exercises required."
+          ],
+          "description": "Пройти от объекта к его классу и метаклассу, найти момент обработки тела класса и выбрать более простой механизм для локальной проверки.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Python указан в 18/18; OOP/data model важны для чтения framework и domain code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Читать код формирования модели без преждевременного создания экземпляров и изменения базового класса.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.5.18.init-subclass-and-class-creation"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.5.19.metaclasses.practice",
+          "task_title": "Конструктор модели",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "type",
+            "class-creation",
+            "inheritance"
           ],
           "task_estimated_minutes": 15
         }
