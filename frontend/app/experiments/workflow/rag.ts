@@ -15,7 +15,7 @@ const corpus = [
   { id: 'b', field: 'closing', text: '18:00' },
   { id: 'a', field: 'room', text: 'зал 4' },
   { id: 'c', field: 'floor', text: '2' },
-];
+] as const;
 
 const outcomes = {
   ok: 'Ответ со ссылкой',

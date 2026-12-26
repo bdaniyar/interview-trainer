@@ -9,21 +9,24 @@ function Evidence({ input, step }: { input: Search; step: number }) {
       <p><b>Когда закрывается зал 4?</b></p>
       <p className="lab-note">Баллы поиска заданы в примере. Сначала проверяем доступ, затем берём лучшие top-k по убыванию балла.</p>
       <table className="wf-index">
-        <caption>Индекс · данные вымышлены</caption>
+        <caption>Индекс · записи о зале 4</caption>
         <thead><tr>
-          <th>ID</th><th>Текст</th><th>Балл</th><th>{step ? 'Ранг' : 'Байт'}</th>
+          <th>ID</th><th>Поле и текст</th><th>Балл</th><th>{step ? 'Ранг' : 'Байт'}</th>
         </tr></thead>
         <tbody>{index.map(row => {
           const rank = hits.indexOf(row);
           return <tr key={row.id} data-hit={step > 0 && rank >= 0}>
             <td><b>{row.id}</b></td>
-            <td>{row.allowed ? row.text : 'Закрыто'}</td>
+            <td>{row.allowed ? <>
+              <span className="wf-label">{{ closing: 'Закрытие', room: 'Номер', floor: 'Этаж' }[row.field]}</span>
+              <span>{row.text}</span>
+            </> : 'Нет доступа'}</td>
             <td>{row.allowed ? row.score : '—'}</td>
             <td>{!row.allowed ? '—' : !step ? row.size : rank >= 0 ? `№${rank + 1}` : 'Вне'}</td>
           </tr>;
         })}</tbody>
       </table>
-      <p className="lab-note">Как в «Открыть пример», считаем только байты текста в UTF-8. Для вопроса, ссылок и ответа место уже выделено.</p>
+      <p className="lab-note">Как в «Открыть пример», считаем только байты текста в UTF-8. Метки полей, вопрос, ссылки и ответ учтены отдельно.</p>
       {step >= 2 && <div className="lab-node wf-context">
         <div className="lab-actions"><b>Контекст</b> {used} из {input.budget} байт</div>
         {input.budget > 0 && <div className="wf-budget" aria-hidden="true">

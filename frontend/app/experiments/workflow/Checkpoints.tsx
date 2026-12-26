@@ -18,13 +18,11 @@ function Graph({ input, step }: { input: Restart; step: number }) {
         </div>)}
       </div>
       <div className="lab-node wf-memory">
-        <div className="lab-actions">
-          <b>{process ? `Память процесса ${process}` : 'Процесс остановлен'}</b>
-          <span>Поисков — {reads}</span>
-        </div>
+        <b>{process ? `Память процесса ${process}` : 'Процесс остановлен'}</b>
         <code>{live ? `${live.thread} · fact=${live.fact ?? '—'} · draft=${live.draft ?? '—'}` : 'Нет состояния'}</code>
         {resumed && <p>Начало после сбоя — <b>{resumed}</b></p>}
       </div>
+      <p className="lab-note">Вызовов retrieve за весь опыт — {reads}</p>
       <table className="wf-storage">
         <caption>Хранилище владельца · checkpoint</caption>
         <thead><tr><th>Thread</th><th>fact</th><th>draft</th><th>next</th></tr></thead>

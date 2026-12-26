@@ -1,3 +1,4 @@
+.wf-label { color: var(--text-2); font-size: 11px; display: inline-block; margin-right: 6px; }
 .wf-index, .wf-storage { margin: 10px 0; }
 .wf-index caption, .wf-storage caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
 .wf-index [data-hit=true], .wf-storage [data-hit=true] { color: var(--lab-ink); background: var(--lab-tint); }
@@ -10,8 +11,8 @@
 .wf-budget b:nth-child(2) { background: #06675b; }
 .wf-budget b:nth-child(3) { background: #944307; }
 .wf-budget span { border: 1px dashed var(--text-2); }
-.wf-decision, .wf-outcome, .wf-memory .lab-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
-.wf-decision span, .wf-outcome span, .wf-memory span { color: var(--text-2); font-size: 12px; }
+.wf-decision, .wf-outcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.wf-decision span, .wf-outcome span { color: var(--text-2); font-size: 12px; }
 .wf-outcome { border-top: 1px solid var(--line); padding: 9px 0; }
 .wf-outcome b, .wf-memory p b { color: var(--lab-ink); }
 .wf-lane { gap: 16px; }
