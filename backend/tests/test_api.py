@@ -306,3 +306,16 @@ def test_expansion_preserves_synthetic_progress_and_files(
     for slug in published_slugs - previous_ai_slugs:
         progress = client.get(f"/api/lessons/{slug}").json()["progress"]
         assert not progress["task_completed"] and not progress["theory_completed"]
+
+
+@pytest.mark.parametrize("slug", ["ai02-context-window-budget", "ai05-tool-call-protocol"])
+def test_public_prediction_is_available_without_overwriting_drafts(client, slug):
+    url = "/api/lessons/" + slug
+    initial = client.get(url).json()
+    assert initial["example_code"] and "example.py" not in initial["files"]
+    draft = {"main.py": "# learner work", "example.py": "# existing file"}
+    client.put(url + "/files", json={"files": draft}).raise_for_status()
+    after = client.get(url).json()
+    assert after["example_code"] == initial["example_code"]
+    assert after["files"] == draft
+    assert after["progress"] == initial["progress"]

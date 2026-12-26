@@ -87,7 +87,12 @@ class ContentRepository:
         markdown = (directory / "lesson.md").read_text(encoding="utf-8")
         interview_path = directory / "interview.json"
         interview = json.loads(interview_path.read_text(encoding="utf-8")) if interview_path.exists() else []
-        return {**metadata, "markdown": markdown, "interview": interview}
+        lesson = {**metadata, "markdown": markdown, "interview": interview}
+        # Public prediction code is separate from both the graded starter and saved drafts.
+        example = directory / "example.py"
+        if example.is_file():
+            lesson["example_code"] = example.read_text(encoding="utf-8")
+        return lesson
 
     def starter_files(self, slug: str) -> dict[str, str]:
         _, directory = self.lesson_dir(slug)
