@@ -165,7 +165,7 @@ Backend	stage-13	13.3	published	backend-interview.13.3.sessions	s13-sessions	Ses
 Backend	stage-13	13.4	published	backend-interview.13.4.jwt-structure	s13-jwt-structure	JWT structure		content/stage-13/s13-jwt-structure/lesson.md
 Backend	stage-13	13.5	published	backend-interview.13.5.access-and-refresh-tokens	s13-access-and-refresh-tokens	Access and refresh tokens		content/stage-13/s13-access-and-refresh-tokens/lesson.md
 Backend	stage-13	13.6	published	backend-interview.13.6.jwt-pitfalls	s13-jwt-pitfalls	JWT pitfalls		content/stage-13/s13-jwt-pitfalls/lesson.md
-Backend	stage-13	13.7	published	backend-interview.13.7.rbac-and-permissions	s13-rbac-and-permissions	RBAC and permissions		content/stage-13/s13-rbac-and-permissions/lesson.md
+Backend	stage-13	13.7	published	backend-interview.13.7.rbac-and-permissions	s13-rbac-and-permissions	RBAC and permissions	Python Check	content/stage-13/s13-rbac-and-permissions/lesson.md
 Backend	stage-13	13.8	published	backend-interview.13.8.oauth2-basics	s13-oauth2-basics	OAuth2 basics		content/stage-13/s13-oauth2-basics/lesson.md
 Backend	stage-13	13.9	published	backend-interview.13.9.authorization-code-plus-pkce	s13-authorization-code-plus-pkce	Authorization Code + PKCE		content/stage-13/s13-authorization-code-plus-pkce/lesson.md
 Backend	stage-13	13.10	published	backend-interview.13.10.sql-injection	s13-sql-injection	SQL injection		content/stage-13/s13-sql-injection/lesson.md
@@ -252,8 +252,8 @@ Backend	stage-18	18.13	published	backend-interview.18.13.coverage	s18-coverage	C
 Backend	stage-18	18.14	published	backend-interview.18.14.test-isolation-and-determinism	s18-test-isolation-and-determinism	Test isolation and determinism		content/stage-18/s18-test-isolation-and-determinism/lesson.md
 Backend	stage-19	19.1	published	backend-interview.19.1.redis-mental-model	s19-redis-mental-model	Redis mental model		content/stage-19/s19-redis-mental-model/lesson.md
 Backend	stage-19	19.2	published	backend-interview.19.2.data-structures	s19-data-structures	Data structures		content/stage-19/s19-data-structures/lesson.md
-Backend	stage-19	19.3	published	backend-interview.19.3.ttl-and-expiration	s19-ttl-and-expiration	TTL and expiration		content/stage-19/s19-ttl-and-expiration/lesson.md
-Backend	stage-19	19.4	published	backend-interview.19.4.cache-aside	s19-cache-aside	Cache-aside		content/stage-19/s19-cache-aside/lesson.md
+Backend	stage-19	19.3	published	backend-interview.19.3.ttl-and-expiration	s19-ttl-and-expiration	TTL and expiration	Python Check	content/stage-19/s19-ttl-and-expiration/lesson.md
+Backend	stage-19	19.4	published	backend-interview.19.4.cache-aside	s19-cache-aside	Cache-aside	Python Check	content/stage-19/s19-cache-aside/lesson.md
 Backend	stage-19	19.5	published	backend-interview.19.5.cache-invalidation	s19-cache-invalidation	Cache invalidation		content/stage-19/s19-cache-invalidation/lesson.md
 Backend	stage-19	19.6	published	backend-interview.19.6.sessions-and-temporary-state	s19-sessions-and-temporary-state	Sessions and temporary state		content/stage-19/s19-sessions-and-temporary-state/lesson.md
 Backend	stage-19	19.7	published	backend-interview.19.7.atomic-counters-and-rate-limiting	s19-atomic-counters-and-rate-limiting	Atomic counters and rate limiting		content/stage-19/s19-atomic-counters-and-rate-limiting/lesson.md

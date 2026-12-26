@@ -16,8 +16,8 @@
     "memory policy awareness."
   ],
   "description": "Проверь время жизни ключа и объясни, когда оно продлевается, исчезает или устанавливается заново.",
-  "has_task": false,
-  "has_solution": false,
+  "has_task": true,
+  "has_solution": true,
   "priority": "P1",
   "priority_note": "P1 | high",
   "interview_probability": "high",
@@ -43,9 +43,18 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-26",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.19.3.ttl-and-expiration.practice",
+  "task_title": "Обновление временного приглашения",
+  "task_skills": [
+    "Redis",
+    "TTL",
+    "conditional-write"
+  ],
+  "task_difficulty": "interview",
+  "task_estimated_minutes": 12
 }
