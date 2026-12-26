@@ -13,9 +13,9 @@
     "cache/observer use case",
     "limitations."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Проверить, когда исчезнет запись слабого кэша, и объяснить, почему такое хранилище может вернуть промах сразу после успешной загрузки.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Weak references и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Переиспользовать живой объект без продления его жизни самим индексом.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.7.2.cyclic-garbage-collector"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.7.3.weak-references.practice",
+  "task_title": "Индекс превью",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "weakref",
+    "cache",
+    "lifetime"
+  ],
+  "task_estimated_minutes": 15
 }
