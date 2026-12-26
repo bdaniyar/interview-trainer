@@ -313,3 +313,19 @@ it.each([
   expect(help[0].open).toBe(true);
   expect(help[help.length - 1].open).toBe(false);
 });
+
+it('explains both XP awards for a Python task with five XP in the catalog', () => {
+  const lesson = loadLesson('stage-03/s03-method-and-class-decorators');
+  const { rerender } = render(<MarkdownLesson {...props} lesson={{ ...lesson, workspace_kind: 'python' }} />);
+  const xp = 'Теория +5 XP · Check +20 XP';
+  expect(screen.getByText(xp)).toBeTruthy();
+
+  rerender(<MarkdownLesson {...props} lesson={{ ...lesson, has_task: false }} />);
+  expect(screen.queryByText(xp)).toBeNull();
+  expect(screen.getByText('+5 XP')).toBeTruthy();
+
+  rerender(<MarkdownLesson {...props} lesson={{ ...lesson, workspace_kind: 'sql' }} />);
+  expect(screen.queryByText(xp)).toBeNull();
+  rerender(<MarkdownLesson {...props} lesson={{ ...lesson, xp: 25 }} />);
+  expect(screen.getByText('+25 XP')).toBeTruthy();
+});
