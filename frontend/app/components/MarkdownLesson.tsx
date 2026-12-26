@@ -76,6 +76,7 @@ export function MarkdownLesson({ lesson, theme, position, total, onCompleteTheor
 
   const aiLesson = lesson.tracks?.includes('ai-engineering');
   const guided = aiLesson && !lesson.has_task;
+  const splitXp = lesson.has_task && lesson.xp === 5 && (lesson.workspace_kind ?? 'python') === 'python';
   const notes = aiLesson ? parsed.sections.find((section) => section.title === 'Шпаргалка') : undefined;
   const downloadNotes = () => {
     if (!notes) return;
@@ -106,7 +107,7 @@ export function MarkdownLesson({ lesson, theme, position, total, onCompleteTheor
         <div className="lesson-meta">
           <span><Clock3 size={14} /> {lesson.duration} мин</span>
           <span><Code2 size={14} /> {lesson.workspace_kind === 'transaction' ? 'Transaction Lab' : ['sql', 'postgres_examples', 'index'].includes(lesson.workspace_kind ?? '') ? 'Практика SQL' : lesson.workspace_kind === 'project' ? 'Практика проекта' : lesson.has_task ? 'Практика' : 'Теория'}</span>
-          <span><Sparkles size={14} /> +{lesson.xp} XP</span>
+          <span><Sparkles size={14} /> {splitXp ? 'Теория +5 XP · Check +20 XP' : `+${lesson.xp} XP`}</span>
         </div>
 
         <div className="lesson-mode-switch" aria-label="Режим урока">

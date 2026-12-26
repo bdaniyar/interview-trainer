@@ -370,6 +370,7 @@ export function CourseApp() {
               hasSolution={lesson.has_solution}
               files={files}
               exampleCode={lesson.example_code}
+              starterCode={lesson.starter_code}
               theme={theme}
               onFilesChange={setFiles}
               onSaved={saveFiles}

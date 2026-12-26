@@ -57,6 +57,7 @@ export interface LessonData extends Omit<LessonSummary, 'status' | 'theory_compl
   markdown: string;
   files: Record<string, string>;
   example_code?: string;
+  starter_code?: string;
   interview: InterviewQuestion[];
   progress: {
     status: LessonStatus;
