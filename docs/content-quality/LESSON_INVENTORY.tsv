@@ -71,11 +71,11 @@ Backend	stage-06	6.4	published	backend-interview.6.4.literal-and-typeddict	typed
 Backend	stage-06	6.5	published	backend-interview.6.5.typevar-and-generic	generic	TypeVar and Generic	Python Check	content/functions-api/generic/lesson.md
 Backend	stage-06	6.6	published	backend-interview.6.6.protocol	protocol	Protocol		content/functions-api/protocol/lesson.md
 Backend	stage-06	6.7	published	backend-interview.6.7.self	s06-self	Self	Python Check	content/stage-06/s06-self/lesson.md
-Backend	stage-06	6.8	planned	backend-interview.6.8.covariance-and-contravariance	s06-covariance-and-contravariance	Covariance and contravariance		content/stage-06/s06-covariance-and-contravariance/metadata.json
+Backend	stage-06	6.8	published	backend-interview.6.8.covariance-and-contravariance	s06-covariance-and-contravariance	Covariance and contravariance	Python Check	content/stage-06/s06-covariance-and-contravariance/lesson.md
 Backend	stage-07	7.1	published	backend-interview.7.1.reference-counting-and-object-lifetime	object-lifetime	Reference counting and object lifetime	Python Check	content/memory-performance/object-lifetime/lesson.md
 Backend	stage-07	7.2	published	backend-interview.7.2.cyclic-garbage-collector	cyclic-gc	Cyclic garbage collector	Python Check	content/memory-performance/cyclic-gc/lesson.md
-Backend	stage-07	7.3	planned	backend-interview.7.3.weak-references	weak-references	Weak references		content/memory-performance/weak-references/lesson.md
-Backend	stage-07	7.4	planned	backend-interview.7.4.memory-allocation-basics	s07-memory-allocation-basics	Memory allocation basics		content/stage-07/s07-memory-allocation-basics/metadata.json
+Backend	stage-07	7.3	published	backend-interview.7.3.weak-references	weak-references	Weak references	Python Check	content/memory-performance/weak-references/lesson.md
+Backend	stage-07	7.4	published	backend-interview.7.4.memory-allocation-basics	s07-memory-allocation-basics	Memory allocation basics	Python Check	content/stage-07/s07-memory-allocation-basics/lesson.md
 Backend	stage-07	7.5	published	backend-interview.7.5.gil	gil	GIL		content/concurrency/gil/lesson.md
 Backend	stage-07	7.6	published	backend-interview.7.6.race-conditions-and-locks	race-conditions	Race conditions and locks		content/concurrency/race-conditions/lesson.md
 Backend	stage-08	8.1	published	backend-interview.8.1.sync-concurrency-and-parallelism	s08-sync-concurrency-and-parallelism	Sync, concurrency and parallelism	Python Check	content/stage-08/s08-sync-concurrency-and-parallelism/lesson.md

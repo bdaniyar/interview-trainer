@@ -34,4 +34,4 @@ if __name__ == "__main__":
         s.put(0)
         print(s.take())
     except NotImplementedError:
-        print("Одноразовая ячейка — допиши код выше и повтори Run.")
+        print("Ячейка для одного значения — допиши код выше и повтори Run.")

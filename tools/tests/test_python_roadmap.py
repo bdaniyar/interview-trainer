@@ -66,6 +66,12 @@ def failures(slug, source):
     ("s05-metaclasses", 'return type(name, (base,), {"table": table})',
      "cls = type(name, (base,), {})\n    cls.table = table\n    return cls",
      "test_table_visible_during_hook_and_base_unchanged", "Bill bills"),
+    ("s06-covariance-and-contravariance", "send: Callable[[Refund], str]",
+     "send: Callable[[Message], str]", "test_declared_input_and_result_types", "['r7']"),
+    ("weak-references", "self._items = WeakValueDictionary()", "self._items = {}",
+     "test_no_ownership_and_reloading", "True"),
+    ("s07-memory-allocation-basics", "for row in rows:", "for row in list(rows):",
+     "test_no_prefetch_and_no_mutation", "[[1, 2], [3]]"),
 ])
 def test_python_roadmap_check(slug, before, after, miss, demo):
     example, expected = example_and_output(slug)
@@ -112,3 +118,9 @@ def test_collection_cannot_remove_reachable_cycle():
         "finally:", "    pending.clear()\n    gc.collect()\n    print(watch() is not None)\nfinally:",
     )
     assert run(retained) == "True\nTrue\nFalse\n"
+
+
+def test_referencing_an_existing_buffer_avoids_the_large_allocation():
+    example, _ = example_and_output("s07-memory-allocation-basics")
+    reused = example.replace("bytearray(100_000)", "small[0]")
+    assert run(reused + "print(large[0] is small[0])") == "True\nFalse\nTrue\nTrue\n"
