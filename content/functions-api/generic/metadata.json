@@ -47,7 +47,7 @@
   "quality_revision": 1,
   "reviewed_on": "2026-12-26",
   "task_id": "backend-interview.6.5.typevar-and-generic.practice",
-  "task_title": "Одноразовая ячейка",
+  "task_title": "Ячейка для одного значения",
   "task_difficulty": "interview",
   "task_skills": [
     "generic",

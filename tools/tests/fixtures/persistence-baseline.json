@@ -349,8 +349,8 @@
       "weak-references",
       76,
       5,
-      null,
-      "planned"
+      "backend-interview.7.3.weak-references.practice",
+      "complete"
     ],
     "content/python-model/context-managers/metadata.json": [
       "backend-interview.4.12.context-manager-protocol",
@@ -869,8 +869,8 @@
       "s06-covariance-and-contravariance",
       73,
       5,
-      null,
-      "planned"
+      "backend-interview.6.8.covariance-and-contravariance.practice",
+      "complete"
     ],
     "content/stage-06/s06-self/metadata.json": [
       "backend-interview.6.7.self",
@@ -893,8 +893,8 @@
       "s07-memory-allocation-basics",
       77,
       5,
-      null,
-      "planned"
+      "backend-interview.7.4.memory-allocation-basics.practice",
+      "complete"
     ],
     "content/stage-08/s08-blocking-code-inside-async-code/metadata.json": [
       "backend-interview.8.9.blocking-code-inside-async-code",
@@ -3396,9 +3396,9 @@
     "content/functions-api/functools-wraps/solution/main.py": "c762a1d1ea2195879451fbf9e340ecd84d885bf3e35a93bd80e1634c9ac68e0f",
     "content/functions-api/functools-wraps/starter/main.py": "4a05dc38b35d0ba2d14e216a63f196ae35df93656fb672897b6ae1faa9080fb8",
     "content/functions-api/functools-wraps/tests/test_main.py": "4badcacb496ebc4df88fbb460a8dac9df87dc73c857688b67ef49ddf3c864b42",
-    "content/functions-api/generic/lesson.md": "9a15cd9b1810a3c841e2032b2197ecb89b982748fc3bf89516e78672763902ea",
-    "content/functions-api/generic/metadata.json": "d769e623a6fa6014b32f1bb569abd79b41818060bf2f4cbfd04db5534d6cdff1",
-    "content/functions-api/generic/starter/main.py": "1e6a41c76ab91ca816a04422acb29b23299e25d5b5cfee67bbbbd213a13c3f9b",
+    "content/functions-api/generic/lesson.md": "c2046515a2172e89ce8063a3fb2ca3d233d24282788357944fd61eb328468189",
+    "content/functions-api/generic/metadata.json": "57c64b148326dc937cdb5a505eeb3aa6d36f0c97b0be6134d66245510c2e8145",
+    "content/functions-api/generic/starter/main.py": "7becf6ccbb97dc5ccc81efbccd543fd8f79899d82f413577ec70a0908d9dbb9e",
     "content/functions-api/late-binding/interview.json": "8bed87149e68bbfcb066434354b0a56cb0b6ef03c50fe0ff2f1fd78d14e92995",
     "content/functions-api/late-binding/lesson.md": "eae659fb34021c6a811faab32541f6dd4c3546eb7588d40d877dd99cc4b05de8",
     "content/functions-api/late-binding/metadata.json": "57c2b785f68c8adac2cd551d6b88dffe052f6682ba0a25d2bdd30c6f3a8130bc",
@@ -3445,9 +3445,9 @@
     "content/memory-performance/object-lifetime/lesson.md": "3fa35e9bbf58f70bda1fcc07c1de107cc4d896e38b9b57cac8da48295672473c",
     "content/memory-performance/object-lifetime/metadata.json": "0780be02c14e50f03c471be96056918766d7b9d237de194c42a5c936964dc3d9",
     "content/memory-performance/object-lifetime/starter/main.py": "a3ddfb0041f4562c9aa7eb7892d49eeb532340daafc38a0751754f547ac01c0f",
-    "content/memory-performance/weak-references/lesson.md": "2255720dfaa5ef796904c884ff1af13f999fbd1564bc1d141528f2ca4fd72499",
-    "content/memory-performance/weak-references/metadata.json": "0d3940b5212d8950869f1b96a756e1461520b8a83adbe88adff937222dee942f",
-    "content/memory-performance/weak-references/starter/main.py": "935fe8f41f3e64e94e5cc398b85e8416f139fbfd88724f42b795282b028cc5e1",
+    "content/memory-performance/weak-references/lesson.md": "2a1405ed1d1b67397e4f76d4c03a0aba9445a758199b15aedcb2d18b0156c4bb",
+    "content/memory-performance/weak-references/metadata.json": "5eb28823634c63b70c52ceb796e3ff60316ac1d04bf44508fc443c039a5c8cab",
+    "content/memory-performance/weak-references/starter/main.py": "0d3913fccf6922a71ddce6084e4c247e317f066b233546430fd6b950325a5750",
     "content/python-model/context-managers/interview.json": "d60302dfcac4f72a19b6081fb43a62756d4ea53230732ac7839727df06b18f81",
     "content/python-model/context-managers/lesson.md": "aafe8967c91ebf8ae5341f6a576156b4482993806a082a13077a202dca5a6a9a",
     "content/python-model/context-managers/metadata.json": "f540971ea04afbfed482ac7fc828bcb7d9076013ba3f1882a8e91e355843bebe",
@@ -3658,13 +3658,13 @@
     "content/stage-06/s06-collection-and-callable-types/lesson.md": "54f7864f83314fc68ef47bbf8be8a0470aca95ab14e5aadacb4038eab32fe98e",
     "content/stage-06/s06-collection-and-callable-types/metadata.json": "90b05c6b51f77b248a79b935849f425949c67243e41274c0a2e7c332ef32b413",
     "content/stage-06/s06-collection-and-callable-types/starter/main.py": "c6e5096ec352e4f85fee50d24c3eb6e5fc86adf9767d5aa7c0b976e3da461bb1",
-    "content/stage-06/s06-covariance-and-contravariance/metadata.json": "653b3f1c337b62d66232c4ec0f9129124af88b4add4d3a25b44ff66395e2e71a",
+    "content/stage-06/s06-covariance-and-contravariance/metadata.json": "9918c3169066426464a67c608bd0066a2486e6c10722babe3f5e7be96962ccb2",
     "content/stage-06/s06-self/metadata.json": "72b4932cebbbe7bcc9cb905ce11794a09de6c961818f3412fc709d20d2312f0d",
     "content/stage-06/s06-union-optional-and/interview.json": "415121ab7f6f43a3ea7991548ff01f4bdd1da86ce7480e295fef0023eb07dfc4",
     "content/stage-06/s06-union-optional-and/lesson.md": "a70c1274b5317a5c179f2a329c3816579f81bf5abcab653f6939906a5807774f",
     "content/stage-06/s06-union-optional-and/metadata.json": "878f8e936203d1a4b8ae815f9b4c38771b03db298b6839e3c4a0a89b981343ae",
     "content/stage-06/s06-union-optional-and/starter/main.py": "7d65cc336136bc6e472eaf1b0301c9eaffe45083edb74da58ec959f6bcecd716",
-    "content/stage-07/s07-memory-allocation-basics/metadata.json": "b9dbb3c10317522e0c420527f49fba815215fadb2419c7924d5bdcebe65ae146"
+    "content/stage-07/s07-memory-allocation-basics/metadata.json": "1da1e639584fd23fcacf5928410270c2b9e54589afec43dc4d18298df93f575d"
   },
   "interview_keys": [
     "level",
@@ -14510,6 +14510,78 @@
         ],
         [
           "stage-05",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-06/s06-covariance-and-contravariance/interview.json": [
+      [
+        "normal",
+        [
+          "stage-06"
+        ],
+        [
+          "stage-06",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-06"
+        ],
+        [
+          "stage-06",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/memory-performance/weak-references/interview.json": [
+      [
+        "normal",
+        [
+          "stage-07"
+        ],
+        [
+          "stage-07",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-07"
+        ],
+        [
+          "stage-07",
+          "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-07/s07-memory-allocation-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-07"
+        ],
+        [
+          "stage-07",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-07"
+        ],
+        [
+          "stage-07",
           "follow-up"
         ],
         "P3"

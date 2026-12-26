@@ -14,9 +14,9 @@
     "allocator awareness",
     "measure before optimizing."
   ],
-  "description": "P3 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Отделить размер контейнера от содержимого, измерить выделения памяти в Python и ограничить число записей, одновременно попадающих в обработку.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P3",
   "priority_note": "P3 | low",
   "interview_probability": "low",
@@ -27,19 +27,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Memory allocation basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Выбирать метрику памяти и проверять, что выгрузка не читает весь источник заранее.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.7.3.weak-references"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.7.4.memory-allocation-basics.practice",
+  "task_title": "Выгрузка порциями",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "allocation",
+    "streaming",
+    "batches"
+  ],
+  "task_estimated_minutes": 15
 }
