@@ -13,9 +13,9 @@
     "visualization/dashboard over data source",
     "Grafana is not the metric storage."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Прочитать панель Grafana от запроса до единицы на оси и отличить ноль ошибок от отсутствия данных.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 globally, P1 Resume Defense | medium",
   "interview_probability": "medium",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Grafana basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Внешне спокойный график может скрывать сбой сбора. Для решения о выпуске надо знать, откуда взялась каждая точка.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.25.4.prometheus-basics"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.25.5.grafana-basics.practice",
+  "task_title": "Построить точки без выдуманных нулей",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "Grafana",
+    "time-series",
+    "missing-data"
+  ],
+  "task_estimated_minutes": 12
 }
