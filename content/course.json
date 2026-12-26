@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 390,
+  "lessons_count": 397,
   "modules": [
     {
       "slug": "stage-00",
@@ -17826,6 +17826,167 @@
           "reviewed_on": "2026-12-13"
         },
         {
+          "id": "backend-interview.27.9.solid-basics",
+          "slug": "s27-solid-basics",
+          "title": "SOLID basics",
+          "module_slug": "stage-27",
+          "module_title": "Этап 27 · Architecture and Useful Patterns",
+          "module_order": 27,
+          "order": 343,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "practical examples only",
+            "no acronym memorization exam."
+          ],
+          "description": "Проверь по поведению, можно ли заменить поставщика данных без изменения сервиса.",
+          "has_task": false,
+          "has_solution": false,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Architecture basics нужны для объяснения design choices без senior-level overengineering.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Одинаковая сигнатура может скрывать разные единицы измерения и приводить к неверной цене.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.27.8.repository-pattern"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26"
+        },
+        {
+          "id": "backend-interview.27.10.strategy",
+          "slug": "s27-strategy",
+          "title": "Strategy",
+          "module_slug": "stage-27",
+          "module_title": "Этап 27 · Architecture and Useful Patterns",
+          "module_order": 27,
+          "order": 344,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "interchangeable behavior",
+            "payment/storage/notification example."
+          ],
+          "description": "Подключи две разные политики к одному расчёту и проверь граничные значения.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Architecture basics нужны для объяснения design choices без senior-level overengineering.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Тариф или политика повторов меняются независимо от основного сценария запроса.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.27.9.solid-basics"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.27.10.strategy.practice",
+          "task_title": "Стратегия задержки с ограничением времени",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "strategy",
+            "callable",
+            "retry-budget"
+          ],
+          "task_estimated_minutes": 12
+        },
+        {
+          "id": "backend-interview.27.11.factory",
+          "slug": "s27-factory",
+          "title": "Factory",
+          "module_slug": "stage-27",
+          "module_title": "Этап 27 · Architecture and Useful Patterns",
+          "module_order": 27,
+          "order": 345,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "construction based on config/type."
+          ],
+          "description": "Собери нужный клиент по конфигурации и проверь, что остальные конструкторы не запускались.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Architecture basics нужны для объяснения design choices без senior-level overengineering.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Создание всех клиентов заранее открывает лишние подключения и делает один канал зависимым от настройки другого.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.27.10.strategy"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.27.11.factory.practice",
+          "task_title": "Собрать клиент выбранного канала",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "factory",
+            "config",
+            "exceptions"
+          ],
+          "task_estimated_minutes": 12
+        },
+        {
           "id": "backend-interview.27.12.adapter",
           "slug": "s27-adapter",
           "title": "Adapter",
@@ -17872,6 +18033,64 @@
           "content_source": "curated",
           "quality_revision": 2,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.27.13.observer-pub-sub",
+          "slug": "s27-observer-pub-sub",
+          "title": "Observer / Pub-Sub",
+          "module_slug": "stage-27",
+          "module_title": "Этап 27 · Architecture and Useful Patterns",
+          "module_order": 27,
+          "order": 347,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "producers/listeners",
+            "in-process vs Redis broker",
+            "delivery limitations."
+          ],
+          "description": "Проследи подписки при изменении списка во время рассылки и отличи вызов от надёжной доставки.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Architecture basics нужны для объяснения design choices без senior-level overengineering.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Отключённый подписчик Redis Pub/Sub пропускает события, а синхронный обработчик может задержать HTTP-ответ.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.27.12.adapter"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.27.13.observer-pub-sub.practice",
+          "task_title": "Уведомления по исходному составу подписчиков",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "observer",
+            "exceptions",
+            "callbacks"
+          ],
+          "task_estimated_minutes": 15
         }
       ]
     },
@@ -18831,6 +19050,179 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "slug": "stage-30",
+      "title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+      "order": 30,
+      "lessons": [
+        {
+          "id": "backend-interview.30.1.cloud-concepts",
+          "slug": "s30-cloud-concepts",
+          "title": "Cloud concepts",
+          "module_slug": "stage-30",
+          "module_title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+          "module_order": 30,
+          "order": 367,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "compute",
+            "managed relational DB",
+            "object storage",
+            "networking",
+            "secrets",
+            "logs",
+            "deployment",
+            "no vendor certification track."
+          ],
+          "description": "Размести байты, метаданные и секреты сервиса так, чтобы замена экземпляра не ломала загрузки.",
+          "has_task": false,
+          "has_solution": false,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Cloud встречался в 6/18, Kubernetes — 1/18; инфраструктура остаётся P2/P3 после core.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Записанный на локальный диск файл недоступен соседней реплике даже в одной сети.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.21.1.image-vs-container"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26"
+        },
+        {
+          "id": "backend-interview.30.2.one-simple-deployment-mental-model",
+          "slug": "s30-one-simple-deployment-mental-model",
+          "title": "One simple deployment mental model",
+          "module_slug": "stage-30",
+          "module_title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+          "module_order": 30,
+          "order": 368,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "image",
+            "environment",
+            "database",
+            "migration",
+            "healthcheck",
+            "rollback."
+          ],
+          "description": "Проверь на SQLite, может ли старая версия работать рядом с новой и после отката.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Cloud встречался в 6/18, Kubernetes — 1/18; инфраструктура остаётся P2/P3 после core.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Успешный запуск процесса не гарантирует совместимость с уже изменённой схемой базы.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.30.1.cloud-concepts"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.30.2.one-simple-deployment-mental-model.practice",
+          "task_title": "Расширение схемы без остановки старых записей",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "deployment",
+            "schema-migration",
+            "sqlite"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.30.3.nginx-plus-fastapi",
+          "slug": "s30-nginx-plus-fastapi",
+          "title": "Nginx + FastAPI",
+          "module_slug": "stage-30",
+          "module_title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+          "module_order": 30,
+          "order": 369,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "reverse proxy",
+            "upstream",
+            "forwarded headers",
+            "TLS termination",
+            "static/media distinction."
+          ],
+          "description": "Сравни две формы proxy_pass и найди, на каком участке меняется путь запроса.",
+          "has_task": false,
+          "has_solution": false,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Cloud встречался в 6/18, Kubernetes — 1/18; инфраструктура остаётся P2/P3 после core.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Один завершающий слеш может изменить путь, который FastAPI сопоставляет со своим маршрутом.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.30.2.one-simple-deployment-mental-model"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26"
         }
       ]
     },

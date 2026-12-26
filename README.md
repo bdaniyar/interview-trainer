@@ -5,8 +5,8 @@ Pythoria — локальная платформа подготовки к со�
 ## Что уже работает
 
 - полная taxonomy из 406 стабильных lesson IDs в 33 stages;
-- 390 опубликованных уроков, ещё в плане 16. Статус `planned` исключает заготовки из навигации.
-- 88 заданий на Python, FastAPI, Pydantic, SQLAlchemy и Alembic со starter code, solutions и hidden pytest tests;
+- 397 опубликованных уроков, ещё в плане 9. Статус `planned` исключает заготовки из навигации.
+- 92 заданий на Python, FastAPI, Pydantic, SQLAlchemy и Alembic со starter code, solutions и hidden pytest tests;
 - 40 Python code-prediction snippets, 12 asyncio-задач, 50 PostgreSQL practice records (23 задачи подключены к SQL Lab), 59 debugging и 20 architecture scenarios;
 - 20 interview sets, включая 25-вопросный Full Junior Interview, Crash Course и Resume Defense;
 - Markdown с заголовками, списками, GFM-таблицами, цитатами/callouts, inline code и подсвеченными Python-блоками;
@@ -522,7 +522,7 @@ python scripts/smoke_test.py
 
 В ручном dev-режиме укажи `PYTHORIA_SMOKE_API_ORIGIN=http://localhost:8000` перед командой.
 
-Smoke-test проверяет ответ UI и состояние Backend API, 390 опубликованных уроков, 20 наборов собеседований, сохранение файлов и прогресса. Вызовы Run, Check и терминала проверяют Runner через Backend API, включая stdout, SyntaxError, провал и успешное прохождение скрытых тестов.
+Smoke-test проверяет ответ UI и состояние Backend API, 397 опубликованных уроков, 20 наборов собеседований, сохранение файлов и прогресса. Вызовы Run, Check и терминала проверяют Runner через Backend API, включая stdout, SyntaxError, провал и успешное прохождение скрытых тестов.
 
 Трек [AI Engineering](docs/AI_TRACK.md) открывается из верхней панели Pythoria. R4 включает 58 из 72 запланированных уроков (AI1–AI8) и семь локальных проектов. [P6 сравнение LangChain и прямого SDK](projects/langchain_comparison/README.md). [P7 локальный помощник и MCP](projects/multi_tool_assistant/README.md). [Проверки R4](docs/AI_R4_VERIFICATION.md). [P1 LLM Chat API](projects/chat_api/README.md) разбирает контракт чат-сервиса и streaming. [P2 Structured Trip Extraction](projects/trip_extraction/README.md) показывает, как проверить структурированный ответ и оценить регрессии на фиксированном наборе запросов. [P3 Controlled Booking Assistant](projects/booking_assistant/README.md) объединяет авторизованные tools, ограниченный async loop и изоляцию истории. [P4 PostgreSQL Vector Search](projects/vector_search/README.md) проверяет exact и HNSW на PG17. [P5 Document Knowledge Assistant](projects/document_rag/README.md) связывает гибридный поиск, актуальные цитаты и офлайн-оценку на русском, казахском и английском. [Проверки R3](docs/AI_R3_VERIFICATION.md).
 

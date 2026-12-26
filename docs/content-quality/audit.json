@@ -2331,6 +2331,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.27.11.factory",
+    "slug": "s27-factory",
+    "stage": 27,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.27.3.microservices",
     "slug": "s27-microservices",
     "stage": 27,
@@ -2352,8 +2359,29 @@
     "issues": []
   },
   {
+    "id": "backend-interview.27.13.observer-pub-sub",
+    "slug": "s27-observer-pub-sub",
+    "stage": 27,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.27.8.repository-pattern",
     "slug": "s27-repository-pattern",
+    "stage": 27,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.27.9.solid-basics",
+    "slug": "s27-solid-basics",
+    "stage": 27,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.27.10.strategy",
+    "slug": "s27-strategy",
     "stage": 27,
     "reviewed": true,
     "issues": []
@@ -2481,6 +2509,27 @@
     "id": "backend-interview.29.2.stateless-api-and-horizontal-scaling",
     "slug": "s29-stateless-api-and-horizontal-scaling",
     "stage": 29,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.30.1.cloud-concepts",
+    "slug": "s30-cloud-concepts",
+    "stage": 30,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.30.3.nginx-plus-fastapi",
+    "slug": "s30-nginx-plus-fastapi",
+    "stage": 30,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.30.2.one-simple-deployment-mental-model",
+    "slug": "s30-one-simple-deployment-mental-model",
+    "stage": 30,
     "reviewed": true,
     "issues": []
   },
