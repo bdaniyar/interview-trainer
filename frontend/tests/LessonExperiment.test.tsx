@@ -13,6 +13,10 @@ const activities = [
   'stage-10/s10-left-join',
   'stage-16/s16-add-flush-commit-and-refresh',
   'stage-20/s20-idempotency',
+  'ai-stage-02/ai02-context-window-budget',
+  'ai-stage-06/ai06-cosine-similarity',
+  'ai-stage-06/ai06-chunking-and-provenance',
+  'ai-stage-06/ai06-hybrid-and-rerank',
 ];
 
 function loadLesson(directory: string): LessonData {
