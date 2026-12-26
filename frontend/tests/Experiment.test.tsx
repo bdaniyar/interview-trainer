@@ -48,6 +48,7 @@ it('gates every path to the outcome, accepts a wrong forecast and keeps explanat
   predict('3');
   click('Выполнить');
   expect(screen.getByText('Прогноз совпал')).toBeTruthy();
+  expect(document.activeElement).toBe(screen.getByRole('status'));
   expect(fetchSpy).not.toHaveBeenCalled();
 });
 

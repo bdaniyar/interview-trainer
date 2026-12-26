@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, ChevronDown, Expand, FlaskConical, Play, RotateCcw, X } from 'lucide-react';
 import './experiment.css';
 
@@ -27,6 +27,9 @@ interface ExperimentProps<T> {
 export function Experiment<T>({ title, initial, controls, plan, scene }: ExperimentProps<T>) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
+  const expand = useRef<HTMLButtonElement>(null);
+  const report = useRef<HTMLDivElement>(null);
+  const restoreFocus = useRef(false);
   const [open, setOpen] = useState(false);
   const [wide, setWide] = useState(false);
   const [input, setInput] = useState(initial);
@@ -35,6 +38,22 @@ export function Experiment<T>({ title, initial, controls, plan, scene }: Experim
   const { question, options, answer, steps, tryNext } = plan(input);
   const current = steps[step - 1];
   const finished = step === steps.length;
+
+  useLayoutEffect(() => {
+    if (wide) {
+      dialog.current?.showModal();
+      restoreFocus.current = true;
+    } else if (restoreFocus.current) {
+      expand.current?.focus();
+      restoreFocus.current = false;
+    }
+  }, [wide]);
+
+  // Run and the last step remove the triggering button. Keep keyboard focus
+  // inside the activity, with the explanation in view even in a short pane.
+  useLayoutEffect(() => {
+    if (finished) report.current?.focus();
+  }, [finished]);
 
   function change(next: T) {
     setInput(next);
@@ -49,10 +68,7 @@ export function Experiment<T>({ title, initial, controls, plan, scene }: Experim
         {wide ? (
           <button type="button" onClick={() => dialog.current?.close()}><X size={16} />Закрыть</button>
         ) : (
-          <button type="button" onClick={() => {
-            setWide(true);
-            dialog.current?.showModal();
-          }}><Expand size={15} />Развернуть</button>
+          <button type="button" ref={expand} onClick={() => setWide(true)}><Expand size={15} />Развернуть</button>
         )}
       </div>
       <div className="lab-input">{controls(input, change)}</div>
@@ -71,7 +87,7 @@ export function Experiment<T>({ title, initial, controls, plan, scene }: Experim
           </div>
         </fieldset>
       )}
-      <div role="status" aria-atomic="true" className="lab-report">
+      <div ref={report} tabIndex={-1} role="status" aria-atomic="true" className="lab-report">
         {current && <>
           <div className="lab-progress">
             <b>Шаг {step} из {steps.length}</b>
