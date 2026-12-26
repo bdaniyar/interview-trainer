@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="279" viewBox="0 0 328 279"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Повтор до дедлайна</title>
+  <desc id="desc">Первая отправка в нулевую секунду, вторая в третью. Предложенная пауза после второго отказа заканчивается на пятой секунде, у дедлайна.</desc>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M1 1 L5 3 L1 5" fill="none" stroke="#677698" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="327" height="278" rx="14" fill="#f8f9fe" stroke="#d8deec"/>
+  <g font-family="Arial, sans-serif">
+    <text x="16" y="29" text-anchor="start" font-size="18" fill="#273550" font-weight="bold">Повтор до дедлайна</text>
+    <text x="164" y="60" text-anchor="middle" font-size="17" fill="#465573">Бюджет 5 с · время с начала</text>
+    <path d="M25 101 L305 101" stroke="#677698" stroke-width="2"/>
+    <path d="M25 94 L25 109" stroke="#677698" stroke-width="2"/>
+    <text x="25" y="130" text-anchor="middle" font-size="17" fill="#273550">0</text>
+    <path d="M81 94 L81 109" stroke="#677698" stroke-width="2"/>
+    <text x="81" y="130" text-anchor="middle" font-size="17" fill="#273550">1</text>
+    <path d="M137 94 L137 109" stroke="#677698" stroke-width="2"/>
+    <text x="137" y="130" text-anchor="middle" font-size="17" fill="#273550">2</text>
+    <path d="M193 94 L193 109" stroke="#677698" stroke-width="2"/>
+    <text x="193" y="130" text-anchor="middle" font-size="17" fill="#273550">3</text>
+    <path d="M249 94 L249 109" stroke="#677698" stroke-width="2"/>
+    <text x="249" y="130" text-anchor="middle" font-size="17" fill="#273550">4</text>
+    <path d="M305 94 L305 109" stroke="#677698" stroke-width="2"/>
+    <text x="305" y="130" text-anchor="middle" font-size="17" fill="#273550">5</text>
+    <rect x="25" y="74" width="56" height="29" rx="7" fill="#e4edfc"/>
+    <text x="53.0" y="94.5" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">①</text>
+    <rect x="82" y="74" width="110" height="29" rx="7" fill="#eae6ff"/>
+    <text x="137.0" y="94.5" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">Пауза</text>
+    <rect x="193" y="74" width="56" height="29" rx="7" fill="#e4edfc"/>
+    <text x="221.0" y="94.5" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">②</text>
+    <rect x="250" y="74" width="55" height="29" rx="7" fill="#fce5df"/>
+    <text x="277.5" y="94.5" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">1 с</text>
+    <rect x="14" y="146" width="153" height="36" rx="7" fill="#e4edfc"/>
+    <text x="90.5" y="170.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">①  429 при t=1</text>
+    <path d="M171 164 L189 164" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="195" y="146" width="119" height="36" rx="7" fill="#eae6ff"/>
+    <text x="254.5" y="170.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">ждём 2 с</text>
+    <rect x="14" y="190" width="153" height="36" rx="7" fill="#e4edfc"/>
+    <text x="90.5" y="214.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">②  503 при t=4</text>
+    <path d="M171 208 L189 208" stroke="#677698" stroke-width="2" marker-end="url(#end)"/>
+    <rect x="195" y="190" width="119" height="36" rx="7" fill="#fce5df"/>
+    <text x="254.5" y="214.0" text-anchor="middle" font-size="17" fill="#a43836" font-weight="bold">нужно 1 с</text>
+    <text x="164" y="256" text-anchor="middle" font-size="17" fill="#465573">В t=5 начать попытку уже нельзя</text>
+  </g>
+</svg>

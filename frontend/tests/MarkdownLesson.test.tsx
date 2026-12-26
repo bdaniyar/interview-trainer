@@ -112,6 +112,11 @@ it.each([
   ["stage-21/s21-volumes", "volume-handoff", "echo 9 > /tmp/progress", "Затем идут B, 42 и файла нет"],
   ["stage-22/s22-repository-working-tree-index-and-commit", "three-copies", "echo ready >note.txt", "MM note.txt"],
   ["stage-22/s22-rebase-basics", "local-replay", "echo ship >>notes", "Теперь родитель F1′ — M"],
+  ["ai-stage-02/ai02-context-window-budget", "window-ledger", "Модель принимает до 24 токенов", "free 5"],
+  ["ai-stage-02/ai02-tokens-and-tokenization", "token-frame", "У двух учебных токенизаторов", "A 4 True"],
+  ["ai-stage-03/ai03-retries-and-rate-limits", "retry-clock", "На всё есть 5 секунд", "send 0"],
+  ["ai-stage-04/ai04-schema-and-domain-model", "schema-gates", "После извлечения данных", "wire rejected"],
+  ["ai-stage-05/ai05-tool-call-protocol", "call-routing", "Сначала предложен вызов", "price 3 False"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
