@@ -1,0 +1,36 @@
+.experiment .retrieval-fields {
+  display: grid;
+  gap: 6px 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.retrieval-value { color: var(--lab-ink); font-variant-numeric: tabular-nums; }
+.retrieval-budget { display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
+.retrieval-budget-title { display: flex; justify-content: space-between; gap: 8px; }
+.retrieval-budget-title strong { color: var(--lab-warm); }
+.retrieval-track {
+  display: flex;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--panel-3);
+  box-shadow: inset 0 0 0 1px var(--lab-rule);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.retrieval-budget [data-kind="reserve"] { background: var(--lab-ink); }
+.retrieval-budget [data-kind="margin"] {
+  background: repeating-linear-gradient(135deg, var(--lab-ink) 0 2px, var(--accent-bg) 2px 5px);
+}
+.retrieval-budget [data-kind="required"] { background: var(--text-2); }
+.retrieval-budget [data-kind="history"] { background: var(--lab-good); }
+.retrieval-budget [data-kind="sources"] { background: var(--lab-warm); }
+.retrieval-block {
+  display: grid;
+  grid-template-columns: 10px 1fr 2ch 8ch;
+  align-items: center;
+  gap: 7px;
+}
+.retrieval-block i { width: 10px; height: 10px; border-radius: 3px; }
+.retrieval-block b, .retrieval-block span:last-child { text-align: right; }
+.retrieval-block span:last-child { font-size: 11px; }
+.retrieval-block [data-fits="false"] { color: var(--lab-warm); font-weight: 700; }
+.retrieval-block [data-fits="true"] { color: var(--lab-good); font-weight: 700; }
