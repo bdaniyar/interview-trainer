@@ -32,7 +32,7 @@ function plan(value: Budget): Plan {
     });
   }
   return {
-    question: 'Что из истории и источников войдёт в запрос?',
+    question: 'Какие необязательные блоки войдут в запрос?',
     options,
     answer: available < 0 ? options[4] : keepHistory
       ? (keepSources ? options[0] : options[1]) : (keepSources ? options[2] : options[3]),

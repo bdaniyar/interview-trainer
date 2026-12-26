@@ -86,9 +86,10 @@ function Plane({ value, step, change }: { value: Vectors; step: number; change: 
     move(key, value[key].x + by.x, value[key].y + by.y);
   }
 
+  const coincident = value.q.x === value.d.x && value.q.y === value.d.y;
   return (
     <>
-      <div className="retrieval-plane">
+      <div className="retrieval-plane" data-coincident={coincident}>
         <svg viewBox={`${-edge} ${-edge} ${2 * edge} ${2 * edge}`} aria-hidden="true">
           {positions.map(n => (
             <path key={n} stroke={n === 0 ? 'var(--text-2)' : 'var(--lab-rule)'} strokeWidth={n === 0 ? '.07' : '.04'}
@@ -96,8 +97,8 @@ function Plane({ value, step, change }: { value: Vectors; step: number; change: 
           ))}
           <g fontSize=".8" fill="var(--text-2)" textAnchor="middle">
             <text x="7.2" y="-.7">x</text><text x=".7" y="-7">y</text>
-            <text x="-3" y=".95">−3</text><text x="3" y=".95">3</text>
-            <text x="-.8" y="-2.8">3</text><text x="-.8" y="3.25">−3</text>
+            <text x="-3" y="7.5">−3</text><text x="3" y="7.5">3</text>
+            <text x="-7.2" y="-2.8">3</text><text x="-7.2" y="3.25">−3</text>
           </g>
           {step >= 2 && <Angle {...value} />}
           {keys.map(key => <g key={key} data-vector={key}><Arrow {...value[key]} /></g>)}
@@ -121,6 +122,7 @@ function Plane({ value, step, change }: { value: Vectors; step: number; change: 
       <div className="retrieval-coordinates">
         {keys.map(key => <b key={key} data-vector={key}>{key} = {display(value[key])}</b>)}
       </div>
+      {coincident && <p className="lab-note">Оба вектора заканчиваются в одной точке между метками q и d.</p>}
       {step > 0 && <div className="retrieval-metrics">
         <span>dot product <b>{dot}</b></span>
         <span>Угол <b>{step < 2 ? '…' : angle === null ? 'нет' : `${round(angle)}°`}</b></span>

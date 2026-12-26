@@ -3,6 +3,7 @@
   gap: 6px 14px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.retrieval-fields .lab-field { justify-content: end; }
 .retrieval-value { color: var(--lab-ink); font-variant-numeric: tabular-nums; }
 .retrieval-budget { display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
 .retrieval-budget-title { display: flex; justify-content: space-between; gap: 8px; }
@@ -78,6 +79,10 @@
   font-weight: 800;
 }
 .retrieval-plane [data-vector=d] span { border-radius: 5px; }
+/* Split coincident hit areas without shifting the actual vectors. */
+.retrieval-plane[data-coincident=true] button { width: min(12.5%, 40px); }
+.retrieval-plane[data-coincident=true] button[data-vector=q] { transform: translate(-100%, -50%); justify-content: end; }
+.retrieval-plane[data-coincident=true] button[data-vector=d] { transform: translate(0, -50%); justify-content: start; }
 .retrieval-plane button:active { cursor: grabbing; }
 .retrieval-plane button:focus { z-index: 1; }
 .retrieval-coordinates, .retrieval-metrics {
