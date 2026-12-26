@@ -1,0 +1,8 @@
+scrape_configs:
+  - job_name: booking
+    scrape_interval: 5s
+    scrape_timeout: 4s
+    static_configs:
+      - targets: ["booking:8000"]
+        labels:
+          release: hotel@47f1feb8-lab
