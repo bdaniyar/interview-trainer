@@ -21,13 +21,13 @@
     <text x="108.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">л</text>
     <text x="146" y="62" text-anchor="middle" font-size="17" fill="#273550">3</text>
     <rect x="129" y="74" width="34" height="36" rx="7" fill="#eae6ff"/>
-    <text x="146.0" y="98.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold"> </text>
+    <text x="146.0" y="98.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">␣</text>
     <text x="184" y="62" text-anchor="middle" font-size="17" fill="#273550">4</text>
     <rect x="167" y="74" width="34" height="36" rx="7" fill="#eae6ff"/>
     <text x="184.0" y="98.0" text-anchor="middle" font-size="17" fill="#573dcc" font-weight="bold">в</text>
     <text x="222" y="62" text-anchor="middle" font-size="17" fill="#273550">5</text>
     <rect x="205" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
-    <text x="222.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold"> </text>
+    <text x="222.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">␣</text>
     <text x="260" y="62" text-anchor="middle" font-size="17" fill="#273550">6</text>
     <rect x="243" y="74" width="34" height="36" rx="7" fill="#e4edfc"/>
     <text x="260.0" y="98.0" text-anchor="middle" font-size="17" fill="#304465" font-weight="bold">1</text>
@@ -41,6 +41,6 @@
     <path d="M129 117 L129 206" stroke="#677698" stroke-width="2"/>
     <path d="M201 117 L201 206" stroke="#677698" stroke-width="2"/>
     <text x="164" y="230" text-anchor="middle" font-size="17" fill="#465573">В обоих фрагментах позиции 3 и 4</text>
-    <text x="164" y="254" text-anchor="middle" font-size="17" fill="#465573">Смещения считаем в символах</text>
+    <text x="164" y="254" text-anchor="middle" font-size="17" fill="#465573">␣ обозначает один пробел</text>
   </g>
 </svg>
