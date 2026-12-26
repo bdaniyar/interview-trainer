@@ -31,7 +31,7 @@ def smoke(directory: str):
     from runner.app.main import ExecutionRequest, execute_local
 
     starter = main.content_repo.starter_files(SLUG)
-    calls, runs = [], []
+    sends, calls, runs = [], [], []
 
     async def run_starter(payload):
         # Only this trusted repository starter, with the real runner and real lesson checks.
@@ -43,7 +43,13 @@ def smoke(directory: str):
 
     def provider(request):
         assert request.url.path == "/v1/responses"
-        calls.append(json.loads(json.loads(request.content)["input"]))
+        body = json.loads(request.content)
+        assert body["model"] == "gpt-6.2-sol" and body["store"] is False
+        calls.append(json.loads(body["input"]))
+        if calls[-1]["question"] == "Квота?":
+            return httpx2.Response(429, json={
+                "error": {"code": "insufficient_quota", "message": "PRIVATE_PROVIDER_TEXT"}
+            })
         return httpx2.Response(200, json={
             "id": "resp_offline", "object": "response", "model": "gpt-6.2-sol", "status": "completed",
             "output": [{"type": "message", "role": "assistant", "status": "completed",
@@ -58,6 +64,8 @@ def smoke(directory: str):
         request = route.request
         url = urlsplit(request.url)
         if url.path.startswith("/api/"):
+            if url.path == "/api/mentor" and request.method == "POST":
+                sends.append(request.post_data_json)
             headers = {"origin": UI, "content-type": "application/json"}
             response = client.request(request.method, url.path, headers=headers, content=request.post_data_buffer)
             route.fulfill(status=response.status_code, body=response.content, headers=dict(response.headers))
@@ -87,7 +95,7 @@ def smoke(directory: str):
         expect(page.locator(".terminal-result-summary")).to_contain_text("exit 0")
         page.locator(".workspace-actions .check-button").click()
         expect(boxes.nth(1)).to_be_enabled(timeout=15000)
-        assert [mode for mode, _ in runs] == ["run", "check"] and not calls
+        assert [mode for mode, _ in runs] == ["run", "check"] and not sends and not calls
         assert not boxes.first.is_checked() and not boxes.last.is_checked()
 
         question.fill("Как связаны имена?")
@@ -117,11 +125,41 @@ def smoke(directory: str):
         expect(dialog.get_by_text("Ещё одна подсказка")).to_be_visible()
         assert len(calls) == 3 and set(calls[2]) == {"question", "lesson", "history"}
         assert starter["main.py"] not in str(calls[2]["history"])
+
+        question.fill("Квота?")
+        send.click()
+        alert = dialog.get_by_role("alert")
+        expect(alert).to_contain_text("Квота OpenAI исчерпана")
+        expect(alert).not_to_contain_text("PRIVATE_PROVIDER_TEXT")
+        expect(question).to_have_value("Квота?")
+        assert len(calls) == len(sends) == 4
+
+        # A real in-app transition must discard the previous conversation and draft.
+        page.set_viewport_size({"width": 1440, "height": 900})
+        dialog.get_by_label("Закрыть ментора").click()
+        page.locator(".lesson-pane").get_by_role("button", name="Далее", exact=True).click()
+        page.wait_for_url(lambda url: f"lesson={SLUG}" not in url)
+        page.locator(".mentor-button").click()
+        expect(question).to_have_value("")
+        expect(dialog.get_by_role("log")).to_have_count(0)
+        expect(alert).to_have_count(0)
+        expect(boxes.last).to_be_disabled()
+        assert len(calls) == len(sends) == 4
+        question.fill("С чего начать?")
+        send.click()
+        expect(dialog.get_by_text(ANSWER)).to_be_visible()
+        assert len(calls) == len(sends) == 5
+        assert sends[-1]["lesson_slug"] != SLUG and sends[-1]["history"] == []
+        assert set(calls[-1]) == {"question", "lesson"}
+        assert calls[-1]["lesson"]["title"] != calls[0]["lesson"]["title"]
+        assert [item["question"] for item in sends] == [item["question"] for item in calls]
+        print("Provider quota: 1 call, no retry. Next lesson: no old draft, history, code or Check.")
+
         del os.environ["OPENAI_API_KEY"]
         question.fill("Без ключа")
         send.click()
         expect(dialog.get_by_role("alert")).to_contain_text("не настроен")
-        assert len(calls) == 3
+        assert len(sends) == 6 and len(calls) == 5
         print("Explicit editor + Check summary, followup without attachments at 390 px, missing key: OK.")
         browser.close()
 
