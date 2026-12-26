@@ -66,7 +66,7 @@ demo_api.web create
 
 ```hcl
 terraform {
-  required_version = "`> 1.11.0"
+  required_version = "~> 1.11.0"
 }
 
 resource "terraform_data" "release" {
