@@ -24,6 +24,22 @@ interface Lease {
   pending: Promise<void> | null;
 }
 
+// A busy admission rejects Create before it allocates a session. Network
+// failures are ambiguous, so never replay them or any SQL command.
+async function createWhenIdle(slug: string, current: () => boolean) {
+  const delays = [250, 500, 1000, 2000];
+  for (let attempt = 0; current(); attempt++) {
+    try {
+      return await sqlApi.create(slug);
+    } catch (error) {
+      if (!(error instanceof SqlApiError && error.status === 409 && error.code === 'busy')
+        || attempt >= delays.length || !current()) throw error;
+      await new Promise(resolve => window.setTimeout(resolve, delays[attempt]));
+    }
+  }
+  return null;
+}
+
 function sameSession(value: { session_id: string; generation: number }, session: SqlSession) {
   if (value.session_id !== session.session_id || value.generation !== session.generation) {
     throw new SqlApiError(409, 'stale_generation', 'Сессия изменилась. Создайте её заново.');
@@ -131,7 +147,8 @@ function LessonSqlWorkspace({ lessonSlug, theme, renderMentor }: Props) {
       lease.session = null;
       if (current()) { setSession(null); setCatalog(null); setRows(null); }
     }
-    const opened = await sqlApi.create(lessonSlug);
+    const opened = await createWhenIdle(lessonSlug, current);
+    if (!opened) return;
     // Retain ownership even after unmount so cleanup can close a late create.
     lease.session = opened;
     if (!current()) return;

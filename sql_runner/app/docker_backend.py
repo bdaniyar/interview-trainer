@@ -25,7 +25,7 @@ class QueryDeadline(SandboxUnavailable):
 class DockerBackend:
     def __init__(self, settings: Settings, client=None):
         self.settings = settings
-        self.client = client or docker.from_env(timeout=5)
+        self.client = client or docker.from_env(timeout=settings.provision_seconds)
         self.client.ping()
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sql-exec")
         self.pending = None

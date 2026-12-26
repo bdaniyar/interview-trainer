@@ -100,8 +100,11 @@ create/reset response. Page unload uses best-effort keepalive Close; abrupt
 browser/network failure falls back to TTL. Backend restart loses public bindings;
 runner restart loses the underlying sessions. The UI keeps the draft and offers
 to create another session on expiry/failure. An interrupted create without a
-received ID may occupy a runner slot until its TTL; creation is not blindly
-retried. Capacity/busy errors explain how to retry.
+received ID may occupy a runner slot until its TTL. Only an explicit HTTP 409
+with code `busy` guarantees that admission rejected the create before allocation.
+While the lesson stays open the UI can retry this case after 250, 500, 1000
+and 2000 ms. It reports persistent contention, capacity limits, conflicts and
+network failures to the learner. Run, Check and Reset require a new user action.
 
 This remains a trusted local single-user application, one backend worker and one
 SQL controller per namespace. Authentication, tenant isolation, server drafts,

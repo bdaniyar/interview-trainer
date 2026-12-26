@@ -83,6 +83,56 @@ it('opens SQL Monaco, runs real-contract requests and saves only a separate brow
   expect(api.run).not.toHaveBeenCalled();
 });
 
+it('retries only a pre-admission busy response on create, never Run or Check', async () => {
+  const busy = new SqlApiError(409, 'busy', 'Сессия занята');
+  vi.mocked(sqlApi.create).mockRejectedValueOnce(busy);
+  vi.mocked(sqlApi.run).mockRejectedValueOnce(busy);
+  render(<SqlWorkspace lessonSlug={slug} theme="dark" />);
+  await ready();
+  expect(sqlApi.create).toHaveBeenCalledTimes(2);
+  expect(sqlApi.catalog).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Run' }));
+  await screen.findByText('Сессия занята');
+  expect(sqlApi.run).toHaveBeenCalledTimes(1);
+  expect(sqlApi.check).not.toHaveBeenCalled();
+});
+
+it.each([[503, 'backend_unavailable'], [409, 'stale_generation'], [429, 'capacity']] as const)(
+  'does not retry create for %s %s', async (status, code) => {
+    vi.mocked(sqlApi.create).mockRejectedValue(new SqlApiError(status, code, 'Нет сессии'));
+    render(<SqlWorkspace lessonSlug={slug} theme="light" />);
+    await screen.findByText('Нет сессии');
+    expect(sqlApi.create).toHaveBeenCalledTimes(1);
+  },
+);
+
+it('surfaces persistent contention and keeps the local draft', async () => {
+  vi.useFakeTimers();
+  try {
+    localStorage.setItem(draftKey(manifest), 'SELECT 17;');
+    vi.mocked(sqlApi.create).mockRejectedValue(new SqlApiError(409, 'busy', 'Сессия занята'));
+    render(<SqlWorkspace lessonSlug={slug} theme="dark" />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    expect(sqlApi.create).toHaveBeenCalledTimes(5);
+    expect(screen.getByText('Сессия занята')).toBeTruthy();
+    expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('SELECT 17;');
+  } finally { vi.useRealTimers(); }
+});
+
+it('stops waiting for admission when the learner leaves the lesson', async () => {
+  vi.useFakeTimers();
+  try {
+    vi.mocked(sqlApi.create).mockRejectedValueOnce(new SqlApiError(409, 'busy', 'Сессия занята'));
+    const view = render(<SqlWorkspace lessonSlug={slug} theme="dark" />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(20); });
+    expect(sqlApi.create).toHaveBeenCalledTimes(1);
+    view.unmount();
+    await act(async () => { await vi.advanceTimersByTimeAsync(5000); });
+    expect(sqlApi.create).toHaveBeenCalledTimes(1);
+    expect(sqlApi.catalog).not.toHaveBeenCalled();
+  } finally { vi.useRealTimers(); }
+});
+
 it('retains query through Reset, Refresh and a theme change; rotates generation and Explorer handles', async () => {
   localStorage.setItem(draftKey(manifest), 'SELECT country FROM users;');
   const view = render(<SqlWorkspace lessonSlug={slug} theme="dark" />);
