@@ -1549,7 +1549,7 @@
       "s13-rbac-and-permissions",
       167,
       5,
-      null,
+      "backend-interview.13.7.rbac-and-permissions.practice",
       "complete"
     ],
     "content/stage-13/s13-secret-management/metadata.json": [
@@ -2149,7 +2149,7 @@
       "s19-cache-aside",
       255,
       5,
-      null,
+      "backend-interview.19.4.cache-aside.practice",
       "complete"
     ],
     "content/stage-19/s19-cache-invalidation/metadata.json": [
@@ -2213,7 +2213,7 @@
       "s19-ttl-and-expiration",
       254,
       5,
-      null,
+      "backend-interview.19.3.ttl-and-expiration.practice",
       "complete"
     ],
     "content/stage-20/s20-broker-fundamentals/metadata.json": [
