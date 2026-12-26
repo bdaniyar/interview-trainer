@@ -2821,8 +2821,8 @@
       "s27-factory",
       345,
       5,
-      null,
-      "planned"
+      "backend-interview.27.11.factory.practice",
+      "complete"
     ],
     "content/stage-27/s27-microservices/metadata.json": [
       "backend-interview.27.3.microservices",
@@ -2853,8 +2853,8 @@
       "s27-observer-pub-sub",
       347,
       5,
-      null,
-      "planned"
+      "backend-interview.27.13.observer-pub-sub.practice",
+      "complete"
     ],
     "content/stage-27/s27-repository-pattern/metadata.json": [
       "backend-interview.27.8.repository-pattern",
@@ -2870,15 +2870,15 @@
       343,
       5,
       null,
-      "planned"
+      "complete"
     ],
     "content/stage-27/s27-strategy/metadata.json": [
       "backend-interview.27.10.strategy",
       "s27-strategy",
       344,
       5,
-      null,
-      "planned"
+      "backend-interview.27.10.strategy.practice",
+      "complete"
     ],
     "content/stage-28/s28-array-list/metadata.json": [
       "backend-interview.28.2.array-list",
@@ -3030,7 +3030,7 @@
       367,
       5,
       null,
-      "planned"
+      "complete"
     ],
     "content/stage-30/s30-kubernetes/metadata.json": [
       "backend-interview.30.4.kubernetes",
@@ -3046,15 +3046,15 @@
       369,
       5,
       null,
-      "planned"
+      "complete"
     ],
     "content/stage-30/s30-one-simple-deployment-mental-model/metadata.json": [
       "backend-interview.30.2.one-simple-deployment-mental-model",
       "s30-one-simple-deployment-mental-model",
       368,
       5,
-      null,
-      "planned"
+      "backend-interview.30.2.one-simple-deployment-mental-model.practice",
+      "complete"
     ],
     "content/stage-30/s30-terraform/metadata.json": [
       "backend-interview.30.5.terraform",
@@ -14246,6 +14246,174 @@
         ],
         [
           "stage-26",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-27/s27-solid-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-27/s27-strategy/interview.json": [
+      [
+        "normal",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-27/s27-factory/interview.json": [
+      [
+        "normal",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-27/s27-observer-pub-sub/interview.json": [
+      [
+        "normal",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-27"
+        ],
+        [
+          "stage-27",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-30/s30-cloud-concepts/interview.json": [
+      [
+        "normal",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-30/s30-one-simple-deployment-mental-model/interview.json": [
+      [
+        "normal",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-30/s30-nginx-plus-fastapi/interview.json": [
+      [
+        "normal",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
           "p2"
         ],
         "P2"

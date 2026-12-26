@@ -341,11 +341,11 @@ Backend	stage-27	27.5	published	backend-interview.27.5.separation-of-concerns	pa
 Backend	stage-27	27.6	published	backend-interview.27.6.layered-architecture	architecture-basics	Layered architecture		content/reliability/architecture-basics/lesson.md
 Backend	stage-27	27.7	published	backend-interview.27.7.dependency-injection	dependency-injection	Dependency injection		content/reliability/dependency-injection/lesson.md
 Backend	stage-27	27.8	published	backend-interview.27.8.repository-pattern	s27-repository-pattern	Repository pattern		content/stage-27/s27-repository-pattern/lesson.md
-Backend	stage-27	27.9	planned	backend-interview.27.9.solid-basics	s27-solid-basics	SOLID basics		content/stage-27/s27-solid-basics/metadata.json
-Backend	stage-27	27.10	planned	backend-interview.27.10.strategy	s27-strategy	Strategy		content/stage-27/s27-strategy/metadata.json
-Backend	stage-27	27.11	planned	backend-interview.27.11.factory	s27-factory	Factory		content/stage-27/s27-factory/metadata.json
+Backend	stage-27	27.9	published	backend-interview.27.9.solid-basics	s27-solid-basics	SOLID basics		content/stage-27/s27-solid-basics/lesson.md
+Backend	stage-27	27.10	published	backend-interview.27.10.strategy	s27-strategy	Strategy	Python Check	content/stage-27/s27-strategy/lesson.md
+Backend	stage-27	27.11	published	backend-interview.27.11.factory	s27-factory	Factory	Python Check	content/stage-27/s27-factory/lesson.md
 Backend	stage-27	27.12	published	backend-interview.27.12.adapter	s27-adapter	Adapter		content/stage-27/s27-adapter/lesson.md
-Backend	stage-27	27.13	planned	backend-interview.27.13.observer-pub-sub	s27-observer-pub-sub	Observer / Pub-Sub		content/stage-27/s27-observer-pub-sub/metadata.json
+Backend	stage-27	27.13	published	backend-interview.27.13.observer-pub-sub	s27-observer-pub-sub	Observer / Pub-Sub	Python Check	content/stage-27/s27-observer-pub-sub/lesson.md
 Backend	stage-28	28.1	published	backend-interview.28.1.big-o	s28-big-o	Big O		content/stage-28/s28-big-o/lesson.md
 Backend	stage-28	28.2	published	backend-interview.28.2.array-list	s28-array-list	Array/list		content/stage-28/s28-array-list/lesson.md
 Backend	stage-28	28.3	published	backend-interview.28.3.hash-table-dict-set	s28-hash-table-dict-set	Hash table/dict/set		content/stage-28/s28-hash-table-dict-set/lesson.md
@@ -365,9 +365,9 @@ Backend	stage-29	29.8	published	backend-interview.29.8.chat-websocket-design	s29
 Backend	stage-29	29.9	published	backend-interview.29.9.file-upload-design	s29-file-upload-design	File upload design		content/stage-29/s29-file-upload-design/lesson.md
 Backend	stage-29	29.10	published	backend-interview.29.10.outbox-design	s29-outbox-design	Outbox design		content/stage-29/s29-outbox-design/lesson.md
 Backend	stage-29	29.11	published	backend-interview.29.11.scaling-sequence	s29-scaling-sequence	Scaling sequence		content/stage-29/s29-scaling-sequence/lesson.md
-Backend	stage-30	30.1	planned	backend-interview.30.1.cloud-concepts	s30-cloud-concepts	Cloud concepts		content/stage-30/s30-cloud-concepts/metadata.json
-Backend	stage-30	30.2	planned	backend-interview.30.2.one-simple-deployment-mental-model	s30-one-simple-deployment-mental-model	One simple deployment mental model		content/stage-30/s30-one-simple-deployment-mental-model/metadata.json
-Backend	stage-30	30.3	planned	backend-interview.30.3.nginx-plus-fastapi	s30-nginx-plus-fastapi	Nginx + FastAPI		content/stage-30/s30-nginx-plus-fastapi/metadata.json
+Backend	stage-30	30.1	published	backend-interview.30.1.cloud-concepts	s30-cloud-concepts	Cloud concepts		content/stage-30/s30-cloud-concepts/lesson.md
+Backend	stage-30	30.2	published	backend-interview.30.2.one-simple-deployment-mental-model	s30-one-simple-deployment-mental-model	One simple deployment mental model	Python Check	content/stage-30/s30-one-simple-deployment-mental-model/lesson.md
+Backend	stage-30	30.3	published	backend-interview.30.3.nginx-plus-fastapi	s30-nginx-plus-fastapi	Nginx + FastAPI		content/stage-30/s30-nginx-plus-fastapi/lesson.md
 Backend	stage-30	30.4	planned	backend-interview.30.4.kubernetes	s30-kubernetes	Kubernetes		content/stage-30/s30-kubernetes/metadata.json
 Backend	stage-30	30.5	planned	backend-interview.30.5.terraform	s30-terraform	Terraform		content/stage-30/s30-terraform/metadata.json
 Backend	stage-31	31.1	published	backend-interview.31.1.tell-me-about-yourself	s31-tell-me-about-yourself	Tell me about yourself		content/stage-31/s31-tell-me-about-yourself/lesson.md

@@ -13,6 +13,13 @@ from runner.app.main import ExecutionRequest, execute_local
     "s12-tcp-vs-udp",
     "s14-repository-pattern",
     "s19-distributed-locks",
+    "s27-solid-basics",
+    "s27-strategy",
+    "s27-factory",
+    "s27-observer-pub-sub",
+    "s30-cloud-concepts",
+    "s30-one-simple-deployment-mental-model",
+    "s30-nginx-plus-fastapi",
 ])
 def test_demo_is_runnable_and_output_stays_folded(slug):
     demo = content_repo.lesson(slug)["markdown"].split("## Примеры кода\n", 1)[1].split("\n## ", 1)[0]
@@ -52,6 +59,14 @@ def failed_cases(slug, source):
      "test_empty_frames_are_messages"),
     ("s14-repository-pattern", "account = :account AND ", "", "test_no_cross_account_result"),
     ("s19-distributed-locks", "fence <=", "fence <", "test_one_write_per_version"),
+    ("s27-strategy", 'delay >=',
+     'delay >', "test_equal_or_longer_uses_up_all_time"),
+    ("s27-factory", 'build = builders[channel]',
+     'return builders[channel](timeout)', "test_key_error_from_builder_survives"),
+    ("s27-observer-pub-sub", 'enumerate(tuple(listeners))',
+     'enumerate(listeners)', "test_registration_changes_only_affect_next_event"),
+    ("s30-one-simple-deployment-mental-model", 'if not any(column[1] == "note" for column in columns):',
+     'if columns:', "test_repeat_preserves_new_writer_data"),
 ])
 def test_contract_with_incomplete_reference_and_near_miss(slug, original, defect, case):
     assert failed_cases(slug, content_repo.starter_files(slug)["main.py"])

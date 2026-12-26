@@ -14,9 +14,9 @@
     "in-process vs Redis broker",
     "delivery limitations."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Проследи подписки при изменении списка во время рассылки и отличи вызов от надёжной доставки.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -27,19 +27,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Observer / Pub-Sub и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Отключённый подписчик Redis Pub/Sub пропускает события, а синхронный обработчик может задержать HTTP-ответ.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.27.12.adapter"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.27.13.observer-pub-sub.practice",
+  "task_title": "Уведомления по исходному составу подписчиков",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "observer",
+    "exceptions",
+    "callbacks"
+  ],
+  "task_estimated_minutes": 15
 }

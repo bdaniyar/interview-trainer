@@ -13,7 +13,7 @@
     "practical examples only",
     "no acronym memorization exam."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
+  "description": "Проверь по поведению, можно ли заменить поставщика данных без изменения сервиса.",
   "has_task": false,
   "has_solution": false,
   "priority": "P2",
@@ -26,19 +26,23 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить SOLID basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Одинаковая сигнатура может скрывать разные единицы измерения и приводить к неверной цене.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.27.8.repository-pattern"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26"
 }
