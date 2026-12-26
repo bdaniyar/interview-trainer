@@ -281,7 +281,7 @@ Backend	stage-21	21.6	published	backend-interview.21.6.volumes	s21-volumes	Volum
 Backend	stage-21	21.7	published	backend-interview.21.7.environment-variables	s21-environment-variables	Environment variables		content/stage-21/s21-environment-variables/lesson.md
 Backend	stage-21	21.8	published	backend-interview.21.8.networks-and-service-discovery	s21-networks-and-service-discovery	Networks and service discovery		content/stage-21/s21-networks-and-service-discovery/lesson.md
 Backend	stage-21	21.9	published	backend-interview.21.9.dockerignore	s21-dockerignore	`.dockerignore`		content/stage-21/s21-dockerignore/lesson.md
-Backend	stage-21	21.10	planned	backend-interview.21.10.cmd-vs-entrypoint	s21-cmd-vs-entrypoint	CMD vs ENTRYPOINT		content/stage-21/s21-cmd-vs-entrypoint/metadata.json
+Backend	stage-21	21.10	published	backend-interview.21.10.cmd-vs-entrypoint	s21-cmd-vs-entrypoint	CMD vs ENTRYPOINT	Python Check	content/stage-21/s21-cmd-vs-entrypoint/lesson.md
 Backend	stage-21	21.11	published	backend-interview.21.11.docker-compose-services	s21-docker-compose-services	Docker Compose services		content/stage-21/s21-docker-compose-services/lesson.md
 Backend	stage-21	21.12	published	backend-interview.21.12.build-vs-image	s21-build-vs-image	`build` vs `image`		content/stage-21/s21-build-vs-image/lesson.md
 Backend	stage-21	21.13	published	backend-interview.21.13.depends-on-and-readiness	s21-depends-on-and-readiness	`depends_on` and readiness		content/stage-21/s21-depends-on-and-readiness/lesson.md
@@ -309,23 +309,23 @@ Backend	stage-23	23.6	published	backend-interview.23.6.permissions	s23-permissio
 Backend	stage-23	23.7	published	backend-interview.23.7.ports-and-network-diagnostics	s23-ports-and-network-diagnostics	Ports and network diagnostics		content/stage-23/s23-ports-and-network-diagnostics/lesson.md
 Backend	stage-23	23.8	published	backend-interview.23.8.application-logs-and-exit-codes	s23-application-logs-and-exit-codes	Application logs and exit codes		content/stage-23/s23-application-logs-and-exit-codes/lesson.md
 Backend	stage-24	24.1	published	backend-interview.24.1.ci-pipeline-mental-model	s24-ci-pipeline-mental-model	CI pipeline mental model		content/stage-24/s24-ci-pipeline-mental-model/lesson.md
-Backend	stage-24	24.2	planned	backend-interview.24.2.cd-basics	s24-cd-basics	CD basics		content/stage-24/s24-cd-basics/metadata.json
+Backend	stage-24	24.2	published	backend-interview.24.2.cd-basics	s24-cd-basics	CD basics	Python Check	content/stage-24/s24-cd-basics/lesson.md
 Backend	stage-24	24.3	published	backend-interview.24.3.github-actions-or-existing-ci	s24-github-actions-or-existing-ci	GitHub Actions or existing CI		content/stage-24/s24-github-actions-or-existing-ci/lesson.md
 Backend	stage-24	24.4	published	backend-interview.24.4.quality-gates	s24-quality-gates	Quality gates		content/stage-24/s24-quality-gates/lesson.md
 Backend	stage-24	24.5	published	backend-interview.24.5.ci-debugging	s24-ci-debugging	CI debugging		content/stage-24/s24-ci-debugging/lesson.md
 Backend	stage-25	25.1	published	backend-interview.25.1.logging-fundamentals	s25-logging-fundamentals	Logging fundamentals		content/stage-25/s25-logging-fundamentals/lesson.md
-Backend	stage-25	25.2	planned	backend-interview.25.2.structured-logs	s25-structured-logs	Structured logs		content/stage-25/s25-structured-logs/metadata.json
+Backend	stage-25	25.2	published	backend-interview.25.2.structured-logs	s25-structured-logs	Structured logs	Python Check	content/stage-25/s25-structured-logs/lesson.md
 Backend	stage-25	25.3	published	backend-interview.25.3.logs-vs-metrics-vs-traces	s25-logs-vs-metrics-vs-traces	Logs vs metrics vs traces		content/stage-25/s25-logs-vs-metrics-vs-traces/lesson.md
-Backend	stage-25	25.4	planned	backend-interview.25.4.prometheus-basics	s25-prometheus-basics	Prometheus basics		content/stage-25/s25-prometheus-basics/metadata.json
-Backend	stage-25	25.5	planned	backend-interview.25.5.grafana-basics	s25-grafana-basics	Grafana basics		content/stage-25/s25-grafana-basics/metadata.json
-Backend	stage-25	25.6	planned	backend-interview.25.6.sentry-basics	s25-sentry-basics	Sentry basics		content/stage-25/s25-sentry-basics/metadata.json
+Backend	stage-25	25.4	published	backend-interview.25.4.prometheus-basics	s25-prometheus-basics	Prometheus basics	Python Check	content/stage-25/s25-prometheus-basics/lesson.md
+Backend	stage-25	25.5	published	backend-interview.25.5.grafana-basics	s25-grafana-basics	Grafana basics	Python Check	content/stage-25/s25-grafana-basics/lesson.md
+Backend	stage-25	25.6	published	backend-interview.25.6.sentry-basics	s25-sentry-basics	Sentry basics	Python Check	content/stage-25/s25-sentry-basics/lesson.md
 Backend	stage-25	25.7	published	backend-interview.25.7.backend-signals	s25-backend-signals	Backend signals		content/stage-25/s25-backend-signals/lesson.md
 Backend	stage-26	26.1	published	backend-interview.26.1.django-project-app-mental-model	s26-django-project-app-mental-model	Django project/app mental model		content/stage-26/s26-django-project-app-mental-model/lesson.md
 Backend	stage-26	26.2	published	backend-interview.26.2.settings-and-environment	s26-settings-and-environment	Settings and environment		content/stage-26/s26-settings-and-environment/lesson.md
 Backend	stage-26	26.3	published	backend-interview.26.3.models-and-migrations	s26-models-and-migrations	Models and migrations		content/stage-26/s26-models-and-migrations/lesson.md
 Backend	stage-26	26.4	published	backend-interview.26.4.django-orm-query-basics	s26-django-orm-query-basics	Django ORM query basics		content/stage-26/s26-django-orm-query-basics/lesson.md
 Backend	stage-26	26.5	published	backend-interview.26.5.select-related-and-prefetch-related	s26-select-related-and-prefetch-related	`select_related` and `prefetch_related`		content/stage-26/s26-select-related-and-prefetch-related/lesson.md
-Backend	stage-26	26.6	planned	backend-interview.26.6.admin	s26-admin	Admin		content/stage-26/s26-admin/metadata.json
+Backend	stage-26	26.6	published	backend-interview.26.6.admin	s26-admin	Admin	Python Check	content/stage-26/s26-admin/lesson.md
 Backend	stage-26	26.7	published	backend-interview.26.7.drf-serializers	s26-drf-serializers	DRF serializers		content/stage-26/s26-drf-serializers/lesson.md
 Backend	stage-26	26.8	published	backend-interview.26.8.apiview-generic-views-and-viewset	s26-apiview-generic-views-and-viewset	APIView, generic views and ViewSet		content/stage-26/s26-apiview-generic-views-and-viewset/lesson.md
 Backend	stage-26	26.9	published	backend-interview.26.9.authentication-and-permissions	s26-authentication-and-permissions	Authentication and permissions		content/stage-26/s26-authentication-and-permissions/lesson.md

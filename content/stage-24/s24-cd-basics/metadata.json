@@ -17,9 +17,9 @@
     "rollback",
     "no cloud-specific deep dive."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Проследить путь одного артефакта до выпуска и проверить, переживёт ли старая версия приложения миграцию БД.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -30,19 +30,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить CD basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Успешный CI оставляет открытыми два вопроса. Какая сборка действительно запущена и что можно вернуть при отказе?",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.24.1.ci-pipeline-mental-model"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.24.2.cd-basics.practice",
+  "task_title": "Остановить небезопасный выпуск",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "CD",
+    "rollout",
+    "rollback"
+  ],
+  "task_estimated_minutes": 12
 }
