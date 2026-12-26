@@ -29,6 +29,7 @@ interface Props {
   hasSolution: boolean;
   files: Record<string, string>;
   exampleCode?: string;
+  starterCode?: string;
   theme: 'dark' | 'light';
   onFilesChange: (files: Record<string, string>) => void;
   onSaved: () => Promise<void>;
@@ -45,7 +46,7 @@ function storedTerminalHeight() {
   return stored >= 110 && stored <= 360 ? stored : 164;
 }
 
-export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, exampleCode, theme, onFilesChange, onSaved, onCheckComplete, renderMentor }: Props) {
+export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, exampleCode, starterCode, theme, onFilesChange, onSaved, onCheckComplete, renderMentor }: Props) {
   const [activeFile, setActiveFile] = useState('main.py');
   const [running, setRunning] = useState<'run' | 'check' | 'terminal' | null>(null);
   const [command, setCommand] = useState('');
@@ -250,6 +251,31 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
     setActiveFile(name);
   };
 
+  const restoreStarter = (code: string) => {
+    const current = files['main.py'];
+    let backup = 'draft.py';
+    for (let i = 2; files[backup] !== undefined; i++) backup = `draft_${i}.py`;
+    const next: Record<string, string> = { ...files, 'main.py': code };
+    if (current !== undefined) next[backup] = current;
+
+    // Keep the current workspace intact if the backup would exceed FilesPayload limits.
+    const encoder = new TextEncoder();
+    const sizes = Object.values(next).map(value => encoder.encode(value).length);
+    if (sizes.length > 24 || sizes.some(size => size > 100_000) || sizes.reduce((a, b) => a + b, 0) > 500_000) {
+      window.alert('Не хватает места для заготовки и копии черновика. Файлы остались без изменений.');
+      return;
+    }
+    const message = current === undefined
+      ? 'Создать main.py с заготовкой задания? Остальные файлы сохранятся.'
+      : `Вернуть заготовку задания в main.py? Прежнее содержимое main.py сохранится в ${backup}. Остальные файлы не изменятся.`;
+    if (!window.confirm(message)) return;
+    onFilesChange(next);
+    setActiveFile('main.py');
+    setSaved(false);
+    setResult(null);
+    setLastCheck(undefined);
+  };
+
   const renameFile = () => {
     if (!activeFile) return;
     const name = cleanFileName(window.prompt('Новое имя', activeFile) ?? '');
@@ -328,6 +354,11 @@ export function CodeWorkspace({ lessonSlug, hasTask, hasSolution, files, example
               {exampleCode && exampleCode !== files['main.py'] && exampleCode !== files[activeFile] ? (
                 <button className="open-example" title="Открыть в отдельном файле и запустить кнопкой Run" onClick={() => openExample(exampleCode)}>
                   Открыть пример
+                </button>
+              ) : null}
+              {hasTask && starterCode !== undefined && starterCode !== files['main.py'] ? (
+                <button className="open-example" disabled={Boolean(running)} onClick={() => restoreStarter(starterCode)}>
+                  Вернуть заготовку
                 </button>
               ) : null}
               {fileNames.map((name) => (
