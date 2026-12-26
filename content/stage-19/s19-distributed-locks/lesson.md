@@ -69,7 +69,7 @@ if __name__ == "__main__":
 
 ```text
 SET report token-A NX PX 3000
-SET report token-B NX PX 60000
+SET report token-B1 NX PX 60000
 
 SET report token-B NX PX 60000
 EVAL 'if redis.call("GET", KEYS[1]) == ARGV[1] then return redis.call("DEL", KEYS[1]) end return 0' 1 report token-A
