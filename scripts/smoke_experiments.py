@@ -30,7 +30,7 @@ def change_input(slug, lab, activate):
     elif slug == "mutable-default-arguments":
         lab.get_by_label("Значение bucket").select_option("None")
     elif slug == "gather":
-        lab.get_by_label("Доставка").press("End")
+        lab.get_by_role("slider", name="Доставка", exact=True).press("End")
     elif slug == "s10-left-join":
         lab.get_by_label("Где фильтровать").select_option("where")
         activate(lab.get_by_role("button", name=re.compile("Добавить покупателя")))
