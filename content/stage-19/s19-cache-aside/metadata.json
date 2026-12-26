@@ -15,8 +15,8 @@
     "source of truth remains DB."
   ],
   "description": "Проследи два чтения одного объекта и опиши, что происходит при промахе, ошибке Redis или отсутствии объекта.",
-  "has_task": false,
-  "has_solution": false,
+  "has_task": true,
+  "has_solution": true,
   "priority": "P1",
   "priority_note": "P1 | very_high",
   "interview_probability": "very_high",
@@ -42,9 +42,18 @@
     "interview_crash_course"
   ],
   "content_status": "complete",
-  "last_verified": "2026-08-27",
+  "last_verified": "2026-12-26",
   "generated_by": "populate_curriculum.py",
   "content_source": "curated",
-  "quality_revision": 1,
-  "reviewed_on": "2026-12-09"
+  "quality_revision": 2,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.19.4.cache-aside.practice",
+  "task_title": "Остатки комнат без смешивания гостиниц",
+  "task_skills": [
+    "cache-aside",
+    "TTL",
+    "tenant-isolation"
+  ],
+  "task_difficulty": "interview",
+  "task_estimated_minutes": 20
 }
