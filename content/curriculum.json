@@ -3769,12 +3769,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -3783,7 +3784,7 @@
             "overhead",
             "not for tiny tasks."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "process-pool"
         },
         {
@@ -3806,12 +3807,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -3820,7 +3822,7 @@
             "process-safe communication",
             "prefer reducing shared state."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s09-shared-state-and-synchronization"
         }
       ]
@@ -6078,12 +6080,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -6091,7 +6094,7 @@
             "backend relevance",
             "HTTP commonly over TCP, HTTP/3 over QUIC awareness only."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s12-tcp-vs-udp"
         },
         {
@@ -7884,19 +7887,20 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
             "useful boundary vs unnecessary wrapper",
             "do not teach CRUD pass-through repositories as mandatory architecture."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s14-repository-pattern"
         },
         {
@@ -10229,12 +10233,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -10244,7 +10249,7 @@
             "DB constraints often stronger for business invariants",
             "no claims of perfect distributed correctness."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s19-distributed-locks"
         },
         {
