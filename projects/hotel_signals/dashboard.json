@@ -1,0 +1,31 @@
+{
+  "uid": "hotel-lab",
+  "title": "Hotel Booking · HTTP 500",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "time": {"from": "now-2m", "to": "now"},
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP 500 · накопительный счётчик",
+      "datasource": {"type": "prometheus", "uid": "local-prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 14},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "http_requests_total{job=\"booking\",method=\"GET\",status=\"500\"}",
+          "legendFormat": "{{method}} {{handler}} · {{release}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "custom": {"lineInterpolation": "stepAfter", "lineWidth": 3, "showPoints": "always"}
+        }
+      }
+    }
+  ]
+}
