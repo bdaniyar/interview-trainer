@@ -20,6 +20,8 @@ from runner.app.main import ExecutionRequest, execute_local
     "s30-cloud-concepts",
     "s30-one-simple-deployment-mental-model",
     "s30-nginx-plus-fastapi",
+    "s30-kubernetes",
+    "s30-terraform",
 ])
 def test_demo_is_runnable_and_output_stays_folded(slug):
     demo = content_repo.lesson(slug)["markdown"].split("## Примеры кода\n", 1)[1].split("\n## ", 1)[0]
@@ -67,6 +69,10 @@ def failed_cases(slug, source):
      'enumerate(listeners)', "test_registration_changes_only_affect_next_event"),
     ("s30-one-simple-deployment-mental-model", 'if not any(column[1] == "note" for column in columns):',
      'if columns:', "test_repeat_preserves_new_writer_data"),
+    ("s30-kubernetes", 'and all(',
+     'and any(', "test_all_constraints_and_stable_order"),
+    ("s30-terraform", '"delete" in item["change"]["actions"]',
+     '"delete" == item["change"]["actions"][0]', "test_direct_and_both_replacement_orders"),
 ])
 def test_contract_with_incomplete_reference_and_near_miss(slug, original, defect, case):
     assert failed_cases(slug, content_repo.starter_files(slug)["main.py"])

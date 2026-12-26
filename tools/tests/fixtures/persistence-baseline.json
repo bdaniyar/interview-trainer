@@ -3037,8 +3037,8 @@
       "s30-kubernetes",
       370,
       5,
-      null,
-      "planned"
+      "backend-interview.30.4.kubernetes.practice",
+      "complete"
     ],
     "content/stage-30/s30-nginx-plus-fastapi/metadata.json": [
       "backend-interview.30.3.nginx-plus-fastapi",
@@ -3061,8 +3061,8 @@
       "s30-terraform",
       371,
       5,
-      null,
-      "planned"
+      "backend-interview.30.5.terraform.practice",
+      "complete"
     ],
     "content/stage-31/s31-difficult-bug/metadata.json": [
       "backend-interview.31.8.difficult-bug",
@@ -14583,6 +14583,54 @@
         [
           "stage-07",
           "follow-up"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-30/s30-kubernetes/interview.json": [
+      [
+        "normal",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p3"
+        ],
+        "P3"
+      ]
+    ],
+    "content/stage-30/s30-terraform/interview.json": [
+      [
+        "normal",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p3"
+        ],
+        "P3"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-30"
+        ],
+        [
+          "stage-30",
+          "p3"
         ],
         "P3"
       ]
