@@ -13,9 +13,9 @@
     "interchangeable behavior",
     "payment/storage/notification example."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Подключи две разные политики к одному расчёту и проверь граничные значения.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -26,19 +26,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Strategy и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Тариф или политика повторов меняются независимо от основного сценария запроса.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.27.9.solid-basics"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.27.10.strategy.practice",
+  "task_title": "Стратегия задержки с ограничением времени",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "strategy",
+    "callable",
+    "retry-budget"
+  ],
+  "task_estimated_minutes": 12
 }
