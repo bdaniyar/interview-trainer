@@ -141,10 +141,10 @@ Backend	stage-12	12.1	published	backend-interview.12.1.http-request-and-response
 Backend	stage-12	12.2	published	backend-interview.12.2.path-query-headers-and-body	s12-path-query-headers-and-body	Path, query, headers and body		content/stage-12/s12-path-query-headers-and-body/lesson.md
 Backend	stage-12	12.3	published	backend-interview.12.3.http-methods	s12-http-methods	HTTP methods		content/stage-12/s12-http-methods/lesson.md
 Backend	stage-12	12.4	published	backend-interview.12.4.safe-and-idempotent-methods	s12-safe-and-idempotent-methods	Safe and idempotent methods		content/stage-12/s12-safe-and-idempotent-methods/lesson.md
-Backend	stage-12	12.5	published	backend-interview.12.5.put-vs-patch	s12-put-vs-patch	PUT vs PATCH		content/stage-12/s12-put-vs-patch/lesson.md
+Backend	stage-12	12.5	published	backend-interview.12.5.put-vs-patch	s12-put-vs-patch	PUT vs PATCH	Python Check	content/stage-12/s12-put-vs-patch/lesson.md
 Backend	stage-12	12.6	published	backend-interview.12.6.post-vs-put	s12-post-vs-put	POST vs PUT		content/stage-12/s12-post-vs-put/lesson.md
 Backend	stage-12	12.7	published	backend-interview.12.7.status-codes	s12-status-codes	Status codes		content/stage-12/s12-status-codes/lesson.md
-Backend	stage-12	12.8	published	backend-interview.12.8.401-vs-403	s12-401-vs-403	401 vs 403		content/stage-12/s12-401-vs-403/lesson.md
+Backend	stage-12	12.8	published	backend-interview.12.8.401-vs-403	s12-401-vs-403	401 vs 403	Python Check	content/stage-12/s12-401-vs-403/lesson.md
 Backend	stage-12	12.9	published	backend-interview.12.9.400-vs-422	s12-400-vs-422	400 vs 422		content/stage-12/s12-400-vs-422/lesson.md
 Backend	stage-12	12.10	published	backend-interview.12.10.content-negotiation-and-content-type	s12-content-negotiation-and-content-type	Content negotiation and Content-Type		content/stage-12/s12-content-negotiation-and-content-type/lesson.md
 Backend	stage-12	12.11	published	backend-interview.12.11.cookies	s12-cookies	Cookies		content/stage-12/s12-cookies/lesson.md
@@ -155,7 +155,7 @@ Backend	stage-12	12.15	published	backend-interview.12.15.dns	s12-dns	DNS		conten
 Backend	stage-12	12.16	published	backend-interview.12.16.tcp-vs-udp	s12-tcp-vs-udp	TCP vs UDP	Python Check	content/stage-12/s12-tcp-vs-udp/lesson.md
 Backend	stage-12	12.17	published	backend-interview.12.17.reverse-proxy	s12-reverse-proxy	Reverse proxy		content/stage-12/s12-reverse-proxy/lesson.md
 Backend	stage-12	12.18	published	backend-interview.12.18.rest-resources-and-urls	s12-rest-resources-and-urls	REST resources and URLs		content/stage-12/s12-rest-resources-and-urls/lesson.md
-Backend	stage-12	12.19	published	backend-interview.12.19.api-pagination-filtering-sorting	s12-api-pagination-filtering-sorting	API pagination/filtering/sorting		content/stage-12/s12-api-pagination-filtering-sorting/lesson.md
+Backend	stage-12	12.19	published	backend-interview.12.19.api-pagination-filtering-sorting	s12-api-pagination-filtering-sorting	API pagination/filtering/sorting	Python Check	content/stage-12/s12-api-pagination-filtering-sorting/lesson.md
 Backend	stage-12	12.20	published	backend-interview.12.20.error-contracts	s12-error-contracts	Error contracts		content/stage-12/s12-error-contracts/lesson.md
 Backend	stage-12	12.21	published	backend-interview.12.21.api-versioning-and-compatibility	s12-api-versioning-and-compatibility	API versioning and compatibility		content/stage-12/s12-api-versioning-and-compatibility/lesson.md
 Backend	stage-12	12.22	published	backend-interview.12.22.openapi	s12-openapi	OpenAPI		content/stage-12/s12-openapi/lesson.md
