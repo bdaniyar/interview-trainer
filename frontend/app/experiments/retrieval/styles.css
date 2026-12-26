@@ -45,6 +45,7 @@
   font-weight: 600;
 }
 .retrieval-plane {
+  container-type: inline-size;
   width: min(100%, 275px);
   position: relative;
   margin-inline: auto;
@@ -79,12 +80,21 @@
   font-weight: 800;
 }
 .retrieval-plane [data-vector=d] span { border-radius: 5px; }
+.retrieval-plane[data-adjacent=true] button span {
+  width: 6.25cqi;
+  height: 6.25cqi;
+  font-size: 12px;
+  border-width: 1px;
+  line-height: 1;
+}
 /* Split coincident hit areas without shifting the actual vectors. */
 .retrieval-plane[data-coincident=true] button { width: min(12.5%, 40px); }
 .retrieval-plane[data-coincident=true] button[data-vector=q] { transform: translate(-100%, -50%); justify-content: end; }
 .retrieval-plane[data-coincident=true] button[data-vector=d] { transform: translate(0, -50%); justify-content: start; }
 .retrieval-plane button:active { cursor: grabbing; }
 .retrieval-plane button:focus { z-index: 1; }
+.retrieval-plane button:focus-visible { outline: none; }
+.retrieval-plane button:focus-visible span { outline: 2px solid currentColor; outline-offset: 1px; }
 .retrieval-coordinates, .retrieval-metrics {
   display: flex;
   flex-wrap: wrap;

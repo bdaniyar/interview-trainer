@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { experiments } from '../app/experiments/retrieval';
 import { compare, fuse, pack, quote, split } from '../app/experiments/retrieval/model';
 
@@ -73,6 +73,31 @@ it('moves endpoints by keyboard, stops at the grid boundary and explains zero', 
   fireEvent.click(button('Выполнить'));
   expect(status()).toContain('нет направления');
   expect(status()).toContain('Прогноз совпал');
+});
+
+it('captures the nearest tip when hit areas overlap and preserves both handles at exact coincidence', () => {
+  open('ai06-cosine-similarity');
+  fireEvent.click(button('d = (6, 0)'));
+  const q = button(/^Вектор q/);
+  const d = button(/^Вектор d/);
+  for (let i = 0; i < 3; i++) fireEvent.keyDown(d, { key: 'ArrowLeft' });
+  // A 240px plane places q at (150, 120) and d at (165, 120). The transparent
+  // padding of either 40px button can receive a press on the other glyph.
+  q.parentElement!.getBoundingClientRect = () => new DOMRect(0, 0, 240, 240);
+  q.setPointerCapture = vi.fn();
+  d.setPointerCapture = vi.fn();
+  const pointer = { button: 0, pointerId: 7, clientY: 120 };
+  fireEvent.pointerDown(d, { ...pointer, clientX: 150 });
+  expect(q.setPointerCapture).toHaveBeenCalledWith(7);
+  expect(document.activeElement).toBe(q);
+  fireEvent.pointerDown(q, { ...pointer, clientX: 165 });
+  expect(d.setPointerCapture).toHaveBeenCalledWith(7);
+  expect(document.activeElement).toBe(d);
+  fireEvent.keyDown(d, { key: 'ArrowLeft' });
+  fireEvent.pointerDown(q, { ...pointer, clientX: 140 });
+  fireEvent.pointerDown(d, { ...pointer, clientX: 160 });
+  expect(q.setPointerCapture).toHaveBeenCalledTimes(2);
+  expect(d.setPointerCapture).toHaveBeenCalledTimes(2);
 });
 
 it('slices code points, stops at the first final span and rejects zero stride', () => {
