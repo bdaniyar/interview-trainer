@@ -34,3 +34,57 @@
 .retrieval-block span:last-child { font-size: 11px; }
 .retrieval-block [data-fits="false"] { color: var(--lab-warm); font-weight: 700; }
 .retrieval-block [data-fits="true"] { color: var(--lab-good); font-weight: 700; }
+
+.retrieval-presets { margin-top: 6px; font-size: 12px; }
+.retrieval-edit summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--lab-ink);
+  font-weight: 600;
+}
+.retrieval-plane {
+  width: min(100%, 275px);
+  position: relative;
+  margin-inline: auto;
+  background: var(--lab-tint);
+  border-radius: 12px;
+}
+.retrieval-plane svg { width: 100%; aspect-ratio: 1; display: block; }
+.experiment [data-vector=q] { color: var(--lab-ink); }
+.experiment [data-vector=d] { color: var(--lab-good); }
+.retrieval-plane [data-vector=d] line { stroke-dasharray: .25 .12; }
+.experiment .retrieval-plane button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 40px;
+  width: 40px;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  padding: 0;
+  cursor: grab;
+}
+.retrieval-plane button span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 2px solid;
+  background: var(--panel);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+}
+.retrieval-plane [data-vector=d] span { border-radius: 5px; }
+.retrieval-plane button:active { cursor: grabbing; }
+.retrieval-plane button:focus { z-index: 1; }
+.retrieval-coordinates, .retrieval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 15px;
+  margin-top: 6px;
+}
+.retrieval-metrics { background: var(--panel-2); padding: 6px; border-radius: 6px; font-size: 12px; }
