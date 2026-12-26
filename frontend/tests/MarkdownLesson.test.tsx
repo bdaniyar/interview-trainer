@@ -122,6 +122,12 @@ it.each([
   ["ai-stage-06/ai06-cosine-similarity", "vector-angle", "Запрос", "A 1.0 4.0"],
   ["ai-stage-06/ai06-hybrid-and-rerank", "rank-fusion", "Поиск по словам", "A 1/3"],
   ["ai-stage-06/ai06-plain-python-rag", "context-route", "Документ v3 разбит", "skip"],
+  ["ai-stage-08/ai08-mcp-protocol-foundations", "mcp-sessions", "Приложение (host) подключило через два", "by ID 1 tickets"],
+  ["ai-stage-09/ai09-agent-regression-evals", "evaluation-split", "Система верно сообщила, что заезд в 14", "fact True"],
+  ["ai-stage-09/ai09-checkpoint-persistence", "checkpoint-resume", "Поиск уже", "chat has fact False"],
+  ["ai-stage-09/ai09-interrupt-and-resume", "approval-version", "Сотрудник открыл версию 2 предложения", "resume False"],
+  ["ai-stage-09/ai09-replay-idempotency", "receipt-replay", "Уведомление записано провайдером, но", "K R1 1"],
+  ["ai-stage-10/ai10-ai-observability", "span-latency", "В двух трассах этапы идут без", "A search 30 generation 70"],
 ])('keeps the prediction visible and its diagram closed in both modes: %s', (directory, asset, input, result) => {
   const lesson = loadLesson(directory);
   const { container } = render(<MarkdownLesson {...props} lesson={lesson} />);
