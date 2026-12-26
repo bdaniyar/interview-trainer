@@ -163,3 +163,21 @@ it.each([
   expect(alert).toHaveBeenCalledWith(expect.stringContaining('Файлы остались без изменений'));
   expect(changed).not.toHaveBeenCalled();
 });
+
+it('ignores execution and save shortcuts from the offline experiment', () => {
+  const onSaved = vi.fn().mockResolvedValue(undefined);
+  const run = vi.spyOn(api, 'run');
+  const check = vi.spyOn(api, 'check');
+  render(<>
+    <section className="experiment"><input aria-label="Параметр" /></section>
+    <CodeWorkspace lessonSlug={slug} hasTask hasSolution={false} files={files}
+      theme="dark" onFilesChange={vi.fn()} onSaved={onSaved} onCheckComplete={vi.fn()} />
+  </>);
+  const field = screen.getByLabelText('Параметр');
+  fireEvent.keyDown(field, { ctrlKey: true, key: 'Enter' });
+  fireEvent.keyDown(field, { metaKey: true, shiftKey: true, key: 'Enter' });
+  fireEvent.keyDown(field, { ctrlKey: true, key: 's' });
+  expect(onSaved).not.toHaveBeenCalled();
+  expect(run).not.toHaveBeenCalled();
+  expect(check).not.toHaveBeenCalled();
+});

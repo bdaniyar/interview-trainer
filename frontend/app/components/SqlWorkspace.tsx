@@ -211,7 +211,7 @@ function LessonSqlWorkspace({ lessonSlug, theme, renderMentor }: Props) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.target instanceof Element && event.target.closest('#mentor-dialog')) return;
+      if (event.target instanceof Element && event.target.closest('#mentor-dialog, .experiment')) return;
       if (!(event.metaKey || event.ctrlKey)) return;
       if (event.key.toLowerCase() === 's') { event.preventDefault(); event.stopPropagation(); saveDraft(queryRef.current); }
       if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); if (event.shiftKey) check(); else run(); }
