@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 383,
+  "lessons_count": 390,
   "modules": [
     {
       "slug": "stage-00",
@@ -14728,6 +14728,62 @@
           "reviewed_on": "2026-12-09"
         },
         {
+          "id": "backend-interview.21.10.cmd-vs-entrypoint",
+          "slug": "s21-cmd-vs-entrypoint",
+          "title": "CMD vs ENTRYPOINT",
+          "module_slug": "stage-21",
+          "module_title": "Этап 21 · Docker and Docker Compose",
+          "module_order": 21,
+          "order": 283,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "CMD vs ENTRYPOINT"
+          ],
+          "description": "Собрать список аргументов процесса из настроек образа и команды запуска.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Docker/containers явно встречались в 11/18 — обязательный P1 practical skill.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Замена CMD способна убрать имя сервера или адрес прослушивания. Это объясняет, почему контейнер завершается сразу или недоступен снаружи.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.21.9.dockerignore"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.21.10.cmd-vs-entrypoint.practice",
+          "task_title": "Восстановить команду контейнера",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "Docker",
+            "entrypoint",
+            "argv"
+          ],
+          "task_estimated_minutes": 10
+        },
+        {
           "id": "backend-interview.21.11.docker-compose-services",
           "slug": "s21-docker-compose-services",
           "title": "Docker Compose services",
@@ -16116,6 +16172,67 @@
           "reviewed_on": "2026-12-13"
         },
         {
+          "id": "backend-interview.24.2.cd-basics",
+          "slug": "s24-cd-basics",
+          "title": "CD basics",
+          "module_slug": "stage-24",
+          "module_title": "Этап 24 · CI/CD",
+          "module_order": 24,
+          "order": 311,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "artifact",
+            "environment",
+            "deploy",
+            "migration",
+            "rollback",
+            "no cloud-specific deep dive."
+          ],
+          "description": "Проследить путь одного артефакта до выпуска и проверить, переживёт ли старая версия приложения миграцию БД.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "CI/CD явно встречался в 11/18; junior должен понимать quality gates и читать logs.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Успешный CI оставляет открытыми два вопроса. Какая сборка действительно запущена и что можно вернуть при отказе?",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.24.1.ci-pipeline-mental-model"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.24.2.cd-basics.practice",
+          "task_title": "Остановить небезопасный выпуск",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "CD",
+            "rollout",
+            "rollback"
+          ],
+          "task_estimated_minutes": 12
+        },
+        {
           "id": "backend-interview.24.3.github-actions-or-existing-ci",
           "slug": "s24-github-actions-or-existing-ci",
           "title": "GitHub Actions or existing CI",
@@ -16328,6 +16445,65 @@
           "reviewed_on": "2026-12-13"
         },
         {
+          "id": "backend-interview.25.2.structured-logs",
+          "slug": "s25-structured-logs",
+          "title": "Structured logs",
+          "module_slug": "stage-25",
+          "module_title": "Этап 25 · Logging and Observability",
+          "module_order": 25,
+          "order": 316,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "fields",
+            "request ID",
+            "user/resource IDs where safe",
+            "searchable context."
+          ],
+          "description": "Подготовить одно JSON-событие ответа API и найти связанные записи по request ID.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Observability явно встречалась в 7/18; особенно важна для защиты Prometheus/Grafana/Sentry claims.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "При параллельных запросах соседние строки журнала могут относиться к разным операциям. Поля позволяют проверить связь, сохранив приватность.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.25.1.logging-fundamentals"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.25.2.structured-logs.practice",
+          "task_title": "Собрать безопасную строку журнала",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "logging",
+            "JSON",
+            "allowlist"
+          ],
+          "task_estimated_minutes": 10
+        },
+        {
           "id": "backend-interview.25.3.logs-vs-metrics-vs-traces",
           "slug": "s25-logs-vs-metrics-vs-traces",
           "title": "Logs vs metrics vs traces",
@@ -16375,6 +16551,184 @@
           "content_source": "curated",
           "quality_revision": 2,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.25.4.prometheus-basics",
+          "slug": "s25-prometheus-basics",
+          "title": "Prometheus basics",
+          "module_slug": "stage-25",
+          "module_title": "Этап 25 · Logging and Observability",
+          "module_order": 25,
+          "order": 318,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "scrape",
+            "counter",
+            "gauge",
+            "histogram",
+            "labels",
+            "cardinality."
+          ],
+          "description": "Проследить один scrape, выбрать тип метрики и собрать накопительные корзины задержек.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 globally, P1 Resume Defense | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Observability явно встречалась в 7/18; особенно важна для защиты Prometheus/Grafana/Sentry claims.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "При разборе медленного API важны и время ответа, и масштаб проблемы. Неверный набор меток способен сделать метрику слишком дорогой.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.25.3.logs-vs-metrics-vs-traces"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.25.4.prometheus-basics.practice",
+          "task_title": "Накопительные корзины задержек",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "Prometheus",
+            "histogram",
+            "counters"
+          ],
+          "task_estimated_minutes": 10
+        },
+        {
+          "id": "backend-interview.25.5.grafana-basics",
+          "slug": "s25-grafana-basics",
+          "title": "Grafana basics",
+          "module_slug": "stage-25",
+          "module_title": "Этап 25 · Logging and Observability",
+          "module_order": 25,
+          "order": 319,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "visualization/dashboard over data source",
+            "Grafana is not the metric storage."
+          ],
+          "description": "Прочитать панель Grafana от запроса до единицы на оси и отличить ноль ошибок от отсутствия данных.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 globally, P1 Resume Defense | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Observability явно встречалась в 7/18; особенно важна для защиты Prometheus/Grafana/Sentry claims.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Внешне спокойный график может скрывать сбой сбора. Для решения о выпуске надо знать, откуда взялась каждая точка.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.25.4.prometheus-basics"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.25.5.grafana-basics.practice",
+          "task_title": "Построить точки без выдуманных нулей",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "Grafana",
+            "time-series",
+            "missing-data"
+          ],
+          "task_estimated_minutes": 12
+        },
+        {
+          "id": "backend-interview.25.6.sentry-basics",
+          "slug": "s25-sentry-basics",
+          "title": "Sentry basics",
+          "module_slug": "stage-25",
+          "module_title": "Этап 25 · Logging and Observability",
+          "module_order": 25,
+          "order": 320,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "grouped exceptions",
+            "stack trace",
+            "context",
+            "release/environment",
+            "not a replacement for all logs."
+          ],
+          "description": "Прочитать событие исключения, найти место сбоя и сверить версию, окружение и время с графиком.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 globally, P1 Resume Defense | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Observability явно встречалась в 7/18; особенно важна для защиты Prometheus/Grafana/Sentry claims.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Два внешне одинаковых ответа 500 могут иметь разные причины. Событие со стеком помогает выбрать участок кода для воспроизведения ошибки.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.25.5.grafana-basics"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.25.6.sentry-basics.practice",
+          "task_title": "Сопоставить событие с выпуском",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "Sentry",
+            "incident",
+            "release"
+          ],
+          "task_estimated_minutes": 10
         },
         {
           "id": "backend-interview.25.7.backend-signals",
@@ -16676,6 +17030,62 @@
           "content_source": "curated",
           "quality_revision": 2,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.26.6.admin",
+          "slug": "s26-admin",
+          "title": "Admin",
+          "module_slug": "stage-26",
+          "module_title": "Этап 26 · Django and Django REST Framework",
+          "module_order": 26,
+          "order": 327,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "why Django is strong for admin/content-heavy products."
+          ],
+          "description": "Разделить доступ в Django admin, права модели и редактирование конкретной книги.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Django/DRF встречался в 7/18 и расширяет Казахстанскую junior-воронку.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Сотруднику каталога нужен поиск по книгам, но возможность открыть админку не должна давать право править любую запись.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.26.5.select-related-and-prefetch-related"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.26.6.admin.practice",
+          "task_title": "Проверить право редактора на черновик",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "Django",
+            "admin",
+            "permissions"
+          ],
+          "task_estimated_minutes": 12
         },
         {
           "id": "backend-interview.26.7.drf-serializers",

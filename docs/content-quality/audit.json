@@ -1904,6 +1904,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.21.10.cmd-vs-entrypoint",
+    "slug": "s21-cmd-vs-entrypoint",
+    "stage": 21,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.21.15.compose-commands",
     "slug": "s21-compose-commands",
     "stage": 21,
@@ -2135,6 +2142,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.24.2.cd-basics",
+    "slug": "s24-cd-basics",
+    "stage": 24,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.24.5.ci-debugging",
     "slug": "s24-ci-debugging",
     "stage": 24,
@@ -2170,6 +2184,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.25.5.grafana-basics",
+    "slug": "s25-grafana-basics",
+    "stage": 25,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.25.1.logging-fundamentals",
     "slug": "s25-logging-fundamentals",
     "stage": 25,
@@ -2180,6 +2201,34 @@
     "id": "backend-interview.25.3.logs-vs-metrics-vs-traces",
     "slug": "s25-logs-vs-metrics-vs-traces",
     "stage": 25,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.25.4.prometheus-basics",
+    "slug": "s25-prometheus-basics",
+    "stage": 25,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.25.6.sentry-basics",
+    "slug": "s25-sentry-basics",
+    "stage": 25,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.25.2.structured-logs",
+    "slug": "s25-structured-logs",
+    "stage": 25,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.26.6.admin",
+    "slug": "s26-admin",
+    "stage": 26,
     "reviewed": true,
     "issues": []
   },

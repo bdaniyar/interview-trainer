@@ -2333,8 +2333,8 @@
       "s21-cmd-vs-entrypoint",
       283,
       5,
-      null,
-      "planned"
+      "backend-interview.21.10.cmd-vs-entrypoint.practice",
+      "complete"
     ],
     "content/stage-21/s21-compose-commands/metadata.json": [
       "backend-interview.21.15.compose-commands",
@@ -2605,8 +2605,8 @@
       "s24-cd-basics",
       311,
       5,
-      null,
-      "planned"
+      "backend-interview.24.2.cd-basics.practice",
+      "complete"
     ],
     "content/stage-24/s24-ci-debugging/metadata.json": [
       "backend-interview.24.5.ci-debugging",
@@ -2653,8 +2653,8 @@
       "s25-grafana-basics",
       319,
       5,
-      null,
-      "planned"
+      "backend-interview.25.5.grafana-basics.practice",
+      "complete"
     ],
     "content/stage-25/s25-logging-fundamentals/metadata.json": [
       "backend-interview.25.1.logging-fundamentals",
@@ -2677,32 +2677,32 @@
       "s25-prometheus-basics",
       318,
       5,
-      null,
-      "planned"
+      "backend-interview.25.4.prometheus-basics.practice",
+      "complete"
     ],
     "content/stage-25/s25-sentry-basics/metadata.json": [
       "backend-interview.25.6.sentry-basics",
       "s25-sentry-basics",
       320,
       5,
-      null,
-      "planned"
+      "backend-interview.25.6.sentry-basics.practice",
+      "complete"
     ],
     "content/stage-25/s25-structured-logs/metadata.json": [
       "backend-interview.25.2.structured-logs",
       "s25-structured-logs",
       316,
       5,
-      null,
-      "planned"
+      "backend-interview.25.2.structured-logs.practice",
+      "complete"
     ],
     "content/stage-26/s26-admin/metadata.json": [
       "backend-interview.26.6.admin",
       "s26-admin",
       327,
       5,
-      null,
-      "planned"
+      "backend-interview.26.6.admin.practice",
+      "complete"
     ],
     "content/stage-26/s26-apiview-generic-views-and-viewset/metadata.json": [
       "backend-interview.26.8.apiview-generic-views-and-viewset",
@@ -14078,6 +14078,174 @@
         ],
         [
           "stage-19",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-21/s21-cmd-vs-entrypoint/interview.json": [
+      [
+        "normal",
+        [
+          "stage-21"
+        ],
+        [
+          "stage-21",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-21"
+        ],
+        [
+          "stage-21",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-24/s24-cd-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-24"
+        ],
+        [
+          "stage-24",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-24"
+        ],
+        [
+          "stage-24",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-25/s25-structured-logs/interview.json": [
+      [
+        "normal",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-25/s25-prometheus-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-25/s25-grafana-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-25/s25-sentry-basics/interview.json": [
+      [
+        "normal",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-25"
+        ],
+        [
+          "stage-25",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-26/s26-admin/interview.json": [
+      [
+        "normal",
+        [
+          "stage-26"
+        ],
+        [
+          "stage-26",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-26"
+        ],
+        [
+          "stage-26",
           "p2"
         ],
         "P2"

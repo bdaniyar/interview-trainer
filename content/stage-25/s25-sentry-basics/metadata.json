@@ -16,9 +16,9 @@
     "release/environment",
     "not a replacement for all logs."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Прочитать событие исключения, найти место сбоя и сверить версию, окружение и время с графиком.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 globally, P1 Resume Defense | medium",
   "interview_probability": "medium",
@@ -29,19 +29,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Sentry basics и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Два внешне одинаковых ответа 500 могут иметь разные причины. Событие со стеком помогает выбрать участок кода для воспроизведения ошибки.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.25.5.grafana-basics"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.25.6.sentry-basics.practice",
+  "task_title": "Сопоставить событие с выпуском",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "Sentry",
+    "incident",
+    "release"
+  ],
+  "task_estimated_minutes": 10
 }

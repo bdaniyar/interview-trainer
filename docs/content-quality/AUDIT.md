@@ -17,12 +17,12 @@
 | 18 | 14 | 14 | 0 |
 | 19 | 10 | 10 | 0 |
 | 20 | 12 | 12 | 0 |
-| 21 | 15 | 15 | 0 |
+| 21 | 16 | 16 | 0 |
 | 22 | 12 | 12 | 0 |
 | 23 | 8 | 8 | 0 |
-| 24 | 4 | 4 | 0 |
-| 25 | 3 | 3 | 0 |
-| 26 | 12 | 12 | 0 |
+| 24 | 5 | 5 | 0 |
+| 25 | 7 | 7 | 0 |
+| 26 | 13 | 13 | 0 |
 | 27 | 9 | 9 | 0 |
 | 28 | 8 | 8 | 0 |
 | 29 | 11 | 11 | 0 |
@@ -319,6 +319,7 @@
 - `backend-interview.20.8.why-outbox-instead-of-direct-celery-publish` (s20-why-outbox-instead-of-direct-celery-publish): содержательно переработан; статических замечаний нет.
 - `backend-interview.21.12.build-vs-image` (s21-build-vs-image): содержательно переработан; статических замечаний нет.
 - `backend-interview.21.4.build-vs-run` (s21-build-vs-run): содержательно переработан; статических замечаний нет.
+- `backend-interview.21.10.cmd-vs-entrypoint` (s21-cmd-vs-entrypoint): содержательно переработан; статических замечаний нет.
 - `backend-interview.21.15.compose-commands` (s21-compose-commands): содержательно переработан; статических замечаний нет.
 - `backend-interview.21.14.compose-volumes-networks-env-file` (s21-compose-volumes-networks-env-file): содержательно переработан; статических замечаний нет.
 - `backend-interview.21.16.container-debugging` (s21-container-debugging): содержательно переработан; статических замечаний нет.
@@ -352,13 +353,19 @@
 - `backend-interview.23.7.ports-and-network-diagnostics` (s23-ports-and-network-diagnostics): содержательно переработан; статических замечаний нет.
 - `backend-interview.23.5.processes` (s23-processes): содержательно переработан; статических замечаний нет.
 - `backend-interview.23.3.reading-searching-logs-and-files` (s23-reading-searching-logs-and-files): содержательно переработан; статических замечаний нет.
+- `backend-interview.24.2.cd-basics` (s24-cd-basics): содержательно переработан; статических замечаний нет.
 - `backend-interview.24.5.ci-debugging` (s24-ci-debugging): содержательно переработан; статических замечаний нет.
 - `backend-interview.24.1.ci-pipeline-mental-model` (s24-ci-pipeline-mental-model): содержательно переработан; статических замечаний нет.
 - `backend-interview.24.3.github-actions-or-existing-ci` (s24-github-actions-or-existing-ci): содержательно переработан; статических замечаний нет.
 - `backend-interview.24.4.quality-gates` (s24-quality-gates): содержательно переработан; статических замечаний нет.
 - `backend-interview.25.7.backend-signals` (s25-backend-signals): содержательно переработан; статических замечаний нет.
+- `backend-interview.25.5.grafana-basics` (s25-grafana-basics): содержательно переработан; статических замечаний нет.
 - `backend-interview.25.1.logging-fundamentals` (s25-logging-fundamentals): содержательно переработан; статических замечаний нет.
 - `backend-interview.25.3.logs-vs-metrics-vs-traces` (s25-logs-vs-metrics-vs-traces): содержательно переработан; статических замечаний нет.
+- `backend-interview.25.4.prometheus-basics` (s25-prometheus-basics): содержательно переработан; статических замечаний нет.
+- `backend-interview.25.6.sentry-basics` (s25-sentry-basics): содержательно переработан; статических замечаний нет.
+- `backend-interview.25.2.structured-logs` (s25-structured-logs): содержательно переработан; статических замечаний нет.
+- `backend-interview.26.6.admin` (s26-admin): содержательно переработан; статических замечаний нет.
 - `backend-interview.26.8.apiview-generic-views-and-viewset` (s26-apiview-generic-views-and-viewset): содержательно переработан; статических замечаний нет.
 - `backend-interview.26.9.authentication-and-permissions` (s26-authentication-and-permissions): содержательно переработан; статических замечаний нет.
 - `backend-interview.26.4.django-orm-query-basics` (s26-django-orm-query-basics): содержательно переработан; статических замечаний нет.

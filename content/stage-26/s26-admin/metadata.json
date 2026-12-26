@@ -12,9 +12,9 @@
   "topics": [
     "why Django is strong for admin/content-heavy products."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Разделить доступ в Django admin, права модели и редактирование конкретной книги.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -25,19 +25,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Admin и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Сотруднику каталога нужен поиск по книгам, но возможность открыть админку не должна давать право править любую запись.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.26.5.select-related-and-prefetch-related"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.26.6.admin.practice",
+  "task_title": "Проверить право редактора на черновик",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "Django",
+    "admin",
+    "permissions"
+  ],
+  "task_estimated_minutes": 12
 }
