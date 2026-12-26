@@ -6618,7 +6618,7 @@
             "object-level authorization",
             "UI is not security boundary."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s13-rbac-and-permissions"
         },
         {
@@ -10016,7 +10016,7 @@
             "stale/missing keys",
             "memory policy awareness."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s19-ttl-and-expiration"
         },
         {
@@ -10054,7 +10054,7 @@
             "miss → DB → cache",
             "source of truth remains DB."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s19-cache-aside"
         },
         {

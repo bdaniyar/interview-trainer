@@ -8995,8 +8995,8 @@
             "UI is not security boundary."
           ],
           "description": "Разреши редактору менять документы своей команды и проверь, что при отказе запись не произошла.",
-          "has_task": false,
-          "has_solution": false,
+          "has_task": true,
+          "has_solution": true,
           "priority": "P0",
           "priority_note": "P0 | high",
           "interview_probability": "high",
@@ -9022,11 +9022,20 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-12-13",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 2,
-          "reviewed_on": "2026-12-13"
+          "quality_revision": 3,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.13.7.rbac-and-permissions.practice",
+          "task_title": "Проверить доступ до обращения к заметке",
+          "task_skills": [
+            "RBAC",
+            "permissions",
+            "authorization"
+          ],
+          "task_difficulty": "interview",
+          "task_estimated_minutes": 15
         },
         {
           "id": "backend-interview.13.8.oauth2-basics",
@@ -13706,8 +13715,8 @@
             "memory policy awareness."
           ],
           "description": "Проверь время жизни ключа и объясни, когда оно продлевается, исчезает или устанавливается заново.",
-          "has_task": false,
-          "has_solution": false,
+          "has_task": true,
+          "has_solution": true,
           "priority": "P1",
           "priority_note": "P1 | high",
           "interview_probability": "high",
@@ -13733,11 +13742,20 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.19.3.ttl-and-expiration.practice",
+          "task_title": "Обновление временного приглашения",
+          "task_skills": [
+            "Redis",
+            "TTL",
+            "conditional-write"
+          ],
+          "task_difficulty": "interview",
+          "task_estimated_minutes": 12
         },
         {
           "id": "backend-interview.19.4.cache-aside",
@@ -13756,8 +13774,8 @@
             "source of truth remains DB."
           ],
           "description": "Проследи два чтения одного объекта и опиши, что происходит при промахе, ошибке Redis или отсутствии объекта.",
-          "has_task": false,
-          "has_solution": false,
+          "has_task": true,
+          "has_solution": true,
           "priority": "P1",
           "priority_note": "P1 | very_high",
           "interview_probability": "very_high",
@@ -13783,11 +13801,20 @@
             "interview_crash_course"
           ],
           "content_status": "complete",
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "generated_by": "populate_curriculum.py",
           "content_source": "curated",
-          "quality_revision": 1,
-          "reviewed_on": "2026-12-09"
+          "quality_revision": 2,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.19.4.cache-aside.practice",
+          "task_title": "Остатки комнат без смешивания гостиниц",
+          "task_skills": [
+            "cache-aside",
+            "TTL",
+            "tenant-isolation"
+          ],
+          "task_difficulty": "interview",
+          "task_estimated_minutes": 20
         },
         {
           "id": "backend-interview.19.5.cache-invalidation",
