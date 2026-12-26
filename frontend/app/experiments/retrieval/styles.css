@@ -1,0 +1,183 @@
+.experiment .retrieval-fields {
+  display: grid;
+  gap: 6px 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.retrieval-fields .lab-field { justify-content: end; }
+.retrieval-value { color: var(--lab-ink); font-variant-numeric: tabular-nums; }
+.retrieval-budget { display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
+.retrieval-budget-title { display: flex; justify-content: space-between; gap: 8px; }
+.retrieval-budget-title strong { color: var(--lab-warm); }
+.retrieval-track {
+  display: flex;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--panel-3);
+  box-shadow: inset 0 0 0 1px var(--lab-rule);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.retrieval-budget [data-kind="reserve"] { background: var(--lab-ink); }
+.retrieval-budget [data-kind="margin"] {
+  background: repeating-linear-gradient(135deg, var(--lab-ink) 0 2px, var(--accent-bg) 2px 5px);
+}
+.retrieval-budget [data-kind="required"] { background: var(--text-2); }
+.retrieval-budget [data-kind="history"] { background: var(--lab-good); }
+.retrieval-budget [data-kind="sources"] { background: var(--lab-warm); }
+.retrieval-block {
+  display: grid;
+  grid-template-columns: 10px 1fr 2ch 8ch;
+  align-items: center;
+  gap: 7px;
+}
+.retrieval-block i { width: 10px; height: 10px; border-radius: 3px; }
+.retrieval-block b, .retrieval-block span:last-child { text-align: right; }
+.retrieval-block span:last-child { font-size: 11px; }
+.retrieval-block [data-fits="false"] { color: var(--lab-warm); font-weight: 700; }
+.retrieval-block [data-fits="true"] { color: var(--lab-good); font-weight: 700; }
+
+.retrieval-presets { margin-top: 6px; font-size: 12px; }
+.retrieval-edit summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--lab-ink);
+  font-weight: 600;
+}
+.retrieval-plane {
+  container-type: inline-size;
+  width: min(100%, 275px);
+  position: relative;
+  margin-inline: auto;
+  background: var(--lab-tint);
+  border-radius: 12px;
+}
+.retrieval-plane svg { width: 100%; aspect-ratio: 1; display: block; }
+.experiment [data-vector=q] { color: var(--lab-ink); }
+.experiment [data-vector=d] { color: var(--lab-good); }
+.retrieval-plane [data-vector=d] line { stroke-dasharray: .25 .12; }
+.experiment .retrieval-plane button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 40px;
+  width: 40px;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  padding: 0;
+  cursor: grab;
+}
+.retrieval-plane button span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 2px solid;
+  background: var(--panel);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+}
+.retrieval-plane [data-vector=d] span { border-radius: 5px; }
+.retrieval-plane[data-adjacent=true] button span {
+  width: 6.25cqi;
+  height: 6.25cqi;
+  font-size: 12px;
+  border-width: 1px;
+  line-height: 1;
+}
+/* Split coincident hit areas without shifting the actual vectors. */
+.retrieval-plane[data-coincident=true] button { width: min(12.5%, 40px); }
+.retrieval-plane[data-coincident=true] button[data-vector=q] { transform: translate(-100%, -50%); justify-content: end; }
+.retrieval-plane[data-coincident=true] button[data-vector=d] { transform: translate(0, -50%); justify-content: start; }
+.retrieval-plane button:active { cursor: grabbing; }
+.retrieval-plane button:focus { z-index: 1; }
+.retrieval-plane button:focus-visible { outline: none; }
+.retrieval-plane button:focus-visible span { outline: 2px solid currentColor; outline-offset: 1px; }
+.retrieval-coordinates, .retrieval-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 15px;
+  margin-top: 6px;
+}
+.retrieval-metrics { background: var(--panel-2); padding: 6px; border-radius: 6px; font-size: 12px; }
+
+.retrieval-slices { display: grid; gap: 10px; }
+.retrieval-cells {
+  --count: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: 3px;
+}
+@container experiment (min-width: 490px) {
+  .retrieval-cells { --count: 12; }
+}
+.retrieval-cells div {
+  display: grid;
+  justify-items: center;
+  background: var(--panel-2);
+  color: var(--text-2);
+  border-radius: 5px;
+  padding: 3px 0;
+}
+.retrieval-cells small { font-size: 11px; }
+.retrieval-cells b { font: 600 14px/1.6 var(--font-code); }
+.retrieval-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.retrieval-legend span { border-radius: 5px; padding: 3px 6px; }
+.experiment [data-span="previous"] {
+  border-bottom: 2px dotted currentColor;
+  background: var(--accent-bg);
+  color: var(--lab-ink);
+}
+.experiment [data-span="current"] {
+  border-bottom: 2px solid currentColor;
+  background: color-mix(in srgb, var(--lab-good) 10%, var(--panel));
+  color: var(--lab-good);
+}
+.experiment [data-span="both"] {
+  border-bottom: 4px double currentColor;
+  background: color-mix(in srgb, var(--lab-warm) 11%, var(--panel));
+  color: var(--lab-warm);
+}
+.retrieval-quote { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.retrieval-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.retrieval-branch { display: grid; align-content: start; gap: 4px; }
+.retrieval-branch b { color: var(--text-2); font-size: 12px; }
+.experiment .retrieval-branch button {
+  display: flex;
+  gap: 5px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 6px;
+  overflow-wrap: normal;
+  font-size: 12px;
+}
+.retrieval-branch button strong { color: var(--lab-ink); }
+.retrieval-branch button svg { color: var(--lab-ink); margin-left: auto; }
+.experiment .retrieval-branch button[aria-disabled=true] {
+  color: var(--text);
+  background: var(--lab-tint);
+  cursor: default;
+  border-color: var(--line);
+}
+.retrieval-fusion-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.retrieval-fusion-tools label { flex: 1 1 95px; }
+.experiment .retrieval-contributions :is(th,td) { padding-inline: 3px; }
+.retrieval-contributions i {
+  display: block;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--lab-ink);
+}
+@container experiment (max-width: 380px) {
+  .retrieval-branches { grid-template-columns: minmax(0, 1fr); }
+  .retrieval-fusion-tools { gap: 4px; }
+}
