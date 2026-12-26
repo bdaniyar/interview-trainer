@@ -373,8 +373,8 @@
       "descriptors",
       62,
       5,
-      null,
-      "planned"
+      "backend-interview.5.16.property-and-descriptors.practice",
+      "complete"
     ],
     "content/python-model/generators/metadata.json": [
       "backend-interview.4.3.generator-function-and-yield",
@@ -677,8 +677,8 @@
       "s03-method-and-class-decorators",
       33,
       5,
-      null,
-      "planned"
+      "backend-interview.3.15.method-and-class-decorators.practice",
+      "complete"
     ],
     "content/stage-03/s03-multiple-decorators-and-order/metadata.json": [
       "backend-interview.3.14.multiple-decorators-and-order",
@@ -741,8 +741,8 @@
       "s04-yield-from",
       38,
       5,
-      null,
-      "planned"
+      "backend-interview.4.5.yield-from.practice",
+      "complete"
     ],
     "content/stage-05/s05-abstract-base-classes/metadata.json": [
       "backend-interview.5.9.abstract-base-classes",
@@ -757,8 +757,8 @@
       "s05-callable-objects",
       61,
       5,
-      null,
-      "planned"
+      "backend-interview.5.15.callable-objects.practice",
+      "complete"
     ],
     "content/stage-05/s05-class-instance-and-attributes/metadata.json": [
       "backend-interview.5.1.class-instance-and-attributes",
@@ -3458,9 +3458,9 @@
     "content/python-model/data-model/lesson.md": "0ce244cd3446c41d2f56a1f640ad9ce872019b16b4619d1e194b1c16364d44cd",
     "content/python-model/data-model/metadata.json": "0a60790facb05cb161cff340a235bf8dca9de6893275870d59c0097654b68874",
     "content/python-model/data-model/starter/main.py": "9d3f0c4e9bdd1e30bedb610e19178e5fe39e2b2db524b51098493be8206e4ae6",
-    "content/python-model/descriptors/lesson.md": "5b2c98cd1f23ab957bee8bdf41eba3d0bd5f60692f4d58e237fbb42106bd49ba",
-    "content/python-model/descriptors/metadata.json": "89f51768dff25ecbd2d8dc751c8447b50540c21afceffb43bf024d6523e911b2",
-    "content/python-model/descriptors/starter/main.py": "741d69c5cb6aa1aaa73c5a4db3b3ee4ce2aa7248561da58cfbd270e788f4d19a",
+    "content/python-model/descriptors/lesson.md": "783994e3090a02a1423e99cb957329a87ed56f8f06794e553687f5511f42b495",
+    "content/python-model/descriptors/metadata.json": "f905c2fd3585fbc21c9961cf54f6ecdfe1cda4b8d49e0541f0a49c8137780d3b",
+    "content/python-model/descriptors/starter/main.py": "27ca67fcc93f77234fb220a7284c465864ba49da8127f9b4fafaa40af1c545b2",
     "content/python-model/generators/interview.json": "2ad60ec99c1d01930c020f19dc1e9cfdac9eae75354586c21068904c8e545096",
     "content/python-model/generators/lesson.md": "6f5afd0835290d1b9ff6f70f228dffb60d55c1174d64864b4a77f679b53ad013",
     "content/python-model/generators/metadata.json": "cd6517d6508048635cacc6accf5f6185604dc00529db378948386ae5a02b4e3f",
@@ -3574,7 +3574,7 @@
     "content/stage-03/s03-global-and-nonlocal/lesson.md": "c8983b0e2663d211635611f63461131257423808f39957164a787d5931980b73",
     "content/stage-03/s03-global-and-nonlocal/metadata.json": "a37ab7f399e35450020a11fe35f9d54c9dd8e18859046e9f5fdf0cad215d33db",
     "content/stage-03/s03-global-and-nonlocal/starter/main.py": "dd5db6b86b0573908bb3a983f10257752ed5de9e39e90b3d524e1e63f47882a5",
-    "content/stage-03/s03-method-and-class-decorators/metadata.json": "33ec3591c06f672a9008ac1f69e44e942a154ea143a401884c94ba591519c532",
+    "content/stage-03/s03-method-and-class-decorators/metadata.json": "2b88cc2156aaf68c23bb0c34ddbe7768b64b8f682a84b32a623e47723d40db13",
     "content/stage-03/s03-multiple-decorators-and-order/interview.json": "47dbe1b18d1ef206819f7e47ed8538fcc4accd3bb1e79f897ff7f2e786e7138b",
     "content/stage-03/s03-multiple-decorators-and-order/lesson.md": "e334c3cd9a60a48705c0680731b17ee5768b69b13a6ff149f964a8312d6cd9e6",
     "content/stage-03/s03-multiple-decorators-and-order/metadata.json": "0f409c4097d9311f829461b38f2fc0c9f89788dcf6423147286226062a262334",
@@ -3604,12 +3604,12 @@
     "content/stage-04/s04-try-except-else-finally/solution/main.py": "b0955380767bca557e75b583e8c5af7689ded0cc91a4e08c1cb2d780af703047",
     "content/stage-04/s04-try-except-else-finally/starter/main.py": "84d329d9d64eb787fd60f0afd926d1816ec9ee1933ad4a743dbed32e4ceab045",
     "content/stage-04/s04-try-except-else-finally/tests/test_main.py": "c070b6d72c7c791779642e60500caff76ebea04b7be3f96a9c8758077b04163c",
-    "content/stage-04/s04-yield-from/metadata.json": "231de1091087fd454e70c0352eb8ee4fefb962b98b857d9d3dc86a7bfbc373f8",
+    "content/stage-04/s04-yield-from/metadata.json": "74887b6ea3b6aa384ca9cd1bb0addfaeaf7e0ef2264641703ad47b3b4b417d05",
     "content/stage-05/s05-abstract-base-classes/interview.json": "2d40ddffaafd709d6636af8c8ddcc7aaf4fc697fc4bf1b0eca3e04bc9932f3bb",
     "content/stage-05/s05-abstract-base-classes/lesson.md": "b43eb7042c5c9b2394a4a5785787380c775a45829df8eb59c0f8d90c5fc320a4",
     "content/stage-05/s05-abstract-base-classes/metadata.json": "6bd4a33740b5e58658cccebff2c7a0f801802e5ed5f626eac7e2a46b70e408af",
     "content/stage-05/s05-abstract-base-classes/starter/main.py": "0ed571fff8bbba48c03858f9a168aaf54600f47108872a8bd4238072efc4be8a",
-    "content/stage-05/s05-callable-objects/metadata.json": "a5bf725666baa253cc02074351e70d45ec2aa855991c894c805b0f9dd2be718b",
+    "content/stage-05/s05-callable-objects/metadata.json": "6b2e13c24703f3ea39d9ff766f5fc9225cc96af76aebc59c915af9e095f1a86a",
     "content/stage-05/s05-class-instance-and-attributes/interview.json": "7643896845cb559a26d30c36f15f1c8252b6c24c8df15a33235b965278291803",
     "content/stage-05/s05-class-instance-and-attributes/lesson.md": "2fde4acb3b13f4c111a97f185dcb97514eefeb4afcc5444acb7695c22835a974",
     "content/stage-05/s05-class-instance-and-attributes/metadata.json": "e0faccfb8f7aca96bd76662eb40ab7bdb4e0ffb21a550b5323e7966cbaa2889c",
@@ -13769,6 +13769,102 @@
           "follow-up"
         ],
         "P0"
+      ]
+    ],
+    "content/stage-03/s03-method-and-class-decorators/interview.json": [
+      [
+        "normal",
+        [
+          "stage-03"
+        ],
+        [
+          "stage-03",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-03"
+        ],
+        [
+          "stage-03",
+          "follow-up"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-04/s04-yield-from/interview.json": [
+      [
+        "normal",
+        [
+          "stage-04"
+        ],
+        [
+          "stage-04",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-04"
+        ],
+        [
+          "stage-04",
+          "follow-up"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-05/s05-callable-objects/interview.json": [
+      [
+        "normal",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "follow-up"
+        ],
+        "P2"
+      ]
+    ],
+    "content/python-model/descriptors/interview.json": [
+      [
+        "normal",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-05"
+        ],
+        [
+          "stage-05",
+          "follow-up"
+        ],
+        "P2"
       ]
     ]
   }

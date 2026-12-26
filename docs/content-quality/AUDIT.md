@@ -36,13 +36,12 @@
 | 106 | 10 | 10 | 0 |
 | 107 | 6 | 6 | 0 |
 | 108 | 6 | 6 | 0 |
+| 109 | 7 | 7 | 0 |
+| 110 | 7 | 7 | 0 |
 
-## Приоритеты
+## Как сверить результаты
 
-1. P0: архитектура сохранения bundles, порядок предпосылок Stage 8 и противоречивые interview rubric — исправлены; защита проверяется повторным запуском в копии репозитория.
-2. P0: 12 подтверждённых подмен тем точечно исправлены: SQL, refresh sessions, pytest scope, Redis lists, Git index и listening port. Правила topic-mismatch защищают от возврата известных ошибочных абзацев. Полный аудит этих уроков остаётся в очереди.
-3. P1: Stage 10–18 — следующий последовательный блок: SQL, PostgreSQL, HTTP, security, FastAPI, Pydantic, ORM, Alembic и testing. Требуется ручная переработка каждого legacy-урока, его задания и рубрики.
-4. P1: закончить Stage 19 после отдельно исправленного 19.1; затем Stage 20–32 по порядку. Planned-уроки не публиковались.
+Сопоставьте статическую проверку с [поурочными наблюдениями](LESSON_REVIEW.tsv) и [матрицей Backend](BACKEND_MATRIX.tsv). Для пересборки запустите `python tools/validate_content.py --strict-quality --run-solutions --audit-dir docs/content-quality`.
 
 ## Покрытие по урокам
 
@@ -106,6 +105,20 @@
 - `ai-engineering.08.04.mcp-server-client` (ai08-mcp-server-client): содержательно переработан; статических замечаний нет.
 - `ai-engineering.08.06.multi-tool-agent-project` (ai08-multi-tool-agent-project): содержательно переработан; статических замечаний нет.
 - `ai-engineering.08.01.workflow-versus-agent` (ai08-workflow-versus-agent): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.05.agent-regression-evals` (ai09-agent-regression-evals): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.06.ai-security-regressions` (ai09-ai-security-regressions): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.02.checkpoint-persistence` (ai09-checkpoint-persistence): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.03.interrupt-and-resume` (ai09-interrupt-and-resume): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.01.langgraph-state-model` (ai09-langgraph-state-model): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.04.replay-idempotency` (ai09-replay-idempotency): содержательно переработан; статических замечаний нет.
+- `ai-engineering.09.07.stateful-workflow-project` (ai09-stateful-workflow-project): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.02.ai-background-jobs` (ai10-ai-background-jobs): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.03.ai-cache-and-quota` (ai10-ai-cache-and-quota): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.06.ai-deployment-recovery` (ai10-ai-deployment-recovery): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.04.ai-observability` (ai10-ai-observability): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.05.model-migration-ci` (ai10-model-migration-ci): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.01.production-ai-contracts` (ai10-production-ai-contracts): содержательно переработан; статических замечаний нет.
+- `ai-engineering.10.07.production-capstone-review` (ai10-production-capstone-review): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.3.await-and-cooperative-scheduling` (async-await): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.10.async-context-managers` (async-context-managers): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.11.async-iterators-and-generators` (async-iterators): содержательно переработан; статических замечаний нет.

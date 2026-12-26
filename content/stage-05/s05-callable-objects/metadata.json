@@ -14,9 +14,9 @@
     "stateful strategy/dependency",
     "FastAPI dependency object example."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Разделить настройку через `__init__` и работу через `__call__`, выбрать безопасное место для состояния запроса.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -27,19 +27,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить Callable objects и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "Передавать настроенную проверку в фильтр или зависимость FastAPI без смешивания запросов.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.5.14.len-bool-contains-getitem"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.5.15.callable-objects.practice",
+  "task_title": "Остаток загрузки",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "callable",
+    "state",
+    "validation"
+  ],
+  "task_estimated_minutes": 15
 }

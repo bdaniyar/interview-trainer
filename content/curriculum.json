@@ -1345,12 +1345,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -1358,7 +1359,7 @@
             "class decorator basics",
             "do not turn into metaprogramming course."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s03-method-and-class-decorators"
         }
       ]
@@ -1547,12 +1548,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -1560,7 +1562,7 @@
             "flattening",
             "readable composition."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s04-yield-from"
         },
         {
@@ -2444,12 +2446,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -2457,7 +2460,7 @@
             "stateful strategy/dependency",
             "FastAPI dependency object example."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s05-callable-objects"
         },
         {
@@ -2480,12 +2483,13 @@
           ],
           "modes": [
             "learn",
-            "interview"
+            "interview",
+            "practice"
           ],
           "tracks": [
             "full"
           ],
-          "content_status": "planned",
+          "content_status": "complete",
           "estimated_minutes": 10,
           "difficulty": "junior_plus",
           "outline": [
@@ -2495,7 +2499,7 @@
             "ORM/framework relevance",
             "do not dive into descriptor internals before P0/P1."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "descriptors"
         },
         {

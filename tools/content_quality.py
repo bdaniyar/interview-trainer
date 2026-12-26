@@ -224,11 +224,10 @@ def write_audit(content: Path, destination: Path) -> None:
     for stage, count in sorted(counts.items()):
         group = [r for r in records if r['stage'] == stage]
         lines.append(f"| {stage} | {count} | {sum(r['reviewed'] for r in group)} | {sum(bool(r['issues']) for r in group)} |")
-    lines += ['', '## Приоритеты', '',
-              '1. P0: архитектура сохранения bundles, порядок предпосылок Stage 8 и противоречивые interview rubric — исправлены; защита проверяется повторным запуском в копии репозитория.',
-              '2. P0: 12 подтверждённых подмен тем точечно исправлены: SQL, refresh sessions, pytest scope, Redis lists, Git index и listening port. Правила topic-mismatch защищают от возврата известных ошибочных абзацев. Полный аудит этих уроков остаётся в очереди.',
-              '3. P1: Stage 10–18 — следующий последовательный блок: SQL, PostgreSQL, HTTP, security, FastAPI, Pydantic, ORM, Alembic и testing. Требуется ручная переработка каждого legacy-урока, его задания и рубрики.',
-              '4. P1: закончить Stage 19 после отдельно исправленного 19.1; затем Stage 20–32 по порядку. Planned-уроки не публиковались.',
+    lines += ['', '## Как сверить результаты', '',
+              'Сопоставьте статическую проверку с [поурочными наблюдениями](LESSON_REVIEW.tsv) '
+              'и [матрицей Backend](BACKEND_MATRIX.tsv). Для пересборки запустите '
+              '`python tools/validate_content.py --strict-quality --run-solutions --audit-dir docs/content-quality`.',
               '', '## Покрытие по урокам', '',
               'В audit.json сохранены коды и детали каждого замечания. «Ожидает аудита» означает, что содержательная корректность не подтверждена, даже если статические проверки не нашли ошибки.', '']
     for r in records:

@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 370,
+  "lessons_count": 374,
   "modules": [
     {
       "slug": "stage-00",
@@ -1799,6 +1799,64 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.3.15.method-and-class-decorators",
+          "slug": "s03-method-and-class-decorators",
+          "title": "Method and class decorators",
+          "module_slug": "stage-03",
+          "module_title": "Этап 3 · Functions, Scope, Closures and Decorators",
+          "module_order": 3,
+          "order": 33,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "method wrappers",
+            "class decorator basics",
+            "do not turn into metaprogramming course."
+          ],
+          "description": "Проследить создание класса и вызов метода, передать экземпляр и аргументы без потерь, сохранить результат декорирования.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; functions/scope/decorators регулярно проверяют на screening.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Разделять настройку обработчика при импорте и журналирование при вызове метода.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.3.14.multiple-decorators-and-order"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.3.15.method-and-class-decorators.practice",
+          "task_title": "Журнал попыток",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "decorators",
+            "binding",
+            "wraps"
+          ],
+          "task_estimated_minutes": 15
         }
       ]
     },
@@ -2015,6 +2073,64 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.4.5.yield-from",
+          "slug": "s04-yield-from",
+          "title": "`yield from`",
+          "module_slug": "stage-04",
+          "module_title": "Этап 4 · Iteration, Generators, Exceptions and Context Managers",
+          "module_order": 4,
+          "order": 38,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "delegation",
+            "flattening",
+            "readable composition."
+          ],
+          "description": "Предсказать, когда будет запрошена следующая страница, и отличить выдачу элементов от возврата итогового значения генератора.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; iteration/exceptions/resource cleanup нужны в production code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Собрать поток записей с ранним выходом без предварительного чтения страниц.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.4.4.generator-expression-vs-list-comprehension"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.4.5.yield-from.practice",
+          "task_title": "Постраничный экспорт",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "delegation",
+            "iterators",
+            "cleanup"
+          ],
+          "task_estimated_minutes": 15
         },
         {
           "id": "backend-interview.4.7.exception-hierarchy",
@@ -3119,6 +3235,124 @@
           "content_status": "complete",
           "last_verified": "2026-08-27",
           "generated_by": "populate_curriculum.py"
+        },
+        {
+          "id": "backend-interview.5.15.callable-objects",
+          "slug": "s05-callable-objects",
+          "title": "Callable objects",
+          "module_slug": "stage-05",
+          "module_title": "Этап 5 · OOP and Python Data Model",
+          "module_order": 5,
+          "order": 61,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "`__call__`",
+            "stateful strategy/dependency",
+            "FastAPI dependency object example."
+          ],
+          "description": "Разделить настройку через `__init__` и работу через `__call__`, выбрать безопасное место для состояния запроса.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; OOP/data model важны для чтения framework и domain code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Передавать настроенную проверку в фильтр или зависимость FastAPI без смешивания запросов.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.5.14.len-bool-contains-getitem"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.5.15.callable-objects.practice",
+          "task_title": "Остаток загрузки",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "callable",
+            "state",
+            "validation"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.5.16.property-and-descriptors",
+          "slug": "descriptors",
+          "title": "Property and descriptors",
+          "module_slug": "stage-05",
+          "module_title": "Этап 5 · OOP and Python Data Model",
+          "module_order": 5,
+          "order": 62,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "`property`",
+            "managed attributes",
+            "descriptor protocol basics",
+            "ORM/framework relevance",
+            "do not dive into descriptor internals before P0/P1."
+          ],
+          "description": "Проследить чтение и запись управляемого атрибута, сохранить последнее корректное значение при ошибке и объяснить роль дескриптора.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Python указан в 18/18; OOP/data model важны для чтения framework и domain code.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Проверять связанные параметры при обновлении без потери прежнего интервала.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.5.15.callable-objects"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.5.16.property-and-descriptors.practice",
+          "task_title": "Окно бронирования",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "property",
+            "descriptors",
+            "validation"
+          ],
+          "task_estimated_minutes": 15
         }
       ]
     },

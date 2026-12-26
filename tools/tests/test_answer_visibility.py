@@ -84,7 +84,10 @@ print("42")
 
 def test_no_known_answer_leaks_in_any_published_stage_8_onward_lesson():
     records = audit(ROOT / 'content')
-    assert sum(not record['id'].startswith('ai-engineering.') for record in records) == 306
+    backend = json.loads((ROOT / 'content/curriculum.json').read_text())
+    published = {item['id'] for stage in backend['stages'] if stage['number'] >= 8
+                 for item in stage['lessons'] if item['content_status'] == 'complete'}
+    assert {r['id'] for r in records if r['id'].startswith('backend-interview.')} == published
     manifest = json.loads((ROOT / 'content/ai_curriculum.json').read_text())
     published_ai = {item['id'] for stage in manifest['stages'] for item in stage['lessons'] if item['status'] == 'published'}
     assert {record['id'] for record in records if record['id'].startswith('ai-engineering.')} == published_ai
