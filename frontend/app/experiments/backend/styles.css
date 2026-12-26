@@ -54,7 +54,7 @@
 .bk-booking table { margin: 9px 0; }
 .bk-booking :is(th, td):not(:first-child) { text-align: center; }
 .bk-booking tbody th :is(code, span) { display: block; font-weight: 400; }
-.bk-booking tbody th code { color: var(--lab-ink); }
+.bk-booking tbody th code { color: var(--lab-ink); white-space: nowrap; }
 :is(.bk-booking, .bk-retry) tr[aria-current=step] { background: var(--lab-tint); box-shadow: inset 3px 0 var(--lab-ink); }
 :is(.bk-booking, .bk-retry) tbody th { color: var(--text); }
 .bk-retry th .lab-note { display: block; font-weight: 400; }

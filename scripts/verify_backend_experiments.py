@@ -77,6 +77,8 @@ def booking_trace(url, after_add, finish):
     try:
         # Reserve A's connection throughout, so a read via B never reuses it.
         with engine.connect() as conn, Session(conn) as writer:
+            if conn.dialect.name == "postgresql":
+                assert conn.get_isolation_level() == "READ COMMITTED"
             statements = []
             event.listen(conn, "before_cursor_execute",
                          lambda _, __, sql, *args: statements.append(sql.split()[0]))
@@ -121,6 +123,10 @@ def booking_trace(url, after_add, finish):
             else:
                 writer.rollback()
             record(finish)
+        if engine.dialect.name == "postgresql" and finish == "rollback":
+            with engine.begin() as probe:
+                next_id = probe.exec_driver_sql("INSERT INTO bookings(room) VALUES (303) RETURNING id")
+                assert next_id.scalar_one() == (1 if after_add == "none" else 2)
     finally:
         engine.dispose()
     return frames

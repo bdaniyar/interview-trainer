@@ -93,7 +93,7 @@ function BookingScene({ input, step }: { input: BookingInput; step: number }) {
     <div className="bk-booking">
       <div className="bk-path">
         <code>Booking(room=301)</code>
-        <span className="lab-note">Начало с пустой таблицей · PostgreSQL · READ COMMITTED</span>
+        <span className="lab-note">Новая таблица, sequence с 1 · PostgreSQL · READ COMMITTED</span>
       </div>
       {!step ? (
         <ol className="bk-sequence" aria-label="Действия сессии A">
@@ -104,7 +104,7 @@ function BookingScene({ input, step }: { input: BookingInput; step: number }) {
       ) : (
         <table aria-label="История брони">
           <thead>
-            <tr><th>Шаг A<br />SQL</th><th>Объект<br />id · room</th><th>Строка<br />A</th><th>Чтение<br />B</th></tr>
+            <tr><th>Шаг A<br />SQL</th><th>Объект<br />id · room</th><th aria-label="Комната в базе по данным A">БД A</th><th aria-label="Список комнат у B">У B</th></tr>
           </thead>
           <tbody>
             {frames.slice(0, step).map(({ action, sql, id, room, row, reader, state }, i) => (
@@ -163,7 +163,7 @@ function RetryScene({ input, step }: { input: RetryInput; step: number }) {
   return (
     <div className="bk-retry">
       <table>
-        <caption>POST /jobs · сумма квадратов от 1 до n</caption>
+        <caption>POST /jobs · сумма 1² + … + n²</caption>
         <thead><tr><th>Ключ · n</th><th>API</th><th>Клиент</th></tr></thead>
         <tbody>
           {attempts.map(({ status, job, client }, i) => (
@@ -190,7 +190,7 @@ function RetryScene({ input, step }: { input: RetryInput; step: number }) {
           </div>
         ))}
       </div>
-      <div className="lab-note">Ключ передаётся в Idempotency-Key. Сервер отвечает после фиксации задания.</div>
+      <div className="lab-note">Ключ передаётся в Idempotency-Key. Первый ответ уходит после COMMIT.</div>
     </div>
   );
 }
