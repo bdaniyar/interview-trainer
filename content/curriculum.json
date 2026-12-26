@@ -5666,7 +5666,7 @@
             "API contract",
             "idempotency."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s12-put-vs-patch"
         },
         {
@@ -5792,7 +5792,7 @@
             "authenticated but forbidden",
             "appropriate challenge/header context."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s12-401-vs-403"
         },
         {
@@ -6217,7 +6217,7 @@
             "validation",
             "default/max limits."
           ],
-          "last_verified": "2026-08-27",
+          "last_verified": "2026-12-26",
           "implementation_slug": "s12-api-pagination-filtering-sorting"
         },
         {
