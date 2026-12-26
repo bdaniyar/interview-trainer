@@ -31,12 +31,12 @@ Backend	stage-03	3.11	published	backend-interview.3.11.basic-decorators	decorato
 Backend	stage-03	3.12	published	backend-interview.3.12.functools-wraps	functools-wraps	`functools.wraps`	Python Check	content/functions-api/functools-wraps/lesson.md
 Backend	stage-03	3.13	published	backend-interview.3.13.decorator-factory-and-decorator-arguments	s03-decorator-factory-and-decorator-arguments	Decorator factory and decorator arguments	Python Check	content/stage-03/s03-decorator-factory-and-decorator-arguments/lesson.md
 Backend	stage-03	3.14	published	backend-interview.3.14.multiple-decorators-and-order	s03-multiple-decorators-and-order	Multiple decorators and order		content/stage-03/s03-multiple-decorators-and-order/lesson.md
-Backend	stage-03	3.15	planned	backend-interview.3.15.method-and-class-decorators	s03-method-and-class-decorators	Method and class decorators		content/stage-03/s03-method-and-class-decorators/metadata.json
+Backend	stage-03	3.15	published	backend-interview.3.15.method-and-class-decorators	s03-method-and-class-decorators	Method and class decorators	Python Check	content/stage-03/s03-method-and-class-decorators/lesson.md
 Backend	stage-04	4.1	published	backend-interview.4.1.iterable-vs-iterator	s04-iterable-vs-iterator	Iterable vs iterator	Python Check	content/stage-04/s04-iterable-vs-iterator/lesson.md
 Backend	stage-04	4.2	published	backend-interview.4.2.iterator-protocol	iterator-protocol	Iterator protocol	Python Check	content/python-model/iterator-protocol/lesson.md
 Backend	stage-04	4.3	published	backend-interview.4.3.generator-function-and-yield	generators	Generator function and `yield`	Python Check	content/python-model/generators/lesson.md
 Backend	stage-04	4.4	published	backend-interview.4.4.generator-expression-vs-list-comprehension	s04-generator-expression-vs-list-comprehension	Generator expression vs list comprehension		content/stage-04/s04-generator-expression-vs-list-comprehension/lesson.md
-Backend	stage-04	4.5	planned	backend-interview.4.5.yield-from	s04-yield-from	`yield from`		content/stage-04/s04-yield-from/metadata.json
+Backend	stage-04	4.5	published	backend-interview.4.5.yield-from	s04-yield-from	`yield from`	Python Check	content/stage-04/s04-yield-from/lesson.md
 Backend	stage-04	4.6	planned	backend-interview.4.6.generator-send	s04-generator-send	Generator `.send()`		content/stage-04/s04-generator-send/metadata.json
 Backend	stage-04	4.7	published	backend-interview.4.7.exception-hierarchy	exceptions	Exception hierarchy		content/reliability/exceptions/lesson.md
 Backend	stage-04	4.8	published	backend-interview.4.8.try-except-else-finally	s04-try-except-else-finally	`try/except/else/finally`	Python Check	content/stage-04/s04-try-except-else-finally/lesson.md
@@ -59,8 +59,8 @@ Backend	stage-05	5.11	published	backend-interview.5.11.new-vs-init	s05-new-vs-in
 Backend	stage-05	5.12	published	backend-interview.5.12.repr-and-str	s05-repr-and-str	`__repr__` and `__str__`		content/stage-05/s05-repr-and-str/lesson.md
 Backend	stage-05	5.13	published	backend-interview.5.13.eq-and-hash	s05-eq-and-hash	`__eq__` and `__hash__`		content/stage-05/s05-eq-and-hash/lesson.md
 Backend	stage-05	5.14	published	backend-interview.5.14.len-bool-contains-getitem	data-model	`__len__`, `__bool__`, `__contains__`, `__getitem__`		content/python-model/data-model/lesson.md
-Backend	stage-05	5.15	planned	backend-interview.5.15.callable-objects	s05-callable-objects	Callable objects		content/stage-05/s05-callable-objects/metadata.json
-Backend	stage-05	5.16	planned	backend-interview.5.16.property-and-descriptors	descriptors	Property and descriptors		content/python-model/descriptors/lesson.md
+Backend	stage-05	5.15	published	backend-interview.5.15.callable-objects	s05-callable-objects	Callable objects	Python Check	content/stage-05/s05-callable-objects/lesson.md
+Backend	stage-05	5.16	published	backend-interview.5.16.property-and-descriptors	descriptors	Property and descriptors	Python Check	content/python-model/descriptors/lesson.md
 Backend	stage-05	5.17	planned	backend-interview.5.17.slots	s05-slots	`__slots__`		content/stage-05/s05-slots/metadata.json
 Backend	stage-05	5.18	planned	backend-interview.5.18.init-subclass-and-class-creation	metaclasses	`__init_subclass__` and class creation		content/python-model/metaclasses/lesson.md
 Backend	stage-05	5.19	planned	backend-interview.5.19.metaclasses	s05-metaclasses	Metaclasses		content/stage-05/s05-metaclasses/metadata.json

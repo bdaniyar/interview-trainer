@@ -115,7 +115,7 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
         for value, count in counts.items():
             if count > 1:
                 fail(errors, f"duplicate taxonomy {field}: {value}")
-    expected = {item["id"]: (item.get("implementation_slug"), item["content_status"]) for item in taxonomy}
+    expected_bundles = {item["id"]: (item.get("implementation_slug"), item["content_status"]) for item in taxonomy}
     bundles = {}
     for item in taxonomy:
         if item["content_status"] not in {"planned", "complete"}:
@@ -215,7 +215,7 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
             if lesson_id in bundles:
                 fail(errors, f"duplicate backend bundle: {lesson_id}")
             bundles[lesson_id] = (slug, metadata.get("content_status"))
-            if directory.name != slug or bundles[lesson_id] != expected.get(lesson_id):
+            if directory.name != slug or bundles[lesson_id] != expected_bundles.get(lesson_id):
                 fail(errors, f"backend bundle differs from curriculum (slug or status): {directory}")
         if lesson_id and metadata.get("content_status") == "complete":
             if lesson_id in seen_ids:
@@ -295,7 +295,7 @@ def validate(run_solutions: bool, strict_quality: bool = False) -> None:
                 if not expected.exists():
                     fail(errors, f"task {slug} missing {expected.relative_to(directory)}")
 
-    for lesson_id in sorted(expected.keys() - bundles.keys()):
+    for lesson_id in sorted(expected_bundles.keys() - bundles.keys()):
         fail(errors, f"missing backend bundle: {lesson_id}")
     errors.extend(validate_ai(CONTENT, ai_bundles, taxonomy))
     for order in ai_orders.keys() & published_orders.keys():
