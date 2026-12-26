@@ -127,3 +127,42 @@
   color: var(--lab-warm);
 }
 .retrieval-quote { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.retrieval-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.retrieval-branch { display: grid; align-content: start; gap: 4px; }
+.retrieval-branch b { color: var(--text-2); font-size: 12px; }
+.experiment .retrieval-branch button {
+  display: flex;
+  gap: 5px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 6px;
+  overflow-wrap: normal;
+  font-size: 12px;
+}
+.retrieval-branch button strong { color: var(--lab-ink); }
+.retrieval-branch button svg { color: var(--lab-ink); margin-left: auto; }
+.experiment .retrieval-branch button[aria-disabled=true] {
+  color: var(--text);
+  background: var(--lab-tint);
+  cursor: default;
+  border-color: var(--line);
+}
+.retrieval-fusion-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.retrieval-fusion-tools label { flex: 1 1 95px; }
+.experiment .retrieval-contributions :is(th,td) { padding-inline: 3px; }
+.retrieval-contributions i {
+  display: block;
+  height: 4px;
+  border-radius: 5px;
+  background: var(--lab-ink);
+}
+@container experiment (max-width: 380px) {
+  .retrieval-branches { grid-template-columns: minmax(0, 1fr); }
+  .retrieval-fusion-tools { gap: 4px; }
+}
