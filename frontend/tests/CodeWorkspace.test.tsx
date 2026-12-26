@@ -83,3 +83,83 @@ it('shows errors, prevents overlapping execution, and accepts the next command',
   await waitFor(() => expect(screen.getByText('/workspace')).toBeTruthy());
   expect(terminal).toHaveBeenLastCalledWith(slug, files, 'pwd');
 });
+
+const starterCode = 'def task():\n    raise NotImplementedError\n';
+const exampleCode = 'print("пример")\n';
+
+function renderRecovery(initial: Record<string, string>, hasTask = true) {
+  const changed = vi.fn();
+  function Lesson() {
+    const [current, setFiles] = useState(initial);
+    return <CodeWorkspace lessonSlug="s14-lifespan" hasTask={hasTask} hasSolution files={current}
+      exampleCode={exampleCode} starterCode={starterCode} theme="light"
+      onFilesChange={next => { changed(next); setFiles(next); }} onSaved={async () => {}}
+      onCheckComplete={vi.fn()} />;
+  }
+  render(<Lesson />);
+  return changed;
+}
+
+const restore = { name: 'Вернуть заготовку' };
+
+it('only replaces main.py after confirmation, preserves collisions and runs the restored file', async () => {
+  const initial = {
+    'main.py': '# старая заметка\n', 'draft.py': '# один', 'draft_2.py': '',
+    'notes.py': '# мой файл', 'example.py': exampleCode,
+  };
+  const run = vi.spyOn(api, 'run').mockResolvedValue({
+    stdout: 'готово\n', stderr: '', exit_code: 0, timed_out: false, duration_ms: 8,
+  });
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+  const changed = renderRecovery(initial);
+  expect(changed).not.toHaveBeenCalled();
+  expect(confirm).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Открыть пример' }));
+  fireEvent.click(screen.getByRole('button', restore));
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('draft_3.py'));
+  expect(changed).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', restore));
+  const recovered = { ...initial, 'draft_3.py': initial['main.py'], 'main.py': starterCode };
+  expect(changed).toHaveBeenCalledTimes(1);
+  expect(changed).toHaveBeenCalledWith(recovered);
+  expect(screen.queryByRole('button', restore)).toBeNull();
+  expect(run).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Run' }));
+  await screen.findByText('готово');
+  expect(run).toHaveBeenCalledWith('s14-lifespan', recovered, 'main.py');
+});
+
+it('backs up even an empty main.py and leaves renamed files in place', () => {
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+  const changed = renderRecovery({ 'main.py': '', 'renamed.py': '# notes' });
+  fireEvent.click(screen.getByRole('button', restore));
+  expect(changed).toHaveBeenCalledWith({ 'main.py': starterCode, 'draft.py': '', 'renamed.py': '# notes' });
+});
+
+it('can restore a missing main.py without inventing an empty backup', () => {
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+  const changed = renderRecovery({ 'renamed.py': '# notes' });
+  fireEvent.click(screen.getByRole('button', restore));
+  expect(confirm).toHaveBeenCalledWith(expect.stringContaining('Создать main.py'));
+  expect(changed).toHaveBeenCalledWith({ 'main.py': starterCode, 'renamed.py': '# notes' });
+});
+
+it('does not offer a redundant starter or recovery for ungraded lessons', () => {
+  renderRecovery({ 'main.py': starterCode });
+  expect(screen.queryByRole('button', restore)).toBeNull();
+  cleanup();
+  renderRecovery({ 'main.py': '# заметка' }, false);
+  expect(screen.queryByRole('button', restore)).toBeNull();
+});
+
+it.each([
+  [24, ''],
+  [5, 'я'.repeat(50_000)],
+] as const)('keeps a full workspace of %i files intact', (count, body) => {
+  const initial = Object.fromEntries(Array.from({ length: count }, (_, i) => [i ? i + '.py' : 'main.py', body]));
+  const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  const changed = renderRecovery(initial);
+  fireEvent.click(screen.getByRole('button', restore));
+  expect(alert).toHaveBeenCalledWith(expect.stringContaining('Файлы остались без изменений'));
+  expect(changed).not.toHaveBeenCalled();
+});
