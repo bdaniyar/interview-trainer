@@ -5,17 +5,17 @@
 | Этап | Опубликовано | Проверено содержательно | С детерминированными замечаниями |
 | --- | ---: | ---: | ---: |
 | 8 | 12 | 12 | 0 |
-| 9 | 3 | 3 | 0 |
+| 9 | 5 | 5 | 0 |
 | 10 | 25 | 25 | 0 |
 | 11 | 17 | 17 | 0 |
-| 12 | 21 | 21 | 0 |
+| 12 | 22 | 22 | 0 |
 | 13 | 17 | 17 | 0 |
-| 14 | 23 | 23 | 0 |
+| 14 | 24 | 24 | 0 |
 | 15 | 11 | 11 | 0 |
 | 16 | 19 | 19 | 0 |
 | 17 | 6 | 6 | 0 |
 | 18 | 14 | 14 | 0 |
-| 19 | 9 | 9 | 0 |
+| 19 | 10 | 10 | 0 |
 | 20 | 12 | 12 | 0 |
 | 21 | 15 | 15 | 0 |
 | 22 | 12 | 12 | 0 |
@@ -126,6 +126,7 @@
 - `backend-interview.8.2.coroutine-function-and-coroutine-object` (coroutine): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.4.event-loop` (event-loop): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.6.asyncio-gather` (gather): содержательно переработан; статических замечаний нет.
+- `backend-interview.9.4.processpoolexecutor` (process-pool): содержательно переработан; статических замечаний нет.
 - `backend-interview.9.2.multiprocessing` (processes): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.5.tasks-and-asyncio-create-task` (tasks): содержательно переработан; статических замечаний нет.
 - `backend-interview.9.3.threadpoolexecutor` (thread-pool): содержательно переработан; статических замечаний нет.
@@ -143,6 +144,7 @@
 - `backend-interview.8.1.sync-concurrency-and-parallelism` (s08-sync-concurrency-and-parallelism): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.12.threads-vs-processes-vs-async` (s08-threads-vs-processes-vs-async): содержательно переработан; статических замечаний нет.
 - `backend-interview.8.7.timeouts` (s08-timeouts): содержательно переработан; статических замечаний нет.
+- `backend-interview.9.5.shared-state-and-synchronization` (s09-shared-state-and-synchronization): содержательно переработан; статических замечаний нет.
 - `backend-interview.10.7.aggregates` (s10-aggregates): содержательно переработан; статических замечаний нет.
 - `backend-interview.10.19.case` (s10-case): содержательно переработан; статических замечаний нет.
 - `backend-interview.10.15.correlated-subquery` (s10-correlated-subquery): содержательно переработан; статических замечаний нет.
@@ -206,6 +208,7 @@
 - `backend-interview.12.17.reverse-proxy` (s12-reverse-proxy): содержательно переработан; статических замечаний нет.
 - `backend-interview.12.4.safe-and-idempotent-methods` (s12-safe-and-idempotent-methods): содержательно переработан; статических замечаний нет.
 - `backend-interview.12.7.status-codes` (s12-status-codes): содержательно переработан; статических замечаний нет.
+- `backend-interview.12.16.tcp-vs-udp` (s12-tcp-vs-udp): содержательно переработан; статических замечаний нет.
 - `backend-interview.13.5.access-and-refresh-tokens` (s13-access-and-refresh-tokens): содержательно переработан; статических замечаний нет.
 - `backend-interview.13.1.authentication-vs-authorization` (s13-authentication-vs-authorization): содержательно переработан; статических замечаний нет.
 - `backend-interview.13.9.authorization-code-plus-pkce` (s13-authorization-code-plus-pkce): содержательно переработан; статических замечаний нет.
@@ -235,6 +238,7 @@
 - `backend-interview.14.3.path-parameters` (s14-path-parameters): содержательно переработан; статических замечаний нет.
 - `backend-interview.14.20.project-structure` (s14-project-structure): содержательно переработан; статических замечаний нет.
 - `backend-interview.14.4.query-parameters` (s14-query-parameters): содержательно переработан; статических замечаний нет.
+- `backend-interview.14.23.repository-pattern` (s14-repository-pattern): содержательно переработан; статических замечаний нет.
 - `backend-interview.14.5.request-bodies` (s14-request-bodies): содержательно переработан; статических замечаний нет.
 - `backend-interview.14.6.response-models` (s14-response-models): содержательно переработан; статических замечаний нет.
 - `backend-interview.14.2.routes-and-routers` (s14-routes-and-routers): содержательно переработан; статических замечаний нет.
@@ -295,6 +299,7 @@
 - `backend-interview.19.4.cache-aside` (s19-cache-aside): содержательно переработан; статических замечаний нет.
 - `backend-interview.19.5.cache-invalidation` (s19-cache-invalidation): содержательно переработан; статических замечаний нет.
 - `backend-interview.19.2.data-structures` (s19-data-structures): содержательно переработан; статических замечаний нет.
+- `backend-interview.19.9.distributed-locks` (s19-distributed-locks): содержательно переработан; статических замечаний нет.
 - `backend-interview.19.10.redis-failure-scenarios` (s19-redis-failure-scenarios): содержательно переработан; статических замечаний нет.
 - `backend-interview.19.1.redis-mental-model` (s19-redis-mental-model): содержательно переработан; статических замечаний нет.
 - `backend-interview.19.8.redis-pub-sub` (s19-redis-pub-sub): содержательно переработан; статических замечаний нет.

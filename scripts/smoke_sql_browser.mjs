@@ -176,8 +176,11 @@ try {
   ];
   async function selectLesson(title,slug){
     await type('.lesson-search input',title);
-    await until(`Array.from(document.querySelectorAll('button.lesson')).some(b=>b.textContent.includes(${JSON.stringify(title)}))`);
-    await evaluate(`Array.from(document.querySelectorAll('button.lesson')).find(b=>b.textContent.includes(${JSON.stringify(title)})).click()`);
+    // FastAPI and Architecture both have a "Repository pattern" lesson.
+    const row = `Array.from(document.querySelectorAll('button.lesson')).find(b =>
+      b.dataset.lessonSlug === ${JSON.stringify(slug)} && b.textContent.includes(${JSON.stringify(title)}))`;
+    await until(row);
+    await evaluate(`${row}.click()`);
     await until(`new URLSearchParams(location.search).get('lesson')===${JSON.stringify(slug)}`);
   }
   if (process.argv.includes('--index-only')) {

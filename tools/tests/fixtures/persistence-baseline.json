@@ -101,8 +101,8 @@
       "process-pool",
       95,
       5,
-      null,
-      "planned"
+      "backend-interview.9.4.processpoolexecutor.practice",
+      "complete"
     ],
     "content/concurrency/processes/metadata.json": [
       "backend-interview.9.2.multiprocessing",
@@ -933,8 +933,8 @@
       "s09-shared-state-and-synchronization",
       96,
       5,
-      null,
-      "planned"
+      "backend-interview.9.5.shared-state-and-synchronization.practice",
+      "complete"
     ],
     "content/stage-10/s10-aggregates/metadata.json": [
       "backend-interview.10.7.aggregates",
@@ -1445,8 +1445,8 @@
       "s12-tcp-vs-udp",
       154,
       5,
-      null,
-      "planned"
+      "backend-interview.12.16.tcp-vs-udp.practice",
+      "complete"
     ],
     "content/stage-13/s13-access-and-refresh-tokens/metadata.json": [
       "backend-interview.13.5.access-and-refresh-tokens",
@@ -1685,8 +1685,8 @@
       "s14-repository-pattern",
       200,
       5,
-      null,
-      "planned"
+      "backend-interview.14.23.repository-pattern.practice",
+      "complete"
     ],
     "content/stage-14/s14-request-bodies/metadata.json": [
       "backend-interview.14.5.request-bodies",
@@ -2173,8 +2173,8 @@
       "s19-distributed-locks",
       260,
       5,
-      null,
-      "planned"
+      "backend-interview.19.9.distributed-locks.practice",
+      "complete"
     ],
     "content/stage-19/s19-redis-failure-scenarios/metadata.json": [
       "backend-interview.19.10.redis-failure-scenarios",
@@ -13959,6 +13959,126 @@
         [
           "stage-07",
           "follow-up"
+        ],
+        "P2"
+      ]
+    ],
+    "content/concurrency/process-pool/interview.json": [
+      [
+        "normal",
+        [
+          "stage-09"
+        ],
+        [
+          "stage-09",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-09"
+        ],
+        [
+          "stage-09",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-09/s09-shared-state-and-synchronization/interview.json": [
+      [
+        "normal",
+        [
+          "stage-09"
+        ],
+        [
+          "stage-09",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-09"
+        ],
+        [
+          "stage-09",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-12/s12-tcp-vs-udp/interview.json": [
+      [
+        "normal",
+        [
+          "stage-12"
+        ],
+        [
+          "stage-12",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-12"
+        ],
+        [
+          "stage-12",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-14/s14-repository-pattern/interview.json": [
+      [
+        "normal",
+        [
+          "stage-14"
+        ],
+        [
+          "stage-14",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-14"
+        ],
+        [
+          "stage-14",
+          "p2"
+        ],
+        "P2"
+      ]
+    ],
+    "content/stage-19/s19-distributed-locks/interview.json": [
+      [
+        "normal",
+        [
+          "stage-19"
+        ],
+        [
+          "stage-19",
+          "p2"
+        ],
+        "P2"
+      ],
+      [
+        "follow_up",
+        [
+          "stage-19"
+        ],
+        [
+          "stage-19",
+          "p2"
         ],
         "P2"
       ]

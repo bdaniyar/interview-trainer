@@ -14,9 +14,9 @@
     "backend relevance",
     "HTTP commonly over TCP, HTTP/3 over QUIC awareness only."
   ],
-  "description": "P2 · Обучение: теория, примеры, ошибки, практика и готовый ответ для собеседования уровня Junior.",
-  "has_task": false,
-  "has_solution": false,
+  "description": "Извлеки команды из потока байтов, даже если чтение разрезало слово пополам.",
+  "has_task": true,
+  "has_solution": true,
   "priority": "P2",
   "priority_note": "P2 | medium",
   "interview_probability": "medium",
@@ -27,19 +27,32 @@
     "technical_interview",
     "backend_work"
   ],
-  "why_it_matters": "Помогает объяснить TCP vs UDP и применить тему без типичной backend-ошибки.",
+  "why_it_matters": "В TCP одно чтение может вернуть часть запроса или несколько запросов.",
   "difficulty": "junior_plus",
   "prerequisites": [
     "backend-interview.12.15.dns"
   ],
   "modes": [
     "learn",
-    "interview"
+    "interview",
+    "practice"
   ],
   "tracks": [
     "full"
   ],
-  "content_status": "planned",
-  "last_verified": "2026-08-27",
-  "generated_by": "populate_curriculum.py"
+  "content_status": "complete",
+  "last_verified": "2026-12-26",
+  "generated_by": "populate_curriculum.py",
+  "content_source": "curated",
+  "quality_revision": 1,
+  "reviewed_on": "2026-12-26",
+  "task_id": "backend-interview.12.16.tcp-vs-udp.practice",
+  "task_title": "Собрать сообщения из фрагментов TCP",
+  "task_difficulty": "interview",
+  "task_skills": [
+    "bytes",
+    "tcp",
+    "framing"
+  ],
+  "task_estimated_minutes": 12
 }

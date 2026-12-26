@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 378,
+  "lessons_count": 383,
   "modules": [
     {
       "slug": "stage-00",
@@ -4835,6 +4835,124 @@
           "content_source": "curated",
           "quality_revision": 3,
           "reviewed_on": "2026-12-13"
+        },
+        {
+          "id": "backend-interview.9.4.processpoolexecutor",
+          "slug": "process-pool",
+          "title": "ProcessPoolExecutor",
+          "module_slug": "stage-09",
+          "module_title": "Этап 9 · Threading and Multiprocessing",
+          "module_order": 9,
+          "order": 95,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "CPU-bound functions",
+            "picklability",
+            "overhead",
+            "not for tiny tasks."
+          ],
+          "description": "Проследи путь расчёта от submit до Future.result и найди место, где проявится ошибка.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Concurrency fundamentals поддерживают выбор threads/processes/async без мифов о GIL.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Тысячи мелких заданий могут упереться в передачу данных, даже если ядра свободны.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.9.3.threadpoolexecutor"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.9.4.processpoolexecutor.practice",
+          "task_title": "Собрать ответы независимых расчётов",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "process-pool",
+            "futures",
+            "spawn"
+          ],
+          "task_estimated_minutes": 15
+        },
+        {
+          "id": "backend-interview.9.5.shared-state-and-synchronization",
+          "slug": "s09-shared-state-and-synchronization",
+          "title": "Shared state and synchronization",
+          "module_slug": "stage-09",
+          "module_title": "Этап 9 · Threading and Multiprocessing",
+          "module_order": 9,
+          "order": 96,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "locks",
+            "queues",
+            "process-safe communication",
+            "prefer reducing shared state."
+          ],
+          "description": "Защити проверку и списание одной блокировкой. Объясни, что произойдёт с тем же кодом в двух процессах.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Concurrency fundamentals поддерживают выбор threads/processes/async без мифов о GIL.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Два потока могут выдать подтверждения на одно место, даже если остаток выглядит правильно.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.9.4.processpoolexecutor"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.9.5.shared-state-and-synchronization.practice",
+          "task_title": "Списание остатка без гонки",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "threading",
+            "lock",
+            "shared-state"
+          ],
+          "task_estimated_minutes": 12
         }
       ]
     },
@@ -7748,6 +7866,64 @@
           "reviewed_on": "2026-12-09"
         },
         {
+          "id": "backend-interview.12.16.tcp-vs-udp",
+          "slug": "s12-tcp-vs-udp",
+          "title": "TCP vs UDP",
+          "module_slug": "stage-12",
+          "module_title": "Этап 12 · HTTP, Networking and REST",
+          "module_order": 12,
+          "order": 154,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "reliability/order vs datagrams",
+            "backend relevance",
+            "HTTP commonly over TCP, HTTP/3 over QUIC awareness only."
+          ],
+          "description": "Извлеки команды из потока байтов, даже если чтение разрезало слово пополам.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "HTTP/REST/API явно встречались в 13/18 — P0 внешний контракт backend.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "В TCP одно чтение может вернуть часть запроса или несколько запросов.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.12.15.dns"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.12.16.tcp-vs-udp.practice",
+          "task_title": "Собрать сообщения из фрагментов TCP",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "bytes",
+            "tcp",
+            "framing"
+          ],
+          "task_estimated_minutes": 12
+        },
+        {
           "id": "backend-interview.12.17.reverse-proxy",
           "slug": "s12-reverse-proxy",
           "title": "Reverse proxy",
@@ -10135,6 +10311,63 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-09"
+        },
+        {
+          "id": "backend-interview.14.23.repository-pattern",
+          "slug": "s14-repository-pattern",
+          "title": "Repository pattern",
+          "module_slug": "stage-14",
+          "module_title": "Этап 14 · FastAPI",
+          "module_order": 14,
+          "order": 200,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "useful boundary vs unnecessary wrapper",
+            "do not teach CRUD pass-through repositories as mandatory architecture."
+          ],
+          "description": "Опиши чтение в терминах сервиса и проверь изоляцию записей клиентов на SQLite.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "FastAPI явно встречался в 9/18, любой Python web framework — в 16/18.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Один забытый фильтр владельца в endpoint раскрывает чужую бронь. Общую операцию чтения полезно проверять отдельно.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.14.22.service-layer"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.14.23.repository-pattern.practice",
+          "task_title": "Последняя оплата в границах аккаунта",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "repository",
+            "sqlite",
+            "transactions"
+          ],
+          "task_estimated_minutes": 18
         },
         {
           "id": "backend-interview.14.24.testing-fastapi",
@@ -13305,6 +13538,65 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-09"
+        },
+        {
+          "id": "backend-interview.19.9.distributed-locks",
+          "slug": "s19-distributed-locks",
+          "title": "Distributed locks",
+          "module_slug": "stage-19",
+          "module_title": "Этап 19 · Redis",
+          "module_order": 19,
+          "order": 260,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "lease/expiry",
+            "ownership token",
+            "release safety",
+            "DB constraints often stronger for business invariants",
+            "no claims of perfect distributed correctness."
+          ],
+          "description": "Различи истечение аренды, безопасное освобождение и запрет опоздавшей записи.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P2",
+          "priority_note": "P2 | medium",
+          "interview_probability": "medium",
+          "market_frequency": "occasional",
+          "market_evidence": "Redis явно встречался в 6/18 и входит в фактические проекты кандидата.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "После паузы старый worker может удалить чужой ключ или затереть уже опубликованный отчёт.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.19.8.redis-pub-sub"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.19.9.distributed-locks.practice",
+          "task_title": "Отклонить опоздавшую публикацию",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "distributed-locks",
+            "fencing-token"
+          ],
+          "task_estimated_minutes": 12
         },
         {
           "id": "backend-interview.19.10.redis-failure-scenarios",

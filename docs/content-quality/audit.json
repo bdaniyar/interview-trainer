@@ -553,6 +553,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.9.4.processpoolexecutor",
+    "slug": "process-pool",
+    "stage": 9,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.9.2.multiprocessing",
     "slug": "processes",
     "stage": 9,
@@ -668,6 +675,13 @@
     "id": "backend-interview.8.7.timeouts",
     "slug": "s08-timeouts",
     "stage": 8,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.9.5.shared-state-and-synchronization",
+    "slug": "s09-shared-state-and-synchronization",
+    "stage": 9,
     "reviewed": true,
     "issues": []
   },
@@ -1113,6 +1127,13 @@
     "issues": []
   },
   {
+    "id": "backend-interview.12.16.tcp-vs-udp",
+    "slug": "s12-tcp-vs-udp",
+    "stage": 12,
+    "reviewed": true,
+    "issues": []
+  },
+  {
     "id": "backend-interview.13.5.access-and-refresh-tokens",
     "slug": "s13-access-and-refresh-tokens",
     "stage": 13,
@@ -1311,6 +1332,13 @@
   {
     "id": "backend-interview.14.4.query-parameters",
     "slug": "s14-query-parameters",
+    "stage": 14,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.14.23.repository-pattern",
+    "slug": "s14-repository-pattern",
     "stage": 14,
     "reviewed": true,
     "issues": []
@@ -1731,6 +1759,13 @@
   {
     "id": "backend-interview.19.2.data-structures",
     "slug": "s19-data-structures",
+    "stage": 19,
+    "reviewed": true,
+    "issues": []
+  },
+  {
+    "id": "backend-interview.19.9.distributed-locks",
+    "slug": "s19-distributed-locks",
     "stage": 19,
     "reviewed": true,
     "issues": []
