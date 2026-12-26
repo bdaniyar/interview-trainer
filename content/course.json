@@ -1,6 +1,6 @@
 {
   "title": "Python Backend Interview Trainer",
-  "lessons_count": 404,
+  "lessons_count": 406,
   "modules": [
     {
       "slug": "stage-00",
@@ -19626,6 +19626,121 @@
           "content_source": "curated",
           "quality_revision": 1,
           "reviewed_on": "2026-12-26"
+        },
+        {
+          "id": "backend-interview.30.4.kubernetes",
+          "slug": "s30-kubernetes",
+          "title": "Kubernetes",
+          "module_slug": "stage-30",
+          "module_title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+          "module_order": 30,
+          "order": 370,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "pod/deployment/service/config/secret at awareness level",
+            "do not spend significant course volume."
+          ],
+          "description": "Сопоставь метки Pod и селектор Service. Найди причину, по которой работающий процесс не получает трафик.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Cloud встречался в 6/18, Kubernetes — 1/18; инфраструктура остаётся P2/P3 после core.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Желаемое число реплик и число готовых адресатов могут различаться после выпуска.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.30.3.nginx-plus-fastapi"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.30.4.kubernetes.practice",
+          "task_title": "Готовые адресаты Service",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "kubernetes",
+            "service",
+            "selector",
+            "readiness"
+          ],
+          "task_estimated_minutes": 10
+        },
+        {
+          "id": "backend-interview.30.5.terraform",
+          "slug": "s30-terraform",
+          "title": "Terraform",
+          "module_slug": "stage-30",
+          "module_title": "Этап 30 · Cloud, Nginx and Advanced Infrastructure",
+          "module_order": 30,
+          "order": 371,
+          "duration": 10,
+          "estimated_minutes": 10,
+          "xp": 5,
+          "topics": [
+            "infrastructure as code awareness",
+            "no provider/module deep dive."
+          ],
+          "description": "Прочти план Terraform и отдели обновление ресурса от замены с удалением.",
+          "has_task": true,
+          "has_solution": true,
+          "priority": "P3",
+          "priority_note": "P3 | low",
+          "interview_probability": "low",
+          "market_frequency": "rare_for_junior",
+          "market_evidence": "Cloud встречался в 6/18, Kubernetes — 1/18; инфраструктура остаётся P2/P3 после core.",
+          "priority_basis": [
+            "market",
+            "technical_interview",
+            "backend_work"
+          ],
+          "why_it_matters": "Правка одной строки конфигурации иногда требует пересоздания ресурса и проверки сохранности данных.",
+          "difficulty": "junior_plus",
+          "prerequisites": [
+            "backend-interview.30.4.kubernetes"
+          ],
+          "modes": [
+            "learn",
+            "interview",
+            "practice"
+          ],
+          "tracks": [
+            "full"
+          ],
+          "content_status": "complete",
+          "last_verified": "2026-12-26",
+          "generated_by": "populate_curriculum.py",
+          "content_source": "curated",
+          "quality_revision": 1,
+          "reviewed_on": "2026-12-26",
+          "task_id": "backend-interview.30.5.terraform.practice",
+          "task_title": "Увидеть удаление внутри замены",
+          "task_difficulty": "interview",
+          "task_skills": [
+            "terraform",
+            "plan",
+            "json"
+          ],
+          "task_estimated_minutes": 10
         }
       ]
     },
